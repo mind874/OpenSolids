@@ -1,463 +1,430 @@
+"""Decode the reviewed NIST Cryogenic Material Properties table layouts.
+
+Never choose a column by width, invent missing coefficients, or pool RRRs.
+The mapper separately checks the complete transcription against a pinned edition.
+"""
+
 from __future__ import annotations
 
 import math
 import re
-from html import unescape
-from urllib.parse import urljoin
+from collections import defaultdict
+from decimal import Context, Decimal, localcontext
+from html import escape, unescape
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
 
-PROPERTY_MAP = {
+from ..._numeric import decimal_float
+
+_SI = {"k": "W/(m*K)", "cp": "J/(kg*K)", "E": "Pa", "eps_th": "1", "alpha": "1/K"}
+_HEADERS = {
     "thermal conductivity": "k",
     "specific heat": "cp",
-    "youngs modulus": "E",
-    "young modulus": "E",
-    "young modulus s": "E",
+    "specific heat 1": "cp",
+    "specific heat 2": "cp",
+    "young's modulus": "E",
     "linear expansion": "eps_th",
+    "expansion coefficient": "alpha",
 }
-
-DEFAULT_UNITS = {
-    "k": "W/(m*K)",
-    "cp": "J/(kg*K)",
-    "E": "Pa",
-    "eps_th": "1",
-}
-
-COEFF_INDEX = {ch: i for i, ch in enumerate("abcdefghi")}
+_NUMBER = r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][-+]?\d+)?"
+_ERROR = "curve fit % error relative to data"
+_LOG = "log10y=a+b(log10t)" + "".join(
+    f"+{letter}(log10t){i}" for i, letter in enumerate("cdefghi", 2)
+)
+_RATIONAL = "log10k=(a+ct0.5+et+gt1.5+it2)/(1+bt0.5+dt+ft1.5+ht2)"
+_POLY = "y=a+bt+ct2+dt3+et4>t>tlowy=ft<tlow"
 
 
+class _SourceMarkup(HTMLParser):
+    """Keep source text and table boundaries. Ignore comments and inert markup."""
 
-def _strip_tags(html: str) -> str:
-    text = re.sub(r"<[^>]+>", " ", html)
-    return re.sub(r"\s+", " ", unescape(text)).strip()
+    _INERT = frozenset(("script", "style", "template", "title", "noscript", "textarea"))
 
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+        self.inert = []
 
-
-def _normalize_label(text: str) -> str:
-    text = _strip_tags(text).lower()
-    text = text.replace("'", "")
-    text = re.sub(r"\([^)]*\)", " ", text)
-    text = text.replace("-", " ")
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
-
-
-
-def _parse_float(text: str) -> float | None:
-    clean = _strip_tags(text)
-    clean = clean.replace(",", "")
-    if clean in {"", ".", "-", "--"}:
-        return None
-    match = re.search(r"[-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?", clean)
-    if not match:
-        return None
-    try:
-        return float(match.group(0))
-    except ValueError:
-        return None
-
-
-
-def _parse_range(text: str) -> tuple[float, float] | None:
-    clean = _strip_tags(text)
-    m = re.search(
-        r"([-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?)\s*(?:to|–|—|-)\s*([+]?\d*\.?\d+(?:[Ee][-+]?\d+)?)",
-        clean,
-        flags=re.IGNORECASE,
-    )
-    if m:
-        lo = float(m.group(1))
-        hi = float(m.group(2))
-        return (min(lo, hi), max(lo, hi))
-
-    nums = re.findall(r"[-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?", clean)
-    if len(nums) < 2:
-        return None
-    lo = float(nums[0])
-    hi = float(nums[1])
-    return (min(lo, hi), max(lo, hi))
-
-
-
-def _normalize_units(property_key: str, unit_text: str) -> tuple[str, float]:
-    raw_text = _strip_tags(unit_text).lower()
-    raw_text = raw_text.replace("−", "-").replace("–", "-").replace("×", "x")
-    raw_text = raw_text.replace("units:", "").replace("unit:", "")
-    text = re.sub(r"\s+", "", raw_text).strip(":;,.")
-
-    if property_key in {"k"} and any(
-        token in text for token in {"w/(m-k)", "w/(m*k)", "w/m-k", "w/m*k"}
-    ):
-        return "W/(m*K)", 1.0
-    if property_key in {"cp"} and any(
-        token in text for token in {"j/(kg-k)", "j/(kg*k)", "j/kg-k", "j/kg*k"}
-    ):
-        return "J/(kg*K)", 1.0
-    if property_key == "E":
-        if "gpa" in text:
-            return "Pa", 1e9
-        if "mpa" in text:
-            return "Pa", 1e6
-        if text == "pa":
-            return "Pa", 1.0
-    if property_key == "eps_th":
-        exp_match = re.search(r"(?:x|\*)\s*10(?:\s*\^|\s+)\s*([+-]?\d+)", raw_text)
-        if exp_match:
-            exp = int(exp_match.group(1))
-            if exp >= 0:
-                return "1", 10.0 ** (-exp)
-            return "1", 10.0**exp
-        if "microstrain" in text:
-            return "1", 1e-6
-        return "1", 1.0
-
-    if text in {"1/k", "k^-1", "1perk"}:
-        return "1/K", 1.0
-    if text in {"1", "unitless", "dimensionless"}:
-        return "1", 1.0
-
-    # Keep raw when unknown so we do not lose metadata, but normalize separators.
-    return _strip_tags(unit_text).replace("-", "*") or DEFAULT_UNITS.get(property_key, "1"), 1.0
-
-
-
-def _extract_table_blocks(page_html: str) -> list[dict[str, str]]:
-    tables = []
-    for m in re.finditer(r"(?is)<table\b([^>]*)>(.*?)</table>", page_html):
-        attrs = m.group(1)
-        body = m.group(2)
-        class_match = re.search(r"class\s*=\s*['\"]([^'\"]+)['\"]", attrs, flags=re.IGNORECASE)
-        klass = class_match.group(1).lower() if class_match else ""
-        tables.append({"class": klass, "body": body})
-    return tables
-
-
-
-def _table_to_rows(table_body: str) -> list[list[str]]:
-    rows: list[list[str]] = []
-    for row_html in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", table_body):
-        cells = re.findall(r"(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>", row_html)
-        if not cells:
-            continue
-        rows.append([_strip_tags(cell) for cell in cells])
-    return rows
-
-
-
-def _property_key_from_header(header: str) -> str | None:
-    normalized = _normalize_label(header)
-    for alias, key in PROPERTY_MAP.items():
-        if alias in normalized:
-            return key
-    return None
-
-
-
-def _model_hint_from_equation_text(text: str) -> str:
-    t = _normalize_label(text)
-    if "log10" in t or "log 10" in t:
-        return "log_polynomial"
-    if "t low" in t or "t<tlow" in t or "y=f" in t or "y = f" in t:
-        return "piecewise"
-    if "a + bt" in t or "a+b t" in t or "ct" in t:
-        return "polynomial"
-    return "unknown"
-
-
-
-def _scale_model(model: dict, scale: float) -> dict:
-    if abs(scale - 1.0) < 1e-15:
-        return model
-
-    mtype = model.get("type")
-    if mtype == "tabular":
-        return {
-            **model,
-            "y": [float(v) * scale for v in model["y"]],
-        }
-    if mtype == "polynomial":
-        return {
-            **model,
-            "coefficients": [float(v) * scale for v in model["coefficients"]],
-        }
-    if mtype == "log_polynomial":
-        coeffs = [float(v) for v in model["coefficients"]]
-        coeffs[0] = coeffs[0] + math.log10(scale)
-        return {
-            **model,
-            "coefficients": coeffs,
-        }
-    if mtype == "piecewise":
-        branches = []
-        for branch in model["branches"]:
-            branches.append(
-                {
-                    **branch,
-                    "model": _scale_model(branch["model"], scale),
-                }
+    def handle_starttag(self, tag, attrs):
+        if tag in self._INERT:
+            self.inert.append(tag)
+        elif not self.inert:
+            if tag in {"h1", "h2", "table", "tr", "th", "td"} and any(
+                k == "hidden" or (k == "aria-hidden" and v == "true") for k, v in attrs
+            ):
+                raise ValueError("Hidden NIST source field")
+            # Keep only the table role. A heading quoted in a tag attribute
+            # cannot identify the material on the page.
+            classes = [v for k, v in attrs if k == "class"] if tag == "table" else []
+            if len(classes) > 1:
+                raise ValueError("Ambiguous NIST table role")
+            role = escape(classes[0] or "") if classes else ""
+            self.parts.append(
+                f'<table class="{role}">' if tag == "table" else f"<{tag}>"
             )
-        return {
-            **model,
-            "branches": branches,
-        }
-    return model
 
+    def handle_endtag(self, tag):
+        if self.inert:
+            if tag == self.inert[-1]:
+                self.inert.pop()
+        else:
+            self.parts.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.inert:
+            self.parts.append(escape(data, quote=False))
+
+
+def _text(html: str) -> str:
+    plain = unescape(re.sub(r"<[!/?a-zA-Z][^>]*>", " ", html))
+    return " ".join(plain.replace("−", "-").split())
 
 
 def parse_material_links(index_html: str, base_url: str) -> list[str]:
-    links = re.findall(r"href\s*=\s*['\"]([^'\"]+)['\"]", index_html, flags=re.IGNORECASE)
-    out: list[str] = []
-    for href in links:
-        resolved = urljoin(base_url, href)
-        low = resolved.lower()
-        if "/cryogenics/materials/" not in low:
-            continue
-        if not (low.endswith(".htm") or low.endswith(".html")):
-            continue
-        if low.endswith("materialproperties.htm"):
-            continue
-        out.append(resolved)
-    return sorted(set(out))
+    """List same-origin material links for discovery, never for automatic import."""
+    hrefs = re.findall(r"""href\s*=\s*['"]([^'"]+)['"]""", index_html, re.IGNORECASE)
+    base = urlsplit(base_url)
+    links = set()
+    for href in hrefs:
+        url = urljoin(base_url, unescape(href))
+        parsed = urlsplit(url)
+        path = parsed.path.lower()
+        if (
+            (parsed.scheme, parsed.netloc) == (base.scheme, base.netloc)
+            and path.startswith("/cryogenics/materials/")
+            and path.endswith((".htm", ".html"))
+            and not path.endswith("materialproperties.htm")
+        ):
+            links.add(url)
+    return sorted(links)
 
 
+def _number(cell: str) -> str:
+    if not re.fullmatch(_NUMBER, cell) or not math.isfinite(float(cell)):
+        raise ValueError(f"Invalid NIST numeric cell {cell!r}")
+    return cell
 
-def _build_property_from_column(
-    property_key: str,
-    rows: list[list[str]],
-    col_idx: int,
-    model_hint: str,
-) -> dict | None:
-    units_text = ""
-    coeffs_by_letter: dict[str, float] = {}
-    t_low: float | None = None
-    f_const: float | None = None
-    equation_range: tuple[float, float] | None = None
-    data_range: tuple[float, float] | None = None
 
-    for row in rows[1:]:
-        if len(row) <= col_idx:
-            continue
+def _kelvin(text: str) -> int | float:
+    token = _number(text.removesuffix("K").strip())
+    value = decimal_float(token, "NIST temperature")
+    if value < 0:
+        raise ValueError(f"Negative Kelvin temperature {value}")
+    return int(value) if value.is_integer() else value
 
-        row_label = _normalize_label(row[0])
-        value_cell = row[col_idx]
 
-        if "unit" in row_label:
-            units_text = value_cell
-            continue
+def _range(text: str) -> list:
+    match = re.fullmatch(rf"({_NUMBER})\s*(?:to|[-–—])\s*({_NUMBER})\s*K?", text)
+    if not match:
+        raise ValueError(f"Invalid NIST temperature interval {text!r}")
+    limits = [_kelvin(t) for t in match.groups()]
+    if limits[0] >= limits[1]:
+        raise ValueError(f"Unordered NIST temperature interval {text!r}")
+    return limits
 
-        range_candidate = _parse_range(value_cell)
-        if "equation range" in row_label and range_candidate:
-            equation_range = range_candidate
-            continue
-        if "data range" in row_label and range_candidate:
-            data_range = range_candidate
-            continue
 
-        if "tlow" in row_label or "t low" in row_label:
-            t_low = _parse_float(value_cell)
-            continue
+def _source_unit(key: str, raw: str) -> str:
+    unit = raw.removeprefix("units:").replace(" ", "").replace("×", "x")
+    if key in {"k", "cp"} and unit.replace("-", "*") == _SI[key]:
+        return _SI[key]
+    if key == "E" and unit in {"GPa", "Pa"}:
+        return unit
+    if key == "eps_th" and re.fullmatch(
+        r"\[\(L-L293\)/L293\]x10\^?5(?:unitless,eg\.m/m)?", unit
+    ):
+        return "1e-5"
+    if key == "alpha" and unit in {"10-6/K", "10^-6/K"}:
+        return "ppm/K"
+    raise ValueError(f"Unsupported NIST {key} unit or reference {raw!r}")
 
-        if "f>" in row_label or "f >" in row_label:
-            f_const = _parse_float(value_cell)
-            continue
 
-        label_char = row_label[:1]
-        if label_char in COEFF_INDEX and (row_label == label_char or row_label.startswith(label_char + " ")):
-            value = _parse_float(value_cell)
-            if value is not None:
-                coeffs_by_letter[label_char] = value
+def _column(header: str, cells: dict, equation: str, table: int, column: int) -> dict:
+    rrr = re.fullmatch(r"thermal conductivity\s*rrr\s*=\s*(\d+)", header.lower())
+    key = "k" if rrr else _HEADERS.get(header.lower())
+    if key is None:
+        raise ValueError(f"Unsupported NIST column {header!r}")
 
-    if not coeffs_by_letter and t_low is None and f_const is None:
-        return None
-
-    units, scale = _normalize_units(property_key, units_text or DEFAULT_UNITS[property_key])
-    valid_range = equation_range or data_range or (4.0, 300.0)
-
-    highest_idx = max(COEFF_INDEX[ch] for ch in coeffs_by_letter) if coeffs_by_letter else 0
-    coeffs = [0.0] * (highest_idx + 1)
-    for ch, value in coeffs_by_letter.items():
-        coeffs[COEFF_INDEX[ch]] = value
-
-    effective_hint = model_hint
-    if t_low is not None and f_const is not None:
-        effective_hint = "piecewise"
-    elif effective_hint == "piecewise":
-        # Some tables share a piecewise equation block but only specific columns include T_low/f>.
-        effective_hint = "polynomial"
-    elif effective_hint == "unknown":
-        if len(coeffs) >= 7:
-            effective_hint = "log_polynomial"
-        else:
-            effective_hint = "polynomial"
-
-    if effective_hint == "log_polynomial":
-        model = {"type": "log_polynomial", "coefficients": coeffs}
-    elif effective_hint == "piecewise":
-        poly_coeffs = coeffs[: max(1, min(len(coeffs), 5))]
-        t_low_value = t_low if t_low is not None else valid_range[0]
-        f_value = f_const if f_const is not None else 0.0
-        model = {
-            "type": "piecewise",
-            "branches": [
-                {
-                    "condition": {"kind": "lt", "upper": float(t_low_value)},
-                    "model": {
-                        "type": "tabular",
-                        "interpolation": "linear",
-                        "T": [float(valid_range[0]), float(valid_range[1])],
-                        "y": [float(f_value), float(f_value)],
-                    },
-                },
-                {
-                    "condition": {"kind": "ge", "lower": float(t_low_value)},
-                    "model": {
-                        "type": "polynomial",
-                        "coefficients": [float(v) for v in poly_coeffs],
-                    },
-                },
+    values = cells.copy()
+    fit = {
+        "table": table,
+        "column": column,
+        "property": key,
+        "unit": _source_unit(key, values.pop("units")),
+        "fit_error_pct": values.pop(_ERROR),
+    }
+    if rrr:
+        fit.update(
+            rrr=int(rrr[1]),
+            data_K=None,
+            equation_K=[
+                _kelvin(values.pop("low range")),
+                _kelvin(values.pop("high range")),
             ],
-        }
+            formula="sqrt_rational_log10",
+        )
+        expected = _RATIONAL
     else:
-        model = {"type": "polynomial", "coefficients": coeffs}
+        fit.update(
+            data_K=_range(values.pop("data range")),
+            equation_K=_range(values.pop("equation range")),
+        )
+        if key in {"eps_th", "E"}:
+            expected = _POLY
+            threshold, plateau = values.pop("tlow"), values.pop("f>")
+            if key == "eps_th":
+                fit.update(
+                    below_K=_kelvin(threshold),
+                    constant=_number(plateau),
+                    reference_K=293,
+                    formula="plateau_polynomial",
+                )
+            else:
+                if (threshold, plateau) != (".", "."):
+                    raise ValueError("Unexpected NIST modulus plateau")
+                fit["formula"] = "polynomial"
+        else:
+            expected = _LOG
+            fit["formula"] = "log10_polynomial"
+    if expected != equation:
+        raise ValueError(f"Unrecognized NIST equation for {header}")
 
-    model = _scale_model(model, scale)
+    letters = "abcde" if key in {"E", "eps_th"} else "abcdefghi"
+    if key == "alpha":
+        # The two trailing cells are explicitly unused in the TRC edition.
+        if values.pop("h") != "---" or values.pop("i") != "---":
+            raise ValueError("Unexpected NIST expansion coefficient order")
+        letters = "abcdefg"
+    fit["coefficients"] = [_number(values.pop(letter)) for letter in letters]
+    if values or not fit["fit_error_pct"]:
+        raise ValueError(f"Unexpected NIST table structure for {header}")
+    return fit
 
+
+def _tables(html: str) -> list[dict]:
+    tables = []
+    for attrs, body in re.findall(r"(?is)<table\b([^>]*)>(.*?)</table>", html):
+        kind = re.search(
+            r"""class\s*=\s*['"](properties|equation)['"]""", attrs, re.IGNORECASE
+        )
+        if kind:
+            tables.append((kind[1].lower(), body))
+
+    fits = []
+    for i in range(0, len(tables), 2):
+        if [k for k, _ in tables[i : i + 2]] != ["properties", "equation"]:
+            raise ValueError("NIST property table requires an accompanying equation")
+        equation = _text(tables[i + 1][1]).replace(" ", "").replace("^", "").lower()
+        equation = equation.partition("solvesas")[0].rsplit(":", 1)[-1]
+        rows = [
+            [
+                _text(cell)
+                for cell in re.findall(r"(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>", row)
+            ]
+            for row in re.findall(r"(?is)<tr\b[^>]*>(.*?)</tr>", tables[i][1])
+        ]
+        if not rows or len(rows[0]) < 2 or any(len(r) != len(rows[0]) for r in rows):
+            raise ValueError("Incomplete NIST table")
+        columns = {}
+        for label, *cells in rows[1:]:
+            label = (
+                label.lower()
+                .lstrip(". ")
+                .removesuffix("(k)")
+                .strip()
+                .replace("t low", "tlow")
+            )
+            if label in columns:
+                raise ValueError(f"Duplicate NIST row {label!r}")
+            columns[label] = cells
+        for j, header in enumerate(rows[0][1:]):
+            try:
+                fit = _column(
+                    header,
+                    {k: v[j] for k, v in columns.items()},
+                    equation,
+                    i // 2 + 1,
+                    j + 1,
+                )
+            except KeyError as exc:
+                raise ValueError(f"Missing NIST row {exc} for {header}") from exc
+            fits.append(fit)
+    return fits
+
+
+def _supported(fit: dict) -> tuple[float, float]:
+    lo, hi = fit["equation_K"]
+    if fit["data_K"] is not None:
+        lo, hi = max(lo, fit["data_K"][0]), min(hi, fit["data_K"][1])
+    if not 0 < lo < hi:
+        raise ValueError(f"No supported NIST interval for {fit['property']}")
+    return lo, hi
+
+
+def _join(split: float, lower: dict, upper: dict) -> dict:
     return {
-        "units": units,
-        "valid_T_min": float(valid_range[0]),
-        "valid_T_max": float(valid_range[1]),
-        "recommended_T_min": None,
-        "recommended_T_max": None,
-        "model": model,
+        "type": "piecewise",
+        "branches": [
+            {"condition": {"kind": "lt", "upper": split}, "model": lower},
+            {"condition": {"kind": "ge", "lower": split}, "model": upper},
+        ],
     }
 
 
-
-def _extract_properties_from_tables(page_html: str) -> dict[str, dict]:
-    properties: dict[str, dict] = {}
-
-    tables = _extract_table_blocks(page_html)
-    for i, table in enumerate(tables):
-        if "properties" not in table["class"]:
-            continue
-
-        rows = _table_to_rows(table["body"])
-        if len(rows) < 2 or len(rows[0]) < 2:
-            continue
-
-        equation_hint = "unknown"
-        for j in range(i + 1, min(i + 3, len(tables))):
-            if "equation" in tables[j]["class"]:
-                equation_hint = _model_hint_from_equation_text(tables[j]["body"])
-                break
-
-        headers = rows[0]
-        for col_idx in range(1, len(headers)):
-            prop_key = _property_key_from_header(headers[col_idx])
-            if prop_key is None:
-                continue
-
-            prop = _build_property_from_column(prop_key, rows, col_idx, equation_hint)
-            if prop is None:
-                continue
-
-            properties[prop_key] = prop
-
-    return properties
+def _model(fit: dict) -> dict:
+    # A caller's decimal context must never round a checked transcription
+    # during unit conversion, including the raw plateau constant.
+    with localcontext(Context(prec=50)):
+        return _model_in_si(fit)
 
 
+def _model_in_si(fit: dict) -> dict:
+    coeffs = [Decimal(c) for c in fit["coefficients"]]
+    if fit["unit"] == "ppm/K":
+        # log10(alpha / K^-1) = log10(alpha / (ppm/K)) - 6
+        coeffs[0] -= 6
+    elif fit["unit"] == "GPa":
+        coeffs = [c * Decimal("1e9") for c in coeffs]
+    elif fit["unit"] == "1e-5":
+        coeffs = [c * Decimal("1e-5") for c in coeffs]
+    kind = {
+        "plateau_polynomial": "polynomial",
+        "polynomial": "polynomial",
+        "log10_polynomial": "log_polynomial",
+        "sqrt_rational_log10": "sqrt_rational_log10",
+    }[fit["formula"]]
+    model = {"type": kind, "coefficients": [float(c) for c in coeffs]}
+    if fit["formula"] != "plateau_polynomial":
+        return model
+    lo, hi = _supported(fit)
+    split = fit["below_K"]
+    if not lo < split < hi:
+        raise ValueError("Invalid NIST plateau boundary")
+    constant = float(Decimal(fit["constant"]) * Decimal("1e-5"))
+    return _join(split, {"type": "polynomial", "coefficients": [constant]}, model)
 
-def _extract_section(html: str, heading: str) -> str | None:
-    pattern = rf"(?is)<h[1-6][^>]*>\s*{re.escape(heading)}\s*</h[1-6]>(.*?)(?=<h[1-6][^>]*>|</body>)"
-    match = re.search(pattern, html)
-    return match.group(1) if match else None
 
-
-
-def _extract_properties_from_sections(page_html: str) -> dict[str, dict]:
-    properties: dict[str, dict] = {}
-
-    for heading, property_key in PROPERTY_MAP.items():
-        block = _extract_section(page_html, heading.title())
-        if block is None:
-            block = _extract_section(page_html, heading)
-        if block is None and "youngs" in heading:
-            block = _extract_section(page_html, heading.replace("youngs", "young's"))
-        if block is None:
-            continue
-        if property_key in properties:
-            continue
-
-        text = _normalize_label(block)
-
-        found: dict[int, float] = {}
-        for idx, value in re.findall(
-            r"\ba\s*([0-8])\s*(?:=|:)\s*([-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?)",
-            block,
-            flags=re.IGNORECASE,
+def _curve(key: str, fits: list[dict]) -> dict:
+    fits = sorted(fits, key=_supported)
+    lo, hi = _supported(fits[0])
+    model = _model(fits[0])
+    metadata = {
+        "data_origin": "published_fit",
+        "source_fits": fits,
+        "domain_basis": "equation_intersect_data"
+        if fits[0]["data_K"]
+        else "published_low_high",
+    }
+    if len(fits) > 1:
+        if (
+            len(fits) != 2
+            or key not in {"E", "cp"}
+            or hi != _supported(fits[1])[0]
+            or fits[0]["unit"] != fits[1]["unit"]
+            or fits[0]["equation_K"][1] != fits[1]["equation_K"][0]
         ):
-            found[int(idx)] = float(value)
-        for letter, value in re.findall(
-            r"\b([a-i])\s*(?:=|:)\s*([-+]?\d*\.?\d+(?:[Ee][-+]?\d+)?)",
-            block,
-            flags=re.IGNORECASE,
+            raise ValueError(f"Ambiguous NIST branches for {key}")
+        model = _join(hi, model, _model(fits[1]))
+        _, hi = _supported(fits[1])
+    if model["type"] == "piecewise":
+        metadata["boundary_owner"] = "upper"
+    curve = {
+        "units": _SI[key],
+        "model": model,
+        "valid_T_min": lo,
+        "valid_T_max": hi,
+        "recommended_T_min": lo,
+        "recommended_T_max": hi,
+        "metadata": metadata,
+    }
+    if key == "eps_th":
+        curve["reference_temperature"] = fits[0]["reference_K"]
+        metadata["reference_note"] = "Raw fit retained including its residual at 293 K."
+    if "rrr" in fits[0]:
+        metadata["rrr_value"] = fits[0]["rrr"]
+    return curve
+
+
+def properties_from_fits(fits: list[dict]) -> dict:
+    grouped = defaultdict(list)
+    for fit in fits:
+        grouped[fit["property"]].append(fit)
+    return {key: _curve(key, rows) for key, rows in grouped.items()}
+
+
+def _sections(html: str) -> dict:
+    """Read simple numbered-coefficient sections for inspection only."""
+    properties = {}
+    for title, body in re.findall(
+        r"(?is)<h2\b[^>]*>(.*?)</h2>(.*?)(?=<h2|</body>)", html
+    ):
+        key = _HEADERS.get(_text(title).lower())
+        if key not in {"k", "cp", "E"} or key in properties:
+            raise ValueError(f"Unsupported or duplicate NIST section {title!r}")
+        fields = [_text(p) for p in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", body)]
+        if len(fields) < 4:
+            raise ValueError("Incomplete NIST section")
+        log = key != "E"
+        expected = "log10(y)=a0+a1*log10(T)+a2*(log10(T))^2" if log else "y=a0+a1*T"
+        if fields[0].replace(" ", "") != "Equation:" + expected or len(fields) != (
+            6 if log else 5
         ):
-            found[COEFF_INDEX[letter.lower()]] = float(value)
-        coeffs = [found.get(i, 0.0) for i in range(max(found.keys()) + 1)] if found else [0.0]
-
-        temp_range = _parse_range(_strip_tags(block)) or (4.0, 300.0)
-        units, scale = _normalize_units(property_key, _strip_tags(block))
-
-        if "log10" in text or "log poly" in text:
-            model = {"type": "log_polynomial", "coefficients": coeffs}
-        elif "piecewise" in text:
-            model = {
-                "type": "piecewise",
-                "branches": [
-                    {
-                        "condition": {"kind": "lt", "upper": float(temp_range[0])},
-                        "model": {
-                            "type": "tabular",
-                            "interpolation": "linear",
-                            "T": [float(temp_range[0]), float(temp_range[1])],
-                            "y": [0.0, 0.0],
-                        },
-                    },
-                    {
-                        "condition": {"kind": "ge", "lower": float(temp_range[0])},
-                        "model": {
-                            "type": "polynomial",
-                            "coefficients": coeffs,
-                        },
-                    },
-                ],
-            }
-        else:
-            model = {"type": "polynomial", "coefficients": coeffs}
-
-        properties[property_key] = {
-            "units": units,
-            "valid_T_min": float(temp_range[0]),
-            "valid_T_max": float(temp_range[1]),
-            "recommended_T_min": None,
-            "recommended_T_max": None,
-            "model": _scale_model(model, scale),
+            raise ValueError("Unrecognized numbered-coefficient equation")
+        coeffs = []
+        for i, cell in enumerate(fields[1:-2]):
+            lhs, _, rhs = cell.partition("=")
+            if lhs.strip() != f"a{i}":
+                raise ValueError("Missing or reordered coefficient")
+            coeffs.append(float(_number(rhs.strip())))
+        label, _, limits = fields[-2].partition(":")
+        if label not in {"Data range", "Equation range"}:
+            raise ValueError("Missing NIST section range")
+        lo, hi = _range(limits.strip())
+        if _source_unit(key, fields[-1].removeprefix("Units:").strip()) != _SI[key]:
+            raise ValueError("Expected SI section units")
+        properties[key] = {
+            "units": _SI[key],
+            "valid_T_min": lo,
+            "valid_T_max": hi,
+            "model": {
+                "type": "log_polynomial" if log else "polynomial",
+                "coefficients": coeffs,
+            },
         }
-
     return properties
 
 
-
-def parse_material_page(page_html: str, page_url: str) -> dict:
-    title_match = re.search(r"(?is)<title[^>]*>(.*?)</title>", page_html)
-    h1_match = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", page_html)
-    name = _strip_tags(h1_match.group(1) if h1_match else (title_match.group(1) if title_match else "Unknown"))
-    name = re.sub(r"(?i)^material properties:\s*", "", name).strip()
-
-    properties = _extract_properties_from_tables(page_html)
-    if not properties:
-        properties = _extract_properties_from_sections(page_html)
-
+def parse_material_page(page_html: str, url: str) -> dict:
+    markup = _SourceMarkup()
+    markup.feed(page_html)
+    markup.close()
+    page_html = "".join(markup.parts)
+    if markup.inert or page_html.count("<h1>") != 1 or page_html.count("</h1>") != 1:
+        raise ValueError("Expected exactly one NIST material heading")
+    title = re.search(r"(?s)<h1>(.*?)</h1>", page_html)
+    if not title:
+        raise ValueError("Malformed NIST material heading")
+    name = _text(title[1]).removeprefix("Material Properties:").strip()
+    if not name:
+        raise ValueError("Empty NIST material heading")
+    fits = _tables(page_html)
+    ordinary = [fit for fit in fits if "rrr" not in fit]
+    properties = properties_from_fits(ordinary) if fits else _sections(page_html)
+    variants = {}
+    for fit in fits:
+        if "rrr" in fit:
+            if fit["rrr"] in variants:
+                raise ValueError("Duplicate NIST RRR variant")
+            variants[fit["rrr"]] = properties_from_fits([fit])
+    if not properties and not variants:
+        raise ValueError("No NIST property tables or supported sections")
+    revisions = re.findall(r"(?i)\brevised\s+(\S+)", _text(page_html))
+    if len(revisions) > 1:
+        raise ValueError("Ambiguous NIST revision")
     return {
         "name": name,
-        "url": page_url,
+        "url": url,
+        "fits": fits,
         "properties": properties,
+        "variants": variants,
+        "revision": revisions[0] if revisions else None,
     }

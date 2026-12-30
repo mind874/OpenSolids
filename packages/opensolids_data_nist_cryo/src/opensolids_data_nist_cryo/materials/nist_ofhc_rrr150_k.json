@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "OFHC Copper RRR150"
+  ],
+  "composition": null,
+  "condition": "OFHC, RRR 150",
+  "id": "nist-cryo:oxygen-free-copper-rrr150",
+  "name": "Oxygen-Free Copper (RRR 150 conductivity)",
+  "notes": "NIST reference fits. Manufacturing route, orientation and lot unspecified. Grouped OFHC source. No individual UNS assignment.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "published_low_high",
+        "rrr_value": 150,
+        "source_fits": [
+          {
+            "coefficients": [
+              "2.3797",
+              "-0.4918",
+              "-0.98615",
+              "0.13942",
+              "0.30475",
+              "-0.019713",
+              "-0.046897",
+              "0.0011969",
+              "0.0029988"
+            ],
+            "column": 3,
+            "data_K": null,
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "2",
+            "formula": "sqrt_rational_log10",
+            "property": "k",
+            "rrr": 150,
+            "table": 1,
+            "unit": "W/(m*K)"
+          }
+        ]
+      },
+      "model": {
+        "coefficients": [
+          2.3797,
+          -0.4918,
+          -0.98615,
+          0.13942,
+          0.30475,
+          -0.019713,
+          -0.046897,
+          0.0011969,
+          0.0029988
+        ],
+        "type": "sqrt_rational_log10"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:oxygen-free-copper-rrr150",
+      "units": "W/(m*K)",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    }
+  },
+  "sources": [
+    "nist-cryo-src:oxygen-free-copper-rrr150"
+  ]
+}

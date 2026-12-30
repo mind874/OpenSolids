@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2024 National Research Council Canada. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "S. Sarafan, P. Wanjara, R. Pelletier, S. E. Atabay, J. Gholipour, J. Soost, R. Amos and P. Patnaik",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/jmmp8060297",
+    "ledger_ids": [
+      "ni-718-surface"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "3a42fc9afba242ef2a56cbd06b13ef848e6b922f13f1e687babab44e2a1eed2b",
+    "sha256_basis": "source PDF",
+    "year": "2024"
+  },
+  "organization": null,
+  "page_or_table": "Tables 3 and 7, surface conditions and 650 °C tensile tests",
+  "publisher": "MDPI",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:ni-718-surface",
+  "title": "Elevated-Temperature Tensile Behavior and Properties of Inconel 718 Fabricated by In-Envelope Additive–Subtractive Hybrid Manufacturing and Post-Process Precipitation Hardening",
+  "url_or_citation_id": "https://doi.org/10.3390/jmmp8060297"
+}

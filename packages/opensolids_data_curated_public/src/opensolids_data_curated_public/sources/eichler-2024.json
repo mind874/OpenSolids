@@ -1,0 +1,22 @@
+{
+  "extraction_method": "Transcribed the printed comparator and series means. Cross-checked with vector graphics.",
+  "license_notes": "© 2024 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "Fabian Eichler, Nicolae Balc, Sebastian Bremen, Philipp Nink",
+    "changes": "Selected four printed results, separated process histories and added SI temperatures, scope and uncertainty notes.",
+    "doi": "10.3390/jmmp8040166",
+    "license_source": "https://mdpi-res.com/d_attachment/jmmp/jmmp-08-00166/article_deploy/jmmp-08-00166.pdf#page=1",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "pdf": "https://mdpi-res.com/d_attachment/jmmp/jmmp-08-00166/article_deploy/jmmp-08-00166.pdf",
+    "review_status": "reference",
+    "sha256": "50405a1890aa5efd30c6445abb0f36dcc32bcb79048276ca4e39764f248e3a0a",
+    "sha256_basis": "Original publisher PDF",
+    "year": "2024"
+  },
+  "page_or_table": "Sections 2–3, Table 2 and Figures 4, 5 and 7. Series 0, 1, 2 and 4 only.",
+  "publisher": "Journal of Manufacturing and Materials Processing 8(4), 166",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:eichler-2024",
+  "title": "Investigation of Laser Powder Bed Fusion Parameters with Respect to Their Influence on the Thermal Conductivity of 316L Samples",
+  "url_or_citation_id": "https://doi.org/10.3390/jmmp8040166"
+}

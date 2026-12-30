@@ -1,324 +1,360 @@
+"""Exact identities, with no per-property or missing-provider fallback.
+
+A catalog entry points to one complete provider condition. Family names are
+discovery hints, never a way to select the first available experiment.
+"""
+
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
+from collections.abc import Iterable
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Any
+
+from .validation import DataIntegrityError
+
+_ROUTE_ALIASES = MappingProxyType(
+    {
+        "L-PBF": "LPBF",
+        "PBF-LB": "LPBF",
+        "PBF-LB/M": "LPBF",
+        "PBF-EB": "EB-PBF",
+        "PBF-EB/M": "EB-PBF",
+        "AFS-D": "AFSD",
+    }
+)
+AM_ROUTES = frozenset(
+    (
+        "LPBF",
+        "DED",
+        "EB-DED",
+        "LP-DED",
+        "WAAM",
+        "AM",
+        "EB-PBF",
+        "AFSD",
+        "MEX",
+        *_ROUTE_ALIASES,
+    )
+)
+FAMILY_FITS = frozenset(("ss316", "ss304", "al-6061-t6", "ofhc"))
 
 
-@dataclass(frozen=True)
+def route_matches(
+    actual: str | None, wanted: str | None, variant: str | None = None
+) -> bool:
+    if wanted is None:
+        return True
+    if actual is None:
+        return False
+    subject, requested = actual.upper(), wanted.upper()
+    if requested == "AM":
+        return subject in AM_ROUTES
+    subject = _ROUTE_ALIASES.get(subject, subject)
+    requested = _ROUTE_ALIASES.get(requested, requested)
+    if requested == "DED":
+        return subject in ("DED", "LP-DED", "WAAM", "EB-DED")
+    if subject == "DED" and requested in ("WAAM", "LP-DED", "EB-DED"):
+        return variant is not None and variant.upper() == requested
+    return subject == requested
+
+
+@dataclass(frozen=True, slots=True)
 class CanonicalMaterialSpec:
     id: str
     name: str
     aliases: tuple[str, ...]
-    composition: str | None
-    condition: str | None
-    notes: str | None
-    density_ref: float | None
-    property_sources: dict[str, tuple[str, ...]]
-
-
-_NORMALIZE_RE = re.compile(r"[^a-z0-9]+")
+    family: str
+    provider_id: str | None = None
+    route: str | None = None
+    reason: str | None = None
 
 
 def normalize_lookup_key(value: str) -> str:
-    return " ".join(_NORMALIZE_RE.sub(" ", value.lower()).split())
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Supply an explicit material identifier")
+    if re.search(r"(?:^|[\s(_\-\u2010-\u2014])[\-\u2010-\u2014]\s*\d", value):
+        raise ValueError("Signed qualifiers cannot be used as material identifiers")
+    # Restrict punctuation that may be erased. In particular, do not silently
+    # ignore arbitrary Unicode qualifiers, wildcards, or a provider prefix.
+    key = re.sub(r"[\s_\-\u2010-\u2014()]+", " ", value.strip()).strip()
+    if not key:
+        raise ValueError("Supply a nonempty material identifier")
+    return key.lower()
 
 
-CANONICAL_MATERIAL_SPECS: tuple[CanonicalMaterialSpec, ...] = (
-    CanonicalMaterialSpec(
-        id="alsi10mg-am",
-        name="AlSi10Mg (AM)",
-        aliases=(
-            "alsi10mg",
-            "alsi10mg am",
-            "alsi10mg 3d printed",
-            "lpbf alsi10mg",
-            "am alsi10mg",
-        ),
-        composition="Al-Si-Mg",
-        condition="as-built",
-        notes=(
-            "AM-focused entry using a temperature-dependent AlSi10Mg table (MDPI Applied Sciences 2023) "
-            "for thermophysical and yield behavior, with room-temperature UTS anchor from NASA "
-            "NTRS citation 20205003675."
-        ),
-        density_ref=2670.0,
-        property_sources={
-            "k": ("curated-public:alsi10mg-temp-mdpi-ma2023",),
-            "cp": ("curated-public:alsi10mg-temp-mdpi-ma2023",),
-            "rho": ("curated-public:alsi10mg-temp-mdpi-ma2023",),
-            "alpha": ("curated-public:alsi10mg-temp-mdpi-ma2023",),
-            "E": (
-                "curated-public:alsi10mg-temp-mdpi-ma2023",
-                "curated-public:alsi10mg-room-temp-nasa",
-            ),
-            "nu": ("curated-public:alsi10mg-temp-mdpi-ma2023",),
-            "sigma_y": (
-                "curated-public:alsi10mg-temp-mdpi-ma2023",
-                "curated-public:alsi10mg-room-temp-nasa",
-            ),
-            "sigma_uts": ("curated-public:alsi10mg-room-temp-nasa",),
-        },
+def _nist(key, name, family, slug, *aliases):
+    return CanonicalMaterialSpec(key, name, aliases, family, f"nist-cryo:{slug}")
+
+
+def _limited(key, name, family, reason, *aliases, route=None):
+    return CanonicalMaterialSpec(key, name, aliases, family, None, route, reason)
+
+
+def _am(key, name, family, *aliases):
+    return _limited(
+        f"{key}-am",
+        f"{name} (AM)",
+        family,
+        "Specify a reported manufacturing condition. No generic AM curve is assigned.",
+        *aliases,
+        f"am {key}",
+        f"{key} 3d printed",
+        route="AM",
+    )
+
+
+CANONICAL_MATERIAL_SPECS = (
+    _nist(
+        "al-6061-t6",
+        "Aluminum 6061-T6",
+        "Al6061-T6",
+        "aluminum-6061-t6",
+        "6061-T6",
+        "AA6061-T6",
+        "Al6061-T6",
+        "Aluminium 6061 T6",
+        "6061T6",
     ),
-    CanonicalMaterialSpec(
-        id="cucrzr-am",
-        name="CuCrZr (AM)",
-        aliases=(
-            "cucrzr",
-            "cucrzr am",
-            "cucrzr 3d printed",
-            "am cucrzr",
-        ),
-        composition="Cu-Cr-Zr",
-        condition="aged",
-        notes=(
-            "Additive manufacturing-focused record with direct NTRS-derived thermal-property curves. "
-            "Yield strength is intentionally omitted until a dedicated source-backed sigma_y(T) dataset is added."
-        ),
-        density_ref=8900.0,
-        property_sources={
-            "k": ("ntrs:20210010991:cucrzr",),
-            "cp": ("ntrs:20210010991:cucrzr",),
-        },
+    _nist(
+        "ss304",
+        "Stainless Steel 304",
+        "SS304",
+        "stainless-steel-304",
+        "SS 304",
+        "304",
+        "304 stainless",
+        "UNS S30400",
+        "S30400",
     ),
-    CanonicalMaterialSpec(
-        id="grcop-84-am",
-        name="GRCop-84 (AM)",
-        aliases=(
-            "grcop-84",
-            "gr-cop-84",
-            "grcop",
-            "gr cop",
-            "grcop 3d printed",
-            "grcop am",
-        ),
-        composition="Cu-Cr-Nb",
-        condition="solution treated & aged",
-        notes="Additive manufacturing-focused record with direct NTRS-derived thermal and strength curves.",
-        density_ref=8750.0,
-        property_sources={
-            "k": ("ntrs:20070017311:grcop-84",),
-            "sigma_y": ("ntrs:20070017311:grcop-84",),
-            "sigma_uts": ("ntrs:20070017311:grcop-84",),
-        },
+    _nist(
+        "ss316",
+        "Stainless Steel 316",
+        "SS316",
+        "stainless-steel-316",
+        "SS 316",
+        "316",
+        "316 stainless",
+        "UNS S31600",
+        "S31600",
     ),
-    CanonicalMaterialSpec(
-        id="grcop-42-am",
-        name="GRCop-42 (AM)",
-        aliases=(
-            "grcop-42",
-            "gr-cop-42",
-            "grcop42",
-            "grcop 42",
-            "grcop-42 am",
-            "grcop42 am",
-        ),
-        composition="Cu-Cr-Nb",
-        condition="heat-treated",
-        notes=(
-            "AM-focused GRCop-42 entry with source-backed low-temperature thermal conductivity "
-            "and temperature-dependent strength curves. Current bundled coverage is cryogenic to "
-            "room temperature only."
-        ),
-        density_ref=8750.0,
-        property_sources={
-            "k": ("curated-public:grcop-42-am-mdpi-ht",),
-            "sigma_y": ("curated-public:grcop-42-am-mdpi-ht",),
-            "sigma_uts": ("curated-public:grcop-42-am-mdpi-ht",),
-        },
+    _nist(
+        "in718-nist",
+        "Inconel 718 (NIST)",
+        "IN718",
+        "inconel-718",
+        "nist in718",
+        "nist inconel 718",
     ),
-    CanonicalMaterialSpec(
-        id="in718-am",
-        name="IN718 (AM)",
-        aliases=(
-            "in718",
-            "inconel 718",
-            "in718 am",
-            "in718 3d printed",
-            "am in718",
-        ),
-        composition="Ni-Cr-Fe-Nb-Mo",
-        condition="solution treated and aged",
-        notes=(
-            "AM-first entry; bundled strength curves currently fall back to the conventional "
-            "Inconel 718 handbook dataset. Thermal conductivity/expansion curves come from NIST."
-        ),
-        density_ref=8190.0,
-        property_sources={
-            "k": ("nist-cryo:inconel-718",),
-            "eps_th": ("nist-cryo:inconel-718",),
-            "sigma_y": ("mil-hdbk-5:H:inconel-718",),
-            "sigma_uts": ("mil-hdbk-5:H:inconel-718",),
-        },
+    _nist("ofhc", "Oxygen-Free Copper", "OFHC", "oxygen-free-copper", "ofhc copper"),
+    *(
+        _nist(
+            f"ofhc-rrr{r}",
+            f"Oxygen-Free Copper RRR {r}",
+            "OFHC",
+            f"oxygen-free-copper-rrr{r}",
+            f"ofhc rrr {r}",
+            f"ofhc copper rrr{r}",
+            f"ofhc copper rrr {r}",
+        )
+        for r in (50, 100, 150, 300, 500)
     ),
-    CanonicalMaterialSpec(
-        id="ss316-am",
-        name="Stainless Steel 316 (AM)",
-        aliases=(
-            "ss316 am",
-            "ss316 3d printed",
-            "316 am",
-            "316l am",
-            "am ss316",
-        ),
-        composition="Fe-Cr-Ni-Mo",
-        condition=None,
-        notes=(
-            "AM-first entry; uses stitched conductivity and elevated-temperature strength minima "
-            "from curated 316/316L datasheet tables with NIST cp/E/eps_th thermal-elastic curves."
-        ),
-        density_ref=8000.0,
-        property_sources={
-            "k": ("curated-public:ss316-thermomech-alleima", "nist-cryo:stainless-steel-316"),
-            "cp": ("nist-cryo:stainless-steel-316",),
-            "E": ("nist-cryo:stainless-steel-316",),
-            "eps_th": ("nist-cryo:stainless-steel-316",),
-            "sigma_y": ("curated-public:ss316-thermomech-alleima",),
-            "sigma_uts": ("curated-public:ss316-thermomech-alleima",),
-        },
+    _limited(
+        "a6061-ram2",
+        "Elementum 3D A6061-RAM2",
+        "Al6061-modified",
+        "The cryogenic observations have unresolved process and treatment. No RAM2 reference curve is released.",
+        "RAM2",
+        "RAM 2",
+        "Elementum RAM2",
+        "6061 RAM2",
+        "Al6061 RAM2",
+        "Al6061 RAM 2",
+        "Al 6061 RAM2",
+        "Al 6061 RAM 2",
+        "Aluminum 6061 RAM2",
+        "Aluminium 6061 RAM2",
+        "Al6061-modified",
     ),
-    CanonicalMaterialSpec(
-        id="al-6061-am",
-        name="Aluminum 6061 (AM)",
-        aliases=(
-            "al-6061",
-            "al6061",
-            "al6061 am",
-            "al-6061 3d printed",
-            "6061 am",
-            "6061 3d printed",
-        ),
-        composition="Al-Mg-Si",
-        condition="T6",
-        notes=(
-            "AM-first entry; bundled curves currently use conventional 6061-T6 thermal and "
-            "strength records with explicit provenance."
-        ),
-        density_ref=2700.0,
-        property_sources={
-            "k": ("nist-cryo:aluminum-6061-t6",),
-            "cp": ("nist-cryo:aluminum-6061-t6",),
-            "E": ("nist-cryo:aluminum-6061-t6",),
-            "eps_th": ("nist-cryo:aluminum-6061-t6",),
-            "sigma_y": ("mil-hdbk-5:H:al-6061-t6",),
-            "sigma_uts": ("mil-hdbk-5:H:al-6061-t6",),
-        },
+    _limited(
+        "al-6061-t6511",
+        "Aluminum 6061-T6511",
+        "Al6061-T6511",
+        "Extrusion certificates lack test temperatures. No verified T6511 curve.",
+        "6061-T6511",
+        "AA6061-T6511",
+        "Al6061-T6511",
+        "Aluminium 6061 T6511",
+        "6061T6511",
     ),
-    CanonicalMaterialSpec(
-        id="c110",
-        name="Copper C110",
-        aliases=("c110", "c11000", "etp copper", "electrolytic tough pitch copper"),
-        composition="Cu",
-        condition="annealed",
-        notes=(
-            "Uses Copper.org C11000 room-temperature datasheet properties plus NIST OFHC "
-            "temperature-dependent thermal proxies (RRR50 conductivity, cp(T), and alpha(T))."
-        ),
-        density_ref=8940.0,
-        property_sources={
-            "k": ("nist-cryo:oxygen-free-copper-rrr50", "curated-public:c110-room-temp"),
-            "cp": ("nist-cryo:oxygen-free-copper", "curated-public:c110-room-temp"),
-            "rho": ("curated-public:c110-room-temp",),
-            "E": ("curated-public:c110-room-temp",),
-            "alpha": ("nist-cryo:oxygen-free-copper", "curated-public:c110-room-temp"),
-            "sigma_y": ("curated-public:c110-room-temp",),
-            "sigma_uts": ("curated-public:c110-room-temp",),
-        },
+    _limited(
+        "ss316l",
+        "Stainless Steel 316L",
+        "SS316L",
+        "Specify the process and specimen. SS316 data cannot establish SS316L properties.",
+        "SS 316L",
+        "316L",
+        "316L stainless",
+        "UNS S31603",
+        "S31603",
     ),
-    CanonicalMaterialSpec(
-        id="c101",
-        name="Copper C101",
-        aliases=("c101", "c10100", "ofhc copper", "oxygen free copper"),
-        composition="Cu",
-        condition="OFHC",
-        notes=(
-            "Uses Copper.org room-temperature datasheet properties plus NIST OFHC "
-            "temperature-dependent curves for conductivity (RRR100), cp(T), and alpha(T)."
-        ),
-        density_ref=8940.0,
-        property_sources={
-            "k": ("nist-cryo:oxygen-free-copper-rrr100", "curated-public:c101-room-temp"),
-            "cp": ("nist-cryo:oxygen-free-copper", "curated-public:c101-room-temp"),
-            "rho": ("curated-public:c101-room-temp",),
-            "E": ("curated-public:c101-room-temp",),
-            "alpha": ("nist-cryo:oxygen-free-copper", "curated-public:c101-room-temp"),
-            "sigma_y": ("curated-public:c101-room-temp",),
-            "sigma_uts": ("curated-public:c101-room-temp",),
-        },
+    _limited(
+        "ss316-316l",
+        "Stainless Steel 316/316L",
+        "SS316/316L",
+        "A dual-certified product requires its own review.",
+        "SS316/316L",
+        "316/316L",
+        "316 316L dual",
+        "316/316L dual",
     ),
-    CanonicalMaterialSpec(
-        id="al-6061-t6",
-        name="Aluminum 6061-T6",
-        aliases=("al6061-t6", "6061-t6", "aa6061-t6", "al 6061 t6"),
-        composition="Al-Mg-Si",
-        condition="T6",
-        notes="Combined thermal/elastic and strength curves from bundled sources.",
-        density_ref=2700.0,
-        property_sources={
-            "k": ("nist-cryo:aluminum-6061-t6",),
-            "cp": ("nist-cryo:aluminum-6061-t6",),
-            "E": ("nist-cryo:aluminum-6061-t6",),
-            "eps_th": ("nist-cryo:aluminum-6061-t6",),
-            "sigma_y": ("mil-hdbk-5:H:al-6061-t6",),
-            "sigma_uts": ("mil-hdbk-5:H:al-6061-t6",),
-        },
+    _limited(
+        "c101",
+        "Copper C10100",
+        "C101",
+        "Specify temper and form. No verified C10100 lot RRR is assigned.",
+        "C10100",
+        "UNS C10100",
+        "C101 copper",
+        "Copper C101",
+        "OFE copper",
     ),
-    CanonicalMaterialSpec(
-        id="ss316",
-        name="Stainless Steel 316",
-        aliases=("ss316", "316", "316 stainless", "uns s31600", "uns s31603", "316l"),
-        composition="Fe-Cr-Ni-Mo",
-        condition=None,
-        notes=(
-            "Stitched conductivity plus elevated-temperature strength minima from curated 316/316L "
-            "datasheet tables, with NIST cp/E/eps_th curves."
-        ),
-        density_ref=8000.0,
-        property_sources={
-            "k": ("curated-public:ss316-thermomech-alleima", "nist-cryo:stainless-steel-316"),
-            "cp": ("nist-cryo:stainless-steel-316",),
-            "E": ("nist-cryo:stainless-steel-316",),
-            "eps_th": ("nist-cryo:stainless-steel-316",),
-            "sigma_y": ("curated-public:ss316-thermomech-alleima",),
-            "sigma_uts": ("curated-public:ss316-thermomech-alleima",),
-        },
+    _limited(
+        "c110",
+        "Copper C11000",
+        "C110",
+        "Specify temper and form. OFHC fits are inapplicable to C11000.",
+        "C11000",
+        "UNS C11000",
+        "C110 copper",
+        "Copper C110",
+        "ETP copper",
+        "electrolytic tough pitch copper",
     ),
-    CanonicalMaterialSpec(
-        id="ss304",
-        name="Stainless Steel 304",
-        aliases=("ss304", "304", "304 stainless", "uns s30400"),
-        composition="Fe-Cr-Ni",
-        condition=None,
-        notes=(
-            "Stitched conductivity plus elevated-temperature strength minima from curated 304/304L "
-            "datasheet tables, with NIST cp/E/eps_th curves."
-        ),
-        density_ref=8030.0,
-        property_sources={
-            "k": ("curated-public:ss304-thermomech-alleima", "nist-cryo:stainless-steel-304"),
-            "cp": ("nist-cryo:stainless-steel-304",),
-            "E": ("nist-cryo:stainless-steel-304",),
-            "eps_th": ("nist-cryo:stainless-steel-304",),
-            "sigma_y": ("curated-public:ss304-thermomech-alleima",),
-            "sigma_uts": ("curated-public:ss304-thermomech-alleima",),
-        },
+    _limited(
+        "in718",
+        "Inconel 718",
+        "IN718",
+        "Specify a process or the NIST reference.",
+        "IN 718",
+        "Alloy 718",
+        "Inconel718",
+        "UNS N07718",
+        "N07718",
     ),
+    _limited(
+        "in625",
+        "Inconel 625",
+        "IN625",
+        "Specify a process and treatment.",
+        "IN 625",
+        "Alloy 625",
+        "Inconel625",
+        "UNS N06625",
+        "N06625",
+    ),
+    _limited(
+        "cucrzr",
+        "Copper chromium zirconium",
+        "CuCrZr",
+        "Specify the process and treatment.",
+        "Cu Cr Zr",
+    ),
+    _limited(
+        "alsi10mg",
+        "AlSi10Mg",
+        "AlSi10Mg",
+        "Specify the process, treatment and orientation.",
+        "Al Si 10 Mg",
+    ),
+    _limited(
+        "grcop-42",
+        "GRCop-42",
+        "GRCop-42",
+        "Specify the process and specimen.",
+        "GRCop42",
+        "Gr Cop 42",
+    ),
+    _limited(
+        "grcop-84",
+        "GRCop-84",
+        "GRCop-84",
+        "Specify the process and specimen.",
+        "GRCop84",
+        "Gr Cop 84",
+    ),
+    _am(
+        "al-6061", "Aluminum 6061", "Al6061", "Al6061 AM", "6061 AM", "6061 3D printed"
+    ),
+    _am("c110", "Copper C11000", "C110", "C11000 AM", "AM C11000", "UNS C11000 AM"),
+    _am("ss316", "Stainless Steel 316", "SS316", "316 AM", "SS 316 AM"),
+    _am(
+        "ss316l",
+        "Stainless Steel 316L",
+        "SS316L",
+        "316L AM",
+        "SS 316L AM",
+        "AM 316L",
+        "AM SS 316L",
+        "UNS S31603 AM",
+    ),
+    _am("in718", "Inconel 718", "IN718", "AM Inconel 718", "IN 718 AM"),
+    _am("in625", "Inconel 625", "IN625", "AM Inconel 625", "IN 625 AM"),
+    _am("cucrzr", "CuCrZr", "CuCrZr"),
+    _am("alsi10mg", "AlSi10Mg", "AlSi10Mg"),
+    _am("grcop-42", "GRCop-42", "GRCop-42", "GRCop42 AM"),
+    _am("grcop-84", "GRCop-84", "GRCop-84", "GRCop84 AM"),
 )
 
-CANONICAL_MATERIALS_BY_ID: dict[str, CanonicalMaterialSpec] = {
-    spec.id: spec for spec in CANONICAL_MATERIAL_SPECS
-}
+CANONICAL_MATERIALS_BY_ID = MappingProxyType(
+    {s.id: s for s in CANONICAL_MATERIAL_SPECS}
+)
+AMBIGUOUS = MappingProxyType(
+    {
+        **dict.fromkeys(
+            ("6061", "al6061", "al 6061", "aa6061", "aluminum 6061", "aluminium 6061"),
+            "Specify the 6061 temper and manufacturing route.",
+        ),
+        "t6511": "T6511 is a temper. Supply an alloy, e.g. 6061-T6511.",
+        "t6": "T6 is a temper. Supply an alloy, e.g. 6061-T6.",
+        "grcop": "Specify GRCop-42 or GRCop-84.",
+        "gr cop": "Specify GRCop-42 or GRCop-84.",
+        "grcop am": "Specify GRCop-42 or GRCop-84 and a condition.",
+    }
+)
 
 
-def build_canonical_lookup() -> dict[str, str]:
+def build_canonical_lookup(
+    specs: Iterable[CanonicalMaterialSpec] = CANONICAL_MATERIAL_SPECS,
+) -> dict[str, str]:
     lookup: dict[str, str] = {}
-    for spec in CANONICAL_MATERIAL_SPECS:
-        keys = (spec.id, spec.name, *spec.aliases)
-        for key in keys:
+    seen = set()
+    for spec in specs:
+        if spec.id in seen:
+            raise DataIntegrityError(f"Duplicate catalog ID {spec.id}")
+        seen.add(spec.id)
+        for key in (spec.id, spec.name, *spec.aliases):
             normalized = normalize_lookup_key(key)
-            if not normalized:
-                continue
-            existing = lookup.get(normalized)
-            if existing and existing != spec.id:
-                continue
-            lookup[normalized] = spec.id
+            if (
+                ":" in normalized
+                or normalized in AMBIGUOUS
+                or lookup.setdefault(normalized, spec.id) != spec.id
+            ):
+                raise DataIntegrityError(
+                    f"Contradictory material alias {key!r} for {spec.id}"
+                )
     return lookup
+
+
+def condition_spec(record: Any) -> CanonicalMaterialSpec:
+    """Only content-locked packs can add condition names to the public namespace."""
+    meta = record["metadata"]
+    return CanonicalMaterialSpec(
+        meta["catalog_id"],
+        record["name"],
+        tuple(record["aliases"]),
+        meta["family"],
+        record["id"],
+        meta["route"],
+    )

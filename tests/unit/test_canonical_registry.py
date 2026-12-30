@@ -1,137 +1,223 @@
-import opensolids as osl
+import itertools
+
 import pytest
 
-
-def test_canonical_material_lookup_by_alias():
-    mat = osl.material("al6061")
-    assert mat.id == "al-6061-am"
-    assert "k" in mat.available_properties()
-    assert "sigma_y" in mat.available_properties()
-
-
-def test_search_defaults_to_canonical_results():
-    hits = osl.search("cucrzr")
-    ids = {hit.id for hit in hits}
-    assert "cucrzr-am" in ids
-    assert "ntrs:20210010991:cucrzr" not in ids
+import opensolids as osl
+from opensolids.providers import (
+    CuratedPublicProvider,
+    MilHdbk5Provider,
+    NISTCryoProvider,
+    NTRSOpenAPIProvider,
+)
 
 
-def test_list_material_ids_returns_canonical_only_by_default():
-    ids = set(osl.list_material_ids())
-    assert "al-6061-t6" in ids
-    assert "cucrzr-am" in ids
-    assert "ntrs:20210010991:cucrzr" not in ids
+@pytest.mark.parametrize(
+    "query, expected",
+    [
+        ("ss316", "ss316"),
+        ("316 stainless", "ss316"),
+        ("UNS S31600", "ss316"),
+        ("al6061-t6", "al-6061-t6"),
+        ("Al 6061 T6", "al-6061-t6"),
+        ("6061–T6", "al-6061-t6"),
+        ("OFHC Copper RRR100", "ofhc-rrr100"),
+        ("gc-cortis-ht-c", "grcop-42-lpbf-ht-k"),
+        ("kt-ss-316l-ded", "ss316l-ded-bhandari"),
+    ],
+)
+def test_canonical_material_lookup_by_alias(query, expected):
+    mat = osl.material(query)
+    assert mat.id == expected and mat.query == query
+    assert osl.material(expected).query == expected
 
 
-def test_c110_has_room_temperature_curves():
-    mat = osl.material("c110")
-    assert mat.id == "c110"
-    props = set(mat.available_properties())
-    assert {"k", "cp", "rho", "E", "sigma_y", "sigma_uts", "diffusivity"}.issubset(props)
+@pytest.mark.parametrize(
+    "query, expected_id",
+    [
+        ("316L", "ss316l"),
+        ("UNS S31603", "ss316l"),
+        ("SS316L", "ss316l"),
+        ("316L AM", "ss316l-am"),
+        ("SS316L AM", "ss316l-am"),
+        ("316/316L", "ss316-316l"),
+        ("316 AM", "ss316-am"),
+        ("6061 AM", "al-6061-am"),
+        ("Al6061-T6511", "al-6061-t6511"),
+        ("AlSi10Mg", "alsi10mg"),
+        ("GRCop42 AM", "grcop-42-am"),
+        ("GRCop-84 AM", "grcop-84-am"),
+        ("Inconel 718 AM", "in718-am"),
+        ("IN625", "in625"),
+        ("Inconel 625 AM", "in625-am"),
+        ("CuCrZr AM", "cucrzr-am"),
+        ("C10100", "c101"),
+        ("C11000", "c110"),
+        ("C101", "c101"),
+        ("C110", "c110"),
+    ],
+)
+def test_no_grade_process_or_temper_substitution(query, expected_id):
+    with pytest.raises(osl.MaterialUnavailableError) as error:
+        osl.material(query)
+    assert error.value.canonical_id == expected_id
+    assert error.value.reason
+    for alt in error.value.candidates:
+        assert (
+            osl.material(alt).metadata["family"]
+            == osl.default_registry().canonical_specs[expected_id].family
+        )
+        if expected_id.endswith("-am"):
+            assert osl.material(alt).metadata["route"] in {"LPBF", "DED"}
 
 
-def test_ss316_has_stitched_conductivity_and_strength_curves():
-    mat = osl.material("ss316")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "E", "eps_th", "diffusivity", "sigma_y", "sigma_uts"}.issubset(props)
-    assert mat.curve("k").valid_T_max >= 873.15
-    assert mat.sigma_y(293.15, units="MPa") >= 180.0
+@pytest.mark.parametrize("query", ["T6511", "T6", "6061", "al6061", "GrCop", "gr cop"])
+def test_ambiguous_families_and_bare_tempers_raise(query):
+    with pytest.raises(osl.AmbiguousMaterialError):
+        osl.material(query)
 
 
-def test_ss304_has_strength_curves_and_extended_conductivity_range():
-    mat = osl.material("ss304")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "E", "eps_th", "diffusivity", "sigma_y", "sigma_uts"}.issubset(props)
-    assert mat.curve("k").valid_T_max >= 973.15
-    assert mat.sigma_y(293.15, units="MPa") >= 200.0
-
-
-def test_ss316_am_includes_strength_fallback_curves():
-    mat = osl.material("ss316-am")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "E", "eps_th", "diffusivity", "sigma_y", "sigma_uts"}.issubset(props)
-    assert mat.curve("k").valid_T_max >= 873.15
-
-
-def test_in718_am_includes_nist_thermal_conductivity():
-    mat = osl.material("in718-am")
-    props = set(mat.available_properties())
-    assert "k" in props
-    assert "sigma_y" in props
-
-
-def test_grcop42_am_has_temperature_dependent_k_and_strength():
-    mat = osl.material("grcop-42-am")
-    props = set(mat.available_properties())
-    assert {"k", "sigma_y", "sigma_uts"}.issubset(props)
-    assert mat.curve("k").valid_T_max > mat.curve("k").valid_T_min
-    assert mat.sigma_y(298.15, units="MPa") > 100.0
-
-
-def test_cucrzr_am_exposes_thermal_curves_but_not_strength_until_verified_source():
-    mat = osl.material("cucrzr-am")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "diffusivity"}.issubset(props)
-    assert "sigma_y" not in props
+@pytest.mark.parametrize(
+    "query",
+    ["SS316λ", "ss316*", "SS316!", "unknown:ss316", "316L modified", "316\u200bL"],
+)
+def test_qualifiers_are_never_erased(query):
     with pytest.raises(KeyError):
-        mat.sigma_y(293.15)
+        osl.material(query)
 
 
-def test_c101_includes_thermal_and_room_mechanical_properties():
-    mat = osl.material("c101")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "diffusivity", "E", "sigma_y", "sigma_uts"}.issubset(props)
-
-
-def test_c101_c110_conductivity_reference_values_are_reasonable():
-    c101 = osl.material("c101")
-    c110 = osl.material("c110")
-
-    assert 300.0 < c101.k(293.15) < 450.0
-    assert 300.0 < c110.k(293.15) < 450.0
-
-
-def test_c101_c110_have_temperature_dependent_thermal_curves():
-    c101 = osl.material("c101")
-    c110 = osl.material("c110")
-
-    for mat in (c101, c110):
-        assert mat.curve("k").valid_T_max - mat.curve("k").valid_T_min > 250.0
-        assert mat.curve("cp").valid_T_max - mat.curve("cp").valid_T_min > 250.0
-        assert mat.curve("alpha").valid_T_max - mat.curve("alpha").valid_T_min > 250.0
-
-
-def test_c101_eps_th_derives_from_alpha_without_error():
-    c101 = osl.material("c101")
-    eps = c101.eps_th(77.0)
-    assert isinstance(eps, float)
-
-
-def test_c101_c110_diffusivity_has_temperature_coverage():
-    for material_id in ("c101", "c110"):
-        mat = osl.material(material_id)
-        valid_t_min = max(
-            mat.curve("k").valid_T_min,
-            mat.curve("cp").valid_T_min,
-            mat.curve("rho").valid_T_min,
+def test_explicit_grade_discovery_and_copper_variants():
+    for query, key in (
+        ("C10100", "c101"),
+        ("C11000", "c110"),
+        ("C110 AM", "c110-am"),
+        ("T6511", "al-6061-t6511"),
+    ):
+        hits = osl.search(query, include_unavailable=True)
+        unsupported = [h for h in hits if h.unavailable_reason]
+        assert {h.id for h in unsupported} == (
+            {"c110", "c110-am"} if key == "c110" else {key}
         )
-        valid_t_max = min(
-            mat.curve("k").valid_T_max,
-            mat.curve("cp").valid_T_max,
-            mat.curve("rho").valid_T_max,
+        assert all(not h.property_coverage for h in unsupported)
+    assert not osl.search("c110", required_properties=["k"])
+    assert [h.id for h in osl.search("c101", required_properties=["k"])] == [
+        "c101-annealed-krishna"
+    ]
+    copper = osl.material("c101-annealed-krishna")
+    assert copper.k([300, 873]).tolist() == [397, 350]
+    for T in (77, 293.15, 500):
+        with pytest.raises(ValueError):
+            copper.k(T)
+    assert (
+        copper.sources[0]
+        .metadata["sha256_basis"]
+        .startswith("The original HTML is unarchived")
+    )
+    assert len(osl.search(family="OFHC", required_properties="k")) == 5
+    assert osl.material("ofhc-rrr50").k(77) != osl.material("ofhc-rrr100").k(77)
+    for rrr in (50, 100, 150, 300, 500):
+        assert osl.material(f"ofhc-rrr{rrr}").available_properties() == ["k"]
+
+
+def test_no_fallback_to_wrought_or_unreviewed_strength():
+    for mid in ("ss304", "ss316", "al-6061-t6"):
+        mat = osl.material(mid)
+        assert set(mat.available_properties()) == {"E", "cp", "eps_th", "k"}
+        assert mat.curve("k").metadata["source_provider"] == "nist-cryo"
+        assert mat.curve("k").valid_T_max == 300
+        with pytest.raises(KeyError):
+            mat.sigma_y(293.15)
+        with pytest.raises(KeyError):
+            mat.diffusivity(293.15)
+    assert all(s.route == "LPBF" for s in osl.search(family="IN718", route="LPBF"))
+    assert {
+        s.id for s in osl.search(family="SS316L", route="LPBF", required_properties="k")
+    } == {
+        "ss316l-lpbf-fresh-eichler",
+        "ss316l-lpbf-horizontal-eichler",
+        "ss316l-lpbf-upright-eichler",
+    }
+    assert not osl.search(
+        family="SS316L", route="LPBF", required_properties="k", temperature=298.15
+    )
+    assert [s.id for s in osl.search(family="SS316L", route="DED")] == [
+        "ss316l-ded-bhandari"
+    ]
+
+
+def test_registry_subsets_empty_order_and_pinned_revisions():
+    packs = [
+        p().snapshot()
+        for p in (
+            CuratedPublicProvider,
+            MilHdbk5Provider,
+            NISTCryoProvider,
+            NTRSOpenAPIProvider,
         )
-        assert valid_t_max - valid_t_min >= 250.0
+    ]
+    for mask in itertools.product((False, True), repeat=len(packs)):
+        group = [p for p, state in zip(packs, mask) if state]
+        reg = osl.ProviderRegistry({p.name: p for p in reversed(group)})
+        known = set(osl.list_material_ids(registry=reg))
+        assert len(known) == sum(len(p.list_material_ids()) for p in group)
+        assert ("ss316" in known) == mask[2]
+        assert ("cucrzr-lpbf-dat-zheng" in known) == mask[0]
+        assert ("al-6061-t6-rod-continuous-300f-100h" in known) == mask[3]
+        for mid in known:
+            assert reg.material(mid).data_revision == osl.material(mid).data_revision
+        if not mask[2]:
+            with pytest.raises(osl.MaterialUnavailableError, match="nist-cryo"):
+                reg.material("ss316")
+        if not any(mask):
+            assert reg.search("") == []
+            assert not reg.providers
 
 
-def test_c110_room_temperature_yield_strength_is_not_understated():
-    c110 = osl.material("c110")
-    sy_mpa = c110.sigma_y(293.15, units="MPa")
-    assert 65.0 < sy_mpa < 75.0
+def test_catalog_no_unresolvable_or_empty_materials():
+    ids = set(osl.list_material_ids())
+    assert len(ids) == len(osl.search()) and len(ids) > 70
+    assert all(":" not in mid for mid in ids)
+    raw = set(osl.list_material_ids(include_provider_records=True)) - ids
+    assert len(raw) == len(ids)
+    for mid in ids | raw:
+        mat = osl.material(mid)
+        assert mat.sources
+        assert mat.available_properties()
+        for prop in mat.available_properties():
+            assert mat.curve(prop).source_ref in mat.sources
 
 
-def test_alsi10mg_am_has_complete_core_properties():
-    mat = osl.material("alsi10mg-am")
-    props = set(mat.available_properties())
-    assert {"k", "cp", "rho", "diffusivity", "E", "sigma_y", "sigma_uts"}.issubset(props)
-    assert 100.0 < mat.k(293.15) < 200.0
-    assert 500.0 < mat.cp(293.15) < 1100.0
+@pytest.mark.parametrize(
+    "query",
+    [
+        "al-6061-t6-rod-continuous -300f 100h",
+        "alsi10mg lpbf sr -45deg",
+        "ofhc rrr -50",
+        "ofhc rrr --100",
+        "ofhc-rrr--500",
+    ],
+)
+def test_signed_qualifiers_cannot_resolve_positive_values(query):
+    with pytest.raises(ValueError):
+        osl.material(query)
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("SS316", {"ss316"}),
+        (
+            "316L AM",
+            {
+                "ss316l-ded-bhandari",
+                "ss316l-lpbf-fresh-eichler",
+                "ss316l-lpbf-horizontal-eichler",
+                "ss316l-lpbf-upright-eichler",
+            },
+        ),
+        ("ofhc rrr 50", {"ofhc-rrr50"}),
+        ("in718-nist", {"in718-nist"}),
+        ("C10100", {"c101-annealed-krishna"}),
+    ],
+)
+def test_exact_search_respects_grade_and_rrr(name, expected):
+    assert {h.id for h in osl.search(name)} == expected

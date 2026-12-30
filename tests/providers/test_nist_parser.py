@@ -1,7 +1,9 @@
 from pathlib import Path
 
-from opensolids.providers.nist_cryo.parser import parse_material_links, parse_material_page
-
+from opensolids.providers.nist_cryo.parser import (
+    parse_material_links,
+    parse_material_page,
+)
 
 
 def test_parse_nist_material_page_extracts_coefficients_and_ranges_from_synthetic_fixture():
@@ -18,7 +20,6 @@ def test_parse_nist_material_page_extracts_coefficients_and_ranges_from_syntheti
     assert k_prop["valid_T_max"] == 300.0
 
 
-
 def test_parse_nist_live_index_links():
     html = Path("tests/fixtures/nist_index_live.html").read_text()
     links = parse_material_links(
@@ -29,7 +30,6 @@ def test_parse_nist_live_index_links():
     assert len(links) > 30
     assert any("6061" in link for link in links)
     assert any("304stainless" in link.lower() for link in links)
-
 
 
 def test_parse_nist_live_6061_page_table_layout():
@@ -51,10 +51,13 @@ def test_parse_nist_live_6061_page_table_layout():
     assert props["eps_th"]["units"] == "1"
     assert props["k"]["model"]["coefficients"][0] == 0.07918
     assert props["cp"]["model"]["coefficients"][0] == 46.6467
-    assert props["eps_th"]["model"]["branches"][0]["model"]["y"][0] == -0.0041545
-    assert props["k"]["valid_T_min"] == 1.0
+    assert props["eps_th"]["model"]["branches"][0]["model"]["coefficients"] == [
+        -0.0041545
+    ]
+    assert props["eps_th"]["reference_temperature"] == 293.0
+    assert props["k"]["metadata"]["source_fits"][0]["equation_K"] == [1, 300]
+    assert props["k"]["valid_T_min"] == 4.0
     assert props["k"]["valid_T_max"] == 300.0
-
 
 
 def test_parse_nist_live_304_page_table_layout():
@@ -69,4 +72,10 @@ def test_parse_nist_live_304_page_table_layout():
     assert props["k"]["model"]["type"] == "log_polynomial"
     assert props["eps_th"]["model"]["type"] in {"piecewise", "polynomial"}
     assert props["E"]["units"] == "Pa"
-    assert props["E"]["model"]["coefficients"][0] == 210059300000.0
+    assert props["E"]["valid_T_min"] == 5.0
+    assert props["E"]["valid_T_max"] == 293.0
+    low, high = props["E"]["model"]["branches"]
+    assert low["condition"] == {"kind": "lt", "upper": 57}
+    assert high["condition"] == {"kind": "ge", "lower": 57}
+    assert low["model"]["coefficients"][0] == 209814500000.0
+    assert high["model"]["coefficients"][0] == 210059300000.0

@@ -1,0 +1,3005 @@
+{
+  "credits": {
+    "ni-nist-2681": {
+      "affiliations": "Carson, Lawrence Livermore National Laboratory. Levine, National Institute of Standards and Technology.",
+      "authors": "Robert Carson and Lyle Levine",
+      "changes": "OpenSolids, 2026-12-29. Selected experimental compression results, matched cylinders, recorded signed strain labels and converted MPa to Pa. Republished courtesy of the National Institute of Standards and Technology. NIST terms apply to NIST contributions. Other contributors retain their rights. No third-party content, predictions or grading tables included.",
+      "disclaimer": "No NIST endorsement or warranty. Check accuracy, currency, terms and suitability.",
+      "doi": "10.18434/mds2-2681",
+      "license": "NIST terms for non-SRD data",
+      "license_url": "https://www.nist.gov/open/license",
+      "version": "National Institute of Standards and Technology (NIST), AM Bench 2022, mds2-2681 v1.1.1"
+    }
+  },
+  "row_details": {
+    "00cc36e01acbd73e704c3ebc": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "BD-523K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "0369937d1409b1b7e4dc64a2": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "06348e22a1605c5193217421": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "0659dec8163dcc286821412b": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "0bcab6e68e9eef8a80f41a24": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "0f5a1cf923ce372c07f7475c": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "0f934dcdc11bfd7c623f7a8d": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "BD-298K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "10cfe884afc20cc2cb49e2f7": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "1289306bc8dbd7ee1f1fa1ed": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "1acafab126137320195bb591": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.35,
+        "true_strain_pct": -35
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "1c3063c13a46d31c51b6f8ac": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "1c9562bc85fb046e00477ab7": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "TD-773K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "1ee93ea96ab786a41a2813cf": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "21ba72ffb6fdc3b064d542f0": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "27551b3d3f1325e07582d60f": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "3070c9871c59c63ef865581a": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "3162a47cf05109fdb13e4e93": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "32f3277468658e3f45ef0f3a": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "3e90f318c66a6971958ead44": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "4360b841415b8513d05fba10": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "462fbd3904c25aaf477a9311": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "5006f7a11110696003f15386": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "564c0d22d9a49f2e4c8f1c77": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "5973db2eb330b825deeafd0f": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "5a0e7dc3e29c9b127034664a": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "5b13603527dc33ed7ee25ce1": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "5f079d5861c5504dc03a3dd0": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "66942fb7bcd880282dae2356": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "66c8da9493a01e908d516db1": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "6f19ea2e74b7a926207d6c1c": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.05,
+        "true_strain_pct": -5
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "71be153b76e558b7933111a6": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "775cbd25e6dde31d977c4a06": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "7788f71e615bbde1d4ea9fa8": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "TD-298K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "78430d42aae5d650d26eed44": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "7afa5e807f5160098108dac7": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "85a02212f39013473920c973": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "8b26b0fe608925aa344ebb3e": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "8bf6df594331af6657a0d2d8": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.01,
+        "true_strain_pct": -1
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "8e2ec28b57d1b65e738dfec9": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "934843f3420f943753cfcab4": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.3,
+        "true_strain_pct": -30
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "93b38c0495c09e48d94c6972": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "a3585fedf94faafb182c8c97": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.35,
+        "true_strain_pct": -35
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "a9ebd36889ec53392f471723": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "ad6d672edb867c55b707f8a5": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "TD-523K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "afee7378a2ea8cb2d4735b16": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "b3ecdfcfee2dc5e10efc39d1": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "bdf436a34eb60acd74f187f6": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "c1a4e6f97f103a8a59c18ba1": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "cc48d1c9b27b3e55c6f4190a": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "cd889574256dcadb9761bdeb": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "e30447c0988ae82118f720bd": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.35,
+        "true_strain_pct": -35
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "e4d014f63f4caba55fbcd4b4": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.2,
+        "true_strain_pct": -20
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "e4ddcb926f20f63888cef451": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.25,
+        "true_strain_pct": -25
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "ec713f99ff34390090f85d99": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": 0.2,
+        "sample_id": "BD-773K",
+        "stress_basis": "offset yield, stress convention unspecified",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": null,
+        "true_strain_pct": null
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "ee35bb28810d248e9ff93076": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT1",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-523K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.1,
+        "true_strain_pct": -10
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT1",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "f26a406268738d2f9cba350d": {
+      "history": {
+        "control": "constant crosshead displacement rate",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-V2",
+        "lubricant": "boron nitride",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "BD-773K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.15,
+        "true_strain_pct": -15
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "V2",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    },
+    "f892c4c33ebfc615371d408d": {
+      "history": {
+        "control": "strain, faster displacement before yield",
+        "full_specimen_id": "AMB2018-625-CBM-B3-P3-TT3",
+        "lubricant": "molybdenum disulfide",
+        "nominal_strain_rate_per_s": 0.001,
+        "offset_pct": null,
+        "sample_id": "TD-298K",
+        "stress_basis": "true",
+        "stress_sign": "positive compression magnitude",
+        "temperature_basis": "published nominal benchmark K",
+        "true_strain": -0.02,
+        "true_strain_pct": -2
+      },
+      "method": "uniaxial_compression",
+      "specimen_id": "TT3",
+      "transformations": [
+        "Matched the experimental specimen using AMB2022-04 Table 3. Kept the answer sheet's positive stress magnitude."
+      ]
+    }
+  },
+  "support": {
+    "ni-nist-2681": [
+      {
+        "locator": "Sheet1!A1:K11. See individual cell and signed strain header. A11 explains unavailable values.",
+        "sha256": "ddd45a7be9c87528369ec919226ce57c7038d7e9a7452f601d88a9fb97812ce4",
+        "url": "https://data.nist.gov/od/ds/mds2-2681/CHAL-AMB2022-04-MaCTO%20submission%20ANSWERS.xlsx"
+      },
+      {
+        "locator": "AMB2022-04 §§1–2, 2.3.1, 3.4 and 4.3 Table 3. Specimen suffixes on pp. 6 and 12.",
+        "sha256": "be39003b8180f4c8a4416b1f82ac16a23afa901eb04207820ba027d2065e69e9",
+        "url": "https://www.nist.gov/system/files/documents/2022/06/17/AMB2022-04%20Measurement%20and%20Challenge%20Descriptions_1.02.pdf"
+      },
+      {
+        "locator": "Build direction only. Summary C3:C4 for V2 and V3 offset yields. Estimated strain column T for endpoint checks.",
+        "sha256": "0da6d9bead767b732628412e0d743ec9c9c865a0ca234d0e5af2ab886ea085cc",
+        "url": "https://data.nist.gov/od/ds/mds2-2681/AMB2022-04-MaCTO_calibration_data.xlsx"
+      },
+      {
+        "locator": "Calibration scope and channel descriptions.",
+        "sha256": "3f27be16d0584a142d282d155fba13bf9e4cbf61a8e5e45be69e3e2b4f3fe12e",
+        "url": "https://data.nist.gov/od/ds/mds2-2681/README%20for%20AMB2022-04-MaCTO_calibration_data.docx"
+      },
+      {
+        "locator": "NIST public metadata v1.1.1, authors, terms and component digests. Hash of archived JSON response.",
+        "sha256": "a5da1def45633509f2d57cd3719514f9f3132ae3e39d014d231344eb55c10df9",
+        "url": "https://data.nist.gov/od/id/mds2-2681"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "ni-625-b3-bd",
+        "details": "AMB2018-625-CBM-B3 bridge, EOS M270. Nominal 0.001/s, 15–20 min soak. MoS₂ at RT and boron nitride at elevated temperatures. AMB2022-04 §§2.3.1, 3.4 and 4.3. The benchmark uses positive compressive stress magnitudes and negative strain labels. Independent of tensile build B2.",
+        "family": "IN625",
+        "form": "wire EDM cylindrical compression specimens",
+        "grade": "Inconel 625",
+        "material": "IN625",
+        "orientation": "build Z",
+        "route": "LPBF",
+        "state": "as-built, no stress relief",
+        "track": "nickel"
+      },
+      {
+        "condition_id": "ni-625-b3-td",
+        "details": "AMB2018-625-CBM-B3 bridge, EOS M270. Nominal 0.001/s, 15–20 min soak. MoS₂ at RT and boron nitride at elevated temperatures. AMB2022-04 §§2.3.1, 3.4 and 4.3. The benchmark uses positive compressive stress magnitudes and negative strain labels. Independent of tensile build B2.",
+        "family": "IN625",
+        "form": "wire EDM cylindrical compression specimens",
+        "grade": "Inconel 625",
+        "material": "IN625",
+        "orientation": "transverse Y",
+        "route": "LPBF",
+        "state": "as-built, no stress relief",
+        "track": "nickel"
+      }
+    ],
+    "holds": [],
+    "loading": [],
+    "observations": [
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 756,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B5 | BD-523K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "00cc36e01acbd73e704c3ebc",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "608",
+        "value_SI": 608000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 754,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "0369937d1409b1b7e4dc64a2",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1439",
+        "value_SI": 1439000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 777,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "06348e22a1605c5193217421",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "865",
+        "value_SI": 865000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 750,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "0659dec8163dcc286821412b",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1042",
+        "value_SI": 1042000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 749,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "0bcab6e68e9eef8a80f41a24",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "897",
+        "value_SI": 897000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 761,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "0f5a1cf923ce372c07f7475c",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1063",
+        "value_SI": 1063000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 746,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B4 | BD-298K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "0f934dcdc11bfd7c623f7a8d",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "750",
+        "value_SI": 750000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 773,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "10cfe884afc20cc2cb49e2f7",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1229",
+        "value_SI": 1229000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 778,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "1289306bc8dbd7ee1f1fa1ed",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "960",
+        "value_SI": 960000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 793,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!K8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -35% true strain.",
+        "property": "stress_compressive_true_35",
+        "reference_K": null,
+        "row_id": "1acafab126137320195bb591",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1232",
+        "value_SI": 1232000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 748,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "1c3063c13a46d31c51b6f8ac",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "806",
+        "value_SI": 806000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 794,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B9 | TD-773K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "1c9562bc85fb046e00477ab7",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "577",
+        "value_SI": 577000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 751,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "1ee93ea96ab786a41a2813cf",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1177",
+        "value_SI": 1177000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 785,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "21ba72ffb6fdc3b064d542f0",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "656",
+        "value_SI": 656000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 786,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "27551b3d3f1325e07582d60f",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "702",
+        "value_SI": 702000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 780,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "3070c9871c59c63ef865581a",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1165",
+        "value_SI": 1165000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 789,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "3162a47cf05109fdb13e4e93",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "938",
+        "value_SI": 938000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 797,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "32f3277468658e3f45ef0f3a",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "737",
+        "value_SI": 737000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 769,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "3e90f318c66a6971958ead44",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "903",
+        "value_SI": 903000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 759,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "4360b841415b8513d05fba10",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "809",
+        "value_SI": 809000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 787,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "462fbd3904c25aaf477a9311",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "767",
+        "value_SI": 767000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 800,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "5006f7a11110696003f15386",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "986",
+        "value_SI": 986000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 782,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "564c0d22d9a49f2e4c8f1c77",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1338",
+        "value_SI": 1338000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 767,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "5973db2eb330b825deeafd0f",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "696",
+        "value_SI": 696000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 802,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "5a0e7dc3e29c9b127034664a",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1140",
+        "value_SI": 1140000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 772,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "5b13603527dc33ed7ee25ce1",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1177",
+        "value_SI": 1177000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 757,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "5f079d5861c5504dc03a3dd0",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "675",
+        "value_SI": 675000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 766,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "66942fb7bcd880282dae2356",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "655",
+        "value_SI": 655000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 775,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "66c8da9493a01e908d516db1",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "757",
+        "value_SI": 757000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 768,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!E6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -5% true strain.",
+        "property": "stress_compressive_true_05",
+        "reference_K": null,
+        "row_id": "6f19ea2e74b7a926207d6c1c",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "784",
+        "value_SI": 784000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 747,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "71be153b76e558b7933111a6",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "770",
+        "value_SI": 770000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 763,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "775cbd25e6dde31d977c4a06",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1244",
+        "value_SI": 1244000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 774,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B7 | TD-298K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "7788f71e615bbde1d4ea9fa8",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "740",
+        "value_SI": 740000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 790,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "78430d42aae5d650d26eed44",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1018",
+        "value_SI": 1018000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 792,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "7afa5e807f5160098108dac7",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1166",
+        "value_SI": 1166000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 801,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "85a02212f39013473920c973",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1056",
+        "value_SI": 1056000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 796,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "8b26b0fe608925aa344ebb3e",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "663",
+        "value_SI": 663000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 795,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!C9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -1% true strain.",
+        "property": "stress_compressive_true_01",
+        "reference_K": null,
+        "row_id": "8bf6df594331af6657a0d2d8",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "622",
+        "value_SI": 622000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 779,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "8e2ec28b57d1b65e738dfec9",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1062",
+        "value_SI": 1062000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 764,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!J5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -30% true strain.",
+        "property": "stress_compressive_true_30",
+        "reference_K": null,
+        "row_id": "934843f3420f943753cfcab4",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1310",
+        "value_SI": 1310000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 752,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "93b38c0495c09e48d94c6972",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1290",
+        "value_SI": 1290000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 783,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!K7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -35% true strain.",
+        "property": "stress_compressive_true_35",
+        "reference_K": null,
+        "row_id": "a3585fedf94faafb182c8c97",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1409",
+        "value_SI": 1409000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 762,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "a9ebd36889ec53392f471723",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1160",
+        "value_SI": 1160000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 784,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B8 | TD-523K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "ad6d672edb867c55b707f8a5",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "600",
+        "value_SI": 600000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 758,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "afee7378a2ea8cb2d4735b16",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "720",
+        "value_SI": 720000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 760,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F5 | BD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "b3ecdfcfee2dc5e10efc39d1",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "941",
+        "value_SI": 941000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 798,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "bdf436a34eb60acd74f187f6",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "818",
+        "value_SI": 818000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 781,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "c1a4e6f97f103a8a59c18ba1",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1260",
+        "value_SI": 1260000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 753,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "cc48d1c9b27b3e55c6f4190a",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1377",
+        "value_SI": 1377000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 799,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G9 | TD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "cd889574256dcadb9761bdeb",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "901",
+        "value_SI": 901000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 755,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!K4 | BD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -35% true strain.",
+        "property": "stress_compressive_true_35",
+        "reference_K": null,
+        "row_id": "e30447c0988ae82118f720bd",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1483",
+        "value_SI": 1483000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 771,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!H6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -20% true strain.",
+        "property": "stress_compressive_true_20",
+        "reference_K": null,
+        "row_id": "e4d014f63f4caba55fbcd4b4",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1109",
+        "value_SI": 1109000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 791,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!I8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -25% true strain.",
+        "property": "stress_compressive_true_25",
+        "reference_K": null,
+        "row_id": "e4ddcb926f20f63888cef451",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1094",
+        "value_SI": 1094000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 765,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!B6 | BD-773K",
+        "n": "",
+        "notes": "0.2% offset compressive yield.",
+        "property": "compressive_yield",
+        "reference_K": null,
+        "row_id": "ec713f99ff34390090f85d99",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "622",
+        "value_SI": 622000000.0
+      },
+      {
+        "T_K": 523.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 788,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!F8 | TD-523K",
+        "n": "",
+        "notes": "True compression stress magnitude at -10% true strain.",
+        "property": "stress_compressive_true_10",
+        "reference_K": null,
+        "row_id": "ee35bb28810d248e9ff93076",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "523",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "857",
+        "value_SI": 857000000.0
+      },
+      {
+        "T_K": 773.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-bd",
+        "csv_row": 770,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!G6 | BD-773K",
+        "n": "",
+        "notes": "True compression stress magnitude at -15% true strain.",
+        "property": "stress_compressive_true_15",
+        "reference_K": null,
+        "row_id": "f26a406268738d2f9cba350d",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "773",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1012",
+        "value_SI": 1012000000.0
+      },
+      {
+        "T_K": 298.0,
+        "basis": "derived",
+        "condition_id": "ni-625-b3-td",
+        "csv_row": 776,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Sheet1!D7 | TD-298K",
+        "n": "",
+        "notes": "True compression stress magnitude at -2% true strain.",
+        "property": "stress_compressive_true_02",
+        "reference_K": null,
+        "row_id": "f892c4c33ebfc615371d408d",
+        "source_id": "ni-nist-2681",
+        "statistic": "NIST experimental benchmark answer",
+        "temperature": "298",
+        "temperature_unit": "K",
+        "track": "nickel",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "796",
+        "value_SI": 796000000.0
+      }
+    ],
+    "row_holds": [],
+    "screening": [
+      {
+        "row_id": "00cc36e01acbd73e704c3ebc",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "0369937d1409b1b7e4dc64a2",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "06348e22a1605c5193217421",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "0659dec8163dcc286821412b",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "0bcab6e68e9eef8a80f41a24",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "0f5a1cf923ce372c07f7475c",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "0f934dcdc11bfd7c623f7a8d",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "10cfe884afc20cc2cb49e2f7",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "1289306bc8dbd7ee1f1fa1ed",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "1acafab126137320195bb591",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "1c3063c13a46d31c51b6f8ac",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "1c9562bc85fb046e00477ab7",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "1ee93ea96ab786a41a2813cf",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "21ba72ffb6fdc3b064d542f0",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "27551b3d3f1325e07582d60f",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "3070c9871c59c63ef865581a",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "3162a47cf05109fdb13e4e93",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "32f3277468658e3f45ef0f3a",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "3e90f318c66a6971958ead44",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "4360b841415b8513d05fba10",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "462fbd3904c25aaf477a9311",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "5006f7a11110696003f15386",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "564c0d22d9a49f2e4c8f1c77",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "5973db2eb330b825deeafd0f",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "5a0e7dc3e29c9b127034664a",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "5b13603527dc33ed7ee25ce1",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "5f079d5861c5504dc03a3dd0",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "66942fb7bcd880282dae2356",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "66c8da9493a01e908d516db1",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "6f19ea2e74b7a926207d6c1c",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "71be153b76e558b7933111a6",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "775cbd25e6dde31d977c4a06",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "7788f71e615bbde1d4ea9fa8",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "78430d42aae5d650d26eed44",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "7afa5e807f5160098108dac7",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "85a02212f39013473920c973",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "8b26b0fe608925aa344ebb3e",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "8bf6df594331af6657a0d2d8",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "8e2ec28b57d1b65e738dfec9",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "934843f3420f943753cfcab4",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "93b38c0495c09e48d94c6972",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "a3585fedf94faafb182c8c97",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "a9ebd36889ec53392f471723",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "ad6d672edb867c55b707f8a5",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "afee7378a2ea8cb2d4735b16",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "b3ecdfcfee2dc5e10efc39d1",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "bdf436a34eb60acd74f187f6",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "c1a4e6f97f103a8a59c18ba1",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "cc48d1c9b27b3e55c6f4190a",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "cd889574256dcadb9761bdeb",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "e30447c0988ae82118f720bd",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "e4d014f63f4caba55fbcd4b4",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "e4ddcb926f20f63888cef451",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "ec713f99ff34390090f85d99",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "ee35bb28810d248e9ff93076",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "f26a406268738d2f9cba350d",
+        "split_block": "ni-nist-2588"
+      },
+      {
+        "row_id": "f892c4c33ebfc615371d408d",
+        "split_block": "ni-nist-2588"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.18434/mds2-2681",
+        "notes": "2681ans.xlsx | AM Bench 2022 v1.1.1. Hash matches NIST file metadata. Compression answer matrix. Calibration workbook checks V2 and V3.",
+        "publisher": "NIST",
+        "rights": "NIST terms for non-SRD data",
+        "rights_url": "https://www.nist.gov/open/license",
+        "sha256": "ddd45a7be9c87528369ec919226ce57c7038d7e9a7452f601d88a9fb97812ce4",
+        "source_id": "ni-nist-2681",
+        "title": "Macroscale Compression at Different Temperatures and Orientations (CHAL-AMB2022-04-MaCTO)",
+        "track": "nickel",
+        "url": "https://data.nist.gov/od/ds/mds2-2681/CHAL-AMB2022-04-MaCTO%20submission%20ANSWERS.xlsx",
+        "year": "2022"
+      }
+    ]
+  }
+}

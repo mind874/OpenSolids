@@ -2,12 +2,15 @@ import json
 from pathlib import Path
 
 import numpy as np
-import opensolids as osl
 import pytest
+
+import opensolids as osl
 from opensolids.units import CANONICAL_UNITS, UREG
 
 
 def _sample_temperatures(curve, *, n: int = 64):
+    if curve.temperatures is not None:
+        return np.array(curve.temperatures)
     if curve.valid_T_max <= curve.valid_T_min:
         return np.asarray([curve.valid_T_min], dtype=float)
     return np.linspace(curve.valid_T_min, curve.valid_T_max, n, dtype=float)
@@ -17,19 +20,33 @@ def _piecewise_boundaries(curve):
     boundaries: set[float] = set()
     for branch in curve.model.branches:
         cond = branch.condition
-        if cond.lower is not None and curve.valid_T_min < cond.lower < curve.valid_T_max:
+        if (
+            cond.lower is not None
+            and curve.valid_T_min < cond.lower < curve.valid_T_max
+        ):
             boundaries.add(float(cond.lower))
-        if cond.upper is not None and curve.valid_T_min < cond.upper < curve.valid_T_max:
+        if (
+            cond.upper is not None
+            and curve.valid_T_min < cond.upper < curve.valid_T_max
+        ):
             boundaries.add(float(cond.upper))
     return sorted(boundaries)
 
 
 def test_all_material_curve_units_convert_to_canonical_si():
     base_dirs = [
-        Path("packages/opensolids_data_curated_public/src/opensolids_data_curated_public/materials"),
-        Path("packages/opensolids_data_nist_cryo/src/opensolids_data_nist_cryo/materials"),
-        Path("packages/opensolids_data_ntrs_public/src/opensolids_data_ntrs_public/materials"),
-        Path("packages/opensolids_data_mil_hdbk_5/src/opensolids_data_mil_hdbk_5/materials"),
+        Path(
+            "packages/opensolids_data_curated_public/src/opensolids_data_curated_public/materials"
+        ),
+        Path(
+            "packages/opensolids_data_nist_cryo/src/opensolids_data_nist_cryo/materials"
+        ),
+        Path(
+            "packages/opensolids_data_ntrs_public/src/opensolids_data_ntrs_public/materials"
+        ),
+        Path(
+            "packages/opensolids_data_mil_hdbk_5/src/opensolids_data_mil_hdbk_5/materials"
+        ),
     ]
 
     for base in base_dirs:
@@ -63,7 +80,7 @@ def test_nist_304_reference_points_are_reasonable():
 
     assert 10.0 < mat.k(293.15) < 25.0
     assert 350.0 < mat.cp(293.15) < 700.0
-    assert 150.0 < mat.E(293.15, units="GPa") < 230.0
+    assert 150.0 < mat.E(293.0, units="GPa") < 230.0
 
 
 def test_nist_316_reference_points_are_reasonable():
@@ -76,7 +93,9 @@ def test_nist_316_reference_points_are_reasonable():
 
 def test_nist_in718_reference_points_are_reasonable():
     mat = osl.material("nist-cryo:inconel-718")
-    assert 5.0 < mat.k(293.15) < 20.0
+    assert 5.0 < mat.k(200) < 20.0
+    with pytest.raises(ValueError):
+        mat.k(293.15)
     assert abs(mat.eps_th(293.15)) < 5e-4
 
 
@@ -114,26 +133,38 @@ def test_nist_in718_source_url_uses_live_path():
     assert "Iconel%20718" in payload["url_or_citation_id"]
 
 
-def test_cucrzr_provider_record_has_only_thermal_curves_from_ntrs_20210010991():
-    rec = osl.material("ntrs:20210010991:cucrzr")
-    props = set(rec.available_properties())
-    assert props == {"cp", "k"}
+def test_old_ntrs_and_simulation_curves_are_inaccessible():
+    for key in ("ntrs:20210010991:cucrzr", "curated-public:alsi10mg-temp-mdpi-ma2023"):
+        with pytest.raises(osl.WithdrawnError):
+            osl.material(key)
 
 
-def test_cucrzr_canonical_has_no_sigma_y_until_source_backed_curve_exists():
-    mat = osl.material("cucrzr-am")
-    assert "sigma_y" not in set(mat.available_properties())
+@pytest.mark.parametrize(
+    "treatment, value, spread",
+    [
+        ("ab", 122.01, 2.44),
+        ("st", 192.03, 1.58),
+        ("sat", 310.58, 2.39),
+        ("dat", 326.53, 0.40),
+    ],
+)
+def test_cucrzr_lpbf_separate_treatments(treatment, value, spread):
+    mat = osl.material(f"cucrzr-lpbf-{treatment}-zheng")
+    assert mat.available_properties() == ["k"]
+    result = mat.evaluate("k", 298.15, purpose="reference")
+    assert result.value == value and result.uncertainty[0]["value"] == spread
+    assert result.uncertainty[0]["kind"] == "Reported ±, type unspecified"
+    assert result.evidence[0]["basis"] == "derived"
     with pytest.raises(KeyError):
-        mat.sigma_y(293.15)
+        mat.sigma_y(298.15)
+    with pytest.raises(ValueError):
+        mat.k(298.16, policy="clamp")
 
 
-def test_alsi10mg_mdpi_source_is_marked_as_model_derived():
-    source_file = Path(
-        "packages/opensolids_data_curated_public/src/opensolids_data_curated_public/sources/curated_alsi10mg_mdpi_ma2023.json"
-    )
-    payload = json.loads(source_file.read_text())
-    assert payload["metadata"]["data_origin"] == "computed"
-    assert payload["metadata"]["modeling_tool"] == "JMatPro"
+def test_ss316l_ded_reported_peak_is_preserved():
+    assert osl.material("ss316l-ded-bhandari").k(1073.15) == 42
+    with pytest.raises(ValueError):
+        osl.material("ss316l-ded-bhandari").k(1074)
 
 
 @pytest.mark.parametrize("property_key", ["k", "cp", "rho", "sigma_y", "sigma_uts"])
@@ -154,22 +185,17 @@ def test_canonical_non_negative_properties_over_valid_range(property_key):
         )
 
 
-@pytest.mark.parametrize(
-    "material_id",
-    ["grcop-84-am", "in718-am", "al-6061-t6", "al-6061-am", "alsi10mg-am"],
-)
-def test_expected_sigma_y_curves_are_monotonic_non_increasing(material_id):
-    mat = osl.material(material_id)
-    curve = mat.curve("sigma_y")
-    temperatures = _sample_temperatures(curve, n=256)
-    values = np.asarray(mat.sigma_y(temperatures), dtype=float)
-    diffs = np.diff(values)
-    rise_tolerance = 1e-9 * max(1.0, float(np.max(np.abs(values))))
-
-    assert np.all(diffs <= rise_tolerance), (
-        f"{material_id}.sigma_y is not monotonic non-increasing; "
-        f"max rise={float(np.max(diffs))} Pa"
-    )
+@pytest.mark.parametrize("angle", [0, 45, 90])
+def test_alsi10mg_reported_temperatures_by_angle(angle):
+    mat = osl.material(f"alsi10mg-lpbf-sr-{angle}deg")
+    assert mat.curve("E").temperatures == (398.15, 523.15)
+    strengths = mat.curve("sigma_y")
+    assert strengths.temperatures == (398.15, 523.15, 723.15)
+    assert np.all(np.diff(mat.sigma_y(strengths.temperatures)) < 0)
+    with pytest.raises(ValueError):
+        mat.E(723.15)
+    with pytest.raises(ValueError):
+        mat.sigma_y(293.15)
 
 
 @pytest.mark.parametrize(
@@ -190,7 +216,9 @@ def test_nist_eps_th_piecewise_branches_are_continuous(material_id):
     assert boundaries, f"{material_id}.eps_th has no internal piecewise boundaries"
 
     # Tight numerical check near each branch boundary.
-    temperature_step = min(max((curve.valid_T_max - curve.valid_T_min) * 1e-6, 1e-8), 1e-3)
+    temperature_step = min(
+        max((curve.valid_T_max - curve.valid_T_min) * 1e-6, 1e-8), 1e-3
+    )
     jump_tolerance = 1e-6
 
     for boundary in boundaries:
@@ -198,8 +226,7 @@ def test_nist_eps_th_piecewise_branches_are_continuous(material_id):
         right = float(mat.eps_th(boundary + temperature_step))
         jump = abs(right - left)
         assert jump <= jump_tolerance, (
-            f"{material_id}.eps_th discontinuity at T={boundary} K; "
-            f"|right-left|={jump}"
+            f"{material_id}.eps_th discontinuity at T={boundary} K; |right-left|={jump}"
         )
 
 

@@ -1,0 +1,22 @@
+{
+  "extraction_method": "Extracted numeric comparison points and paraphrased the test description from publisher HTML. No graph readings, fit evaluations or new interpolation.",
+  "license_notes": "CC BY 3.0, per publisher-deposited license metadata. https://creativecommons.org/licenses/by/3.0/",
+  "metadata": {
+    "authors": "S. Chenna Krishna, N. Supriya, Abhay K. Jha, Bhanu Pant, S. C. Sharma, Koshy M. George",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.5402/2012/580659",
+    "license_source": "https://api.crossref.org/works/10.5402/2012/580659",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "method_locator": "Section 2, Experimental Procedure, first two paragraphs",
+    "review_status": "reference",
+    "sha256": "607a8d21aaad32ad2bba89ff18891b4069fa56767519954cc070c04f078c54aa",
+    "sha256_basis": "The original HTML is unarchived. OpenSolids hashes this normalized transcription.",
+    "year": "2012"
+  },
+  "page_or_table": "Section 3, Results and Discussion, first paragraph accompanying Figure 1",
+  "publisher": "ISRN Metallurgy",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:krishna-2012",
+  "title": "Thermal Conductivity of Cu-Cr-Zr-Ti Alloy in the Temperature Range of 300–873 K",
+  "url_or_citation_id": "https://onlinelibrary.wiley.com/doi/full/10.5402/2012/580659"
+}

@@ -1,0 +1,331 @@
+experiment,target,query,selected,property,T_K,status,out_of_range_inputs,default,strict,input_review,observations,row_ids
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,20.372222222222,below,sigma_uts,finite,ValueError,hold,6,020a31f013bbbbbc7ecd40f6|0581d710475cc3323139528e|0b631bd81836f700e648b685|4866123e57581277914ebce9|4bbf9b71e2d3d0d856217074|6e317b1c466c49a1d2a5f095
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,77.594444444444,below,sigma_uts,finite,ValueError,hold,4,0ab3c08e5b0e4c9780f00250|74c1979a620a0839b2adeef7|8cbdb7271a1288cc6b8243ac|be26245ee53a3b43a457cecc
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,199.816666666667,below,sigma_uts,finite,ValueError,hold,4,860c80514a710a7d1d8d3759|95305152e4468b565f6ad4fe|97b9dad784d032f4d9c6f6ee|b941f64394dc01ec94f2bfab
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,366.483333333333,inside,,finite,AssertionError,hold,4,12784655d94a722da389518b|4b4ef11a92b4be6c3e9572ef|7d3646aaff90d19368b4af0f|98a17ce3cd92af4b06f673e4
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,422.038888888889,inside,,finite,AssertionError,hold,4,06d1a0404b54e710bd53f852|7a0b6214d5cf4acbc0bda5e2|e4fb5a81fd9ff185ed4995f8|e6a85fd5e4ed1b1e55ca1eb5
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_uts,477.594444444444,inside,,finite,AssertionError,hold,8,08479d8bbe7e3ccf6ca929eb|09c8c7c15ce23aa221ff5dae|183f7bf096760d3af0ed9fd1|65e106495e6217670f1a064e|6d0d139d691dc627c2648e50|8a0f9f50e041694a308e7c9d|aca7f7e32b5d604f4916ffa4|f4d2245547e5ee036cd3606a
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_y,77.594444444444,below,sigma_y,finite,ValueError,hold,4,12a8ae9047e369130f60bb14|40be4abc31c747e176d2c8cd|a579ebab22d4b6597578d2c6|dba5f9a33fc34ce8c27e2307
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_y,199.816666666667,below,sigma_y,finite,ValueError,hold,4,2b2d87855d50e2b4d92ba85e|84576ffd0f1b33fd30cfbe70|e76786c00a7f1d3f52457bd8|f9d63482775b19170fbe77b2
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_y,366.483333333333,inside,,finite,AssertionError,hold,4,1740b45e08251feb4d99f97b|4c966556dbcfe399d4b038b4|9117ea4520c9651211c2563b|914bce680ad1e977a77e9e8d
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_y,422.038888888889,inside,,finite,AssertionError,hold,4,351928dcb11e5c267d3517be|70fe9d2778c415dc20ab8e4e|877870b16a6409876eefe437|f6944f65f7a677baf784ab5c
+priority,Al6061-T6,Al6061-T6,al-6061-t6,sigma_y,477.594444444444,inside,,finite,AssertionError,hold,8,09ffab3ce847190d352e8d6e|1772f8f5dc99f76637f97aff|1e015e4e20e38669d8f781b2|3a8041d5ba445fa1069ceda7|4c661fe33a8238f65981e921|755d4a7db7c82050b0051b24|9ccf0eb6913e195b6f5761d8|e34c6411359af9b7ca087b95
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,298.15,inside,,finite,AssertionError,hold,1,a67ab662f670bd42ded63a30
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,373.15,inside,,finite,AssertionError,hold,1,6bc75f8e6a0a4729dfd14a04
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,398.15,inside,,finite,AssertionError,hold,3,0d0b751645daf929c9d50b77|7c9b4fb7927b3de72fb93ca0|c9cb60c01d8f3101209f2a95
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,473.15,inside,,finite,AssertionError,hold,1,44a596c813bd8f090270719a
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,523.15,inside,,finite,AssertionError,hold,3,30b3c43d43e6d7ed03409157|7eac4cda92e44aee337509d8|84f07617eaeaaaeaa455db94
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,573.15,inside,,finite,AssertionError,hold,1,350c12c4b29b4234993d8a0e
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,E,673.15,inside,,finite,AssertionError,hold,1,f1d85836deb75227c38f5d3f
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,298.15,above,sigma_uts,finite,ValueError,hold,1,eacc84ccd709c96fa3a6d6dd
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,373.15,above,sigma_uts,finite,ValueError,hold,1,00813eee0ef4bbc5fa8816d2
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,398.15,above,sigma_uts,finite,ValueError,hold,3,88381c8253851c413cc339a2|8e4493fd3a224d9b50c0724b|feaa1f701c17e0b3f77a112a
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,473.15,above,sigma_uts,finite,ValueError,hold,3,3bffcbdf884676beb6ca5fbf|591de2b4cadca7212cf2c62a|ab4b9214b7bad31545629bcf
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,523.15,above,sigma_uts,finite,ValueError,hold,3,04bab930d63da4c5165633a0|c25215413a62f8ecabde4152|df27b317cf1c9cd90366b388
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,573.15,above,sigma_uts,finite,ValueError,hold,1,6f21549fcdae2774d97b45e3
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,673.15,above,sigma_uts,finite,ValueError,hold,1,a89b7e2f22c8d39e952b7b08
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_uts,723.15,above,sigma_uts,finite,ValueError,hold,3,05ea22e7f6e7644db62ea4a9|0662ca6593e34ab3996b69e3|ff3812d1f82644b5254286e1
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,298.15,inside,,finite,AssertionError,limit,1,1e4b9bc97b1d25c29945e9cd
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,373.15,inside,,finite,AssertionError,limit,1,32bc8902eb702483f8838967
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,398.15,inside,,finite,AssertionError,limit,3,02359dd8bebb87f110afbd07|903bd2bdff48a7b833be0bcd|f1928a8cf5f5f78a8b6cf142
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,473.15,inside,,finite,AssertionError,limit,3,6d8895e827b505a3e7e88491|772a305c5e8c5f1fded22dfb|dc5fb04494d73774dd0b6b57
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,523.15,inside,,finite,AssertionError,limit,3,7f6070bdd053fe0a23713873|8eb89df730a17eb1b7cab977|c0e2b5e02298a87f270100bc
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,573.15,inside,,finite,AssertionError,limit,1,3785d65b921f812f66870e2b
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,673.15,inside,,finite,AssertionError,limit,1,bb93f4563ed211cf819c0115
+priority,AlSi10Mg,AlSi10Mg,alsi10mg-am,sigma_y,723.15,inside,,finite,AssertionError,limit,4,1e030725099d54cb7981bad5|2954cd923f152e7e014ee719|55636e124136426170f61391|8bc6115e57ba2ad801e9c939
+priority,C101,C101,c101,sigma_uts,4.0,below,sigma_uts,finite,ValueError,hold,1,daafb57d8337536342005a08
+priority,C101,C101,c101,sigma_uts,20.0,below,sigma_uts,finite,ValueError,hold,1,3ef899bc718ee12c825b7641
+priority,C101,C101,c101,sigma_uts,76.0,below,sigma_uts,finite,ValueError,hold,1,46c6150aa0711e5cc8720158
+priority,C101,C101,c101,sigma_uts,195.0,below,sigma_uts,finite,ValueError,hold,1,517bd75dbe59cb5cef14e3ad
+priority,C101,C101,c101,sigma_uts,295.0,above,sigma_uts,finite,ValueError,hold,1,87f1bc4afa4d03064a328601
+priority,C101,C101,c101,sigma_y,4.0,below,sigma_y,finite,ValueError,hold,1,8a03b5de308f3e42cbc00730
+priority,C101,C101,c101,sigma_y,20.0,below,sigma_y,finite,ValueError,hold,1,535a5babbe1d170a5170e95d
+priority,C101,C101,c101,sigma_y,76.0,below,sigma_y,finite,ValueError,hold,1,9aceed2d36db35ef3e8bbadc
+priority,C101,C101,c101,sigma_y,195.0,below,sigma_y,finite,ValueError,hold,1,4f3bcabd1be9430e3cd48433
+priority,C101,C101,c101,sigma_y,295.0,above,sigma_y,finite,ValueError,hold,1,26647ab69b2a56564f406e9d
+priority,CuCrZr,CuCrZr,cucrzr-am,k,298.15,inside,,finite,AssertionError,hold,5,2b33f3b90416c18a03de02cc|53c0063f7a56561c73a173e4|790382c4847fa0cfdb831f8b|97ccb8b22fe6fcb9f451eecf|cde3877bbf06d4738dcd4833
+priority,CuCrZr,CuCrZr,cucrzr-am,k,373.15,inside,,finite,AssertionError,hold,1,282460304043879977764ac4
+priority,CuCrZr,CuCrZr,cucrzr-am,k,473.15,inside,,finite,AssertionError,hold,1,3ad07c63a34032e650a452c4
+priority,CuCrZr,CuCrZr,cucrzr-am,k,573.15,inside,,finite,AssertionError,hold,1,28d6e2dda37862ca4950e992
+priority,CuCrZr,CuCrZr,cucrzr-am,k,673.15,inside,,finite,AssertionError,hold,1,2e3ba6b43572af3ee28dad31
+priority,CuCrZr,CuCrZr,cucrzr-am,k,773.15,inside,,finite,AssertionError,hold,1,64966b661330107be891ddd0
+priority,CuCrZr,CuCrZr,cucrzr-am,k,873.15,inside,,finite,AssertionError,hold,1,b09f09fb558be867c621d288
+priority,CuCrZr,CuCrZr,cucrzr-am,k,973.15,above,k,finite,ValueError,hold,1,8d788708a1c7d11d12cdc702
+priority,CuCrZr,CuCrZr,cucrzr-am,k,1073.15,above,k,finite,ValueError,hold,1,08f15c73cedd4164dd7ae127
+priority,CuCrZr,CuCrZr,cucrzr-am,k,1173.15,above,k,finite,ValueError,hold,1,c27ba6c8cc748bdfe4ab798b
+priority,CuCrZr,CuCrZr,cucrzr-am,k,1273.15,above,k,finite,ValueError,hold,1,ade176191f99a1ea1c20cc0e
+priority,GRCop-42,GRCop-42,grcop-42-am,E,123.15,missing_property,,KeyError,KeyError,,2,026b4f4c9f188a4954a3ae1c|69dbb4330b419cc2e0ef1651
+priority,GRCop-42,GRCop-42,grcop-42-am,E,173.15,missing_property,,KeyError,KeyError,,2,3922498cc2865cd4951b5976|d5c331f98395a810d4a7cb61
+priority,GRCop-42,GRCop-42,grcop-42-am,E,223.15,missing_property,,KeyError,KeyError,,2,012e82cb92b2f5970f0376ef|9f981212b18055de283e13e9
+priority,GRCop-42,GRCop-42,grcop-42-am,E,298.15,missing_property,,KeyError,KeyError,,2,2d766c1e571b1a29da4bf017|3f5edec918448136bb75340f
+priority,GRCop-42,GRCop-42,grcop-42-am,k,40.0,inside,,finite,AssertionError,hold,2,06a5d869b69b502086acbb11|673bcdb1ee9af7f087fca038
+priority,GRCop-42,GRCop-42,grcop-42-am,k,60.0,inside,,finite,AssertionError,hold,2,b566a230866994838ef2a6b9|b9385846ebb5b2839a7332d0
+priority,GRCop-42,GRCop-42,grcop-42-am,k,80.0,inside,,finite,AssertionError,hold,2,bb224445be0987b16df64150|eb029f2e35ff9337aa75f88f
+priority,GRCop-42,GRCop-42,grcop-42-am,k,100.0,inside,,finite,AssertionError,hold,2,37144d65ae45026b331df39a|578a9f811f5f684ffb014a10
+priority,GRCop-42,GRCop-42,grcop-42-am,k,120.0,inside,,finite,AssertionError,hold,2,dbc55d8f969fc7dfbe94017b|df951dbc9177e927cf9c204e
+priority,GRCop-42,GRCop-42,grcop-42-am,k,140.0,inside,,finite,AssertionError,hold,2,0c5b069028c8963c1f946f4b|bdb71aa773d0fb7681be04e7
+priority,GRCop-42,GRCop-42,grcop-42-am,k,160.0,inside,,finite,AssertionError,hold,2,bc750e8f2ed6334b0aeccca8|e4782eaad87d44c1cd270982
+priority,GRCop-42,GRCop-42,grcop-42-am,k,180.0,inside,,finite,AssertionError,hold,2,4bf7a46e799a737a40836d25|63b08d3d230f69dbd4c112e5
+priority,GRCop-42,GRCop-42,grcop-42-am,k,200.0,inside,,finite,AssertionError,hold,2,4cf74279151832c9dc013656|89f59848c36b1695a480ee59
+priority,GRCop-42,GRCop-42,grcop-42-am,k,298.15,inside,,finite,AssertionError,hold,8,30ec7aa7365b3264dded3253|3c72de06d81d50d7c71c4a6e|6871f1a631d9baae312ed5d3|7c4bd655dfea1ad2342d9815|9a50f2229b64abf3da39b0bf|a0d40b794baa9e0a5541023b|b79e5c5eab6f487e0877dbd0|d1ae66398b33c5f39d0a284e
+priority,GRCop-42,GRCop-42,grcop-42-am,k,373.15,above,k,finite,ValueError,hold,8,0a27b50622ac64fbd35a1fb9|0bef959e54447df853d48dab|52920f9f8e5518bd6da38784|5607fd1d56e3d737d4f23118|746ac0c19f050d0ccc5d1fbc|86bbac1e35d8459bc341e48e|9daae018bba2cefd612a20fa|a24fdf515e7415487ab5d972
+priority,GRCop-42,GRCop-42,grcop-42-am,k,473.15,above,k,finite,ValueError,hold,8,089a9532e997c745307e2e62|69f85f50bbda0b669fe9487b|866ea2dbd3c4b165cb949e6f|bee2973cdb1e83a91adc4ca6|cb051b339a3f9deb809e5803|de83b2ae60e0422a543478cf|e7c371faf7e5dbb7506b821c|f0c670375dfd38ab8f1390b8
+priority,GRCop-42,GRCop-42,grcop-42-am,k,573.15,above,k,finite,ValueError,hold,8,31bac7812dadc86d39bc5a33|5aa4927b807e1e30ffec024c|86487f6e4da29c50d0cec17f|955dbef5121ff9e24488ee8d|a0bf53ffa9b5606642f2820b|b234423b2d58a5f6c2dc4596|c5df779b4af0a6959a5b3fd9|cb06c15668e066af6f7e900b
+priority,GRCop-42,GRCop-42,grcop-42-am,k,673.15,above,k,finite,ValueError,hold,8,04fabcf1440af09fa52b25cf|0dbb498ea2069ce887fff8b2|1c98a7603537dc08b1c2fce8|28f9af6392ef46473ae16753|7c1baf0de993f521d57e3080|7f03202fd2c79c7b56ae0d6f|b20341e653a608f4c1adb05c|bf304a5e545b5a5ba66b31e5
+priority,GRCop-42,GRCop-42,grcop-42-am,k,773.15,above,k,finite,ValueError,hold,8,197801114b860172b77429ee|62c28d2c5de7aed6e95ae98f|6e9a969c352250602aed7b1e|7fd65db83e2d746e2470913a|95d7545b77dfbf195ab64fa5|9df8cfccebdeb4d2ff1a602f|c7f7c6e5cb9be487363a708c|ccdfd1b830f78ef0087f1e15
+priority,GRCop-42,GRCop-42,grcop-42-am,k,873.15,above,k,finite,ValueError,hold,8,03cfeb2b3db206974890adce|117bdfa89f01f9e77b3569cb|144cdf21de41e652beb1f021|1aa95214e7ba9e3088332a5f|2061597fef4e94c9f27790bd|5137853ff6046700817ddfbd|d95d594f41bc83465baa2f5b|e0d77ddb508885eb7afb36d1
+priority,GRCop-42,GRCop-42,grcop-42-am,k,973.15,above,k,finite,ValueError,hold,8,5af104f25227438dd1542133|5f8121b6ea71d6bc4ce5c75c|75de3be77949b59ea20d92a6|83587f4e10741b1902a7c082|83b6e7c203b55c6d6d852c0a|acb5e529752bfdbe7d1a84db|c4fe0ff51ff592b5d04ddd58|d1acf37a5a6547ac62ab7ae7
+priority,GRCop-42,GRCop-42,grcop-42-am,nu,123.15,missing_property,,KeyError,KeyError,,2,1dcfd56b52956cf06d8ba3de|c33e9e8c160edff17a8a117c
+priority,GRCop-42,GRCop-42,grcop-42-am,nu,173.15,missing_property,,KeyError,KeyError,,2,1c4682028eb4e157cc7228ef|811d4e484a6ef754c2b5f725
+priority,GRCop-42,GRCop-42,grcop-42-am,nu,223.15,missing_property,,KeyError,KeyError,,2,7e5f7037e8400cf6451bcc06|99faed055a0ec599146fbb77
+priority,GRCop-42,GRCop-42,grcop-42-am,nu,298.15,missing_property,,KeyError,KeyError,,2,449654acf697566e8209e1cf|980645f89c2dec1b63f6a0cd
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_uts,173.15,inside,,finite,AssertionError,hold,2,c47bffee4f3c7287a8efa7d4|fa7eb842ba97d008aba32a77
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_uts,223.15,inside,,finite,AssertionError,hold,2,1f322e6cba2cccdaba5e10ed|b23f4f8bc0b91f123cb83ff1
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_uts,294.261111111111,inside,,finite,AssertionError,hold,2,8fa755e68acea32a3204d031|d96e9f51d3fa5d93e8df7eb0
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_uts,298.15,inside,,finite,AssertionError,hold,2,1dda12e33dfb96dcb2d98d6f|57eaa3bc30334bf9b9863c6f
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_y,173.15,inside,,finite,AssertionError,hold,2,8e9c2a1badd5cc10cb2635ad|d194407d8a395c06c996f481
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_y,223.15,inside,,finite,AssertionError,hold,2,88842bf01e94c2009d943730|93ba005ffdf3d3e4c4a011d5
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_y,294.261111111111,inside,,finite,AssertionError,hold,2,3c6c3bae17668c8659d49a17|85f82e88a49d313d59a19895
+priority,GRCop-42,GRCop-42,grcop-42-am,sigma_y,298.15,inside,,finite,AssertionError,hold,2,431833ec39ff806dc2e8d14f|ac76bd184cb11801bf4e4323
+priority,GRCop-84,GRCop-84,grcop-84-am,k,298.15,inside,,finite,AssertionError,hold,2,3fab2f26a940f24ef083db3a|478514622b7e3e014f30321f
+priority,GRCop-84,GRCop-84,grcop-84-am,k,373.15,inside,,finite,AssertionError,hold,2,6161bc29a95154b646625ff6|f5fbe0cfc58a53ac5e946865
+priority,GRCop-84,GRCop-84,grcop-84-am,k,473.15,inside,,finite,AssertionError,hold,2,22ebf676b40d9a7ac66e69c3|d1bbc3b771d3179a6efce4b2
+priority,GRCop-84,GRCop-84,grcop-84-am,k,573.15,inside,,finite,AssertionError,hold,2,aa5e185eb186894defcbbd41|b2317e99f9e17366349ab717
+priority,GRCop-84,GRCop-84,grcop-84-am,k,673.15,inside,,finite,AssertionError,hold,2,0a8312d948fa79ea3a390699|6d6ecf83ef737eea3d6ba7ad
+priority,GRCop-84,GRCop-84,grcop-84-am,k,773.15,inside,,finite,AssertionError,hold,2,18a04ca9fd0710e825add788|2ac7dcc7ac440e5e5e2397c8
+priority,GRCop-84,GRCop-84,grcop-84-am,k,873.15,inside,,finite,AssertionError,hold,2,547fe6b6146ca0ff6180da8d|ab3ebf5c21e8c18cce17eeea
+priority,GRCop-84,GRCop-84,grcop-84-am,k,973.15,inside,,finite,AssertionError,hold,2,739749377a21de6d1f9eeaee|e7b14ee3d9103e5fd1b4809d
+priority,GRCop-84,GRCop-84,grcop-84-am,sigma_uts,294.261111111111,inside,,finite,AssertionError,hold,1,bdf3018b3bc0faf8785a12eb
+priority,GRCop-84,GRCop-84,grcop-84-am,sigma_y,294.261111111111,inside,,finite,AssertionError,hold,1,c5e8ec79e8e6ca46bf4578c0
+priority,IN625,IN625,,cp,373.15,unresolved_name,,KeyError,KeyError,,1,ab49154219da62d1a4ba9a0e
+priority,IN625,IN625,,diffusivity,373.15,unresolved_name,,KeyError,KeyError,,1,a89b71408386cf34a48e3d40
+priority,IN625,IN625,,k,298.15,unresolved_name,,KeyError,KeyError,,2,035ebd6fa558ff5e3db74893|f27303f1eae864407d19317d
+priority,IN625,IN625,,k,373.15,unresolved_name,,KeyError,KeyError,,2,0fb626faf614026c864aaeb8|680297300e88065a04cd88bc
+priority,IN625,IN625,,k,473.15,unresolved_name,,KeyError,KeyError,,2,0139f9fc96f0e4fe748083fb|93364a989c90a12f1d8cff9a
+priority,IN625,IN625,,k,573.15,unresolved_name,,KeyError,KeyError,,2,08c0e05747867f0c4e0feb36|b5d8b48fd0ab2eb8e3b3ec25
+priority,IN625,IN625,,k,673.15,unresolved_name,,KeyError,KeyError,,2,1a99fdf133b3aefa8f55849c|5b4948aaecac52ee3e9f5d0f
+priority,IN625,IN625,,k,773.15,unresolved_name,,KeyError,KeyError,,2,63cc1cb28c0c900d23b2e520|86aba2dc55e9f05c32b2e757
+priority,IN625,IN625,,k,873.15,unresolved_name,,KeyError,KeyError,,2,55563474be932749f30d10bf|a0770dc64ca74ae90e8574f5
+priority,IN625,IN625,,k,973.15,unresolved_name,,KeyError,KeyError,,2,479ae35acfe907f14e9e3562|ad61ec0a7b817a21fc9480f4
+priority,IN625,IN625,,k,1073.15,unresolved_name,,KeyError,KeyError,,2,745e6dc079fbfff14edbc337|79b9489cb7f70ea5a218958b
+priority,IN625,IN625,,k,1173.15,unresolved_name,,KeyError,KeyError,,2,1dcfbd35188fffb7c74dc8e4|f63d56a130303a8dccef2c79
+priority,IN625,IN625,,k,1273.15,unresolved_name,,KeyError,KeyError,,2,abb2ec94e21f68681cfbec0d|c7c93bf1096005e0aa2e69df
+priority,IN625,IN625,,sigma_uts,293.15,unresolved_name,,KeyError,KeyError,,6,0530be9affd9059c292658a5|50671b83e266fa5cfc22d309|9ca82fc5b7c854c33465add6|c2387db51b451949fa23705a|d8b69a414367c7f4225fe715|e39402f36ebdca139d3938c0
+priority,IN625,IN625,,sigma_uts,1033.15,unresolved_name,,KeyError,KeyError,,6,164f07116d84281478d25659|20faab8bd30ca6c51a3e430f|97bcff1ed7a3b7c48348d245|bab9a62bbf93d681cf679a28|c1014c56228a73a31fd45d79|d17cc38fe75c9be23f179fad
+priority,IN625,IN625,,sigma_uts,1088.15,unresolved_name,,KeyError,KeyError,,1,9557ecafcc16bec84bb1f291
+priority,IN625,IN625,,sigma_y,293.15,unresolved_name,,KeyError,KeyError,,6,0ba41b137bb7d23873936d1b|850f8c27649e04f05895bb01|b46dca9b670ac32401ab5cfe|bbe194f068523055a839eee1|df55ae185919b082bb84ee03|e0fe9ed78e9bd9df4c248795
+priority,IN625,IN625,,sigma_y,1033.15,unresolved_name,,KeyError,KeyError,,6,1046447046165f4e12fe927c|477b30f8bff44e6dc0296383|62278bbe76ac36c82f8a3cf6|c3fc3a5a9fdc4244cd4ccbe6|cd769c832102ce133430766d|e4542fbdd41c8a9cb13991e0
+priority,IN625,IN625,,sigma_y,1088.15,unresolved_name,,KeyError,KeyError,,1,5f77a10679506c776c0223d6
+priority,IN718,IN718 AM,in718-am,E,297.15,missing_property,,KeyError,KeyError,,6,2b97b15e5d293f18c20094a0|331f6cec8cc7da0e8528fe94|64f799d680cb6e5a859f74a3|741936b5edc27d3fb3df5f8b|76f300ed4f2bcff6b85f6889|b591f50dac9dbad012037fd6
+priority,IN718,IN718 AM,in718-am,E,373.15,missing_property,,KeyError,KeyError,,6,31a8fd2751ede29bbe77750a|48200195aa5f49334f6ac7ff|595ee5a068eb29bca5c48de1|7c35b3dbae0b294d070a96c3|b697f7cdb5d6e3a45c0c8f43|d2c186ead696c81387f5d38b
+priority,IN718,IN718 AM,in718-am,E,473.15,missing_property,,KeyError,KeyError,,6,13e5c0b35fac3335ecc903b1|17d6ce947245d35f76ea577f|353dd74cdc091d5a1e7583bd|674975ee2742abc72bad6940|a7e3ee842d3a4df68832e9a5|b5071fb83e4bc02738870668
+priority,IN718,IN718 AM,in718-am,E,573.15,missing_property,,KeyError,KeyError,,6,06a5206ba084340f5c3a51a4|16ed595620b319505584cfe6|440d4c0e42cf8242e2fdc188|7ac26a1c9547a8745ca82159|81222ffbd1d4a2152a385af8|f307021a1965dbf4c03e846c
+priority,IN718,IN718 AM,in718-am,E,673.15,missing_property,,KeyError,KeyError,,6,22a3e5a1027727598ac66a4f|3a604c785698f428f21a6df6|5c8746377c17de78d98ddd03|675726531102f3a3fa74c2f3|7f5738b9c3e9561364f0424c|ffa40c2fd8e3e02f296f4a62
+priority,IN718,IN718 AM,in718-am,E,773.15,missing_property,,KeyError,KeyError,,6,15cecb55058e5512d844752a|30734860bfe7e0e1e35c54a0|31dfb71f374efd3f76a2b5fe|641d706a53f18c594cfa9b6e|6ace71c0f93e0f218cc4e46d|c186c0aa4bc6f1db1b2d7746
+priority,IN718,IN718 AM,in718-am,E,873.15,missing_property,,KeyError,KeyError,,6,02b55943a8ea6d4fbee92093|7e29bdba7ba165e3a4a30e80|a6929d2959851bd8f0997934|bf8d5d3b118ac3a35902e73f|eb17de5f7b1602a687f7bf04|f128f3619651bb32ccce1728
+priority,IN718,IN718 AM,in718-am,E,923.15,missing_property,,KeyError,KeyError,,6,109eaa600bc38061bf7f4775|5898c77963812e911732c72c|6d85787ccd5333249d116dac|6f32c2f948d34bf6f6dd3689|70f1c3f8e6ca67b369a0ca47|984123c452226d48e820bc47
+priority,IN718,IN718 AM,in718-am,E,973.15,missing_property,,KeyError,KeyError,,6,2c3ea8f9b7395426101c03b5|3c3a13185671ae6fb51e15a4|62e9e81f9686619efc5bf05f|6c605f451c0e769a0a3384bb|a82c5822595ead52fdeb8223|e9973a49eadb50e30c2447d6
+priority,IN718,IN718 AM,in718-am,E,1023.15,missing_property,,KeyError,KeyError,,6,1a9176737bffa0773869605b|2190fb9bebac20a1b28eb93f|439f76d295ac04602c8ef4db|799038dbff7c776c9c3136dd|909b039318c6f48611fd9c42|d128b5072258c9fab378a3e9
+priority,IN718,IN718 AM,in718-am,E,1073.15,missing_property,,KeyError,KeyError,,6,05b973f5896aebc203d1a533|2ab9c3a7297faf31484a2b3a|3c868daca1a4a626bace1093|92b96301963f6b01dfdbebad|bab966693dc6049f26be27b1|cd91b294a8cbb800537f05de
+priority,IN718,IN718 AM,in718-am,cp,323.15,missing_property,,KeyError,KeyError,,1,1e6648a856de0d23f625f969
+priority,IN718,IN718 AM,in718-am,cp,373.15,missing_property,,KeyError,KeyError,,3,24cb4df5684238b24266ce24|8efc99e67bd5af3c0c4cbbd8|ead8bd6d8aff8f89802e1bfe
+priority,IN718,IN718 AM,in718-am,cp,473.15,missing_property,,KeyError,KeyError,,1,6706549f946510863126856c
+priority,IN718,IN718 AM,in718-am,cp,573.15,missing_property,,KeyError,KeyError,,1,f237776caf03d53aded62be6
+priority,IN718,IN718 AM,in718-am,cp,673.15,missing_property,,KeyError,KeyError,,1,c6c1b927a80af2beca1158a7
+priority,IN718,IN718 AM,in718-am,cp,773.15,missing_property,,KeyError,KeyError,,1,16ae9b94320b02871f22e1ce
+priority,IN718,IN718 AM,in718-am,cp,873.15,missing_property,,KeyError,KeyError,,1,4cd30691b53e6b2938644b9a
+priority,IN718,IN718 AM,in718-am,cp,973.15,missing_property,,KeyError,KeyError,,1,80217eeae542d5ea17fef792
+priority,IN718,IN718 AM,in718-am,cp,1073.15,missing_property,,KeyError,KeyError,,1,d91f5c7987c1b5b990901d87
+priority,IN718,IN718 AM,in718-am,cp,1173.15,missing_property,,KeyError,KeyError,,1,24b2f1958cef2ce33eb2c573
+priority,IN718,IN718 AM,in718-am,diffusivity,323.15,missing_property,,KeyError,KeyError,,1,833c8efed63bd3e69837e56a
+priority,IN718,IN718 AM,in718-am,diffusivity,373.15,missing_property,,KeyError,KeyError,,4,0ea3a1390e2029094a0b3986|2d0c5690bd16f50a8e4b3a1e|8a05918003aa76789be2e33e|d47a380a0dba470a22be5ed2
+priority,IN718,IN718 AM,in718-am,diffusivity,473.15,missing_property,,KeyError,KeyError,,1,6b6425abbb9d6514a158d92e
+priority,IN718,IN718 AM,in718-am,diffusivity,573.15,missing_property,,KeyError,KeyError,,1,fa37562e991c8e89a2d0cb83
+priority,IN718,IN718 AM,in718-am,diffusivity,673.15,missing_property,,KeyError,KeyError,,1,087cb66757a2131b91cda653
+priority,IN718,IN718 AM,in718-am,diffusivity,773.15,missing_property,,KeyError,KeyError,,1,e34a0d279f20c434d7c24d8c
+priority,IN718,IN718 AM,in718-am,diffusivity,873.15,missing_property,,KeyError,KeyError,,1,731b9e53e3ae341ffcc5f023
+priority,IN718,IN718 AM,in718-am,diffusivity,973.15,missing_property,,KeyError,KeyError,,1,429c0c99f135ffa2a530f41a
+priority,IN718,IN718 AM,in718-am,diffusivity,1073.15,missing_property,,KeyError,KeyError,,1,9088268350129d70750d77c6
+priority,IN718,IN718 AM,in718-am,diffusivity,1173.15,missing_property,,KeyError,KeyError,,1,5f7e6ae1f15cf66722b59826
+priority,IN718,IN718 AM,in718-am,k,298.15,inside,,finite,AssertionError,limit,1,e3de43bb3ac3d8dbe2a99473
+priority,IN718,IN718 AM,in718-am,k,323.15,above,k,finite,ValueError,limit,1,ad43ec086db6b397d12ba187
+priority,IN718,IN718 AM,in718-am,k,373.15,above,k,finite,ValueError,limit,2,68d35925e26256f1ad393d1c|c0930b50a5d6f4e8faee8dd2
+priority,IN718,IN718 AM,in718-am,k,473.15,above,k,finite,ValueError,limit,2,c09707b6a13ab156efc57fef|d833ef820b2b684d42dc306b
+priority,IN718,IN718 AM,in718-am,k,573.15,above,k,finite,ValueError,limit,2,0fd2551ef4e58c4d5e5833e0|dd85de487ccb3148b6239040
+priority,IN718,IN718 AM,in718-am,k,673.15,above,k,finite,ValueError,limit,2,44a578a29a8bf3237b51249a|882496402c9488a59097028e
+priority,IN718,IN718 AM,in718-am,k,773.15,above,k,finite,ValueError,limit,2,58848f813c3cb72d1d84b1a5|bee4380f53bd896c9dabc54f
+priority,IN718,IN718 AM,in718-am,k,873.15,above,k,finite,ValueError,limit,2,815e48511eb68958e48e5642|ed2a2f71ac3790885e9c80fe
+priority,IN718,IN718 AM,in718-am,k,973.15,above,k,finite,ValueError,limit,2,dd7b7ae44434c43f51225049|ebe0b8d5f817d6386fbefe1c
+priority,IN718,IN718 AM,in718-am,k,1073.15,above,k,finite,ValueError,limit,2,5af27147e3db3536bdefbb40|fa9a9a91719da27618509160
+priority,IN718,IN718 AM,in718-am,k,1173.15,above,k,finite,ValueError,limit,2,7af1aed680cb9a4772537aa3|ecb8e7137c3a1c587d48d376
+priority,IN718,IN718 AM,in718-am,k,1273.15,above,k,finite,ValueError,limit,1,e1fb5854566a713d698b8070
+priority,IN718,IN718 AM,in718-am,rho,323.15,missing_property,,KeyError,KeyError,,1,a53d8d6276c5a7c58aa35f4c
+priority,IN718,IN718 AM,in718-am,rho,373.15,missing_property,,KeyError,KeyError,,1,893371ecd79b19587f7af0ad
+priority,IN718,IN718 AM,in718-am,rho,473.15,missing_property,,KeyError,KeyError,,1,bdc6d4bd14f9982d48f00aed
+priority,IN718,IN718 AM,in718-am,rho,573.15,missing_property,,KeyError,KeyError,,1,deefd367550df8d78246b2e2
+priority,IN718,IN718 AM,in718-am,rho,673.15,missing_property,,KeyError,KeyError,,1,c1cb5f092e7d3bb951c805bd
+priority,IN718,IN718 AM,in718-am,rho,773.15,missing_property,,KeyError,KeyError,,1,d66f77999cd6e18c46bc8b53
+priority,IN718,IN718 AM,in718-am,rho,873.15,missing_property,,KeyError,KeyError,,1,afc3cc485b347cc40c55ce59
+priority,IN718,IN718 AM,in718-am,rho,973.15,missing_property,,KeyError,KeyError,,1,f6cb431e8f11c97b77deaf31
+priority,IN718,IN718 AM,in718-am,rho,1073.15,missing_property,,KeyError,KeyError,,1,00ea8ecfd2fa02c9ea0389ba
+priority,IN718,IN718 AM,in718-am,rho,1173.15,missing_property,,KeyError,KeyError,,1,1b58a18fc87cceafeaa12fee
+priority,IN718,IN718 AM,in718-am,sigma_uts,293.15,below,sigma_uts,finite,ValueError,hold,2,3be26ed52d2fc91f4c0f58da|bca8494f01d897bca1604596
+priority,IN718,IN718 AM,in718-am,sigma_uts,923.15,inside,,finite,AssertionError,hold,17,0aca7b0456ba0401dd17671a|2df056da5341564eda994efe|2fcd7a25d2dbb68f5d36b9be|31f0f901efc1c95ca1d2598e|413c3de64ef380da82ace82c|50d20844b320f95f62b198e0|59b5a8f0c3525b9e8235804d|81d48ce99f1884186bc44801|83ed523bb22e9a6349070d41|8b488f14eb09ed3f47d4e711|9d573173c0d0aae2c23c497c|a35b440408fa8ca50ee6a73e|a814768e3eef2adc96ee11d0|af8280ebe97a698291e5c3b5|d5c54b1e7741b25fc3f9b340|dbba481b7ed0103a91af65d8|f7348138eb4749b862322f85
+priority,IN718,IN718 AM,in718-am,sigma_uts,1473.15,above,sigma_uts,finite,ValueError,hold,2,23e5339ec2ec71b29fdcdda5|9d6d52146a2e0accec757d73
+priority,IN718,IN718 AM,in718-am,sigma_y,293.15,below,sigma_y,finite,ValueError,hold,2,8cc8c8d0a35a050fdcf8ee3f|ed83abba50c6165160b6f89f
+priority,IN718,IN718 AM,in718-am,sigma_y,923.15,inside,,finite,AssertionError,hold,17,3ab5c4137efb101e6f048b21|4c2766a8bd998ed26f2974cc|5fc1ecf1cdd51cb2a3f54055|6af1ac7828d44af4e71abc22|72e0f7bfe1773fa12907cdb1|782f60990b8928a41c5e1d5a|847543c44222a2f4568656ec|99d1f3ad6ea08bba52e186b0|99f2c9451b08cc06160c17c2|9f703403cb3ec6d36ca76e41|ad07151fb4fbfa43dd3e1df8|bc79944b5dfac693973efc01|bd60ccffe268cce3d1515339|cbce716ef6ca3473a1e8028d|d6fd1e5ea5e85d5cf4d9f2e1|dbca0f1a8ed2c810e0257a23|fa81e75248dff822905ae7cd
+priority,IN718,IN718 AM,in718-am,sigma_y,1473.15,above,sigma_y,finite,ValueError,hold,2,2acb8de2cab51f59ad217669|c795c4a8dd29653ffb18f6f7
+priority,SS316,SS316,ss316,k,272.594444444444,inside,,finite,AssertionError,reconstruct,1,4fda57c779b6d6ed2fa3411e
+priority,SS316,SS316,ss316,k,273.705555555556,inside,,finite,AssertionError,reconstruct,1,3ad9954c69ede2fe0a91b8f3
+priority,SS316,SS316,ss316,k,334.816666666667,inside,,finite,AssertionError,reconstruct,1,181fd07c4f860298b51c5743
+priority,SS316,SS316,ss316,k,335.372222222222,inside,,finite,AssertionError,reconstruct,1,ee975c82b01f950788681a12
+priority,SS316,SS316,ss316,k,343.705555555556,inside,,finite,AssertionError,reconstruct,1,444f811bf7a577ce1807cf56
+priority,SS316,SS316,ss316,k,346.483333333333,inside,,finite,AssertionError,reconstruct,1,09aba26529b5ec09e479c362
+priority,SS316,SS316,ss316,k,375.372222222222,inside,,finite,AssertionError,reconstruct,1,253e3a0d9873737024bfd26a
+priority,SS316,SS316,ss316,k,388.705555555556,inside,,finite,AssertionError,reconstruct,1,43c69da069a4687726627a99
+priority,SS316,SS316,ss316,k,391.483333333333,inside,,finite,AssertionError,reconstruct,1,8ab2c7d9e76246e3c4974908
+priority,SS316,SS316,ss316,k,394.261111111111,inside,,finite,AssertionError,reconstruct,1,1f79c9300626d5de8ab4a2f5
+priority,SS316,SS316,ss316,k,408.705555555556,inside,,finite,AssertionError,reconstruct,1,e37983e631860857f7f2f429
+priority,SS316,SS316,ss316,k,413.705555555556,inside,,finite,AssertionError,reconstruct,1,286a1abce2de89fea6d94cfd
+priority,SS316,SS316,ss316,k,417.594444444444,inside,,finite,AssertionError,reconstruct,1,eab2c15550194a6bb2f3ba5e
+priority,SS316,SS316,ss316,k,430.927777777778,inside,,finite,AssertionError,reconstruct,1,c7cf876f29b57b788cd7c5ec
+priority,SS316,SS316,ss316,k,431.483333333333,inside,,finite,AssertionError,reconstruct,1,bf1b277ead7fa194c2b3e655
+priority,SS316,SS316,ss316,k,433.705555555556,inside,,finite,AssertionError,reconstruct,1,2f0662a138ae34c706308621
+priority,SS316,SS316,ss316,k,438.15,inside,,finite,AssertionError,reconstruct,1,5790bf7f61054a72bc89424d
+priority,SS316,SS316,ss316,k,439.816666666667,inside,,finite,AssertionError,reconstruct,1,83f0560dd80a0e0999262be3
+priority,SS316,SS316,ss316,k,457.038888888889,inside,,finite,AssertionError,reconstruct,1,8b0f27cacf1c3bfd4e7b3da3
+priority,SS316,SS316,ss316,k,459.261111111111,inside,,finite,AssertionError,reconstruct,1,5271acab0ae39a47cd8720d6
+priority,SS316,SS316,ss316,k,460.927777777778,inside,,finite,AssertionError,reconstruct,1,f515a6226710b5c065dfc983
+priority,SS316,SS316,ss316,k,472.594444444444,inside,,finite,AssertionError,reconstruct,1,1006e1485d1523dbe1d5caa0
+priority,SS316,SS316,ss316,k,481.483333333333,inside,,finite,AssertionError,reconstruct,1,d910b1dfb34f4ce04be72bac
+priority,SS316,SS316,ss316,k,494.261111111111,inside,,finite,AssertionError,reconstruct,1,4b3ba2d44daeab6402cf8bd3
+priority,SS316,SS316,ss316,k,500.927777777778,inside,,finite,AssertionError,reconstruct,1,6cad56fcd2062c24b8f5f3db
+priority,SS316,SS316,ss316,k,502.038888888889,inside,,finite,AssertionError,reconstruct,1,106803b7088261716b51d34f
+priority,SS316,SS316,ss316,k,507.038888888889,inside,,finite,AssertionError,reconstruct,1,85ee4f287090161d197d0de2
+priority,SS316,SS316,ss316,k,514.261111111111,inside,,finite,AssertionError,reconstruct,1,8f02dd75a73f71de2d37290f
+priority,SS316,SS316,ss316,k,520.372222222222,inside,,finite,AssertionError,reconstruct,1,eaf4aa7689494bb7108b81f4
+priority,SS316,SS316,ss316,k,558.15,inside,,finite,AssertionError,reconstruct,1,fb90420ea02e70fc421ab119
+priority,SS316,SS316,ss316,k,589.816666666667,inside,,finite,AssertionError,reconstruct,1,098a1dc0590de0e4b29d52c8
+priority,SS316,SS316,ss316,k,597.594444444444,inside,,finite,AssertionError,reconstruct,1,a5b45e4ba4804b2606228cf1
+priority,SS316,SS316,ss316,k,600.927777777778,inside,,finite,AssertionError,reconstruct,1,54caa6629fb8a4d20029b899
+priority,SS316,SS316,ss316,k,605.372222222222,inside,,finite,AssertionError,reconstruct,1,7df7639f544701b5a214965b
+priority,SS316,SS316,ss316,k,613.705555555556,inside,,finite,AssertionError,reconstruct,1,db5f847ec6a8fcdf15695fd7
+priority,SS316,SS316,ss316,k,657.594444444444,inside,,finite,AssertionError,reconstruct,1,91074683ebcd86a60ade1beb
+priority,SS316,SS316,ss316,k,659.261111111111,inside,,finite,AssertionError,reconstruct,1,1e87f272784e2c24bbe9e29a
+priority,SS316,SS316,ss316,k,662.594444444444,inside,,finite,AssertionError,reconstruct,1,a949221b96305c44453b58af
+priority,SS316,SS316,ss316,k,667.594444444444,inside,,finite,AssertionError,reconstruct,1,22ecf6f47692ad8d20a69420
+priority,SS316,SS316,ss316,k,670.372222222222,inside,,finite,AssertionError,reconstruct,1,b5b0f2ed6302948e881da3b0
+priority,SS316,SS316,ss316,k,679.816666666667,inside,,finite,AssertionError,reconstruct,1,ff85e21ab26e04a92476574b
+priority,SS316,SS316,ss316,k,703.705555555556,inside,,finite,AssertionError,reconstruct,1,f0c2d4f76d67cbf2596ca8a2
+priority,SS316,SS316,ss316,k,712.594444444444,inside,,finite,AssertionError,reconstruct,1,dec2a74a287a4cdba966280e
+priority,SS316,SS316,ss316,k,722.038888888889,inside,,finite,AssertionError,reconstruct,1,e9aa146bb0e00d6ae7bfa3eb
+priority,SS316,SS316,ss316,k,792.038888888889,inside,,finite,AssertionError,reconstruct,1,fc435704dd815451449f2038
+priority,SS316,SS316,ss316,k,796.483333333333,inside,,finite,AssertionError,reconstruct,1,57bde5072c78b9bcd011fd30
+priority,SS316,SS316,ss316,k,799.816666666667,inside,,finite,AssertionError,reconstruct,1,50a18bb752fc15dba8de68d9
+priority,SS316,SS316,ss316,k,800.927777777778,inside,,finite,AssertionError,reconstruct,1,e83755c9ef5563415d9195e6
+priority,SS316,SS316,ss316,k,822.038888888889,inside,,finite,AssertionError,reconstruct,1,368a16b8952559e20c1626ab
+priority,SS316,SS316,ss316,k,892.594444444444,above,k,finite,ValueError,reconstruct,1,73725cff6b83f7d2f9ac27d0
+priority,SS316,SS316,ss316,k,897.038888888889,above,k,finite,ValueError,reconstruct,1,1eed772d3b6058dad3b2e0e3
+priority,SS316,SS316,ss316,k,952.594444444444,above,k,finite,ValueError,reconstruct,1,06a9b356ca9f1991276ea00e
+priority,SS316,SS316,ss316,k,958.15,above,k,finite,ValueError,reconstruct,1,876a1cff397da943e0630485
+priority,SS316,SS316,ss316,k,982.594444444444,above,k,finite,ValueError,reconstruct,1,aab2e72045513a61c1de40a4
+priority,SS316,SS316,ss316,k,1012.038888888889,above,k,finite,ValueError,reconstruct,1,596d2886e948972891d5e163
+priority,SS316,SS316,ss316,k,1113.15,above,k,finite,ValueError,reconstruct,1,0909d20e2dcdcc229c92defb
+priority,SS316,SS316,ss316,k,1140.927777777778,above,k,finite,ValueError,reconstruct,1,e9fb723c2d465aa75237aff7
+priority,SS316,SS316,ss316,k,1185.927777777778,above,k,finite,ValueError,reconstruct,1,72c000ab52ac644a540554bb
+priority,SS316,SS316,ss316,k,1218.705555555556,above,k,finite,ValueError,reconstruct,1,06e6f0a01a84ed550708aea9
+priority,SS316,SS316,ss316,rho,293.15,missing_property,,KeyError,KeyError,,2,27d4643a18854a815159901d|ef1804ac81424f6c93edf45a
+priority,SS316,SS316,ss316,sigma_uts,298.15,inside,,finite,AssertionError,limit,20,029d00d8c5b6c4bdce0ae8f3|053abd245d024013340ea00a|0b7e07f1887c15c3760ffcae|0cd8bdb44d4a483371176c4e|0e94f3b3f68e341ab55f59fa|121c5ac861be1729c7a5432c|37866964aceed9f189c6b71a|39b3c9d28650c5b3944f345e|3a47267f667596d8a0a9668e|3d89211dad87868da934fec6|5ab0162847bb0a2498d2cc25|5ee14f11288db65eca86bde9|6b38ccc0d119600813976cc8|796eb291c16c1ad8eeb3b02d|a8e1db83494ca47478869b37|cc14869de5029169c6fd79dd|d6164d6381624ab073fcc433|e035b9ba9d019608c5960e59|e1f3f6ea9e20318194b49ec1|f1845559f72c83b9b94b06ab
+priority,SS316,SS316,ss316,sigma_uts,366.15,inside,,finite,AssertionError,limit,11,01dd66dd3e632cbc3c5078d6|03ad5cd5abf5d2480b40df19|0fe3eb25987d3cd197ed4b95|30af47473ea8ed9d00fc0ae4|566d11ea129172a9ff5c3b43|62cb77a094c43b260c6affcc|b00e040232164c1d4907a3b7|b265a02c69d91ba90fa53d0c|b465771d45f8c9e2b994d064|bf339f5529b77c7ea8da6c9e|e3cf513fec18ba3b6f48bda3
+priority,SS316,SS316,ss316,sigma_uts,477.15,inside,,finite,AssertionError,limit,19,2da6bca7a61af5c0bea8ebce|4eed57cceaa4e1ebe35a9932|5f873c3981b139dce0144b2d|62ec7cb63d25589bb1ae242e|70d03c5d6b62f655280353de|70ee4b96a44614bdf611cfbe|7bbe635363eefea3772705f4|8550729f85c5f35bd15b613c|97eb234b4d95cf7dfec4895d|9950a57d1cd1237478433f2c|9cf833708cfa4d005899a84b|b84216d5722413ebc705fc09|d525e4ef5b333d2aea7842b3|d95166da6a998f14ce59ca26|dcb47a64add8a31bd2e6a3fe|ded2b410a5990c91696c0cd3|e7fe0d09b96aa8c854c40a14|e800319a650026375b0c5831|fd9ea79a8529a6c33b68324c
+priority,SS316,SS316,ss316,sigma_uts,588.15,inside,,finite,AssertionError,limit,1,4bec037357b1ab1177b0af10
+priority,SS316,SS316,ss316,sigma_uts,589.15,inside,,finite,AssertionError,limit,11,13e22f6af61d488353a12135|23b198e121b92b50d20cddf4|5c7e89e21bd407de7e197374|614913dfa610081488592cea|90a7407252987ee885174333|a38c5792b80f1a046ce08bca|a43167e8bb30540e1a7be921|a65c045843acc03310d5e289|bb22919777182cbaeecde2c3|d50199b955b5ba84ac31733f|e7252cc163637c96d475ee8d
+priority,SS316,SS316,ss316,sigma_uts,644.15,inside,,finite,AssertionError,limit,2,cff0822d7b7501558bf00acf|f41371cc54d7ecfa520eb0f2
+priority,SS316,SS316,ss316,sigma_uts,700.15,inside,,finite,AssertionError,limit,19,0437c0f2bf06be76e83da395|3f22990d96acaa151b64d0de|5249a888da1eb6d24205a325|6517c09fcc572cbd29716bd1|6bc6cea453561603135d759a|6d6e1d6299a662ec59dd3f48|7ad711fd5b96ee643cd60ed8|898d86e017fedf49f5b252d2|9a13601cd1f4de372957141f|a717ad97f13c978c3f754ab1|a8bf8f5768d1711e89935cf5|abb2151fed2035dc51d7138b|af03ba0fbd90561f26e507f2|cfc7acce052f6102804bd98b|dd28ce5260b71788d0e09967|e0c8d81924d938712238cf26|f0f261faa786383a8354a71f|f371f7016f06414e35efa0eb|f81884361c1d4305a959286f
+priority,SS316,SS316,ss316,sigma_uts,755.15,inside,,finite,AssertionError,limit,2,3027722632a4287f7f1e0081|f53ad62df303cc5309ead3cb
+priority,SS316,SS316,ss316,sigma_uts,811.15,above,sigma_uts,finite,ValueError,limit,10,35fb6b0fa05e377de0e650d3|3e6d6c05d1d1f03751c67033|43b3a8b815ca435d98c3e838|5270f58b9a79a127e8d94592|573aa464f959f2b50c5ca8bb|58835a355eb3e019c4c10ce0|65a0955e46fab7aea0e65c82|bce17ae817bae5ebf55355ae|cbd0760b572bcbd061849467|efe30d360d50ff0a91ec8d29
+priority,SS316,SS316,ss316,sigma_uts,838.15,above,sigma_uts,finite,ValueError,limit,1,f0dc5648ae4ab5d13916114b
+priority,SS316,SS316,ss316,sigma_uts,866.15,above,sigma_uts,finite,ValueError,limit,11,07551f374e43302b60f5d82a|09635214276c7ae060649d4b|2cd75092e7640961f605a42e|4ac594d341bf11ac4c554c6f|7179b5f5cb603a11de68ed9d|74e0b1dbac4963775606e992|905e7e3e794a670cffbe712f|a59b2b9eb2e0804041582b5b|b1153a061e45fd31a96d4e2f|e1922510e1d36c189988c834|e3818c8df2e0a0e9cea21698
+priority,SS316,SS316,ss316,sigma_uts,922.15,above,sigma_uts,finite,ValueError,limit,20,05085b7f1a95137b18979178|0832237a415bf4900be66991|0c3d07ee5869007a11386fe7|24c1381b12d17be04d719872|3a6868f627f95de7500fa18b|4098744bf8e84d83b38c11c2|44fb21ef0a111c5b99fdaf35|6164cae687c6deb755bddfc1|649c53a9e22074b3aa60add0|67adc5fec4b8022b764d8869|7c624ec4c41e9072e443b35f|8bd18f693233f60f90915876|907e9860812949a5d1af9f91|91057b60ac4ce69a04a60eb1|a59898c84c4db1c09aea872b|a8f6e568280c526aa9317c8f|b745e3b0e0e9a7d8f8935051|b843dba7e199f219af38b591|d17e50ec72fe03f6c11154ca|e0baf3219d7b331cd2749813
+priority,SS316,SS316,ss316,sigma_uts,977.15,above,sigma_uts,finite,ValueError,limit,2,c2f14e6194c650040cdfb504|fa85ab3d285c441a9ee81f43
+priority,SS316,SS316,ss316,sigma_uts,1005.15,above,sigma_uts,finite,ValueError,limit,1,5cb1cd071474e6377de31396
+priority,SS316,SS316,ss316,sigma_uts,1033.15,above,sigma_uts,finite,ValueError,limit,2,7e672d5f9d6cbcfa2c650195|eaf26ac0050723b9bcd49c1e
+priority,SS316,SS316,ss316,sigma_y,298.15,inside,,finite,AssertionError,limit,20,04b945a0f0e55fafa1b554a0|0686da451e1951ebb788bc74|1757ccd0ee1a3642f19269af|192227851af62a9bcfbe47fe|21c8639ca1a98f5480cf1e12|2bffdc9e42995355db43744d|2c1ba3f00ea7b0e2393c0003|36cf78024a49ab9fcd4afd6b|540a62f34d4ad67759d9e23f|662648ed08ae8616f53e19af|754d1abfe5f57daf1fcd39bb|7e08d2c64a87f5f4ecb18c7f|90d67edfbb8fe8c6f8f99477|a6d6b5afe584317b8e9b6f11|b2a4d4c341c5bf633f115af6|b94f381174270b01f6d1eec9|ddc65adaa59193a6c46eeb5f|eecc9f9aa2e35aec156f1f97|fa4e09dd2616b6550ae84007|ff198b6ad2dc30979337edc7
+priority,SS316,SS316,ss316,sigma_y,366.15,inside,,finite,AssertionError,limit,11,1272fbad8e7c1230e4703a71|3ba7344ba57a1e01403fe927|45e106663a75c65de6992a8c|aa5cfec6d6bc59e6e00b3678|b8bad8c7d9876565eb043f34|c83f432f8d7de620d355eac6|ca8b86c3afb836f9fd43cb33|ce0781adbebc002010452ed2|d020c34e05e84084be6cdc6e|dc27b0056a2c6c2cc6bfa1c6|eeea0d2bc9915e9e850fdb40
+priority,SS316,SS316,ss316,sigma_y,477.15,inside,,finite,AssertionError,limit,19,0dff1c290134d25aa8b00b7a|156f9cda4ebf54a7ba10ef49|16fd6c002bcf6c5b61efefc0|1cc80f4ec4c075d571a678b0|2e5f8b5f013184cbb228f052|40d6bbf9eb88a03df38491c8|4311d1194a0718dba844e6e7|461a627361421098e9ac4acb|6c6cff172b5301c546747238|79028cf3cd11fe1d9f36cc67|9381404e306efd6259976533|9a2912c07b7dc228e600234d|a988f3a68bbe0415f65aac16|b31c4f637621a2cc300a4fa1|b71afeb1c60e7f2bd219c67b|c1753029c8df94b35490be75|c21d24a966580203dead0bbe|c8fd67df8e5f4215e9b903e2|e0626fcb8290b78651d60c91
+priority,SS316,SS316,ss316,sigma_y,588.15,inside,,finite,AssertionError,limit,1,4b5e45321db3839971f78dfc
+priority,SS316,SS316,ss316,sigma_y,589.15,inside,,finite,AssertionError,limit,11,09283f6fa5f245ef2f7b40a1|0c5b8e62310ac6d1b7bd75a6|107d5b2203ea96814a63c141|218df60fcf49851deab614ef|252867dfa626f812116177a3|69882e7dccb032242cc58178|72bb0165999fb491cae2b591|a28383168cea1fca175c367c|c55ef28d3fc81b36ff8d82b1|d0d5b964b45df3086930b4f2|d51d06e991dd1f8761018908
+priority,SS316,SS316,ss316,sigma_y,644.15,inside,,finite,AssertionError,limit,2,cffa931cab7ddc881523824b|ecaa02691050431d03bc8190
+priority,SS316,SS316,ss316,sigma_y,700.15,inside,,finite,AssertionError,limit,19,002fb6ce2baaa8efb92a72e6|0c0aaba2e42d5626b31b31ee|2d2953d5c9f2e13c666b2b6c|58cf55101d884708a9dfb74a|5b069166e1db64b6b47ea260|63824d7b00d56095beb6f075|69f9ce0fd3ccf9e1a9955abd|6e683b891c5feb918a99ceb4|739670173a3728ac6c90999d|8560b013fa0680b8f9a3724d|8835e17da8dcb54c44a657c4|9ee83dc229c43190fe001f78|a359ba8f61eff1c85085028b|aa22023c11580e859810cfe1|b969a9c0957efe155d653ddb|cf70bb9a1278a51ea5a6c6a0|d36dc0765d446aca6906d131|e51d09e38a82900750cf50e6|f857be8b3cbdd97ce5bd2d16
+priority,SS316,SS316,ss316,sigma_y,755.15,inside,,finite,AssertionError,limit,2,6d0db4a952f34fe7ba0e783c|c9b07e31a184cc39bfe95f1c
+priority,SS316,SS316,ss316,sigma_y,811.15,above,sigma_y,finite,ValueError,limit,10,01f45665b898959718818d3c|06d5323b9f291a29e413eaf3|409672a1469a00b4a0b698d3|706ab4ade7b22f81f2f988ab|cf68a94ed128cca48d025455|e99401bc91661c72259cb6ce|efc1e3e4b16f3a5822c4055d|f6433762734897a5fae2fb0e|f8cf6b00bc9f408f20b1161e|fe857bd0052ff2641f548101
+priority,SS316,SS316,ss316,sigma_y,838.15,above,sigma_y,finite,ValueError,limit,1,4912a3667b6e4b1466eda7c1
+priority,SS316,SS316,ss316,sigma_y,866.15,above,sigma_y,finite,ValueError,limit,11,25d8a2fb761b2dd512172849|2b01d32595a20897ad9d11bd|60184ed857b7d460e74dfa0a|60531bf9ab73019e98ea967d|68479522585c51f0dfe2df06|7c2ea4bba6f2901bf05fc0c4|ae4d6b1077a6113d5868f94a|cdb04b872901b81274478a16|da56efc1d94f61c3ec13f258|da8db0f0f169e7355aab7316|dfe810bc52b0ab596c286dc4
+priority,SS316,SS316,ss316,sigma_y,922.15,above,sigma_y,finite,ValueError,limit,20,0d54761ffa32032b55caf44f|0f0fa145b1882b48e1a108d4|19a8310880165cea89a751ba|2546164d2166fb2ec2d0fc9d|37e679158a93a4993b0a3d59|4a35d26d0142a18423882797|65f5e89efa5679d5ff807b83|691116ba28c0d82c33530ffa|6e3df23a04480b0cdcc69e0c|6eff1659013d81fc146200b3|8cc2201ce34635eab344ea71|9215cb5020b84a51b5089d61|9822f13f3b852641b2e2fbc8|9a6d1c827283b5eedaf782ab|afb7ba0277ef5d2a2e18f87d|c3a557311968a1a59c23b339|cb0302f06fd090891a45bbb4|ce47025d803e702c1b34f6a7|d9f16f8e70a90fb0df881908|e57e3fa902a437c24c1a7f85
+priority,SS316,SS316,ss316,sigma_y,977.15,above,sigma_y,finite,ValueError,limit,2,07d2ad2ca7edcb7bfd807f3e|b4a48e44c7094502fbbdf067
+priority,SS316,SS316,ss316,sigma_y,1005.15,above,sigma_y,finite,ValueError,limit,1,78e5b6ac31c76ca5e852f12f
+priority,SS316,SS316,ss316,sigma_y,1033.15,above,sigma_y,finite,ValueError,limit,2,69755a10bdc6f2c677d37bc5|d53fd2ae7cdfb077c1035dea
+priority,SS316L,SS316L AM,,E,297.15,unresolved_name,,KeyError,KeyError,,13,024479cf4d8d18515ace1786|12fb2e712fe0dafaf6bce292|19b2a90a4b776be6e4a6af07|383bf72426b472a9a194045c|3aa5d725ac48d6625868be4c|3da2b60652aafc41eb41f1b0|4c13aca51fe97dd63da0b2ca|7746a237aa982c0b21e9ecd6|927791aaf974c7bd5e4353eb|b44c4dd217e085ce05d3dcf4|b569fde934e1ea9e5b42cc87|e048e519c28e350419af6f46|e7b8e4970d0216037cf5e5a3
+priority,SS316L,SS316L AM,,E,373.15,unresolved_name,,KeyError,KeyError,,13,0270bbc6bb65aca3dd07cbd1|168d5dad3c51081b3b62cbfd|5b90158d78aa0bf22b4ea292|8821ff89921de68713dcc189|8e588d716815712a7a2647ba|ac82cc72746f390b8cc601aa|bd657db9d74178262883ca46|c179dbb3faddd977b172f128|c51563d0318bbde26145bee5|ccbe62273fa3e0c24988692c|e3cb38a2218bf4f4715daca5|f178e6459e51ab181aca6d47|f788670201b4b43ad650c21b
+priority,SS316L,SS316L AM,,E,473.15,unresolved_name,,KeyError,KeyError,,13,1493718d9c6537fb55ab2e9b|2bf39c834dfc1fcae850752a|312bb639207d71923454e50a|383879df898f72cbeb15906d|3e256e31a42018e83397b82e|3e5a2d25c59f99222eaf2895|8489184a19d8ec127f2c1032|8820f2d9f258819267ed7663|9bec6788e318f184769c5798|a2909154183ec755442b2fce|a4da335ee3acaa2c715d87d2|c58c939deed213afa214aea8|eb4f9bbf5d1fcbcb6bed84dd
+priority,SS316L,SS316L AM,,E,573.15,unresolved_name,,KeyError,KeyError,,13,07dbd9984552375df8553c7b|101451ef18483d5c930ff048|15265874a5b4a00563591a48|5025297ab4767d8d005adac7|7b4921f7ac3bcb2fa55c6c08|8c0e5f294ec220553519249b|ab5999cc439eb6b37e753ba0|b7fc4f8c061cc0742a45e1a0|d5fe04daf034ca58176a7152|eaeddfd1aabe59e5f8fa21fb|eb39a55d1345165e16422177|f0b6419981a14cc512302205|f14308dedeefa10b3b0b9e61
+priority,SS316L,SS316L AM,,E,673.15,unresolved_name,,KeyError,KeyError,,13,2ae7327d93f0e4ff862161bc|3152d75c81114e4ad4855b85|3b244c24db07703d4b73dc7e|418bc4feca6230f68572ca75|4f4613dc9c1ccfbe822ea42f|4f769f41180c7937a961fb41|55431d42e47549c7b0a3b07a|6eaa64d0b2c9608840505a2a|844937080928ec9e348b3032|856f5c752af7d1ff560a4124|9b6b23412ced52dfdedca9b5|df8030f185e44674bc94a848|feb484e8e79c95b8e10a2c92
+priority,SS316L,SS316L AM,,E,773.15,unresolved_name,,KeyError,KeyError,,13,05eac8e5d909be260f6005ae|293478b1077cf49f38e2f308|3c1c77a5763c156441d5fbcb|498a851f5a0a182b1e99c803|5e8a358d591b87635a8278d0|7492fff980b85092e931a334|7d5668743e68b5aa51955b7b|958d5140d7b1d3646e70a5d5|a4e59778a71e154d238c4be1|a7fbb1ff011914c8c475bd14|a92f6704e392933ab357a4fc|b5a71dfc0a6e3953e534a6fb|bcd3829915263bde92537a86
+priority,SS316L,SS316L AM,,E,823.15,unresolved_name,,KeyError,KeyError,,4,a8fbbd48b1c0886e74d8bafd|b8789bf976b5a4de68ca27e4|c9b2e2924fd6485439634c9a|d23011e0f2272437a5d347fd
+priority,SS316L,SS316L AM,,E,873.15,unresolved_name,,KeyError,KeyError,,13,0b9d47a1a5d7f1c4981179dc|0c3b3a7ddd57e8b15d818914|14c95d3752bf95ac3d016477|1df909ac8f035ca38c2bf7e1|2556ab15d62479e403f2e615|2c07257258bc6f9b8624887e|304e483b132d5f7f359a06e6|31b102a281ba06ae7b0702f6|4671fe07a2525d7d682a47d9|51e48045a5b206685d2f60cf|83841545092386b95adb6bfb|c37c892ddcb1f85bf09b538e|e7789754a2e2648b58998f7a
+priority,SS316L,SS316L AM,,E,973.15,unresolved_name,,KeyError,KeyError,,13,0f41f468c0340348ec171dc4|16ee3a05b5acbf9a64abf6a7|1b509f279687aabda3476e20|2d1a64ad402be098855ed8ef|3082c7f764885ac89af57b9d|33abbe7630d1262648182687|6a7e7b59eb59d679f396619b|8291e294c85d4f7726bb9728|a37b9310a79c9ca78f01e80a|b07d96a4b38b44f276199ed0|b47f34377a41d06ccb54dfc8|c3302c88d212ebff40cd09b8|e6e80c4dbd12070f26bf1499
+priority,SS316L,SS316L AM,,E,1073.15,unresolved_name,,KeyError,KeyError,,13,09e7cc3c923ed28cc4c4a258|0e80a4c93a621ac0c6af7e61|18816a8a5e3e85c10a1ede7f|23b3f8afb68d61297b284dad|259e60734cffe9fb4e9a98ca|4bae3419cf154d2bb81611d2|70448adab37055fc80026d7d|8308a3759831e5c003c9630a|a6b2954ddaca175a4d276a1c|b8e1547f193a6fca43487d2c|c7a78df7e52b474cdb46e53e|c8595d31ec1dfe437d03708f|cbc89d67b03e6e5a0ca39ea1
+priority,SS316L,SS316L AM,,E,1123.15,unresolved_name,,KeyError,KeyError,,8,17c878ae52211c6a97507b2f|3092c2c602ea811909155728|4b4ab3fe1ed7a542036e33d2|53afb7044bc9474378348ced|5809c8d1aacc72565cd165fb|6b34d8f8b13e8b73339289ea|901049a81f8e4a78566e17a1|909569cf8cdf86935c77fc46
+priority,SS316L,SS316L AM,,E,1173.15,unresolved_name,,KeyError,KeyError,,6,66dc42af6b39350a92c08fc6|7d377022c47251a23277f070|857f0a45e0041630735cb43a|aa74fe1cc0cdfbeee5dd7794|d0c9ae66fb5f68a7ce666d6d|f4478bc5f5e6dd35e4cb8607
+priority,SS316L,SS316L AM,,cp,373.15,unresolved_name,,KeyError,KeyError,,4,4b9a4c2de82c27ad22486496|686c79381507ea9bf21690b0|8463c7b56089952fa80195e3|badf739fef3bd47545cf06ed
+priority,SS316L,SS316L AM,,diffusivity,373.15,unresolved_name,,KeyError,KeyError,,5,24e0854d16c0fe74040ce018|9c35870128b6eb535ec32415|cb1fcc08583dfe83cb9f24e4|df7551201a02e9d268bf1f61|ed1c16c155f85b377f68fde3
+priority,SS316L,SS316L AM,,diffusivity,423.15,unresolved_name,,KeyError,KeyError,,2,7e50b6b30189df3644765373|824d456ce38ca6fc691377e5
+priority,SS316L,SS316L AM,,diffusivity,473.15,unresolved_name,,KeyError,KeyError,,2,0f54996a3c4e2b41be801370|5531317d30259db309c07185
+priority,SS316L,SS316L AM,,diffusivity,523.15,unresolved_name,,KeyError,KeyError,,2,1eb47b0f838921a8990cfde9|eb9d9bda27556d9d34b742b4
+priority,SS316L,SS316L AM,,diffusivity,573.15,unresolved_name,,KeyError,KeyError,,2,32376ab9a011e2cf1de54a11|552caabffc46f3a82a9eddac
+priority,SS316L,SS316L AM,,diffusivity,623.15,unresolved_name,,KeyError,KeyError,,2,2d14fbf65ab49dc5c06363d7|6aaa0787d4e447d6d6078bbb
+priority,SS316L,SS316L AM,,diffusivity,673.15,unresolved_name,,KeyError,KeyError,,2,5e40486166b9d33ee9d6c7c3|617de8a2ecbbd82cfc6339a8
+priority,SS316L,SS316L AM,,k,298.15,unresolved_name,,KeyError,KeyError,,1,e1255e4646941a0084953c70
+priority,SS316L,SS316L AM,,k,373.15,unresolved_name,,KeyError,KeyError,,1,3e55823dfbe22bed8c864820
+priority,SS316L,SS316L AM,,k,473.15,unresolved_name,,KeyError,KeyError,,1,4a2cfff76fdda47b29e0e0b5
+priority,SS316L,SS316L AM,,k,573.15,unresolved_name,,KeyError,KeyError,,1,02d88c7bbbc2fc63f6537164
+priority,SS316L,SS316L AM,,k,673.15,unresolved_name,,KeyError,KeyError,,1,9044c7131fc0a638dba66ac4
+priority,SS316L,SS316L AM,,k,773.15,unresolved_name,,KeyError,KeyError,,1,68b21acac63214b1478fa520
+priority,SS316L,SS316L AM,,k,873.15,unresolved_name,,KeyError,KeyError,,1,20c8c355d4551799715828cf
+priority,SS316L,SS316L AM,,k,973.15,unresolved_name,,KeyError,KeyError,,1,ae5600f79a3782d88212b04e
+priority,SS316L,SS316L AM,,k,1073.15,unresolved_name,,KeyError,KeyError,,1,d17e400cd5f3a30488e93c99
+priority,SS316L,SS316L AM,,k,1173.15,unresolved_name,,KeyError,KeyError,,1,a7e9f4a0418dcb91bb48850c
+priority,SS316L,SS316L AM,,k,1273.15,unresolved_name,,KeyError,KeyError,,1,d4e566bbee4792659a4ff098
+priority,SS316L,SS316L AM,,rho,297.15,unresolved_name,,KeyError,KeyError,,13,09c11f4d263137699e12bc29|35c0f4f5ea863b85cf37b4b2|3c4f4afb981f469575016ba7|4c8a1a54f9effe1a8725e49c|653e5d2a7a95cf712f8a77ad|6cf36f086d185d5e1986b5b9|7276fe3ef13049462abeb861|a33663e580d21fa5a874177d|d72f723a797d739963127b97|d7720e098ce4f888f9f136ff|ee1f7926c10e6005f533ea08|f2f11ee513ec625bccb48c0e|faab38b9438e4f202d125aab
+alias_control,SS316L,316L AM,ss316-am,E,297.15,above,E,finite,ValueError,limit,13,024479cf4d8d18515ace1786|12fb2e712fe0dafaf6bce292|19b2a90a4b776be6e4a6af07|383bf72426b472a9a194045c|3aa5d725ac48d6625868be4c|3da2b60652aafc41eb41f1b0|4c13aca51fe97dd63da0b2ca|7746a237aa982c0b21e9ecd6|927791aaf974c7bd5e4353eb|b44c4dd217e085ce05d3dcf4|b569fde934e1ea9e5b42cc87|e048e519c28e350419af6f46|e7b8e4970d0216037cf5e5a3
+alias_control,SS316L,316L AM,ss316-am,E,373.15,above,E,finite,ValueError,limit,13,0270bbc6bb65aca3dd07cbd1|168d5dad3c51081b3b62cbfd|5b90158d78aa0bf22b4ea292|8821ff89921de68713dcc189|8e588d716815712a7a2647ba|ac82cc72746f390b8cc601aa|bd657db9d74178262883ca46|c179dbb3faddd977b172f128|c51563d0318bbde26145bee5|ccbe62273fa3e0c24988692c|e3cb38a2218bf4f4715daca5|f178e6459e51ab181aca6d47|f788670201b4b43ad650c21b
+alias_control,SS316L,316L AM,ss316-am,E,473.15,above,E,finite,ValueError,limit,13,1493718d9c6537fb55ab2e9b|2bf39c834dfc1fcae850752a|312bb639207d71923454e50a|383879df898f72cbeb15906d|3e256e31a42018e83397b82e|3e5a2d25c59f99222eaf2895|8489184a19d8ec127f2c1032|8820f2d9f258819267ed7663|9bec6788e318f184769c5798|a2909154183ec755442b2fce|a4da335ee3acaa2c715d87d2|c58c939deed213afa214aea8|eb4f9bbf5d1fcbcb6bed84dd
+alias_control,SS316L,316L AM,ss316-am,E,573.15,above,E,finite,ValueError,limit,13,07dbd9984552375df8553c7b|101451ef18483d5c930ff048|15265874a5b4a00563591a48|5025297ab4767d8d005adac7|7b4921f7ac3bcb2fa55c6c08|8c0e5f294ec220553519249b|ab5999cc439eb6b37e753ba0|b7fc4f8c061cc0742a45e1a0|d5fe04daf034ca58176a7152|eaeddfd1aabe59e5f8fa21fb|eb39a55d1345165e16422177|f0b6419981a14cc512302205|f14308dedeefa10b3b0b9e61
+alias_control,SS316L,316L AM,ss316-am,E,673.15,above,E,finite,ValueError,limit,13,2ae7327d93f0e4ff862161bc|3152d75c81114e4ad4855b85|3b244c24db07703d4b73dc7e|418bc4feca6230f68572ca75|4f4613dc9c1ccfbe822ea42f|4f769f41180c7937a961fb41|55431d42e47549c7b0a3b07a|6eaa64d0b2c9608840505a2a|844937080928ec9e348b3032|856f5c752af7d1ff560a4124|9b6b23412ced52dfdedca9b5|df8030f185e44674bc94a848|feb484e8e79c95b8e10a2c92
+alias_control,SS316L,316L AM,ss316-am,E,773.15,above,E,finite,ValueError,limit,13,05eac8e5d909be260f6005ae|293478b1077cf49f38e2f308|3c1c77a5763c156441d5fbcb|498a851f5a0a182b1e99c803|5e8a358d591b87635a8278d0|7492fff980b85092e931a334|7d5668743e68b5aa51955b7b|958d5140d7b1d3646e70a5d5|a4e59778a71e154d238c4be1|a7fbb1ff011914c8c475bd14|a92f6704e392933ab357a4fc|b5a71dfc0a6e3953e534a6fb|bcd3829915263bde92537a86
+alias_control,SS316L,316L AM,ss316-am,E,823.15,above,E,finite,ValueError,limit,4,a8fbbd48b1c0886e74d8bafd|b8789bf976b5a4de68ca27e4|c9b2e2924fd6485439634c9a|d23011e0f2272437a5d347fd
+alias_control,SS316L,316L AM,ss316-am,E,873.15,above,E,finite,ValueError,limit,13,0b9d47a1a5d7f1c4981179dc|0c3b3a7ddd57e8b15d818914|14c95d3752bf95ac3d016477|1df909ac8f035ca38c2bf7e1|2556ab15d62479e403f2e615|2c07257258bc6f9b8624887e|304e483b132d5f7f359a06e6|31b102a281ba06ae7b0702f6|4671fe07a2525d7d682a47d9|51e48045a5b206685d2f60cf|83841545092386b95adb6bfb|c37c892ddcb1f85bf09b538e|e7789754a2e2648b58998f7a
+alias_control,SS316L,316L AM,ss316-am,E,973.15,above,E,finite,ValueError,limit,13,0f41f468c0340348ec171dc4|16ee3a05b5acbf9a64abf6a7|1b509f279687aabda3476e20|2d1a64ad402be098855ed8ef|3082c7f764885ac89af57b9d|33abbe7630d1262648182687|6a7e7b59eb59d679f396619b|8291e294c85d4f7726bb9728|a37b9310a79c9ca78f01e80a|b07d96a4b38b44f276199ed0|b47f34377a41d06ccb54dfc8|c3302c88d212ebff40cd09b8|e6e80c4dbd12070f26bf1499
+alias_control,SS316L,316L AM,ss316-am,E,1073.15,above,E,finite,ValueError,limit,13,09e7cc3c923ed28cc4c4a258|0e80a4c93a621ac0c6af7e61|18816a8a5e3e85c10a1ede7f|23b3f8afb68d61297b284dad|259e60734cffe9fb4e9a98ca|4bae3419cf154d2bb81611d2|70448adab37055fc80026d7d|8308a3759831e5c003c9630a|a6b2954ddaca175a4d276a1c|b8e1547f193a6fca43487d2c|c7a78df7e52b474cdb46e53e|c8595d31ec1dfe437d03708f|cbc89d67b03e6e5a0ca39ea1
+alias_control,SS316L,316L AM,ss316-am,E,1123.15,above,E,finite,ValueError,limit,8,17c878ae52211c6a97507b2f|3092c2c602ea811909155728|4b4ab3fe1ed7a542036e33d2|53afb7044bc9474378348ced|5809c8d1aacc72565cd165fb|6b34d8f8b13e8b73339289ea|901049a81f8e4a78566e17a1|909569cf8cdf86935c77fc46
+alias_control,SS316L,316L AM,ss316-am,E,1173.15,above,E,finite,ValueError,limit,6,66dc42af6b39350a92c08fc6|7d377022c47251a23277f070|857f0a45e0041630735cb43a|aa74fe1cc0cdfbeee5dd7794|d0c9ae66fb5f68a7ce666d6d|f4478bc5f5e6dd35e4cb8607
+alias_control,SS316L,316L AM,ss316-am,cp,373.15,above,cp,finite,ValueError,reference,4,4b9a4c2de82c27ad22486496|686c79381507ea9bf21690b0|8463c7b56089952fa80195e3|badf739fef3bd47545cf06ed
+alias_control,SS316L,316L AM,ss316-am,diffusivity,373.15,above,cp,finite,AssertionError,reconstruct|reference,5,24e0854d16c0fe74040ce018|9c35870128b6eb535ec32415|cb1fcc08583dfe83cb9f24e4|df7551201a02e9d268bf1f61|ed1c16c155f85b377f68fde3
+alias_control,SS316L,316L AM,ss316-am,diffusivity,423.15,above,cp,finite,AssertionError,reconstruct|reference,2,7e50b6b30189df3644765373|824d456ce38ca6fc691377e5
+alias_control,SS316L,316L AM,ss316-am,diffusivity,473.15,above,cp,finite,AssertionError,reconstruct|reference,2,0f54996a3c4e2b41be801370|5531317d30259db309c07185
+alias_control,SS316L,316L AM,ss316-am,diffusivity,523.15,above,cp,finite,AssertionError,reconstruct|reference,2,1eb47b0f838921a8990cfde9|eb9d9bda27556d9d34b742b4
+alias_control,SS316L,316L AM,ss316-am,diffusivity,573.15,above,cp,finite,AssertionError,reconstruct|reference,2,32376ab9a011e2cf1de54a11|552caabffc46f3a82a9eddac
+alias_control,SS316L,316L AM,ss316-am,diffusivity,623.15,above,cp,finite,AssertionError,reconstruct|reference,2,2d14fbf65ab49dc5c06363d7|6aaa0787d4e447d6d6078bbb
+alias_control,SS316L,316L AM,ss316-am,diffusivity,673.15,above,cp,finite,AssertionError,reconstruct|reference,2,5e40486166b9d33ee9d6c7c3|617de8a2ecbbd82cfc6339a8
+alias_control,SS316L,316L AM,ss316-am,k,298.15,inside,,finite,AssertionError,reconstruct,1,e1255e4646941a0084953c70
+alias_control,SS316L,316L AM,ss316-am,k,373.15,inside,,finite,AssertionError,reconstruct,1,3e55823dfbe22bed8c864820
+alias_control,SS316L,316L AM,ss316-am,k,473.15,inside,,finite,AssertionError,reconstruct,1,4a2cfff76fdda47b29e0e0b5
+alias_control,SS316L,316L AM,ss316-am,k,573.15,inside,,finite,AssertionError,reconstruct,1,02d88c7bbbc2fc63f6537164
+alias_control,SS316L,316L AM,ss316-am,k,673.15,inside,,finite,AssertionError,reconstruct,1,9044c7131fc0a638dba66ac4
+alias_control,SS316L,316L AM,ss316-am,k,773.15,inside,,finite,AssertionError,reconstruct,1,68b21acac63214b1478fa520
+alias_control,SS316L,316L AM,ss316-am,k,873.15,inside,,finite,AssertionError,reconstruct,1,20c8c355d4551799715828cf
+alias_control,SS316L,316L AM,ss316-am,k,973.15,above,k,finite,ValueError,reconstruct,1,ae5600f79a3782d88212b04e
+alias_control,SS316L,316L AM,ss316-am,k,1073.15,above,k,finite,ValueError,reconstruct,1,d17e400cd5f3a30488e93c99
+alias_control,SS316L,316L AM,ss316-am,k,1173.15,above,k,finite,ValueError,reconstruct,1,a7e9f4a0418dcb91bb48850c
+alias_control,SS316L,316L AM,ss316-am,k,1273.15,above,k,finite,ValueError,reconstruct,1,d4e566bbee4792659a4ff098
+alias_control,SS316L,316L AM,ss316-am,rho,297.15,missing_property,,KeyError,KeyError,,13,09c11f4d263137699e12bc29|35c0f4f5ea863b85cf37b4b2|3c4f4afb981f469575016ba7|4c8a1a54f9effe1a8725e49c|653e5d2a7a95cf712f8a77ad|6cf36f086d185d5e1986b5b9|7276fe3ef13049462abeb861|a33663e580d21fa5a874177d|d72f723a797d739963127b97|d7720e098ce4f888f9f136ff|ee1f7926c10e6005f533ea08|f2f11ee513ec625bccb48c0e|faab38b9438e4f202d125aab

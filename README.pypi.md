@@ -1,95 +1,78 @@
 # OpenSolids
 
-OpenSolids is a Python library for temperature-dependent solid material properties with
-explicit provenance.
+Use OpenSolids to look up metals by name, compare properties at a temperature and trace each result to its source. The Python library works offline.
 
-It is designed for workflows that need curves like `k(T)`, `cp(T)`,
-`diffusivity(T)`, `E(T)`, `sigma_y(T)`, and `sigma_uts(T)`.
+Version 0.5.0 includes 22 preliminary material profiles, 460 exact reference points, 21 NIST fits and a separate catalog of 2,409 experimental results. The observation catalog keeps 217 review holds visible. No result establishes a design allowable or certifies an engine component.
 
-## Install
+## Installation
 
-```bash
-pip install opensolids
+Use a clean Python 3.11+ environment. Install only the root distribution and verify its packaged data.
+
+```sh
+python -m pip install opensolids
+python -m opensolids verify
 ```
 
-For plotting examples:
+Upgrading from 0.3 with separately installed data packs? Follow the [migration and repair instructions](https://github.com/mind874/OpenSolids/blob/main/packages/README.md#migrating-existing-environments) to avoid overlapping files.
 
-```bash
-pip install "opensolids[viz]"
-```
+## Explore the plots
 
-## Quick Start
+Run `opensolids explore` in a terminal or call `osl.explore("6061 AM")` after importing OpenSolids. The included HTML opens in your browser. It works offline and needs no server. Use `opensolids explore --url-only` to get its local address.
+
+## Pick a metal
 
 ```python
 import opensolids as osl
 
-mat = osl.material("al-6061-t6")
-print(mat.k(300.0))
-print(mat.diffusivity(300.0, units="mm^2/s"))
-print(mat.sigma_y(293.15, units="MPa"))
+metal = osl.get("Inconel 718 AM")
+print(metal.k(500))  # W/(m·K) at 500 K
+print(metal.at(500))
+
+aluminum = osl.get("6061 AM")
+result = aluminum.estimate("k", 300)
+print(result.value, result.units, result.proxy)
+print(result.source.condition, result.source.url)
 ```
 
-## Focused Material IDs
+[Browse the materials and plots](https://github.com/mind874/OpenSolids/blob/main/materials/profiles/README.md) or use `osl.profiles(process="AM")`. A bare number means kelvin. The default is 298.15 K. A preliminary profile can use different treatments, room assumptions or model inputs for different properties. The [profile guide](https://github.com/mind874/OpenSolids/blob/main/docs/profiles.md) covers sources, warnings and gaps. For example, `6061 AM` uses a T6 fit for conductivity at 300 K. `A6061-RAM2` has a separate recipe.
 
-- `alsi10mg-am`
-- `cucrzr-am`
-- `grcop-84-am`
-- `in718-am`
-- `ss316-am`
-- `al-6061-am`
-- `c110`
-- `c101`
-- `al-6061-t6`
-- `ss316`
-- `ss304`
+## Find a material condition
 
-Provider-scoped IDs are still supported when direct source selection is needed.
+```python
+import opensolids as osl
+from opensolids.units import UREG
 
-Per-property source and coverage status is tracked in:
-- https://github.com/mind874/OpenSolids/blob/main/materials/material_sources.md
-- https://github.com/mind874/OpenSolids/blob/main/docs/assets/data/focus_materials_coverage.csv
+t = UREG.Quantity(25, "degC")
+for item in osl.search("CuCrZr", route="LPBF", required_properties="k", temperature=t):
+    print(item.id, item.state)
 
-## API Overview
+result = osl.evaluate("cucrzr-lpbf-dat-zheng", "k", t, purpose="reference")
+assert result.value == 326.53
+print(result.units, result.row_ids, result.uncertainty)
+print(result.as_dict())
+```
 
-- `osl.material(id_or_alias)`
-- `osl.search(query, required_properties=[...])`
-- `osl.list_material_ids()`
-- Properties:
-  - `mat.k(T)`, `mat.cp(T)`, `mat.rho(T)`, `mat.E(T)`
-  - `mat.sigma_y(T)`, `mat.sigma_uts(T)`
-  - `mat.eps_th(T, T_ref=...)`
-  - `mat.diffusivity(T)`
+The selected treatment is direct aging at 490 °C for 60 minutes with air cooling. Its conductivity applies at the published 25 °C test point. A neighboring temperature raises an error. Use `osl.describe(id)` to inspect temperatures, units and sources.
 
-## Units
+## Inspect an observation
 
-Canonical SI units:
+```python
+import opensolids as osl
 
-- `k`: `W/(m*K)`
-- `cp`: `J/(kg*K)`
-- `rho`: `kg/m^3`
-- `diffusivity`: `m^2/s`
-- `E`, `sigma_y`, `sigma_uts`: `Pa`
+availability = osl.coverage("IN718 AM", property_key="E", temperature=1073.15)
+assert availability["properties"]["E"]["status"] == "observations_only"
+tests = osl.observations.bundled()
+observation = tests.get(specimen_id="IN_A_V_1", property="E", temperature=1073.15)
+assert observation.method == "dynamic_flexural"
+print(observation.value, observation.unit, observation.holds)
+```
 
-## Bundled Data + Source Indexes
+For an original record use `find` or `get`, which preserve method, specimen and review status. Selected unheld observations can contribute to a separate estimate. The labels `RT` and `unknown` remain distinct from numerical temperatures.
 
-The wheel includes bundled NIST, NTRS, and MIL-HDBK-5 records.
+## Moving from 0.3
 
-Catalog and source mapping files in the repository:
+The reference interface defaults to strict temperature checks. Out-of-range queries, ambiguous conditions and missing properties may now fail where an older installation supplied a clipped or mixed-source value. An unqualified grade does not imply an AM route. Specify 316 or 316L, C10100 or C11000, and 6061-T6 or 6061-T6511 explicitly. Use a separate RRR selection for OFHC conductivity.
 
-- https://github.com/mind874/OpenSolids/blob/main/materials/canonical_materials.csv
-- https://github.com/mind874/OpenSolids/blob/main/materials/material_catalog.csv
-- https://github.com/mind874/OpenSolids/blob/main/materials/material_sources.md
+See the [catalog and examples](https://github.com/mind874/OpenSolids#readme), [migration guide](https://github.com/mind874/OpenSolids/blob/main/docs/migration/README.md) and [numerical checks](https://github.com/mind874/OpenSolids/blob/main/docs/release.md).
 
-## Example Plots
-
-<img src="https://raw.githubusercontent.com/mind874/OpenSolids/main/docs/assets/plots/curve_k_regen.png" alt="Thermal conductivity comparison" width="65%">
-
-<img src="https://raw.githubusercontent.com/mind874/OpenSolids/main/docs/assets/plots/curve_sigma_y_regen.png" alt="Yield strength comparison" width="65%">
-
-<img src="https://raw.githubusercontent.com/mind874/OpenSolids/main/docs/assets/plots/curve_diffusivity_selected.png" alt="Thermal diffusivity comparison" width="65%">
-
-<img src="https://raw.githubusercontent.com/mind874/OpenSolids/main/docs/assets/plots/focus_materials_properties.png" alt="Focused material set overview" width="65%">
-
-## License
-
-OpenSolids is licensed under `GPL-3.0-only`.
+The software is licensed under GPL-3.0-only. See the included LICENSE and NOTICE.md for source-specific data terms and adaptations.

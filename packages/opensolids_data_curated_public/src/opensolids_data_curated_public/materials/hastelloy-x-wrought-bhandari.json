@@ -1,0 +1,398 @@
+{
+  "aliases": [
+    "kt-hastelloy-x-wrought"
+  ],
+  "condition": "hot rolled, annealed 1177 °C 20 min, water quench",
+  "id": "curated-public:hastelloy-x-wrought-bhandari",
+  "metadata": {
+    "catalog_id": "hastelloy-x-wrought-bhandari",
+    "condition_id": "kt-hastelloy-x-wrought",
+    "details": "Wrought per source. Archimedes at RT, graphite coating, Netzsch LFA 467 HT with comparative heat capacity. Isotropic expansion assumed for corrections. Three disks described per condition, no per-cell replicate count. Table 1 procedures general.",
+    "family": "Hastelloy X",
+    "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+    "grade": "Hastelloy X",
+    "orientation": "unknown",
+    "reported_grade": "Hastelloy X",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "wrought",
+    "state": "hot rolled, annealed 1177 °C 20 min, water quench",
+    "surface": "600-mesh SiC ground, graphite-coated"
+  },
+  "name": "Hastelloy X wrought (kt-hastelloy-x-wrought)",
+  "notes": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "kt-hastelloy-x-wrought",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 25 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "298f94cecf4338c7fa43f442",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "10.6",
+            "value_SI": 10.6
+          },
+          {
+            "T_K": 373.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 100 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "3026785329bb40315436846d",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "12.2",
+            "value_SI": 12.2
+          },
+          {
+            "T_K": 473.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 200 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "4414594c3e9ba38d582e0d07",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "14.6",
+            "value_SI": 14.6
+          },
+          {
+            "T_K": 573.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 300 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "048fd145f8f67130fd049d45",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "17.2",
+            "value_SI": 17.2
+          },
+          {
+            "T_K": 673.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 400 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "519dae7b1fa49c505a519995",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "20.2",
+            "value_SI": 20.2
+          },
+          {
+            "T_K": 773.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 500 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "6fc31b92ff47f702b54fc890",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "19.7",
+            "value_SI": 19.7
+          },
+          {
+            "T_K": 873.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 600 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "7b79887b54895438b6cf5361",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "22.5",
+            "value_SI": 22.5
+          },
+          {
+            "T_K": 973.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 700 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "c3830ef12a3f51db5af1609d",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "24.8",
+            "value_SI": 24.8
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 800 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "dcc062845b54363af624800c",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "27.9",
+            "value_SI": 27.9
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 900 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "15331d4a3fead48eea65ba52",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "27.2",
+            "value_SI": 27.2
+          },
+          {
+            "T_K": 1273.15,
+            "basis": "derived",
+            "condition_id": "kt-hastelloy-x-wrought",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Hastelloy X, Wrought | 1000 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "ee46674b430367f8b567bcb9",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "1000",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "27.6",
+            "value_SI": 27.6
+          }
+        ],
+        "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+        "heat_treatment": "hot rolled, annealed 1177 °C 20 min, water quench",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "wrought",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+        "surface": "600-mesh SiC ground, graphite-coated"
+      },
+      "model": {
+        "temperatures": [
+          298.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15,
+          1273.15
+        ],
+        "type": "discrete",
+        "values": [
+          10.6,
+          12.2,
+          14.6,
+          17.2,
+          20.2,
+          19.7,
+          22.5,
+          24.8,
+          27.9,
+          27.2,
+          27.6
+        ]
+      },
+      "source_id": "curated-public-src:bhandari",
+      "units": "W/(m*K)",
+      "valid_T_max": 1273.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:bhandari"
+  ]
+}

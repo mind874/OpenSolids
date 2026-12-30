@@ -1,0 +1,139 @@
+{
+  "aliases": [
+    "ni-718-hybrid-pht2"
+  ],
+  "condition": "in-envelope micro-milled every 10 layers, solution 1065 °C 1 h, air cool, 760 °C 10 h, furnace cool to 650 °C for 8 h, air cool",
+  "id": "curated-public:in718-lpbf-hybrid-pht2",
+  "metadata": {
+    "catalog_id": "in718-lpbf-hybrid-pht2",
+    "condition_id": "ni-718-hybrid-pht2",
+    "details": "LUMEX Avance-25, 240 W, 700 mm/s, 110 µm hatch, 50 µm layers, nitrogen, 50 °C plate. Separate build per surface. Strain rate 0.005/min to yield then 0.05/min. ASTM E21 guidance, 18 °C/min to 650 °C, hold 30 min.",
+    "family": "IN718",
+    "form": "round tensile specimen, geometry per Fig. 3e, ASTM E8M-22 based",
+    "grade": "Inconel 718",
+    "orientation": "vertical",
+    "reported_grade": "Inconel 718",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "in-envelope micro-milled every 10 layers, solution 1065 °C 1 h, air cool, 760 °C 10 h, furnace cool to 650 °C for 8 h, air cool",
+    "surface": "in-envelope micro-milled"
+  },
+  "name": "IN718 LPBF (ni-718-hybrid-pht2)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "ni-718-hybrid-pht2",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 923.15,
+            "basis": "measured",
+            "condition_id": "ni-718-hybrid-pht2",
+            "flags": [],
+            "locator": "Table 7, p. 16 | Hybrid PHT2 | sigma_uts",
+            "n": "4",
+            "notes": "",
+            "row_id": "af8280ebe97a698291e5c3b5",
+            "source_id": "ni-718-surface",
+            "statistic": "mean",
+            "temperature": "650",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "3.8",
+            "uncertainty_SI": 3800000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "1110.4",
+            "value_SI": 1110400000.0
+          }
+        ],
+        "form": "round tensile specimen, geometry per Fig. 3e, ASTM E8M-22 based",
+        "heat_treatment": "in-envelope micro-milled every 10 layers, solution 1065 °C 1 h, air cool, 760 °C 10 h, furnace cool to 650 °C for 8 h, air cool",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "in-envelope micro-milled"
+      },
+      "model": {
+        "temperatures": [
+          923.15
+        ],
+        "type": "discrete",
+        "values": [
+          1110400000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-surface",
+      "units": "Pa",
+      "valid_T_max": 923.15,
+      "valid_T_min": 923.15
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "ni-718-hybrid-pht2",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 923.15,
+            "basis": "measured",
+            "condition_id": "ni-718-hybrid-pht2",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 7, p. 16 | Hybrid PHT2 | sigma_y",
+            "n": "4",
+            "notes": "Yield offset unspecified.",
+            "row_id": "ad07151fb4fbfa43dd3e1df8",
+            "source_id": "ni-718-surface",
+            "statistic": "mean",
+            "temperature": "650",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "7.5",
+            "uncertainty_SI": 7500000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "987.0",
+            "value_SI": 987000000.0
+          }
+        ],
+        "form": "round tensile specimen, geometry per Fig. 3e, ASTM E8M-22 based",
+        "heat_treatment": "in-envelope micro-milled every 10 layers, solution 1065 °C 1 h, air cool, 760 °C 10 h, furnace cool to 650 °C for 8 h, air cool",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "in-envelope micro-milled",
+        "yield_definition": "reported yield, offset unspecified"
+      },
+      "model": {
+        "temperatures": [
+          923.15
+        ],
+        "type": "discrete",
+        "values": [
+          987000000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-surface",
+      "units": "Pa",
+      "valid_T_max": 923.15,
+      "valid_T_min": 923.15
+    }
+  },
+  "sources": [
+    "curated-public-src:ni-718-surface"
+  ]
+}

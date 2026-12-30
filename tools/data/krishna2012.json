@@ -1,0 +1,49 @@
+{
+  "accessed": "2026-12-29",
+  "authors": [
+    "S. Chenna Krishna",
+    "N. Supriya",
+    "Abhay K. Jha",
+    "Bhanu Pant",
+    "S. C. Sharma",
+    "Koshy M. George"
+  ],
+  "data_method": "Extracted numeric comparison points and paraphrased the test description from publisher HTML. No graph readings, fit evaluations or new interpolation.",
+  "diameter_mm": 12.7,
+  "digest_scope": "The original HTML is unarchived. OpenSolids hashes this normalized transcription.",
+  "doi": "10.5402/2012/580659",
+  "form": "disc",
+  "grade": "C10100",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "license_source": "https://api.crossref.org/works/10.5402/2012/580659",
+  "manufacturing_route": null,
+  "method": "Flashline 3000 laser flash, graphite coating. Calculated product of thermal diffusivity, density, specific heat.",
+  "method_locator": "Section 2, Experimental Procedure, first two paragraphs",
+  "orientation": null,
+  "publication_date": "2012-12-30",
+  "source": "https://onlinelibrary.wiley.com/doi/full/10.5402/2012/580659",
+  "source_fingerprints": {
+    "basis": "SHA-256 of publisher-rendered text blocks, in order sections 2¶1a, 2¶1b, 3¶1, Unicode spaces collapsed, citation markers converted to plain digits, math notation plain Cp and ^-1",
+    "normalized_text": [
+      "4498f5d2700f2a5ae8f77f1a80c559795c3d2d6cf142de8026a75caeb71b38d8",
+      "35464ca0be83d12d7e40ad9a7fbff9df6bd6a40ef0e2d3f1b1bb3289dcebfb67",
+      "a72f13acc0dd91d2c348bc0253727b9c242886aa556e7818c2f9808ce9adea84"
+    ]
+  },
+  "state": "annealed",
+  "statistic": "three-test mean",
+  "thickness_mm": 3,
+  "title": "Thermal Conductivity of Cu-Cr-Zr-Ti Alloy in the Temperature Range of 300–873 K",
+  "uncertainty": null,
+  "value_locator": "Section 3, Results and Discussion, first paragraph accompanying Figure 1",
+  "values": [
+    {
+      "k_W_per_m_K": 397,
+      "temperature_K": 300
+    },
+    {
+      "k_W_per_m_K": 350,
+      "temperature_K": 873
+    }
+  ]
+}

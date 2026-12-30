@@ -1,0 +1,39 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "NTRS reports a work of the US Government with public use permitted.",
+  "metadata": {
+    "authors": "G. W. Stickley and H. L. Anderson",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "citation_id": "20040035594",
+    "doi": "",
+    "ledger_ids": [
+      "cv-naca"
+    ],
+    "license_url": "https://ntrs.nasa.gov/citations/20040035594",
+    "ntrs_snapshot": {
+      "accessed": "2026-12-29",
+      "citation_id": "20040035594",
+      "determination_type": "GOV_PUBLIC_USE_PERMITTED",
+      "disseminated": "DOCUMENT_AND_METADATA",
+      "distribution": "PUBLIC",
+      "endpoint": "https://ntrs.nasa.gov/api/citations/20040035594",
+      "nested_third_party": "false",
+      "sha256": "666d4db170f94fd6688f518ab917a54b737571b98f5e044b52bc2116b2ee06ae",
+      "title": "Effects of Intermittent Versus Continuous Heating upon the Tensile Properties of 2024-T4, 6061-T6 and 7075-T6 Alloys",
+      "top_third_party": ""
+    },
+    "review_status": "reference",
+    "safe_for_numeric_extraction": true,
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "9d007e1971d18d438ab595b409fe0630b34419b1d690527a3b691ac84992b0ba",
+    "sha256_basis": "source PDF",
+    "year": "1956"
+  },
+  "organization": "NACA",
+  "page_or_table": "NACA TM 1419, Table II, p. 6, hot tests only",
+  "publisher": "NACA, TM 1419",
+  "retrieved_at": "2026-12-29",
+  "source_id": "ntrs-src:20040035594",
+  "title": "Effects of intermittent versus continuous heating upon the tensile properties of 2024-T4, 6061-T6 and 7075-T6 alloys",
+  "url_or_citation_id": "https://ntrs.nasa.gov/citations/20040035594"
+}

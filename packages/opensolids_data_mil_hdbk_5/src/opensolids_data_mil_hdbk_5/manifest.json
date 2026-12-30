@@ -1,13 +1,13 @@
 {
-  "provider": "mil-hdbk-5",
-  "version": "0.3.0",
-  "schema_version": 1,
-  "record_counts": {
-    "materials": 3,
-    "sources": 3
-  },
   "license_notes": [
-    "Curated subset from MIL-HDBK-5 revision metadata.",
-    "Include revision/date and distribution statement in provenance records."
-  ]
+    "Source-specific notices in NOTICE.md."
+  ],
+  "provider": "mil-hdbk-5",
+  "record_counts": {
+    "materials": 0,
+    "sources": 0
+  },
+  "schema_version": 2,
+  "status": "empty",
+  "version": "0.5.0"
 }

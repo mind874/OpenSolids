@@ -1,0 +1,251 @@
+{
+  "aliases": [
+    "gc-cortis-ab-b"
+  ],
+  "condition": "as-built",
+  "id": "curated-public:grcop-42-lpbf-ab-tensile",
+  "metadata": {
+    "catalog_id": "grcop-42-lpbf-ab-tensile",
+    "condition_id": "gc-cortis-ab-b",
+    "details": "PRIMA Print Sharp 150, M4P powder, Ar, 90 °C platform, 270 W, 60 µm layers, 67° meander rotation. Optimum setting #3 (Table 3), 730 mm/s, 100 µm hatch. EDM cut. ISO 6892-1 and -3, A222, 0.00025/s, 25 mm extensometer, original surface. Axial clip-on extensometer.",
+    "family": "GRCop-42",
+    "form": "Type B round, diameter 6 mm",
+    "grade": "GRCop-42",
+    "orientation": "vertical",
+    "reported_grade": "GRCop-42",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "as-built",
+    "surface": "as-built, Ra 15–20 µm"
+  },
+  "name": "GRCop-42 LPBF (gc-cortis-ab-b)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "gc-cortis-ab-b",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 173.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "",
+            "row_id": "fa7eb842ba97d008aba32a77",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "173.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "1.20",
+            "uncertainty_SI": 1200000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "513.0",
+            "value_SI": 513000000.0
+          },
+          {
+            "T_K": 223.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "",
+            "row_id": "1f322e6cba2cccdaba5e10ed",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "223.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "19.6",
+            "uncertainty_SI": 19600000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "491.5",
+            "value_SI": 491500000.0
+          },
+          {
+            "T_K": 298.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "",
+            "row_id": "1dda12e33dfb96dcb2d98d6f",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "298.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "44.3",
+            "uncertainty_SI": 44300000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "429.9",
+            "value_SI": 429900000.0
+          }
+        ],
+        "form": "Type B round, diameter 6 mm",
+        "heat_treatment": "as-built",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built, Ra 15–20 µm"
+      },
+      "model": {
+        "temperatures": [
+          173.15,
+          223.15,
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          513000000.0,
+          491500000.0,
+          429900000.0
+        ]
+      },
+      "source_id": "curated-public-src:gc-cortis",
+      "units": "Pa",
+      "valid_T_max": 298.15,
+      "valid_T_min": 173.15
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "gc-cortis-ab-b",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 173.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "Yield convention unspecified.",
+            "row_id": "8e9c2a1badd5cc10cb2635ad",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "173.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "2.9",
+            "uncertainty_SI": 2900000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "308.6",
+            "value_SI": 308600000.0
+          },
+          {
+            "T_K": 223.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "Yield convention unspecified.",
+            "row_id": "93ba005ffdf3d3e4c4a011d5",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "223.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "5.5",
+            "uncertainty_SI": 5500000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "303.0",
+            "value_SI": 303000000.0
+          },
+          {
+            "T_K": 298.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ab-b",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 5, p. 11, AB",
+            "n": "3",
+            "notes": "Yield convention unspecified.",
+            "row_id": "431833ec39ff806dc2e8d14f",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "298.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "2.3",
+            "uncertainty_SI": 2300000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "284.1",
+            "value_SI": 284100000.0
+          }
+        ],
+        "form": "Type B round, diameter 6 mm",
+        "heat_treatment": "as-built",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built, Ra 15–20 µm",
+        "yield_definition": "reported yield, offset unspecified"
+      },
+      "model": {
+        "temperatures": [
+          173.15,
+          223.15,
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          308600000.0,
+          303000000.0,
+          284100000.0
+        ]
+      },
+      "source_id": "curated-public-src:gc-cortis",
+      "units": "Pa",
+      "valid_T_max": 298.15,
+      "valid_T_min": 173.15
+    }
+  },
+  "sources": [
+    "curated-public-src:gc-cortis"
+  ]
+}

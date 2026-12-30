@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2025 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "D. Cortis, C. Giancarli, F. Ferella, C. Di Donato, R. Elleboro, A. Razeto, S. Nisi and D. Orlandi",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/met15060604",
+    "ledger_ids": [
+      "gc-cortis"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "4f5842aef5176966ba1b9ab3ee689b03c78705c6118bf2301946d72f55ee7ba5",
+    "sha256_basis": "source PDF",
+    "year": "2025"
+  },
+  "organization": null,
+  "page_or_table": "Tables 4, 5 and 7, sections 2 and 3",
+  "publisher": "MDPI / Metals",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:gc-cortis",
+  "title": "Experimental Evaluation of Thermo-Mechanical Properties of GRCop-42, Produced by PBF-LB, at Low Temperatures",
+  "url_or_citation_id": "https://doi.org/10.3390/met15060604"
+}

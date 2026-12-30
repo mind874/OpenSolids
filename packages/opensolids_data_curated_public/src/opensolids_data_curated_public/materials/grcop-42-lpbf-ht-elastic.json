@@ -1,0 +1,298 @@
+{
+  "aliases": [
+    "gc-cortis-ht-a"
+  ],
+  "condition": "700 °C, 30 min in air, furnace cooled",
+  "id": "curated-public:grcop-42-lpbf-ht-elastic",
+  "metadata": {
+    "catalog_id": "grcop-42-lpbf-ht-elastic",
+    "condition_id": "gc-cortis-ht-a",
+    "details": "PRIMA Print Sharp 150, M4P powder, Ar, 90 °C platform, 270 W, 60 µm layers, 67° meander rotation. Optimum setting #3 (Table 3), 730 mm/s, 100 µm hatch. EDM cut. ISO 6892-1 and -3, A222, 0.00025/s, 25 mm extensometer, original surface. Biaxial clip-on extensometer.",
+    "family": "GRCop-42",
+    "form": "Type A flat, 10 × 5 mm",
+    "grade": "GRCop-42",
+    "orientation": "vertical",
+    "reported_grade": "GRCop-42",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "700 °C, 30 min in air, furnace cooled",
+    "surface": "as-built"
+  },
+  "name": "GRCop-42 LPBF (gc-cortis-ht-a)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "E": {
+      "metadata": {
+        "condition_id": "gc-cortis-ht-a",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 123.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "69dbb4330b419cc2e0ef1651",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "123.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.2",
+            "uncertainty_SI": 200000000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "117.4",
+            "value_SI": 117400000000.0
+          },
+          {
+            "T_K": 173.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "3922498cc2865cd4951b5976",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "173.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.1",
+            "uncertainty_SI": 100000000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "115.2",
+            "value_SI": 115200000000.0
+          },
+          {
+            "T_K": 223.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "9f981212b18055de283e13e9",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "223.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.3",
+            "uncertainty_SI": 300000000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "113.5",
+            "value_SI": 113500000000.0
+          },
+          {
+            "T_K": 298.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "3f5edec918448136bb75340f",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "298.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.6",
+            "uncertainty_SI": 600000000.0,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "112.4",
+            "value_SI": 112400000000.0
+          }
+        ],
+        "form": "Type A flat, 10 × 5 mm",
+        "heat_treatment": "700 °C, 30 min in air, furnace cooled",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built"
+      },
+      "model": {
+        "temperatures": [
+          123.15,
+          173.15,
+          223.15,
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          117400000000.0,
+          115200000000.0,
+          113500000000.0,
+          112400000000.0
+        ]
+      },
+      "source_id": "curated-public-src:gc-cortis",
+      "units": "Pa",
+      "valid_T_max": 298.15,
+      "valid_T_min": 123.15
+    },
+    "nu": {
+      "metadata": {
+        "condition_id": "gc-cortis-ht-a",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 123.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "c33e9e8c160edff17a8a117c",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "123.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "1 to 1 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.002",
+            "uncertainty_SI": 0.002,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "1",
+            "unit_SI": "1",
+            "value": "0.373",
+            "value_SI": 0.373
+          },
+          {
+            "T_K": 173.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "811d4e484a6ef754c2b5f725",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "173.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "1 to 1 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.002",
+            "uncertainty_SI": 0.002,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "1",
+            "unit_SI": "1",
+            "value": "0.365",
+            "value_SI": 0.365
+          },
+          {
+            "T_K": 223.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "99faed055a0ec599146fbb77",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "223.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "1 to 1 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.006",
+            "uncertainty_SI": 0.006,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "1",
+            "unit_SI": "1",
+            "value": "0.341",
+            "value_SI": 0.341
+          },
+          {
+            "T_K": 298.15,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-a",
+            "flags": [],
+            "locator": "Table 4, p. 11, HT",
+            "n": "3",
+            "notes": "",
+            "row_id": "980645f89c2dec1b63f6a0cd",
+            "source_id": "gc-cortis",
+            "statistic": "mean",
+            "temperature": "298.15",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "1 to 1 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "0.001",
+            "uncertainty_SI": 0.001,
+            "uncertainty_kind": "2σ (§3.1.1)",
+            "unit": "1",
+            "unit_SI": "1",
+            "value": "0.328",
+            "value_SI": 0.328
+          }
+        ],
+        "form": "Type A flat, 10 × 5 mm",
+        "heat_treatment": "700 °C, 30 min in air, furnace cooled",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built"
+      },
+      "model": {
+        "temperatures": [
+          123.15,
+          173.15,
+          223.15,
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          0.373,
+          0.365,
+          0.341,
+          0.328
+        ]
+      },
+      "source_id": "curated-public-src:gc-cortis",
+      "units": "1",
+      "valid_T_max": 298.15,
+      "valid_T_min": 123.15
+    }
+  },
+  "sources": [
+    "curated-public-src:gc-cortis"
+  ]
+}

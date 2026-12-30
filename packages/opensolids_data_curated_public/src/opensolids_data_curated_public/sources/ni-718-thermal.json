@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2025 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "J. I. Arrizubieta, G. Gómez, A. Lamikiz, J. Legorburu, X. Agirre, L. Galdos and S. Sainz",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/app15031372",
+    "ledger_ids": [
+      "ni-718-thermal"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "576913591eb38bcd01029ffc52e940bbf0521104fac8ce6972570f7e95e5df6e",
+    "sha256_basis": "source PDF",
+    "year": "2025"
+  },
+  "organization": null,
+  "page_or_table": "Table A1, sections 2.1 and 3.1",
+  "publisher": "MDPI",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:ni-718-thermal",
+  "title": "Cost-Effective FEM Simulation Through Solid Bodies of the Thermal Behavior of Lattice Structures Printed via PBF-LB",
+  "url_or_citation_id": "https://doi.org/10.3390/app15031372"
+}

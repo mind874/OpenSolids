@@ -1,30 +1,34 @@
-"""Unit conversion and out-of-range policy examples."""
+"""Convert absolute temperatures and inspect the temperature used for evaluation."""
 
 import opensolids as osl
+from opensolids.units import UREG
 
 
 def main() -> None:
-    strength_mat = osl.material("in718-am")
-    thermal_mat = osl.material("cucrzr-am")
+    # Construct offset temperatures explicitly. Plain temperatures mean kelvin.
+    sample = osl.material("in718-lpbf-as-deposited")
+    t = UREG.Quantity(50, "degC")
+    print(f"{sample.id} at {t} ({t.to('K')})")
+    print(
+        f"D = {sample.diffusivity(t):.6g} m²/s = "
+        f"{sample.diffusivity(t, units='mm^2/s'):.6g} mm²/s"
+    )
 
-    t = 293.15
-    sy_pa = strength_mat.sigma_y(t)
-    sy_mpa = strength_mat.sigma_y(t, units="MPa")
-
-    print(f"in718-am sigma_y({t} K) = {sy_pa:.1f} Pa")
-    print(f"in718-am sigma_y({t} K) = {sy_mpa:.2f} MPa")
-    print(f"cucrzr-am diffusivity({t} K) = {thermal_mat.diffusivity(t, units='mm^2/s'):.3f} mm^2/s")
-    print()
-
-    t_out = 1500.0
-    print("Out-of-range policies at T=1500 K (for CuCrZr k):")
-    print(f"clamp      -> {thermal_mat.k(t_out, policy='clamp'):.3f}")
-    print(f"extrapolate-> {thermal_mat.k(t_out, policy='extrapolate'):.3f}")
-
-    try:
-        thermal_mat.k(t_out, policy="raise")
-    except ValueError as exc:
-        print(f"raise      -> {exc}")
+    # 320 K exceeds the 6061 fit and falls between CuCrZr setpoints.
+    for name in ("al-6061-t6", "cucrzr-lpbf-bhandari"):
+        material = osl.material(name)
+        for policy in ("raise", "clamp", "extrapolate"):
+            print(f"{name:24} {policy:12}", end=" ")
+            try:
+                result = material.evaluate("k", 320, purpose="reference", policy=policy)
+            except ValueError as exc:
+                print("Request refused.", exc)
+            else:
+                print(
+                    f"{result.temperature_K:g} K requested, "
+                    f"{result.evaluated_temperature_K:g} K evaluated, "
+                    f"k = {result.value:.3f} {result.units}, clamped={result.clamped}"
+                )
 
 
 if __name__ == "__main__":

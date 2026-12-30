@@ -1,0 +1,3683 @@
+{
+  "credits": {
+    "ss-nasa65": {
+      "authors": "J. Matolich, Jr., Battelle Memorial Institute, Columbus, Ohio, for NASA",
+      "changes": "Selected Battelle density and conductivity observations by heat and equilibrium, added SI conversions, method context and review holds. Excluded the rejected value.",
+      "disclaimer": "The report's notice on PDF p. 2 disclaims warranties of accuracy, completeness, usefulness and noninfringement, and liability for use or resulting damages.",
+      "license": "NASA NTRS GOV_PUBLIC_USE_PERMITTED. Public contractor report. No third-party material flagged. No copyright owner named in the record.",
+      "license_url": "https://ntrs.nasa.gov/citations/19650024830",
+      "locator": "PDF pp. 2–3, 7–12, 25–26, 28–30. Tables 1, B-1 and B-2.",
+      "version": "NASA CR-54151, BATT-7096, September 15, 1965"
+    }
+  },
+  "row_details": {
+    "06a9b356ca9f1991276ea00e": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "06e6f0a01a84ed550708aea9": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "0909d20e2dcdcc229c92defb": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "098a1dc0590de0e4b29d52c8": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "09aba26529b5ec09e479c362": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "1006e1485d1523dbe1d5caa0": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "106803b7088261716b51d34f": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "181fd07c4f860298b51c5743": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "1e87f272784e2c24bbe9e29a": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "1eed772d3b6058dad3b2e0e3": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "1f79c9300626d5de8ab4a2f5": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "22ecf6f47692ad8d20a69420": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "253e3a0d9873737024bfd26a": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "27d4643a18854a815159901d": {
+      "history": {
+        "heat": "18227",
+        "pdf_page": 8,
+        "specimen_id": "4A",
+        "table": "1",
+        "temperature_role": "reported test temperature"
+      },
+      "method": "density_method_unspecified",
+      "transformations": [
+        "Table 1 footnote (c) attributes density to Battelle. One result per specimen. Cleared the ledger count of one because replicate count and method are unspecified."
+      ]
+    },
+    "286a1abce2de89fea6d94cfd": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "2f0662a138ae34c706308621": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "368a16b8952559e20c1626ab": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "3ad9954c69ede2fe0a91b8f3": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "43c69da069a4687726627a99": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "444f811bf7a577ce1807cf56": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "4b3ba2d44daeab6402cf8bd3": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "4fda57c779b6d6ed2fa3411e": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "50a18bb752fc15dba8de68d9": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "5271acab0ae39a47cd8720d6": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "54caa6629fb8a4d20029b899": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "5790bf7f61054a72bc89424d": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "57bde5072c78b9bcd011fd30": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "596d2886e948972891d5e163": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "6cad56fcd2062c24b8f5f3db": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "72c000ab52ac644a540554bb": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "73725cff6b83f7d2f9ac27d0": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "7df7639f544701b5a214965b": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "83f0560dd80a0e0999262be3": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "85ee4f287090161d197d0de2": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "876a1cff397da943e0630485": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "8ab2c7d9e76246e3c4974908": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "8b0f27cacf1c3bfd4e7b3da3": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "8f02dd75a73f71de2d37290f": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "91074683ebcd86a60ade1beb": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 4,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "a5b45e4ba4804b2606228cf1": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "a949221b96305c44453b58af": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "aab2e72045513a61c1de40a4": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "b5b0f2ed6302948e881da3b0": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "bf1b277ead7fa194c2b3e655": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 2,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "c7cf876f29b57b788cd7c5ec": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "d910b1dfb34f4ce04be72bac": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "db5f847ec6a8fcdf15695fd7": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "dec2a74a287a4cdba966280e": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "e37983e631860857f7f2f429": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "e83755c9ef5563415d9195e6": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "e9aa146bb0e00d6ae7bfa3eb": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "e9fb723c2d465aa75237aff7": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 5,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "eab2c15550194a6bb2f3ba5e": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "eaf4aa7689494bb7108b81f4": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "ee975c82b01f950788681a12": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "ef1804ac81424f6c93edf45a": {
+      "history": {
+        "heat": "38514",
+        "pdf_page": 8,
+        "specimen_id": "3A",
+        "table": "1",
+        "temperature_role": "reported test temperature"
+      },
+      "method": "density_method_unspecified",
+      "transformations": [
+        "Table 1 footnote (c) attributes density to Battelle. One result per specimen. Cleared the ledger count of one because replicate count and method are unspecified."
+      ]
+    },
+    "f0c2d4f76d67cbf2596ca8a2": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 3,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "f515a6226710b5c065dfc983": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 1,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": false,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "fb90420ea02e70fc421ab119": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "fc435704dd815451449f2038": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "18227",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 30,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "4A",
+        "table": "B-2",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    },
+    "ff85e21ab26e04a92476574b": {
+      "history": {
+        "absolute_error_estimate_pct": 5,
+        "approximate_vacuum_Torr": 2e-05,
+        "equilibrium": 6,
+        "heat": "38514",
+        "interpretation": "One section observation. Six chronological equilibria on one specimen. Method-level error estimates from report p. 6 and Appendix A, no per-point scatter.",
+        "lower_temperature_recheck": true,
+        "pdf_page": 29,
+        "reference_material": "Armco iron",
+        "reproducibility_same_reference_pct": 2,
+        "specimen_id": "3A",
+        "table": "B-1",
+        "temperature_role": "mean of a specimen section between adjacent thermocouples"
+      },
+      "method": "longitudinal_steady_state_comparison",
+      "transformations": [
+        "Btu per hour per square foot times foot per degree Fahrenheit. Assume IT Btu (1055.05585262 J) and use 5/9 K per °F interval. The report does not name a Btu variant."
+      ]
+    }
+  },
+  "support": {
+    "ss-nasa65": [
+      {
+        "accessed": "2026-12-29",
+        "category": "CONTRACTOR_REPORT",
+        "disseminated": "DOCUMENT_AND_METADATA",
+        "distribution": "PUBLIC",
+        "notice": "GOV_PUBLIC_USE_PERMITTED",
+        "ownership": "No owner supplied. All belongsTo fields false.",
+        "sha256": "874a44892ba7ae52787e3135664c6ee39bdb8d761b14fbaab91a2133df17e59f",
+        "third_party": "copyright.containsThirdPartyMaterial=false, no top-level flag",
+        "url": "https://ntrs.nasa.gov/api/citations/19650024830"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "ss-nasa-3a",
+        "details": "3A, heat 38514. As received. Conductivity along a machined 0.900 in diameter × 5.715 in measuring section. Relation to the rolling direction unreported. Density method unspecified.",
+        "family": "SS316",
+        "form": "1.5 in square × 12 in bar",
+        "grade": "AISI Type 316",
+        "material": "SS316",
+        "orientation": "longitudinal test along specimen",
+        "route": "wrought",
+        "state": "hot rolled, annealed and pickled",
+        "track": "stainless"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details": "4A, heat 18227. As received. Conductivity along a machined 0.900 in diameter × 5.715 in measuring section. Relation to the rolling direction unreported. Density method unspecified.",
+        "family": "SS316",
+        "form": "1.25 in square × 12 in bar",
+        "grade": "AISI Type 316",
+        "material": "SS316",
+        "orientation": "longitudinal test along specimen",
+        "route": "wrought",
+        "state": "hot rolled, annealed and pickled",
+        "track": "stainless"
+      }
+    ],
+    "holds": [
+      {
+        "reason": "Table 1 gives Battelle density at 20 °C without a method, replicate count or uncertainty.",
+        "rule": "matolich-density-method"
+      }
+    ],
+    "loading": [
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 4, 1255 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 5, 1734 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 5, 1544 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 5, 602 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 2, 164 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 2, 391 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 4, 444 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 2, 143 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 4, 727 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 4, 1155 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 2, 250 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 6, 742 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 1, 216 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table 1, PDF p. 8, 4A",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 3, 285 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 1, 321 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 5, 1020 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 2, 33 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 1, 240 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 1, 159 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 2, 430 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 1, 31 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 4, 980 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 1, 367 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 5, 622 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 6, 329 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 4, 974 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 5, 1362 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 4, 442 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 5, 1675 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 4, 1147 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 3, 630 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 2, 332 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 3, 453 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 4, 1265 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 2, 245 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 2, 363 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 3, 466 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 4, 724 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 3, 616 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 3, 733 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 5, 1309 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 3, 747 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 2, 317 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 1, 316 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 1, 407 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 6, 645 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 3, 823 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 3, 276 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 5, 982 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 6, 840 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 5, 1594 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 6, 292 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 6, 477 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 1, 144 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table 1, PDF p. 8, 3A",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 3, 807 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 1, 370 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 6, 545 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-4a",
+        "details_json": "{\"specimen_id\": \"4A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-2, 4A, equilibrium 6, 966 °F",
+        "source_id": "ss-nasa65"
+      },
+      {
+        "condition_id": "ss-nasa-3a",
+        "details_json": "{\"specimen_id\": \"3A\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Table B-1, 3A, equilibrium 6, 764 °F",
+        "source_id": "ss-nasa65"
+      }
+    ],
+    "observations": [
+      {
+        "T_K": 952.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 1000,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 4, 1255 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "06a9b356ca9f1991276ea00e",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1255",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "13.7",
+        "value_SI": 23.711064929288057
+      },
+      {
+        "T_K": 1218.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 1006,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 5, 1734 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "06e6f0a01a84ed550708aea9",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1734",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "16.8",
+        "value_SI": 29.07634239503937
+      },
+      {
+        "T_K": 1113.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 944,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 5, 1544 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "0909d20e2dcdcc229c92defb",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1544",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "15.33",
+        "value_SI": 26.532162435473424
+      },
+      {
+        "T_K": 589.816666666667,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 918,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 5, 602 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "098a1dc0590de0e4b29d52c8",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "602",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.93",
+        "value_SI": 18.916929903439303
+      },
+      {
+        "T_K": 346.483333333333,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 953,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 2, 164 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "09aba26529b5ec09e479c362",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "164",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.58",
+        "value_SI": 14.849703437466536
+      },
+      {
+        "T_K": 472.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 969,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 2, 391 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1006e1485d1523dbe1d5caa0",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "391",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.78",
+        "value_SI": 16.926585037112204
+      },
+      {
+        "T_K": 502.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 973,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 4, 444 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "106803b7088261716b51d34f",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "444",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.84",
+        "value_SI": 17.03042911709449
+      },
+      {
+        "T_K": 334.816666666667,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 890,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 2, 143 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "181fd07c4f860298b51c5743",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "143",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.23",
+        "value_SI": 14.243946304236548
+      },
+      {
+        "T_K": 659.261111111111,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 924,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 4, 727 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1e87f272784e2c24bbe9e29a",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "727",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.33",
+        "value_SI": 19.60922376998786
+      },
+      {
+        "T_K": 897.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 938,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 4, 1155 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1eed772d3b6058dad3b2e0e3",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1155",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "13.63",
+        "value_SI": 23.58991350264206
+      },
+      {
+        "T_K": 394.261111111111,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 957,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 2, 250 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1f79c9300626d5de8ab4a2f5",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "250",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.07",
+        "value_SI": 15.697763423988517
+      },
+      {
+        "T_K": 667.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 987,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 6, 742 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "22ecf6f47692ad8d20a69420",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "742",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.2",
+        "value_SI": 19.38422826335958
+      },
+      {
+        "T_K": 375.372222222222,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 955,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 1, 216 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "253e3a0d9873737024bfd26a",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "216",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.08",
+        "value_SI": 15.71507077065223
+      },
+      {
+        "T_K": 293.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 948,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "matolich-density-method",
+        "locator": "Table 1, PDF p. 8, 4A",
+        "n": "",
+        "notes": "",
+        "property": "rho",
+        "reference_K": null,
+        "row_id": "27d4643a18854a815159901d",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "20",
+        "temperature_unit": "degC",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "g/cm^3",
+        "unit_SI": "kg/m^3",
+        "value": "7.95",
+        "value_SI": 7950.0
+      },
+      {
+        "T_K": 413.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 898,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 3, 285 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "286a1abce2de89fea6d94cfd",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "285",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.14",
+        "value_SI": 15.818914850634515
+      },
+      {
+        "T_K": 433.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 961,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 1, 321 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "2f0662a138ae34c706308621",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "321",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.62",
+        "value_SI": 16.64966749049278
+      },
+      {
+        "T_K": 822.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 996,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 5, 1020 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "368a16b8952559e20c1626ab",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1020",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "12.9",
+        "value_SI": 22.326477196190943
+      },
+      {
+        "T_K": 273.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 888,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 2, 33 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "3ad9954c69ede2fe0a91b8f3",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "33",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "7.50",
+        "value_SI": 12.980509997785433
+      },
+      {
+        "T_K": 388.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 894,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 1, 240 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "43c69da069a4687726627a99",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "240",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.92",
+        "value_SI": 15.438153224032808
+      },
+      {
+        "T_K": 343.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 892,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 1, 159 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "444f811bf7a577ce1807cf56",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "159",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.45",
+        "value_SI": 14.624707930838255
+      },
+      {
+        "T_K": 494.261111111111,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 971,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 2, 430 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "4b3ba2d44daeab6402cf8bd3",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "430",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.84",
+        "value_SI": 17.03042911709449
+      },
+      {
+        "T_K": 272.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 949,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 1, 31 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "4fda57c779b6d6ed2fa3411e",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "31",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "7.66",
+        "value_SI": 13.257427544404855
+      },
+      {
+        "T_K": 799.816666666667,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 934,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 4, 980 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "50a18bb752fc15dba8de68d9",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "980",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "12.78",
+        "value_SI": 22.118789036226378
+      },
+      {
+        "T_K": 459.261111111111,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 967,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 1, 367 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "5271acab0ae39a47cd8720d6",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "367",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.82",
+        "value_SI": 16.99581442376706
+      },
+      {
+        "T_K": 600.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 981,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 5, 622 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "54caa6629fb8a4d20029b899",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "622",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.8",
+        "value_SI": 18.691934396811025
+      },
+      {
+        "T_K": 438.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 963,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 6, 329 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "5790bf7f61054a72bc89424d",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "329",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.23",
+        "value_SI": 15.97468097060794
+      },
+      {
+        "T_K": 796.483333333333,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 994,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 4, 974 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "57bde5072c78b9bcd011fd30",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "974",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "12.2",
+        "value_SI": 21.11496292973097
+      },
+      {
+        "T_K": 1012.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 1002,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 5, 1362 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "596d2886e948972891d5e163",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1362",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "14.5",
+        "value_SI": 25.09565266238517
+      },
+      {
+        "T_K": 500.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 912,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 4, 442 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "6cad56fcd2062c24b8f5f3db",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "442",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.02",
+        "value_SI": 17.34196135704134
+      },
+      {
+        "T_K": 1185.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 946,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 5, 1675 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "72c000ab52ac644a540554bb",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1675",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "16.00",
+        "value_SI": 27.69175466194226
+      },
+      {
+        "T_K": 892.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 998,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 4, 1147 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "73725cff6b83f7d2f9ac27d0",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1147",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "13.2",
+        "value_SI": 22.84569759610236
+      },
+      {
+        "T_K": 605.372222222222,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 920,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 3, 630 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "7df7639f544701b5a214965b",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "630",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.00",
+        "value_SI": 19.0380813300853
+      },
+      {
+        "T_K": 439.816666666667,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 965,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 2, 332 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "83f0560dd80a0e0999262be3",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "332",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.56",
+        "value_SI": 16.545823410510497
+      },
+      {
+        "T_K": 507.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 975,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 3, 453 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "85ee4f287090161d197d0de2",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "453",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.83",
+        "value_SI": 17.013121770430775
+      },
+      {
+        "T_K": 958.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 940,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 4, 1265 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "876a1cff397da943e0630485",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1265",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "14.08",
+        "value_SI": 24.368744102509186
+      },
+      {
+        "T_K": 391.483333333333,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 896,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 2, 245 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "8ab2c7d9e76246e3c4974908",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "245",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.92",
+        "value_SI": 15.438153224032808
+      },
+      {
+        "T_K": 457.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 906,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 2, 363 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "8b0f27cacf1c3bfd4e7b3da3",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "363",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.44",
+        "value_SI": 16.338135250545932
+      },
+      {
+        "T_K": 514.261111111111,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 914,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 3, 466 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "8f02dd75a73f71de2d37290f",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "466",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.11",
+        "value_SI": 17.497727477014763
+      },
+      {
+        "T_K": 657.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 983,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 4, 724 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "91074683ebcd86a60ade1beb",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "724",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.1",
+        "value_SI": 19.21115479672244
+      },
+      {
+        "T_K": 597.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 979,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 3, 616 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "a5b45e4ba4804b2606228cf1",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "616",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.5",
+        "value_SI": 18.172713996899606
+      },
+      {
+        "T_K": 662.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 985,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 3, 733 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "a949221b96305c44453b58af",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "733",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.1",
+        "value_SI": 19.21115479672244
+      },
+      {
+        "T_K": 982.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 942,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 5, 1309 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "aab2e72045513a61c1de40a4",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1309",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "14.23",
+        "value_SI": 24.628354302464896
+      },
+      {
+        "T_K": 670.372222222222,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 926,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 3, 747 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "b5b0f2ed6302948e881da3b0",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "747",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.24",
+        "value_SI": 19.453457650014435
+      },
+      {
+        "T_K": 431.483333333333,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 904,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 2, 317 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "bf1b277ead7fa194c2b3e655",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "317",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.19",
+        "value_SI": 15.905451583953084
+      },
+      {
+        "T_K": 430.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 902,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 1, 316 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "c7cf876f29b57b788cd7c5ec",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "316",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.55",
+        "value_SI": 16.528516063846784
+      },
+      {
+        "T_K": 481.483333333333,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 910,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 1, 407 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "d910b1dfb34f4ce04be72bac",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "407",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.88",
+        "value_SI": 17.099658503749342
+      },
+      {
+        "T_K": 613.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 922,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 6, 645 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "db5f847ec6a8fcdf15695fd7",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "645",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.93",
+        "value_SI": 18.916929903439303
+      },
+      {
+        "T_K": 712.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 930,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 3, 823 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "dec2a74a287a4cdba966280e",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "823",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.54",
+        "value_SI": 19.972678049925854
+      },
+      {
+        "T_K": 408.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 959,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 3, 276 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "e37983e631860857f7f2f429",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "276",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.92",
+        "value_SI": 15.438153224032808
+      },
+      {
+        "T_K": 800.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 936,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 5, 982 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "e83755c9ef5563415d9195e6",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "982",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "12.69",
+        "value_SI": 21.963022916252953
+      },
+      {
+        "T_K": 722.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 932,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 6, 840 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "e9aa146bb0e00d6ae7bfa3eb",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "840",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.77",
+        "value_SI": 20.370747023191274
+      },
+      {
+        "T_K": 1140.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 1004,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 5, 1594 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "e9fb723c2d465aa75237aff7",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "1594",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "16.3",
+        "value_SI": 28.210975061853674
+      },
+      {
+        "T_K": 417.594444444444,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 900,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 6, 292 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "eab2c15550194a6bb2f3ba5e",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "292",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.08",
+        "value_SI": 15.71507077065223
+      },
+      {
+        "T_K": 520.372222222222,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 916,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 6, 477 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "eaf4aa7689494bb7108b81f4",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "477",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.12",
+        "value_SI": 17.515034823678477
+      },
+      {
+        "T_K": 335.372222222222,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 951,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 1, 144 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "ee975c82b01f950788681a12",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "144",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "8.43",
+        "value_SI": 14.590093237510827
+      },
+      {
+        "T_K": 293.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 887,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "matolich-density-method",
+        "locator": "Table 1, PDF p. 8, 3A",
+        "n": "",
+        "notes": "",
+        "property": "rho",
+        "reference_K": null,
+        "row_id": "ef1804ac81424f6c93edf45a",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "20",
+        "temperature_unit": "degC",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "g/cm^3",
+        "unit_SI": "kg/m^3",
+        "value": "7.95",
+        "value_SI": 7950.0
+      },
+      {
+        "T_K": 703.705555555556,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 989,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 3, 807 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "f0c2d4f76d67cbf2596ca8a2",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "807",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.3",
+        "value_SI": 19.55730172999672
+      },
+      {
+        "T_K": 460.927777777778,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 908,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 1, 370 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "f515a6226710b5c065dfc983",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "370",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "9.54",
+        "value_SI": 16.51120871718307
+      },
+      {
+        "T_K": 558.15,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 977,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 6, 545 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "fb90420ea02e70fc421ab119",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "545",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "10.33",
+        "value_SI": 17.87848910361647
+      },
+      {
+        "T_K": 792.038888888889,
+        "basis": "measured",
+        "condition_id": "ss-nasa-4a",
+        "csv_row": 992,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-2, 4A, equilibrium 6, 966 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "fc435704dd815451449f2038",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "966",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "12.0",
+        "value_SI": 20.76881599645669
+      },
+      {
+        "T_K": 679.816666666667,
+        "basis": "measured",
+        "condition_id": "ss-nasa-3a",
+        "csv_row": 928,
+        "expansion_kind": "",
+        "flags": "IT Btu assumed",
+        "hold_ids": "",
+        "locator": "Table B-1, 3A, equilibrium 6, 764 °F",
+        "n": "1",
+        "notes": "Absolute error estimated within ±5%, reproducibility within ±2% (p. 6).",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "ff85e21ab26e04a92476574b",
+        "source_id": "ss-nasa65",
+        "statistic": "single test",
+        "temperature": "764",
+        "temperature_unit": "degF",
+        "track": "stainless",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "Btu/(hr*ft*delta_degF)",
+        "unit_SI": "W/(m*K)",
+        "value": "11.49",
+        "value_SI": 19.886141316607283
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "27d4643a18854a815159901d",
+        "rule": "matolich-density-method"
+      },
+      {
+        "row_id": "ef1804ac81424f6c93edf45a",
+        "rule": "matolich-density-method"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "06a9b356ca9f1991276ea00e",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "06e6f0a01a84ed550708aea9",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "0909d20e2dcdcc229c92defb",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "098a1dc0590de0e4b29d52c8",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "09aba26529b5ec09e479c362",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "1006e1485d1523dbe1d5caa0",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "106803b7088261716b51d34f",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "181fd07c4f860298b51c5743",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "1e87f272784e2c24bbe9e29a",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "1eed772d3b6058dad3b2e0e3",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "1f79c9300626d5de8ab4a2f5",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "22ecf6f47692ad8d20a69420",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "253e3a0d9873737024bfd26a",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "27d4643a18854a815159901d",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "286a1abce2de89fea6d94cfd",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "2f0662a138ae34c706308621",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "368a16b8952559e20c1626ab",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "3ad9954c69ede2fe0a91b8f3",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "43c69da069a4687726627a99",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "444f811bf7a577ce1807cf56",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "4b3ba2d44daeab6402cf8bd3",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "4fda57c779b6d6ed2fa3411e",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "50a18bb752fc15dba8de68d9",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "5271acab0ae39a47cd8720d6",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "54caa6629fb8a4d20029b899",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "5790bf7f61054a72bc89424d",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "57bde5072c78b9bcd011fd30",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "596d2886e948972891d5e163",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "6cad56fcd2062c24b8f5f3db",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "72c000ab52ac644a540554bb",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "73725cff6b83f7d2f9ac27d0",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "7df7639f544701b5a214965b",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "83f0560dd80a0e0999262be3",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "85ee4f287090161d197d0de2",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "876a1cff397da943e0630485",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "8ab2c7d9e76246e3c4974908",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "8b0f27cacf1c3bfd4e7b3da3",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "8f02dd75a73f71de2d37290f",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "91074683ebcd86a60ade1beb",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "a5b45e4ba4804b2606228cf1",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "a949221b96305c44453b58af",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "aab2e72045513a61c1de40a4",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "b5b0f2ed6302948e881da3b0",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "bf1b277ead7fa194c2b3e655",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "c7cf876f29b57b788cd7c5ec",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "d910b1dfb34f4ce04be72bac",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "db5f847ec6a8fcdf15695fd7",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "dec2a74a287a4cdba966280e",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "e37983e631860857f7f2f429",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "e83755c9ef5563415d9195e6",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "e9aa146bb0e00d6ae7bfa3eb",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "e9fb723c2d465aa75237aff7",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "eab2c15550194a6bb2f3ba5e",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "eaf4aa7689494bb7108b81f4",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "ee975c82b01f950788681a12",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "ef1804ac81424f6c93edf45a",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "f0c2d4f76d67cbf2596ca8a2",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "f515a6226710b5c065dfc983",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "fb90420ea02e70fc421ab119",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "fc435704dd815451449f2038",
+        "split_block": "ss-nasa65"
+      },
+      {
+        "row_id": "ff85e21ab26e04a92476574b",
+        "split_block": "ss-nasa65"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "",
+        "notes": "J. Matolich Jr., NASA-CR-54151, BATT-7096. Excludes grouped and interpolated data, and rejected k at 879 °F.",
+        "publisher": "Battelle Memorial Institute / NASA",
+        "rights": "NTRS public distribution, GOV_PUBLIC_USE_PERMITTED. Verify redistribution scope.",
+        "rights_url": "https://ntrs.nasa.gov/citations/19650024830",
+        "sha256": "e49fc04ec2e4a894c2f8f5032a1ec8eb19dc9b55669d206e8741ff7a8ac75a27",
+        "source_id": "ss-nasa65",
+        "title": "Thermal Conductivity and Electrical Resistivity of Type 316 Stainless Steel from 0 to 1800 F",
+        "track": "stainless",
+        "url": "https://ntrs.nasa.gov/api/citations/19650024830/downloads/19650024830.pdf",
+        "year": "1965"
+      }
+    ]
+  }
+}

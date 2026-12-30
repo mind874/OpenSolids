@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2026 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "Z. Zheng, Q. Yan, C. Zhao, D. Deng, Y. Bai and F. Peng",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/coatings16060705",
+    "ledger_ids": [
+      "lc-zheng"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "f4b29c523f0f117bcd32b546fa6fa0e3cb10ffd71259815a1af53912e3fbb9ae",
+    "sha256_basis": "source PDF",
+    "year": "2026"
+  },
+  "organization": null,
+  "page_or_table": "Table 4 and section 2",
+  "publisher": "MDPI, Coatings",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:lc-zheng",
+  "title": "Strength–Conductivity Synergy in LPBF-Fabricated CuCrZr Alloy: The Role of Nanoscale Semi-Coherent Precipitates and Retained Dislocations",
+  "url_or_citation_id": "https://doi.org/10.3390/coatings16060705"
+}

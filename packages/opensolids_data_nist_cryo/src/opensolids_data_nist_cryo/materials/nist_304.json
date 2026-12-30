@@ -1,77 +1,300 @@
 {
+  "aliases": [
+    "304 Stainless",
+    "UNS S30400"
+  ],
+  "composition": null,
+  "condition": null,
   "id": "nist-cryo:stainless-steel-304",
   "name": "Stainless Steel 304",
-  "aliases": ["304 Stainless", "UNS S30400"],
-  "composition": "Fe-Cr-Ni",
-  "condition": null,
-  "notes": "Cryogenic to room-temperature fitted representation for engineering studies.",
-  "sources": ["nist-cryo-src:stainless-steel-304"],
+  "notes": "NIST reference fits. Manufacturing route, orientation and lot unspecified.",
   "properties": {
-    "k": {
-      "units": "W/(m*K)",
-      "valid_T_min": 1.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:stainless-steel-304",
-      "model": {
-        "type": "log_polynomial",
-        "coefficients": [-1.4087, 1.3982, 0.2543, -0.626, 0.2334, 0.4256, -0.4658, 0.165, -0.0199]
-      }
-    },
-    "cp": {
-      "units": "J/(kg*K)",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:stainless-steel-304",
-      "model": {
-        "type": "log_polynomial",
-        "coefficients": [22.0061, -127.5528, 303.647, -381.0098, 274.0328, -112.9212, 24.7593, -2.239153, 0.0]
-      }
-    },
     "E": {
-      "units": "Pa",
-      "valid_T_min": 57.0,
-      "valid_T_max": 293.0,
-      "recommended_T_min": 77.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:stainless-steel-304",
+      "metadata": {
+        "boundary_owner": "upper",
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "2.098145E2",
+              "1.217019E-1",
+              "-1.146999E-2",
+              "3.605430E-4",
+              "-3.017900E-6"
+            ],
+            "column": 1,
+            "data_K": [
+              5,
+              65
+            ],
+            "equation_K": [
+              5,
+              57
+            ],
+            "fit_error_pct": "1",
+            "formula": "polynomial",
+            "property": "E",
+            "table": 2,
+            "unit": "GPa"
+          },
+          {
+            "coefficients": [
+              "2.100593E2",
+              "1.534883E-1",
+              "-1.617390E-3",
+              "5.117060E-6",
+              "-6.154600E-9"
+            ],
+            "column": 2,
+            "data_K": [
+              48,
+              293
+            ],
+            "equation_K": [
+              57,
+              293
+            ],
+            "fit_error_pct": "1",
+            "formula": "polynomial",
+            "property": "E",
+            "table": 2,
+            "unit": "GPa"
+          }
+        ]
+      },
       "model": {
-        "type": "polynomial",
-        "coefficients": [210059300000.0, 153488300.0, -1617390.0, 5117.06, -6.1546]
-      }
-    },
-    "eps_th": {
-      "units": "1",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 77.0,
-      "recommended_T_max": 293.15,
-      "reference_temperature": 293.15,
-      "source_id": "nist-cryo-src:stainless-steel-304",
-      "model": {
-        "type": "piecewise",
         "branches": [
           {
-            "condition": {"kind": "lt", "upper": 23.0},
+            "condition": {
+              "kind": "lt",
+              "upper": 57
+            },
             "model": {
-              "type": "tabular",
-              "interpolation": "linear",
-              "T": [4.0, 300.0],
-              "y": [-0.0030004, -0.0030004]
+              "coefficients": [
+                209814500000.0,
+                121701900.0,
+                -11469990.0,
+                360543.0,
+                -3017.9
+              ],
+              "type": "polynomial"
             }
           },
           {
-            "condition": {"kind": "ge", "lower": 23.0},
+            "condition": {
+              "kind": "ge",
+              "lower": 57
+            },
             "model": {
-              "type": "polynomial",
-              "coefficients": [-0.0029554, -3.9811e-06, 9.2683e-08, -2.0261e-10, 1.7127e-13]
+              "coefficients": [
+                210059300000.0,
+                153488300.0,
+                -1617390.0,
+                5117.06,
+                -6.1546
+              ],
+              "type": "polynomial"
             }
           }
+        ],
+        "type": "piecewise"
+      },
+      "recommended_T_max": 293,
+      "recommended_T_min": 5,
+      "source_id": "nist-cryo-src:stainless-steel-304",
+      "units": "Pa",
+      "valid_T_max": 293,
+      "valid_T_min": 5
+    },
+    "cp": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "22.0061",
+              "-127.5528",
+              "303.647",
+              "-381.0098",
+              "274.0328",
+              "-112.9212",
+              "24.7593",
+              "-2.239153",
+              "0"
+            ],
+            "column": 2,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "5",
+            "formula": "log10_polynomial",
+            "property": "cp",
+            "table": 1,
+            "unit": "J/(kg*K)"
+          }
         ]
-      }
+      },
+      "model": {
+        "coefficients": [
+          22.0061,
+          -127.5528,
+          303.647,
+          -381.0098,
+          274.0328,
+          -112.9212,
+          24.7593,
+          -2.239153,
+          0.0
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:stainless-steel-304",
+      "units": "J/(kg*K)",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    },
+    "eps_th": {
+      "metadata": {
+        "boundary_owner": "upper",
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "reference_note": "Raw fit retained including its residual at 293 K.",
+        "source_fits": [
+          {
+            "below_K": 23,
+            "coefficients": [
+              "-2.9554E2",
+              "-3.9811E-1",
+              "9.2683E-3",
+              "-2.0261E-5",
+              "1.7127E-8"
+            ],
+            "column": 3,
+            "constant": "-300.04",
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "5",
+            "formula": "plateau_polynomial",
+            "property": "eps_th",
+            "reference_K": 293,
+            "table": 2,
+            "unit": "1e-5"
+          }
+        ]
+      },
+      "model": {
+        "branches": [
+          {
+            "condition": {
+              "kind": "lt",
+              "upper": 23
+            },
+            "model": {
+              "coefficients": [
+                -0.0030004
+              ],
+              "type": "polynomial"
+            }
+          },
+          {
+            "condition": {
+              "kind": "ge",
+              "lower": 23
+            },
+            "model": {
+              "coefficients": [
+                -0.0029554,
+                -3.9811e-06,
+                9.2683e-08,
+                -2.0261e-10,
+                1.7127e-13
+              ],
+              "type": "polynomial"
+            }
+          }
+        ],
+        "type": "piecewise"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "reference_temperature": 293,
+      "source_id": "nist-cryo-src:stainless-steel-304",
+      "units": "1",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    },
+    "k": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "-1.4087",
+              "1.3982",
+              "0.2543",
+              "-0.6260",
+              "0.2334",
+              "0.4256",
+              "-0.4658",
+              "0.1650",
+              "-0.0199"
+            ],
+            "column": 1,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              1,
+              300
+            ],
+            "fit_error_pct": "2",
+            "formula": "log10_polynomial",
+            "property": "k",
+            "table": 1,
+            "unit": "W/(m*K)"
+          }
+        ]
+      },
+      "model": {
+        "coefficients": [
+          -1.4087,
+          1.3982,
+          0.2543,
+          -0.626,
+          0.2334,
+          0.4256,
+          -0.4658,
+          0.165,
+          -0.0199
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:stainless-steel-304",
+      "units": "W/(m*K)",
+      "valid_T_max": 300,
+      "valid_T_min": 4
     }
-  }
+  },
+  "sources": [
+    "nist-cryo-src:stainless-steel-304"
+  ]
 }

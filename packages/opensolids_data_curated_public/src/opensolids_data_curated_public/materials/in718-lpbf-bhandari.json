@@ -1,0 +1,398 @@
+{
+  "aliases": [
+    "ni-718-bhandari-lpbf"
+  ],
+  "condition": "stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",
+  "id": "curated-public:in718-lpbf-bhandari",
+  "metadata": {
+    "catalog_id": "in718-lpbf-bhandari",
+    "condition_id": "ni-718-bhandari-lpbf",
+    "details": "L-PBF per Table 1. Procedures are general. HIP cycle details absent where applicable. Three disks per alloy condition. Graphite coating, LFA 467 HT, reference-sample heat capacity, Archimedes density at RT, expansion correction assumes isotropy.",
+    "family": "IN718",
+    "form": "12.55 mm diameter × 2.5 mm wire EDM disks",
+    "grade": "Inconel 718",
+    "orientation": "unknown",
+    "reported_grade": "Inconel 718",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",
+    "surface": "600-mesh SiC ground, graphite-coated"
+  },
+  "name": "IN718 LPBF (ni-718-bhandari-lpbf)",
+  "notes": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "ni-718-bhandari-lpbf",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 25 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "e3de43bb3ac3d8dbe2a99473",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "10.3",
+            "value_SI": 10.3
+          },
+          {
+            "T_K": 373.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 100 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "68d35925e26256f1ad393d1c",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "11.7",
+            "value_SI": 11.7
+          },
+          {
+            "T_K": 473.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 200 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "c09707b6a13ab156efc57fef",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "13.8",
+            "value_SI": 13.8
+          },
+          {
+            "T_K": 573.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 300 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "dd85de487ccb3148b6239040",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "16.3",
+            "value_SI": 16.3
+          },
+          {
+            "T_K": 673.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 400 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "44a578a29a8bf3237b51249a",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "19.1",
+            "value_SI": 19.1
+          },
+          {
+            "T_K": 773.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 500 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "58848f813c3cb72d1d84b1a5",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "18.3",
+            "value_SI": 18.3
+          },
+          {
+            "T_K": 873.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 600 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "ed2a2f71ac3790885e9c80fe",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "19.5",
+            "value_SI": 19.5
+          },
+          {
+            "T_K": 973.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 700 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "dd7b7ae44434c43f51225049",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "24.9",
+            "value_SI": 24.9
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 800 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "5af27147e3db3536bdefbb40",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "25.4",
+            "value_SI": 25.4
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 900 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "7af1aed680cb9a4772537aa3",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "24.0",
+            "value_SI": 24.0
+          },
+          {
+            "T_K": 1273.15,
+            "basis": "derived",
+            "condition_id": "ni-718-bhandari-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Inconel 718, L-PBF | 1000 °C",
+            "n": "",
+            "notes": "Eq. 1, conductivity from flash diffusivity, specific heat and density. Averaging method unspecified. Excludes ML predictions.",
+            "protocol_discs": 3,
+            "row_id": "e1fb5854566a713d698b8070",
+            "source_id": "ni-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "1000",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "25.2",
+            "value_SI": 25.2
+          }
+        ],
+        "form": "12.55 mm diameter × 2.5 mm wire EDM disks",
+        "heat_treatment": "stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+        "surface": "600-mesh SiC ground, graphite-coated"
+      },
+      "model": {
+        "temperatures": [
+          298.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15,
+          1273.15
+        ],
+        "type": "discrete",
+        "values": [
+          10.3,
+          11.7,
+          13.8,
+          16.3,
+          19.1,
+          18.3,
+          19.5,
+          24.9,
+          25.4,
+          24.0,
+          25.2
+        ]
+      },
+      "source_id": "curated-public-src:bhandari",
+      "units": "W/(m*K)",
+      "valid_T_max": 1273.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:bhandari"
+  ]
+}

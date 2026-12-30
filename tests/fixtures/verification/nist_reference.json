@@ -1,0 +1,685 @@
+{
+  "accessed": "2026-12-29",
+  "publisher": "NIST Cryogenic Material Properties",
+  "fits": [
+    {
+      "id": "aluminum-6061-t6",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 1,
+      "unit": "W/(m*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        1,
+        300
+      ],
+      "fit_error_pct": "0.5",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "0.07918",
+        "1.0957",
+        "-0.07277",
+        "0.08084",
+        "0.02803",
+        "-0.09464",
+        "0.04179",
+        "-0.00571",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm"
+    },
+    {
+      "id": "aluminum-6061-t6",
+      "property": "cp",
+      "segment": "",
+      "table": 1,
+      "column": 2,
+      "unit": "J/(kg*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "5",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "46.6467",
+        "-314.292",
+        "866.662",
+        "-1298.3",
+        "1162.27",
+        "-637.795",
+        "210.351",
+        "-38.3094",
+        "2.96344"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm"
+    },
+    {
+      "id": "aluminum-6061-t6",
+      "property": "E",
+      "segment": "",
+      "table": 2,
+      "column": 1,
+      "unit": "GPa",
+      "data_K": [
+        0,
+        299
+      ],
+      "equation_K": [
+        2,
+        295
+      ],
+      "fit_error_pct": "1",
+      "formula": "polynomial",
+      "coefficients": [
+        "7.771221E1",
+        "1.030646E-2",
+        "-2.924100E-4",
+        "8.993600E-7",
+        "-1.070900E-9"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm"
+    },
+    {
+      "id": "aluminum-6061-t6",
+      "property": "eps_th",
+      "segment": "",
+      "table": 2,
+      "column": 2,
+      "unit": "1e-5",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "4",
+      "formula": "plateau_polynomial",
+      "below_K": 18,
+      "constant": "-415.45",
+      "reference_K": 293,
+      "coefficients": [
+        "-4.1277E2",
+        "-3.0389E-1",
+        "8.7696E-3",
+        "-9.9821E-6",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm"
+    },
+    {
+      "id": "inconel-718",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 1,
+      "unit": "W/(m*K)",
+      "data_K": [
+        6,
+        275
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-8.28921",
+        "39.4470",
+        "-83.4353",
+        "98.1690",
+        "-67.2088",
+        "26.7082",
+        "-5.7205",
+        "0.51115",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/Iconel%20718/Inconel718_rev.htm"
+    },
+    {
+      "id": "inconel-718",
+      "property": "eps_th",
+      "segment": "",
+      "table": 2,
+      "column": 1,
+      "unit": "1e-5",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "1.1",
+      "formula": "plateau_polynomial",
+      "below_K": 20,
+      "constant": "-238.87",
+      "reference_K": 293,
+      "coefficients": [
+        "-2.368E2",
+        "-2.120E-1",
+        "5.497E-3",
+        "-6.882E-6",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/Iconel%20718/Inconel718_rev.htm"
+    },
+    {
+      "id": "stainless-steel-304",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 1,
+      "unit": "W/(m*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        1,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-1.4087",
+        "1.3982",
+        "0.2543",
+        "-0.6260",
+        "0.2334",
+        "0.4256",
+        "-0.4658",
+        "0.1650",
+        "-0.0199"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-304",
+      "property": "cp",
+      "segment": "",
+      "table": 1,
+      "column": 2,
+      "unit": "J/(kg*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "5",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "22.0061",
+        "-127.5528",
+        "303.647",
+        "-381.0098",
+        "274.0328",
+        "-112.9212",
+        "24.7593",
+        "-2.239153",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-304",
+      "property": "E",
+      "segment": "low",
+      "table": 2,
+      "column": 1,
+      "unit": "GPa",
+      "data_K": [
+        5,
+        65
+      ],
+      "equation_K": [
+        5,
+        57
+      ],
+      "fit_error_pct": "1",
+      "formula": "polynomial",
+      "coefficients": [
+        "2.098145E2",
+        "1.217019E-1",
+        "-1.146999E-2",
+        "3.605430E-4",
+        "-3.017900E-6"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-304",
+      "property": "E",
+      "segment": "high",
+      "table": 2,
+      "column": 2,
+      "unit": "GPa",
+      "data_K": [
+        48,
+        293
+      ],
+      "equation_K": [
+        57,
+        293
+      ],
+      "fit_error_pct": "1",
+      "formula": "polynomial",
+      "coefficients": [
+        "2.100593E2",
+        "1.534883E-1",
+        "-1.617390E-3",
+        "5.117060E-6",
+        "-6.154600E-9"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-304",
+      "property": "eps_th",
+      "segment": "",
+      "table": 2,
+      "column": 3,
+      "unit": "1e-5",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "5",
+      "formula": "plateau_polynomial",
+      "below_K": 23,
+      "constant": "-300.04",
+      "reference_K": 293,
+      "coefficients": [
+        "-2.9554E2",
+        "-3.9811E-1",
+        "9.2683E-3",
+        "-2.0261E-5",
+        "1.7127E-8"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 1,
+      "unit": "W/(m*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        1,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-1.4087",
+        "1.3982",
+        "0.2543",
+        "-0.6260",
+        "0.2334",
+        "0.4256",
+        "-0.4658",
+        "0.1650",
+        "-0.0199"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "cp",
+      "segment": "low",
+      "table": 1,
+      "column": 2,
+      "unit": "J/(kg*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        50
+      ],
+      "fit_error_pct": "2",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "12.2486",
+        "-80.6422",
+        "218.743",
+        "-308.854",
+        "239.5296",
+        "-89.9982",
+        "3.15315",
+        "8.44996",
+        "-1.91368"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "cp",
+      "segment": "high",
+      "table": 1,
+      "column": 3,
+      "unit": "J/(kg*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        50,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-1879.464",
+        "3643.198",
+        "76.70125",
+        "-6176.028",
+        "7437.6247",
+        "-4305.7217",
+        "1382.4627",
+        "-237.22704",
+        "17.05262"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "E",
+      "segment": "low",
+      "table": 2,
+      "column": 1,
+      "unit": "GPa",
+      "data_K": [
+        5,
+        60
+      ],
+      "equation_K": [
+        8,
+        50
+      ],
+      "fit_error_pct": "1",
+      "formula": "polynomial",
+      "coefficients": [
+        "2.084729E2",
+        "-1.358965E-1",
+        "8.368629E-3",
+        "-1.381700E-4",
+        "6.831930E-7"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "E",
+      "segment": "high",
+      "table": 2,
+      "column": 2,
+      "unit": "GPa",
+      "data_K": [
+        48,
+        294
+      ],
+      "equation_K": [
+        50,
+        294
+      ],
+      "fit_error_pct": "1",
+      "formula": "polynomial",
+      "coefficients": [
+        "2.079488E2",
+        "7.394241E-2",
+        "-9.627200E-4",
+        "2.845560E-6",
+        "-3.240800E-9"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "stainless-steel-316",
+      "property": "eps_th",
+      "segment": "",
+      "table": 2,
+      "column": 3,
+      "unit": "1e-5",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "5",
+      "formula": "plateau_polynomial",
+      "below_K": 23,
+      "constant": "-300.04",
+      "reference_K": 293,
+      "coefficients": [
+        "-2.9554E2",
+        "-3.9811E-1",
+        "9.2683E-3",
+        "-2.0261E-5",
+        "1.7127E-8"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
+    },
+    {
+      "id": "oxygen-free-copper-rrr50",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 1,
+      "unit": "W/(m*K)",
+      "data_K": null,
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "sqrt_rational_log10",
+      "coefficients": [
+        "1.8743",
+        "-0.41538",
+        "-0.6018",
+        "0.13294",
+        "0.26426",
+        "-0.0219",
+        "-0.051276",
+        "0.0014871",
+        "0.003723"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper-rrr100",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 2,
+      "unit": "W/(m*K)",
+      "data_K": null,
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "1",
+      "formula": "sqrt_rational_log10",
+      "coefficients": [
+        "2.2154",
+        "-0.47461",
+        "-0.88068",
+        "0.13871",
+        "0.29505",
+        "-0.02043",
+        "-0.04831",
+        "0.001281",
+        "0.003207"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper-rrr150",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 3,
+      "unit": "W/(m*K)",
+      "data_K": null,
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "sqrt_rational_log10",
+      "coefficients": [
+        "2.3797",
+        "-0.4918",
+        "-0.98615",
+        "0.13942",
+        "0.30475",
+        "-0.019713",
+        "-0.046897",
+        "0.0011969",
+        "0.0029988"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper-rrr300",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 4,
+      "unit": "W/(m*K)",
+      "data_K": null,
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "1",
+      "formula": "sqrt_rational_log10",
+      "coefficients": [
+        "1.357",
+        "0.3981",
+        "2.669",
+        "-0.1346",
+        "-0.6683",
+        "0.01342",
+        "0.05773",
+        "0.0002147",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper-rrr500",
+      "property": "k",
+      "segment": "",
+      "table": 1,
+      "column": 5,
+      "unit": "W/(m*K)",
+      "data_K": null,
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "2",
+      "formula": "sqrt_rational_log10",
+      "coefficients": [
+        "2.8075",
+        "-0.54074",
+        "-1.2777",
+        "0.15362",
+        "0.36444",
+        "-0.02105",
+        "-0.051727",
+        "0.0012226",
+        "0.0030964"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper",
+      "property": "cp",
+      "segment": "",
+      "table": 2,
+      "column": 1,
+      "unit": "J/(kg*K)",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "10 (T < 15K); 5 (T ≥ 15K)",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-1.91844",
+        "-0.15973",
+        "8.61013",
+        "-18.996",
+        "21.9661",
+        "-12.7328",
+        "3.54322",
+        "-0.3797",
+        "0"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    },
+    {
+      "id": "oxygen-free-copper",
+      "property": "alpha",
+      "segment": "",
+      "table": 2,
+      "column": 2,
+      "unit": "ppm/K",
+      "data_K": [
+        4,
+        300
+      ],
+      "equation_K": [
+        4,
+        300
+      ],
+      "fit_error_pct": "10 (T < 50K); 5 (T ≥ 50K)",
+      "formula": "log10_polynomial",
+      "coefficients": [
+        "-17.9081289",
+        "67.131914",
+        "-118.809316",
+        "109.9845997",
+        "-53.8696089",
+        "13.30247491",
+        "-1.30843441"
+      ],
+      "url": "https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm"
+    }
+  ]
+}

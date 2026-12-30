@@ -1,0 +1,117 @@
+# Verifying a release
+
+For an installed copy, run `python -m opensolids verify`. Keep its JSON output with the results. It identifies all 22 profile revisions, four provider snapshots and sixteen observation packs. It also checks the declared files and revisions against the installed pins, including the SHA-256 digest of the bundled offline explorer. A digest detects differences from a reviewed snapshot. It cannot authenticate the publisher, prove that a source is correct or establish a design basis.
+
+For a candidate build, start from the repository root. The checks below run offline after installing dependencies. The original research archive, a PDF reader, plotting software and a browser are optional unless a step explicitly requests them.
+
+## 1. Reproduce the code and data checks
+
+In a clean development environment with Python 3.11 or later, run
+
+```sh
+python -m pip install -e '.[dev,pdf,viz]'
+python -m pip install ruff==0.17.8
+ruff check src tests tools examples
+ruff format --check src tests tools examples
+python -m pytest -W error -ra
+python tools/pack_lock.py
+python tools/notices.py
+python tools/nist_rebuild.py
+python tools/point_gate.py
+python tools/observation_gate.py
+python tools/profile_gate.py
+python tools/nist_gate.py
+python examples/11_verify_units_and_sanity.py
+python examples/12_export_material_catalog.py --check
+python tools/profile_catalog.py --check
+python tools/catalog_explorer.py --check
+```
+
+The normal tests run against the source tree. They exercise aliases, withdrawal, conflicting conditions, vector shapes, input validation, SI conversions, range refusals, fitted branches, observation methods and holds. Tests requiring a matching local research inventory skip in a release checkout. The optional PDF cases require `pypdf`.
+
+| Check | Acceptance condition for 0.5.0 |
+| --- | --- |
+| [Provider lock](../tools/pack_lock.py) | All source dependencies resolve. Every live source is used. Files, digests, revisions and retired IDs match. No constant density or extrapolation permission is active in the reference providers. |
+| [Point controls](../tests/fixtures/verification/README.md) | 454 independently selected table cells, two annealed C10100 points and four [316L series](decisions/ss316l.md) agree with the source transcription, locator, method metadata, temperature, SI conversion and numerical lookup. The checker uses 44-digit decimal arithmetic. |
+| [NIST controls](nist_gate.md) | 21 equations, 28 branches and both lookup paths pass the independent 40-digit calculation. Each path covers 229,651 temperature samples, 347 scalar checks and 68 out-of-domain probes. Nine historical checkpoints must be refused. |
+| [Observation packs](observations.md) | The installed packs reproduce the reviewed hashes, 2,409 row IDs and 217 held rows. Every hold is visible. Observation and released reference IDs are disjoint. |
+| [Observation conversions](../tools/observation_gate.py) | All 2,409 values and 494 numerical uncertainties reproduce their SI values from the printed fields using exact fractions and one final float conversion. The check covers 45 property keys, 16 unit pairs, the 12-place temperature convention, missing temperatures, expansion references, dynamic methods, distinct life units and each row lookup. See [NIST SP 811 Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) for rounded comparison factors. The [Type 316 records](steel_observations.md) identify the IT Btu assumption. |
+| [Profile checks](../tools/profile_gate.py) | All 22 profile revisions resolve. The gate replays 456 distinct input row IDs, checks 11 reference equation domains and 102 [standalone source controls](../tests/fixtures/verification/profile_controls.csv), and verifies 978 table values in SI including reuse. An independent selector checks 5,619 profile lookups, including 1,071 expected refusals. Held observations are excluded. Ambient assumptions, explicit proxies and model inputs stay in the estimate interface. |
+| [Temperature scale checks](../tests/unit/test_profile_coordinates.py) | At each profile coordinate, room limit and equation breakpoint, the five input scales give the same value and trace or the same refusal. Adjacent representable inputs stay on the correct side and select the same sources. The 39,465 comparisons cover default and source-specific requests in K, °C, °F, °R and mK. |
+| [NASA handbook fits](decisions/handbook.md) | The profile check compares 8 fits with 9,562 independently calculated values using 42-digit decimal arithmetic. With the original PDF, [the table check](../tools/handbook_tables.py) compares all 220 published values inside the reviewed domains. |
+| [Policy replay](migration/README.md) | The original 298 requests and 32 alias controls match their frozen historical behavior and the reviewed 0.5 reference comparison. Run `python tools/replay.py` in a Git checkout containing commit `87d49703`. |
+| [Catalog](../materials/README.md) | The deterministic CSVs, source index, profile JSON, Markdown pages, SVG plots and offline HTML reproduce exactly. The priority matrix counts one cell per family, route and property. A single supported temperature can fill a cell. |
+
+All numerical tolerances apply to software reproducing the source. Fit accuracy, experimental uncertainty, specimen variability and service suitability are separate questions.
+
+## 2. Build once and verify the installed wheel
+
+Use a fresh build environment. Start with a new or empty `dist/`. Keep receipts outside it. These shell commands assume Python and pip refer to the active environment.
+
+```sh
+python -m pip install build==1.6.1 hatchling==1.33.0 twine==7.0.0
+python tools/compat_packages.py --out .research-work/compat-packages
+python -m build --no-isolation --outdir dist .
+python -m twine check --strict dist/*
+```
+
+The default build makes a source archive and builds the wheel from that archive. The [compatibility packages](../packages/README.md) are checked separately for metadata-only ownership and exact dependency pins. Keep them out of the root distribution directory.
+
+Switch to another clean environment without an editable install. Unset any `PYTHONPATH` pointing at the checkout. Stay in the repository root and run
+
+```sh
+python -m pip install dist/*.whl pytest pypdf
+python -m pip check
+python -m opensolids verify
+python tools/release_check.py --dist dist --tag v0.5.0 > verified.json
+python -m pytest -o pythonpath= -W error -ra
+python tools/replay.py
+python examples/12_export_material_catalog.py --check
+python tools/profile_catalog.py --check
+python tools/catalog_explorer.py --check
+```
+
+The [release verifier](../tools/release_check.py) checks tag, version, exact file inventory, source and wheel contents, wheel `RECORD` hashes, installed ownership, data and notice bytes, retired lookups, evidence counts, exclusions, profile checks and numerical controls. The resulting JSON includes the Python and dependency versions, artifact SHA-256 digests, provider, observation and profile revisions, and numerical diagnostics. A failed check exits nonzero. Preserve the artifacts and successful receipt together.
+
+The [CI workflow](../.github/workflows/ci.yml) builds once and exercises that same wheel on Python 3.11–3.14 on Linux, plus Python 3.13 on macOS and Windows. A separate Python 3.11 run uses NumPy 1.26.0, SciPy 1.12.0, Pint 0.25.3, Requests 2.31.0 and pytest 8.0.0 without the PDF extra. The Linux 3.12 job also [installs Playwright and Chromium](https://playwright.dev/python/docs/ci) for the offline gallery and record navigation tests. These are configured jobs. Confirm the actual job results for each candidate. The [publication workflow](../.github/workflows/publish-pypi.yml) reuses that verified artifact. A manual run on a branch performs verification only. Publishing requires a matching version tag, such as `v0.5.0`. This uses [GitHub’s ref type](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context) and [caller context for reusable workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations).
+
+## 3. Optional visual and historical checks
+
+The byte comparison for generated figures depends on the plotting environment, including Matplotlib and fonts. For a visual comparison, use the [example guide](../examples/README.md). The browser check requires Playwright for Python and a local Chromium executable. Supply its path as `BROWSER`.
+
+```sh
+python examples/07_generate_all_visuals.py --check
+python tools/explorer_check.py --browser "$BROWSER"
+python tools/gallery_check.py --browser "$BROWSER"
+```
+
+The browser checks read the local HTML, reject network requests and test filtering, details, keyboard navigation, row counts, holds and viewport widths. Switching tabs and reloading a saved link must preserve the selected record. An unavailable row or equation must show an explicit error without selecting a replacement. The gallery check opens every profile and property and exercises the copy and temperature controls. For all 9,497 preview cells it checks the displayed number and unit or the absence of a value. It parses the displayed Python examples and compares them with expected calls, then checks all 7,765 available dataset readings against source-specific lookups. Neither check needs a running server.
+
+For an authorized matching research checkout, the following commands reconstruct the historical SQLite index and compare the reviewed extracts. Use a private working directory for the raw archive. The options below assume the original layout under `.research-work/`. Raw checks also need the applicable readers, including PyMuPDF and openpyxl. The pilot and point-control builders rely on the frozen transcription files.
+
+```sh
+python -B research/verify.py --database .research-work/evidence.sqlite
+python -B tools/point_controls.py
+python -B tools/priority_review.py --raw .research-work
+python -B tools/reference_tables.py
+python -B tools/eichler.py --raw .research-work
+python -B tools/observations_pilot.py --raw .research-work
+python -B tools/observations_experimental.py --raw .research-work
+python -B tools/report_observations.py --raw .research-work
+python -B tools/steel_observations.py --raw .research-work
+python -B tools/thermal_observations.py --raw .research-work
+python -B tools/ambench_observations.py --raw .research-work
+python -B tools/service_observations.py --raw .research-work
+python -B tools/supplement_observations.py --raw .research-work/packreview
+python -B tools/bending_observations.py --raw .research-work
+python -B tools/compression_observations.py --raw .research-work
+python -B tools/cryogenic_observations.py --raw .research-work
+python -B tools/tensile_observations.py --raw .research-work
+python -B tools/reversals_observations.py --raw .research-work
+python -B tools/creep_observations.py --raw .research-work
+python -B tools/cucrzr_observations.py --raw .research-work
+python -B tools/expansion_observations.py --raw .research-work
+python -B tools/verify_baseline.py --raw --browser "$BROWSER"
+```
+
+The last command extracts the original Git revision into a temporary directory under the project and checks the original research snapshot there. When following older `research/` links to provider files, use [the archived package layout](https://github.com/mind874/OpenSolids/tree/87d49703ab3b03c216131582a5cb35f419200442/packages). The historical review refers to filenames and line numbers in that revision, including files retired in 0.5.0 or earlier. It requires that commit locally, the complete historical inventory, its analysis dependencies and the browser. It leaves the current checkout and branch in place. Historical acceptance never grants permission to activate a row in the current release. See the [review workflow](contributing_data.md) before changing any control or digest.

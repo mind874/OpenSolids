@@ -1,53 +1,148 @@
 {
+  "aliases": [
+    "IN718",
+    "Alloy 718",
+    "UNS N07718"
+  ],
+  "composition": null,
+  "condition": null,
   "id": "nist-cryo:inconel-718",
   "name": "Inconel 718",
-  "aliases": ["IN718", "Alloy 718", "UNS N07718"],
-  "composition": "Ni-Cr-Fe-Nb-Mo",
-  "condition": null,
-  "notes": "Cryogenic to room-temperature fitted representation from NIST.",
-  "sources": ["nist-cryo-src:inconel-718"],
+  "notes": "NIST reference fits. Manufacturing route, orientation and lot unspecified.",
   "properties": {
-    "k": {
-      "units": "W/(m*K)",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:inconel-718",
-      "model": {
-        "type": "log_polynomial",
-        "coefficients": [-8.28921, 39.447, -83.4353, 98.169, -67.2088, 26.7082, -5.7205, 0.51115, 0.0]
-      }
-    },
     "eps_th": {
-      "units": "1",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 77.0,
-      "recommended_T_max": 293.15,
-      "reference_temperature": 293.15,
-      "source_id": "nist-cryo-src:inconel-718",
+      "metadata": {
+        "boundary_owner": "upper",
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "reference_note": "Raw fit retained including its residual at 293 K.",
+        "source_fits": [
+          {
+            "below_K": 20,
+            "coefficients": [
+              "-2.368E2",
+              "-2.120E-1",
+              "5.497E-3",
+              "-6.882E-6",
+              "0"
+            ],
+            "column": 1,
+            "constant": "-238.87",
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "1.1",
+            "formula": "plateau_polynomial",
+            "property": "eps_th",
+            "reference_K": 293,
+            "table": 2,
+            "unit": "1e-5"
+          }
+        ]
+      },
       "model": {
-        "type": "piecewise",
         "branches": [
           {
-            "condition": {"kind": "lt", "upper": 20.0},
+            "condition": {
+              "kind": "lt",
+              "upper": 20
+            },
             "model": {
-              "type": "tabular",
-              "interpolation": "linear",
-              "T": [4.0, 300.0],
-              "y": [-0.0023887, -0.0023887]
+              "coefficients": [
+                -0.0023887
+              ],
+              "type": "polynomial"
             }
           },
           {
-            "condition": {"kind": "ge", "lower": 20.0},
+            "condition": {
+              "kind": "ge",
+              "lower": 20
+            },
             "model": {
-              "type": "polynomial",
-              "coefficients": [-0.002368, -2.12e-06, 5.497e-08, -6.882e-11, 0.0]
+              "coefficients": [
+                -0.002368,
+                -2.12e-06,
+                5.497e-08,
+                -6.882e-11,
+                0.0
+              ],
+              "type": "polynomial"
             }
           }
+        ],
+        "type": "piecewise"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "reference_temperature": 293,
+      "source_id": "nist-cryo-src:inconel-718",
+      "units": "1",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    },
+    "k": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "-8.28921",
+              "39.4470",
+              "-83.4353",
+              "98.1690",
+              "-67.2088",
+              "26.7082",
+              "-5.7205",
+              "0.51115",
+              "0"
+            ],
+            "column": 1,
+            "data_K": [
+              6,
+              275
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "2",
+            "formula": "log10_polynomial",
+            "property": "k",
+            "table": 1,
+            "unit": "W/(m*K)"
+          }
         ]
-      }
+      },
+      "model": {
+        "coefficients": [
+          -8.28921,
+          39.447,
+          -83.4353,
+          98.169,
+          -67.2088,
+          26.7082,
+          -5.7205,
+          0.51115,
+          0.0
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 275,
+      "recommended_T_min": 6,
+      "source_id": "nist-cryo-src:inconel-718",
+      "units": "W/(m*K)",
+      "valid_T_max": 275,
+      "valid_T_min": 6
     }
-  }
+  },
+  "sources": [
+    "nist-cryo-src:inconel-718"
+  ]
 }

@@ -1,50 +1,40 @@
-"""Simple regen-focused trade comparison at selected temperatures."""
+"""Check support before comparing exact conductivity references at a common T."""
 
 import opensolids as osl
 
 
-MATERIAL_IDS = [
-    "grcop-84-am",
-    "cucrzr-am",
-    "alsi10mg-am",
-    "in718-am",
-]
-
-TEMPERATURES = [293.15, 700.0, 900.0]
-
-
-
-def _fmt(value: float | None, width: int = 10, precision: int = 2) -> str:
-    if value is None:
-        return f"{'-':>{width}}"
-    return f"{value:>{width}.{precision}f}"
-
-
-
 def main() -> None:
-    print("Regen material trade study")
-    print("k in W/(m*K), diffusivity in mm^2/s, sigma_y in MPa")
-    print()
-
-    for t in TEMPERATURES:
-        print(f"T = {t:.2f} K")
-        print(f"{'material':24} {'k':>10} {'a_th':>10} {'sigma_y':>10}")
-
-        for material_id in MATERIAL_IDS:
-            mat = osl.material(material_id)
-            props = set(mat.available_properties())
-
-            k_val = mat.k(t, policy="clamp") if "k" in props else None
-            a_val = (
-                mat.diffusivity(t, units="mm^2/s", policy="clamp")
-                if "diffusivity" in props
-                else None
-            )
-            sy_val = mat.sigma_y(t, units="MPa", policy="clamp") if "sigma_y" in props else None
-
-            print(f"{material_id:24} {_fmt(k_val)} {_fmt(a_val)} {_fmt(sy_val)}")
-
-        print()
+    # Test temperatures in kelvin. Do not substitute a nearby result for a gap.
+    temperatures = (200, 298.15, 323.15, 700.0, 873.15)
+    conditions = (
+        "cucrzr-lpbf-bhandari",
+        "cucrzr-lpbf-sat-zheng",
+        "in718-lpbf-as-deposited",
+        "in625-lpbf-bhandari",
+        "grcop-42-lpbf-ab-k",
+        "alsi10mg-lpbf-sr-0deg",
+    )
+    print("Conductivity in W/(m·K) at the indicated K, for reference only")
+    print(f"{'Condition':26}", *(f"{t:>9g}" for t in temperatures))
+    for name in conditions:
+        mat = osl.material(name)
+        if "k" not in mat.available_properties():
+            print(f"{name:26}  property unavailable")
+            continue
+        support = mat.curve("k").temperatures
+        cells = []
+        for t in temperatures:
+            if t not in support:
+                cells.append("—")
+                continue
+            result = mat.evaluate("k", t, purpose="reference")
+            basis = result.evidence[0]["basis"]
+            cells.append(f"{result.value:.3f}{basis[0].upper()}")
+        print(f"{name:26}", *(f"{cell:>9}" for cell in cells))
+    print("D = source-derived, M = measured, — = no point at that temperature.")
+    print(
+        "Use example 03 to inspect processing and source uncertainty before comparison."
+    )
 
 
 if __name__ == "__main__":

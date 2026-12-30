@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2020 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "T. Bhujangrao, F. Veiga, A. Suárez, E. Iriondo and F. Girot Mata",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/cryst10080689",
+    "ledger_ids": [
+      "ni-718-waam"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "f81eec1aaea17fba653482135d05e49f4ff54781a47bd2c8a5d400735096a654",
+    "sha256_basis": "source PDF",
+    "year": "2020"
+  },
+  "organization": null,
+  "page_or_table": "Table 2",
+  "publisher": "MDPI",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:ni-718-waam",
+  "title": "High-Temperature Mechanical Properties of IN718 Alloy: Comparison of Additive Manufactured and Wrought Samples",
+  "url_or_citation_id": "https://doi.org/10.3390/cryst10080689"
+}

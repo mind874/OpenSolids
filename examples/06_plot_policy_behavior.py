@@ -1,118 +1,104 @@
-"""Visualize out-of-range policy behavior for CuCrZr thermal conductivity."""
+"""Show what an explicit clamp changes and where policies cannot fill gaps."""
 
-from __future__ import annotations
-
-import csv
-from pathlib import Path
-
-import numpy as np
+from _plot_style import (
+    BLUE,
+    PALE,
+    RUST,
+    TEAL,
+    figure,
+    panels,
+    samples,
+    save,
+    table,
+)
 
 import opensolids as osl
-from _plot_style import apply_plot_style, color_for_label
-
-try:
-    import matplotlib.pyplot as plt
-except ImportError as exc:  # pragma: no cover
-    raise SystemExit(
-        "matplotlib is required for this example. Install with: pip install -e '.[viz]'"
-    ) from exc
 
 
-
-def _ensure_dirs(plot_dir: Path, data_dir: Path) -> None:
-    plot_dir.mkdir(parents=True, exist_ok=True)
-    data_dir.mkdir(parents=True, exist_ok=True)
-
-
-
-def _write_csv(path: Path, header: list[str], rows: list[list[float]]) -> None:
-    with path.open("w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(header)
-        writer.writerows(rows)
-
+def requests_for(name, temperatures):
+    """Log rejected queries and successful evaluations separately."""
+    mat = osl.material(name)
+    for t in temperatures:
+        for policy in ("raise", "clamp", "extrapolate"):
+            row = {
+                "material_id": name,
+                "requested_T_K": t,
+                "policy": policy,
+                "evaluated_T_K": None,
+                "clamped": None,
+                "k_W_per_m_K": None,
+                "row_id": None,
+                "error": None,
+            }
+            try:
+                result = mat.evaluate("k", t, policy=policy, purpose="reference")
+            except ValueError as exc:
+                row["error"] = str(exc)
+            else:
+                row.update(
+                    evaluated_T_K=result.evaluated_temperature_K,
+                    clamped=result.clamped,
+                    k_W_per_m_K=f"{result.value:.12g}",
+                    row_id=next(iter(result.row_ids), None),
+                )
+            yield row
 
 
 def main() -> None:
-    apply_plot_style()
+    name = "cucrzr-lpbf-bhandari"
+    tests = list(requests_for("al-6061-t6", [275, 300, 320]))
+    tests.extend(requests_for(name, [298.15, 700, 773.15, 1300]))
+    table("policy_cucrzr_k", tests)
 
-    plot_dir = Path("docs/assets/plots")
-    data_dir = Path("docs/assets/data")
-    _ensure_dirs(plot_dir, data_dir)
-
-    mat = osl.material("cucrzr")
-    curve = mat.curve("k")
-
-    temps = np.linspace(200.0, 1200.0, 220)
-    k_clamp = np.asarray(mat.k(temps, policy="clamp"), dtype=float)
-    k_extrap = np.asarray(mat.k(temps, policy="extrapolate"), dtype=float)
-
-    fig, ax = plt.subplots(figsize=(9.4, 5.4), dpi=165)
-    clamp_color = color_for_label("CuCrZr (AM)", fallback="#00897b")
-    extrap_color = "#c2185b"
-    ax.plot(temps, k_clamp, linewidth=2.6, color=clamp_color, label="policy='clamp'")
-    ax.plot(
-        temps,
-        k_extrap,
-        linewidth=2.3,
-        linestyle="--",
-        color=extrap_color,
-        label="policy='extrapolate'",
+    fig = figure(
+        4,
+        "What happens outside the available data?",
+        "The default policy rejects both requests below. An explicit clamp can use a fit endpoint only where the model allows it.",
     )
-
-    ax.axvspan(curve.valid_T_min, curve.valid_T_max, color="#e9effa", alpha=0.75, zorder=0)
-    ax.axvspan(float(temps[0]), curve.valid_T_min, color="#fdeaea", alpha=0.5, zorder=0)
-    ax.axvspan(curve.valid_T_max, float(temps[-1]), color="#fdeaea", alpha=0.5, zorder=0)
-    ax.axvline(curve.valid_T_min, color="#5b6a84", linewidth=1.2, alpha=0.85)
-    ax.axvline(curve.valid_T_max, color="#5b6a84", linewidth=1.2, alpha=0.85)
-    label_y = float(np.max(k_extrap)) * 0.965
-    ax.text(curve.valid_T_min + 6, label_y, "valid min", fontsize=9, color="#4e5c75")
-    ax.text(curve.valid_T_max + 6, label_y, "valid max", fontsize=9, color="#4e5c75")
-    ax.text(
-        (curve.valid_T_min + curve.valid_T_max) * 0.5 - 94,
-        label_y,
-        "source-supported range",
-        fontsize=9,
-        color="#4e5c75",
+    fit, points = panels(fig, 2, gap=0.24)
+    fit.set_title("6061-T6  /  NIST fit, upper end")
+    series = samples("al-6061-t6")
+    edge = series.temperature_K[-1]
+    request = next(r for r in tests if r["clamped"])
+    fit.axvspan(edge, 338, color=PALE)
+    fit.plot(series.temperature_K, series.value, color=BLUE)
+    fit.plot(edge, series.value[-1], "o", color=BLUE)
+    fit.axvline(request["requested_T_K"], ls="--", lw=1.5, color=RUST)
+    fit.text(
+        320,
+        0.1,
+        "320 K\nrequested",
+        ha="center",
+        transform=fit.get_xaxis_transform(),
+        color=RUST,
+        backgroundcolor=PALE,
     )
-    ax.scatter([curve.valid_T_min, curve.valid_T_max], [mat.k(curve.valid_T_min), mat.k(curve.valid_T_max)], s=24, color=clamp_color, zorder=4, edgecolors="#ffffff", linewidths=0.9)
-
-    ax.set_title("Out-of-Range Policy Behavior (CuCrZr k(T))")
-    ax.set_xlabel("Temperature [K]")
-    ax.set_ylabel("k [W/(m*K)]")
-    ax.set_xlim(float(temps[0]), float(temps[-1]))
-    ax.text(
-        0.015,
-        0.98,
-        "blue band = source-valid range, red bands = out-of-range",
-        transform=ax.transAxes,
-        va="top",
-        fontsize=9,
-        color="#55627c",
+    fit.annotate(
+        f"Clamp uses {request['evaluated_T_K']:g} K",
+        (edge, series.value[-1]),
+        (224, 155.5),
+        color=BLUE,
+        weight="bold",
+        arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1.35},
     )
-    ax.legend(loc="upper right")
-    fig.tight_layout()
+    fit.set(xlim=(218, 338), ylim=(135, 158), xticks=[220, 240, 260, 280, 300, 320])
 
-    plot_path = plot_dir / "policy_cucrzr_k.png"
-    fig.savefig(plot_path)
-    plt.close(fig)
-
-    csv_rows: list[list[float]] = []
-    for i, t in enumerate(temps):
-        csv_rows.append([float(t), float(k_clamp[i]), float(k_extrap[i])])
-
-    csv_path = data_dir / "policy_cucrzr_k.csv"
-    _write_csv(csv_path, ["T_K", "k_clamp_W_per_mK", "k_extrapolate_W_per_mK"], csv_rows)
-
-    print("Generated files:")
-    print(f"- {plot_path}")
-    print(f"- {csv_path}")
-
-    try:
-        mat.k(1200.0, policy="raise")
-    except ValueError as exc:
-        print("policy='raise' example:")
-        print(f"- {exc}")
+    points.set_title("CuCrZr  /  LPBF, solution treated")
+    series = samples(name)
+    points.plot(series.temperature_K, series.value, "D", color=TEAL)
+    points.axvline(700, ls="--", lw=1.5, color=RUST)
+    points.text(730, 265, "700 K\nNo reported point", color=RUST, weight="bold")
+    points.set(
+        xlim=(240, 1330), ylim=(240, 340), xticks=[300, 500, 700, 900, 1100, 1300]
+    )
+    for ax in (fit, points):
+        ax.set(xlabel="Temperature  (K)", ylabel="Conductivity  (W m⁻¹ K⁻¹)")
+    save(
+        fig,
+        "policy_cucrzr_k",
+        "The 6061-T6 result belongs to 300 K. On discrete CuCrZr data, raise, clamp and extrapolate all reject the 700 K request.",
+        "NIST Cryogenic Material Properties   •   CuCrZr derived k adapted from Bhandari et al. (2023), Table 2   •   CC BY 4.0   •   No per-point k errors reported.",
+    )
 
 
 if __name__ == "__main__":

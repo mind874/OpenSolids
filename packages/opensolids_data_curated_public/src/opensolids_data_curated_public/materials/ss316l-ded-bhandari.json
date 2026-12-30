@@ -1,0 +1,399 @@
+{
+  "aliases": [
+    "kt-ss-316l-ded"
+  ],
+  "condition": "stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench",
+  "id": "curated-public:ss316l-ded-bhandari",
+  "metadata": {
+    "catalog_id": "ss316l-ded-bhandari",
+    "condition_id": "kt-ss-316l-ded",
+    "details": "LP-DED per source. Archimedes at RT, graphite coating, Netzsch LFA 467 HT with comparative heat capacity. Isotropic expansion assumed for corrections. Three disks described per condition, no per-cell replicate count. Table 1 procedures general.",
+    "family": "SS316L",
+    "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+    "grade": "316L",
+    "orientation": "unknown",
+    "process_variant": "LP-DED",
+    "reported_grade": "SS 316L",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "DED",
+    "state": "stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench",
+    "surface": "600-mesh SiC ground, graphite-coated"
+  },
+  "name": "SS316L DED (kt-ss-316l-ded)",
+  "notes": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "kt-ss-316l-ded",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 25 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "e1255e4646941a0084953c70",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "13.3",
+            "value_SI": 13.3
+          },
+          {
+            "T_K": 373.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 100 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "3e55823dfbe22bed8c864820",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "14.9",
+            "value_SI": 14.9
+          },
+          {
+            "T_K": 473.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 200 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "4a2cfff76fdda47b29e0e0b5",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "17.2",
+            "value_SI": 17.2
+          },
+          {
+            "T_K": 573.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 300 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "02d88c7bbbc2fc63f6537164",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "19.5",
+            "value_SI": 19.5
+          },
+          {
+            "T_K": 673.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 400 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "9044c7131fc0a638dba66ac4",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "22.1",
+            "value_SI": 22.1
+          },
+          {
+            "T_K": 773.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 500 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "68b21acac63214b1478fa520",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "22.6",
+            "value_SI": 22.6
+          },
+          {
+            "T_K": 873.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 600 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "20c8c355d4551799715828cf",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "28.9",
+            "value_SI": 28.9
+          },
+          {
+            "T_K": 973.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 700 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "ae5600f79a3782d88212b04e",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "31.7",
+            "value_SI": 31.7
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 800 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "d17e400cd5f3a30488e93c99",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "42",
+            "value_SI": 42.0
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 900 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "a7e9f4a0418dcb91bb48850c",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "32.4",
+            "value_SI": 32.4
+          },
+          {
+            "T_K": 1273.15,
+            "basis": "derived",
+            "condition_id": "kt-ss-316l-ded",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | SS 316L, LP-DED | 1000 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "d4e566bbee4792659a4ff098",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "1000",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "31.4",
+            "value_SI": 31.4
+          }
+        ],
+        "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+        "heat_treatment": "stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "DED",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+        "surface": "600-mesh SiC ground, graphite-coated"
+      },
+      "model": {
+        "temperatures": [
+          298.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15,
+          1273.15
+        ],
+        "type": "discrete",
+        "values": [
+          13.3,
+          14.9,
+          17.2,
+          19.5,
+          22.1,
+          22.6,
+          28.9,
+          31.7,
+          42.0,
+          32.4,
+          31.4
+        ]
+      },
+      "source_id": "curated-public-src:bhandari",
+      "units": "W/(m*K)",
+      "valid_T_max": 1273.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:bhandari"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "aliases": [
+    "C101 Krishna 2012"
+  ],
+  "condition": "annealed",
+  "id": "curated-public:c101-annealed-krishna",
+  "metadata": {
+    "catalog_id": "c101-annealed-krishna",
+    "condition_id": "c101-annealed-krishna",
+    "details": "Flashline 3000 laser flash, graphite coating. Calculated product of thermal diffusivity, density, specific heat.",
+    "family": "C101",
+    "form": "12.7 mm diameter × 3 mm disc",
+    "grade": "C10100",
+    "orientation": "unknown",
+    "representation": "discrete",
+    "review_status": "reference",
+    "route": "unspecified",
+    "state": "annealed",
+    "surface": "graphite-coated"
+  },
+  "name": "C10100 annealed discs (Krishna 2012)",
+  "notes": "Annealed C10100 comparison only. Manufacturing route, processing history, orientation, lot and RRR unspecified. No transfer to C11000 and no interpolation.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "c101-annealed-krishna",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 300,
+            "basis": "derived",
+            "condition_id": "c101-annealed-krishna",
+            "flags": [
+              "unarchived publisher HTML",
+              "route and orientation unspecified"
+            ],
+            "locator": "Section 3, Results and Discussion, first paragraph accompanying Figure 1",
+            "n": "3",
+            "notes": "Total thermal conductivity as reported. No separate electronic term inferred.",
+            "row_id": "910ee650bbe816a64aa49939",
+            "source_id": "curated-public-src:krishna-2012",
+            "statistic": "three-test mean",
+            "temperature": "300",
+            "temperature_unit": "K",
+            "transformations": [
+              "Restated in SI notation without rescaling."
+            ],
+            "uncertainty": null,
+            "uncertainty_SI": null,
+            "uncertainty_kind": null,
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "397",
+            "value_SI": 397
+          },
+          {
+            "T_K": 873,
+            "basis": "derived",
+            "condition_id": "c101-annealed-krishna",
+            "flags": [
+              "unarchived publisher HTML",
+              "route and orientation unspecified"
+            ],
+            "locator": "Section 3, Results and Discussion, first paragraph accompanying Figure 1",
+            "n": "3",
+            "notes": "Total thermal conductivity as reported. No separate electronic term inferred.",
+            "row_id": "5d0f1978db29e5fc1f6e5b73",
+            "source_id": "curated-public-src:krishna-2012",
+            "statistic": "three-test mean",
+            "temperature": "873",
+            "temperature_unit": "K",
+            "transformations": [
+              "Restated in SI notation without rescaling."
+            ],
+            "uncertainty": null,
+            "uncertainty_SI": null,
+            "uncertainty_kind": null,
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "350",
+            "value_SI": 350
+          }
+        ],
+        "method": "Flashline 3000 laser flash, graphite coating. Calculated product of thermal diffusivity, density, specific heat.",
+        "review_status": "reference",
+        "scope": "Annealed C10100 comparison only. Manufacturing route, processing history, orientation, lot and RRR unspecified. No transfer to C11000 and no interpolation."
+      },
+      "model": {
+        "temperatures": [
+          300,
+          873
+        ],
+        "type": "discrete",
+        "values": [
+          397,
+          350
+        ]
+      },
+      "source_id": "curated-public-src:krishna-2012",
+      "units": "W/(m*K)",
+      "valid_T_max": 873,
+      "valid_T_min": 300
+    }
+  },
+  "sources": [
+    "curated-public-src:krishna-2012"
+  ]
+}

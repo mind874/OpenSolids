@@ -1,0 +1,26 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2023 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "U. Bhandari, Y. Chen, H. Ding, C. Zeng, S. Emanet, P. R. Gradl and S. Guo",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/jmmp7050160",
+    "ledger_ids": [
+      "kt-bhandari",
+      "ni-bhandari"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "22b9ff83ce796684e0574f592cb55375a6c69ca53c6242862ef2138b1b26f732",
+    "sha256_basis": "source PDF",
+    "year": "2023"
+  },
+  "organization": null,
+  "page_or_table": "Tables 1 and 2, section 2.1 and Eq. 1. General treatments summarized in Table 1 after Zeng et al. [33].",
+  "publisher": "MDPI",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:bhandari",
+  "title": "Machine-Learning-Based Thermal Conductivity Prediction for Additively Manufactured Alloys",
+  "url_or_citation_id": "https://doi.org/10.3390/jmmp7050160"
+}

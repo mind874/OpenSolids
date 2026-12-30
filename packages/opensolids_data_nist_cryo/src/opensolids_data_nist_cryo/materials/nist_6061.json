@@ -1,77 +1,249 @@
 {
+  "aliases": [
+    "AA6061-T6",
+    "6061-T6"
+  ],
+  "composition": null,
+  "condition": "T6",
   "id": "nist-cryo:aluminum-6061-t6",
   "name": "Aluminum 6061-T6",
-  "aliases": ["AA6061-T6", "6061-T6"],
-  "composition": "Al-Mg-Si",
-  "condition": "T6",
-  "notes": "Cryogenic to room-temperature fitted representation for engineering studies.",
-  "sources": ["nist-cryo-src:aluminum-6061-t6"],
+  "notes": "NIST reference fits. Manufacturing route, orientation and lot unspecified.",
   "properties": {
-    "k": {
-      "units": "W/(m*K)",
-      "valid_T_min": 1.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:aluminum-6061-t6",
+    "E": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "7.771221E1",
+              "1.030646E-2",
+              "-2.924100E-4",
+              "8.993600E-7",
+              "-1.070900E-9"
+            ],
+            "column": 1,
+            "data_K": [
+              0,
+              299
+            ],
+            "equation_K": [
+              2,
+              295
+            ],
+            "fit_error_pct": "1",
+            "formula": "polynomial",
+            "property": "E",
+            "table": 2,
+            "unit": "GPa"
+          }
+        ]
+      },
       "model": {
-        "type": "log_polynomial",
-        "coefficients": [0.07918, 1.0957, -0.07277, 0.08084, 0.02803, -0.09464, 0.04179, -0.00571, 0.0]
-      }
+        "coefficients": [
+          77712210000.0,
+          10306460.0,
+          -292410.0,
+          899.36,
+          -1.0709
+        ],
+        "type": "polynomial"
+      },
+      "recommended_T_max": 295,
+      "recommended_T_min": 2,
+      "source_id": "nist-cryo-src:aluminum-6061-t6",
+      "units": "Pa",
+      "valid_T_max": 295,
+      "valid_T_min": 2
     },
     "cp": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "46.6467",
+              "-314.292",
+              "866.662",
+              "-1298.3",
+              "1162.27",
+              "-637.795",
+              "210.351",
+              "-38.3094",
+              "2.96344"
+            ],
+            "column": 2,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "5",
+            "formula": "log10_polynomial",
+            "property": "cp",
+            "table": 1,
+            "unit": "J/(kg*K)"
+          }
+        ]
+      },
+      "model": {
+        "coefficients": [
+          46.6467,
+          -314.292,
+          866.662,
+          -1298.3,
+          1162.27,
+          -637.795,
+          210.351,
+          -38.3094,
+          2.96344
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:aluminum-6061-t6",
       "units": "J/(kg*K)",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:aluminum-6061-t6",
-      "model": {
-        "type": "log_polynomial",
-        "coefficients": [46.6467, -314.292, 866.662, -1298.3, 1162.27, -637.795, 210.351, -38.3094, 2.96344]
-      }
-    },
-    "E": {
-      "units": "Pa",
-      "valid_T_min": 2.0,
-      "valid_T_max": 295.0,
-      "recommended_T_min": 77.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:aluminum-6061-t6",
-      "model": {
-        "type": "polynomial",
-        "coefficients": [77712210000.0, 10306460.0, -292410.0, 899.36, -1.0709]
-      }
+      "valid_T_max": 300,
+      "valid_T_min": 4
     },
     "eps_th": {
-      "units": "1",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 77.0,
-      "recommended_T_max": 293.15,
-      "reference_temperature": 293.15,
-      "source_id": "nist-cryo-src:aluminum-6061-t6",
+      "metadata": {
+        "boundary_owner": "upper",
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "reference_note": "Raw fit retained including its residual at 293 K.",
+        "source_fits": [
+          {
+            "below_K": 18,
+            "coefficients": [
+              "-4.1277E2",
+              "-3.0389E-1",
+              "8.7696E-3",
+              "-9.9821E-6",
+              "0"
+            ],
+            "column": 2,
+            "constant": "-415.45",
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "4",
+            "formula": "plateau_polynomial",
+            "property": "eps_th",
+            "reference_K": 293,
+            "table": 2,
+            "unit": "1e-5"
+          }
+        ]
+      },
       "model": {
-        "type": "piecewise",
         "branches": [
           {
-            "condition": {"kind": "lt", "upper": 18.0},
+            "condition": {
+              "kind": "lt",
+              "upper": 18
+            },
             "model": {
-              "type": "tabular",
-              "interpolation": "linear",
-              "T": [4.0, 300.0],
-              "y": [-0.0041545, -0.0041545]
+              "coefficients": [
+                -0.0041545
+              ],
+              "type": "polynomial"
             }
           },
           {
-            "condition": {"kind": "ge", "lower": 18.0},
+            "condition": {
+              "kind": "ge",
+              "lower": 18
+            },
             "model": {
-              "type": "polynomial",
-              "coefficients": [-0.0041277, -3.0389e-06, 8.7696e-08, -9.9821e-11, 0.0]
+              "coefficients": [
+                -0.0041277,
+                -3.0389e-06,
+                8.7696e-08,
+                -9.9821e-11,
+                0.0
+              ],
+              "type": "polynomial"
             }
           }
+        ],
+        "type": "piecewise"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "reference_temperature": 293,
+      "source_id": "nist-cryo-src:aluminum-6061-t6",
+      "units": "1",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    },
+    "k": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "0.07918",
+              "1.0957",
+              "-0.07277",
+              "0.08084",
+              "0.02803",
+              "-0.09464",
+              "0.04179",
+              "-0.00571",
+              "0"
+            ],
+            "column": 1,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              1,
+              300
+            ],
+            "fit_error_pct": "0.5",
+            "formula": "log10_polynomial",
+            "property": "k",
+            "table": 1,
+            "unit": "W/(m*K)"
+          }
         ]
-      }
+      },
+      "model": {
+        "coefficients": [
+          0.07918,
+          1.0957,
+          -0.07277,
+          0.08084,
+          0.02803,
+          -0.09464,
+          0.04179,
+          -0.00571,
+          0.0
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:aluminum-6061-t6",
+      "units": "W/(m*K)",
+      "valid_T_max": 300,
+      "valid_T_min": 4
     }
-  }
+  },
+  "sources": [
+    "nist-cryo-src:aluminum-6061-t6"
+  ]
 }

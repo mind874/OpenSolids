@@ -1,0 +1,144 @@
+{
+  "aliases": [
+    "cv-naca-continuous-300-200"
+  ],
+  "condition": "T6 + continuous exposure at 300 °F for 200 h",
+  "id": "ntrs:20040035594:al-6061-t6-rod-continuous-300f-200h",
+  "metadata": {
+    "catalog_id": "al-6061-t6-rod-continuous-300f-200h",
+    "condition_id": "cv-naca-continuous-300-200",
+    "details": "Diameter 0.75 in. air furnace. Two specimens, one tested at each temperature.",
+    "family": "Al6061-T6",
+    "form": "rolled and drawn rod",
+    "grade": "6061",
+    "heating": "Air furnace, about 40 min extra to reach 300 °F (NACA TM 1419, p. 2).",
+    "orientation": "unknown",
+    "reported_grade": "6061",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "wrought",
+    "state": "T6 + continuous exposure at 300 °F for 200 h",
+    "surface": "unknown"
+  },
+  "name": "Al6061-T6 wrought (cv-naca-continuous-300-200)",
+  "notes": "Published points only. No interpolation or design allowable. Hot test after cumulative exposure, one specimen. Intermittent exposures use 20 h periods.",
+  "properties": {
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "cv-naca-continuous-300-200",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 422.0388888888889,
+            "basis": "measured",
+            "condition_id": "cv-naca-continuous-300-200",
+            "flags": [
+              "orientation unknown"
+            ],
+            "ledger_T_K": 422.038888888889,
+            "locator": "p. 6 Table II, 6061, continuous, 300 °F, 200 h, test 300",
+            "n": "1",
+            "notes": "",
+            "row_id": "06d1a0404b54e710bd53f852",
+            "source_id": "cv-naca",
+            "statistic": "individual",
+            "temperature": "300",
+            "temperature_unit": "degF",
+            "transformations": [
+              "Absolute degF to K, grouped at 12 decimal places.",
+              "psi to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "psi",
+            "unit_SI": "Pa",
+            "value": "36800",
+            "value_SI": 253727068.3885957
+          }
+        ],
+        "form": "rolled and drawn rod",
+        "heat_treatment": "T6 + continuous exposure at 300 °F for 200 h",
+        "orientation": "unknown",
+        "process": "wrought",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Hot test after cumulative exposure, one specimen. Intermittent exposures use 20 h periods.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          422.0388888888889
+        ],
+        "type": "discrete",
+        "values": [
+          253727068.3885957
+        ]
+      },
+      "source_id": "ntrs-src:20040035594",
+      "units": "Pa",
+      "valid_T_max": 422.0388888888889,
+      "valid_T_min": 422.0388888888889
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "cv-naca-continuous-300-200",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 422.0388888888889,
+            "basis": "measured",
+            "condition_id": "cv-naca-continuous-300-200",
+            "flags": [
+              "orientation unknown"
+            ],
+            "ledger_T_K": 422.038888888889,
+            "locator": "p. 6 Table II, 6061, continuous, 300 °F, 200 h, test 300",
+            "n": "1",
+            "notes": "0.2% offset",
+            "row_id": "877870b16a6409876eefe437",
+            "source_id": "cv-naca",
+            "statistic": "individual",
+            "temperature": "300",
+            "temperature_unit": "degF",
+            "transformations": [
+              "Absolute degF to K, grouped at 12 decimal places.",
+              "psi to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "psi",
+            "unit_SI": "Pa",
+            "value": "34900",
+            "value_SI": 240627029.5315758
+          }
+        ],
+        "form": "rolled and drawn rod",
+        "heat_treatment": "T6 + continuous exposure at 300 °F for 200 h",
+        "orientation": "unknown",
+        "process": "wrought",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Hot test after cumulative exposure, one specimen. Intermittent exposures use 20 h periods.",
+        "surface": "unknown",
+        "yield_definition": "0.2% offset"
+      },
+      "model": {
+        "temperatures": [
+          422.0388888888889
+        ],
+        "type": "discrete",
+        "values": [
+          240627029.5315758
+        ]
+      },
+      "source_id": "ntrs-src:20040035594",
+      "units": "Pa",
+      "valid_T_max": 422.0388888888889,
+      "valid_T_min": 422.0388888888889
+    }
+  },
+  "sources": [
+    "ntrs-src:20040035594"
+  ]
+}

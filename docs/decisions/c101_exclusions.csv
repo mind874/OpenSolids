@@ -1,0 +1,16 @@
+row_id,condition_id,property,temp_K,rule
+8a03b5de308f3e42cbc00730,cv-mono-c101,sigma_y,4,c101-stock-identity
+daafb57d8337536342005a08,cv-mono-c101,sigma_uts,4,c101-stock-identity
+1758ab2bacd829f4ece85801,cv-mono-c101,elongation,4,c101-stock-identity
+535a5babbe1d170a5170e95d,cv-mono-c101,sigma_y,20,c101-stock-identity
+3ef899bc718ee12c825b7641,cv-mono-c101,sigma_uts,20,c101-stock-identity
+7df8988d2f5746b3420851db,cv-mono-c101,elongation,20,c101-stock-identity
+9aceed2d36db35ef3e8bbadc,cv-mono-c101,sigma_y,76,c101-stock-identity
+46c6150aa0711e5cc8720158,cv-mono-c101,sigma_uts,76,c101-stock-identity
+8d15c978aa161cc1b4815ead,cv-mono-c101,elongation,76,c101-stock-identity
+4f3bcabd1be9430e3cd48433,cv-mono-c101,sigma_y,195,c101-stock-identity
+517bd75dbe59cb5cef14e3ad,cv-mono-c101,sigma_uts,195,c101-stock-identity
+88230036ff5f0cda887e0730,cv-mono-c101,elongation,195,c101-stock-identity
+26647ab69b2a56564f406e9d,cv-mono-c101,sigma_y,295,c101-stock-identity
+87f1bc4afa4d03064a328601,cv-mono-c101,sigma_uts,295,c101-stock-identity
+6c4dd8c3b0e862ed69a8c61e,cv-mono-c101,elongation,295,c101-stock-identity

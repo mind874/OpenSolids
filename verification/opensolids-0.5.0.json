@@ -1,0 +1,768 @@
+{
+  "artifacts": {
+    "opensolids-0.5.0-py3-none-any.whl": {
+      "sha256": "903e9c3836075b3dfdc62beb1b029f60f423a4bc76427a52fa4734368b198c5b",
+      "size": 2594821
+    },
+    "opensolids-0.5.0.tar.gz": {
+      "sha256": "42448f7d82c7fc01d0a1b5380be78beeb710420f9d2efae9bbab99cbedcde01b",
+      "size": 2423272
+    }
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pint": "0.25.3",
+    "requests": "2.34.2",
+    "scipy": "1.17.1"
+  },
+  "estimate_checks": {
+    "am_profiles": 13,
+    "checked_table_values_including_reuse": 978,
+    "distinct_input_rows": 456,
+    "expected_refusals": 1071,
+    "handbook_checks": 9562,
+    "handbook_fits": 8,
+    "linked_equations": 11,
+    "lookup_probes": 5619,
+    "profiles": 22,
+    "replayed_knots": 315,
+    "series_uses": 215,
+    "standalone_controls": 102,
+    "standalone_source_ids": 36,
+    "standalone_values": 465,
+    "status": "passed"
+  },
+  "installation": {
+    "code_version": "0.5.0",
+    "data_lock_sha256": "01ea5e850bf5705d0b4e838718766088298cc9c49568605a900625a99eaedd58",
+    "explorer_sha256": "804e13bc0fa61816fdd48e1b15c19c2b032da033e5f6a081a6b3d98107883c90",
+    "materials": 81,
+    "observation_conditions": 157,
+    "observation_revision": "08d3e88e92a50f8ecde001f277420605b05bf8af341ac598cdc7d8d4b5b2074d",
+    "observation_sources": 34,
+    "observations": {
+      "ambench": {
+        "held": 8,
+        "records": 744,
+        "revision": "a52f0bc963707354eaefd35320d29c2efc38c59160340acc1166c563ad19db07"
+      },
+      "bam-pilot": {
+        "held": 1,
+        "records": 234,
+        "revision": "0fb590a16086bea50742133d0988430ae28bacfb60b37715e41461eb8e06ec3f"
+      },
+      "bending": {
+        "held": 1,
+        "records": 54,
+        "revision": "bedf690998296efd5670dab7e4f46c4b4c8e3782cb06b4d04699c5dbf36255a6"
+      },
+      "compression": {
+        "held": 0,
+        "records": 57,
+        "revision": "720441d6ab97cf360ac7a151a4d260208618c9d2f131b558bbf9e482f8af80f6"
+      },
+      "creep": {
+        "held": 7,
+        "records": 36,
+        "revision": "d2c7ee510aa547167272a3fee011044cb07fbe9c7711a3e5ce16f5025e1fcff5"
+      },
+      "cryogenic": {
+        "held": 20,
+        "records": 64,
+        "revision": "b81b73a384a6abb5dd0f34974830c8ab76135f91f263a88eea09b740798f84d0"
+      },
+      "cucrzr": {
+        "held": 9,
+        "records": 75,
+        "revision": "651d0a9421e773c046a7e2efc79ae43a06a9c210a3da358d3f7d0aca3cc56d73"
+      },
+      "expansion": {
+        "held": 96,
+        "records": 192,
+        "revision": "dbdf5d1164f2222d8790811a991533437c79ae52aa30bda5fe172e64eff381a4"
+      },
+      "experimental": {
+        "held": 43,
+        "records": 451,
+        "revision": "6ac45cdd5ec6035c5b414fc8aabb0841736f3e913c222f630a0e5d6db5b77129"
+      },
+      "reports": {
+        "held": 10,
+        "records": 78,
+        "revision": "5ffe7e7f18d5fd7409104be6f9394aced5ae329fc1ee5c3ddb3f591bb85f4a6f"
+      },
+      "reversals": {
+        "held": 0,
+        "records": 72,
+        "revision": "b717e7f149051243cbbf3e64dba9e29334d430f713b9a4349fdc65bcdc9282ed"
+      },
+      "service": {
+        "held": 1,
+        "records": 90,
+        "revision": "fc47224835f459dc5dd3456454e055cf7310dafb508efa39b86dbcd665ed6b0b"
+      },
+      "steel": {
+        "held": 2,
+        "records": 61,
+        "revision": "777059dbeaa9b070c8429fc009e7214ca32f0ced9982aba3bd52d726042a941f"
+      },
+      "supplement": {
+        "held": 1,
+        "records": 4,
+        "revision": "30f772b0afac1c4c8662c3636f32098184e137e8cac5c8a29db196dc0a21b196"
+      },
+      "tensile": {
+        "held": 2,
+        "records": 92,
+        "revision": "df449d1c75526ac5669b658a4132cd3520669d5dfadc6b3cb5dce5a2ee6cb780"
+      },
+      "thermal": {
+        "held": 16,
+        "records": 105,
+        "revision": "1f688eedcb6ea488d172fd7c6e2a185bcee72496f385cd130e710195e769efc9"
+      }
+    },
+    "profiles": {
+      "6061 AM": "fa41791b4a5f0b561c34256b7a746808bddbb2b9678b13c8a475dfebc5a62f8b",
+      "6061-T6": "70048a87f9468c64c0672d1b41ffd40473317783b273912ea272c8c5b82309fa",
+      "6061-T6511": "06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2",
+      "A6061-RAM2": "7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b",
+      "A6061-RAM2 HIP T62": "0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5",
+      "A6061-RAM2 T6": "a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a",
+      "A6061-RAM2 as-built": "86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67",
+      "AlSi10Mg AM": "1e60c1e7e712b07c21937708db6f971b0f0d2b37820b004a3150108f9234c351",
+      "C10100": "33901979541efe1dea68a6e32274fc032af8c7ccb50cb00aaa3bab73efec66a5",
+      "C11000": "ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2",
+      "CuCrZr": "e2a035380690311ec0c5de7f9126518f6eabc853b65882426ee9e18a7aec0759",
+      "CuCrZr AM": "f5a099306deded45d6361b3895fd9d0f2ad0e794d1ee30e569591862f7bf3715",
+      "GRCop-42 AM": "23ced4d1a8557dcc74f68fc278d21ce6336cb251f6b7439c53c3dc3b877452d1",
+      "GRCop-84 AM": "30345b8849a42f12b193744ebd350ae665011eb9933a621f4650e12df2d6ee56",
+      "Inconel 625": "ab147171fdf5f789d54008eccd109afc9d00c453b0ceddf18bdd2d97725edad2",
+      "Inconel 625 AM": "7ccb671e6df1c53858806d989f687b351146768fefa81fce820b415fec9402c2",
+      "Inconel 718": "21bfaafa3edfb783f9fa1eefed4e3a1658fbd10359483e6dd2b57450c033366e",
+      "Inconel 718 AM": "94e55b85b4ba922a483bf5de1e3fc6e5130cf7874ef9774d5ad77c057b639fda",
+      "Inconel 718 as-deposited": "ddbf4386f5aa8de8248dd3f0c380549d6d12b2028646309302b54bdcbc9c57a9",
+      "SS316": "9d03b6a9c580df4bafdc7d6dca169610d620df28b18fc527d72f327106e21302",
+      "SS316L": "b0f915db83f11f3f3d2619a8b00dc9b072c3490b28af81fd75acdd8aa0e623dc",
+      "SS316L AM": "d345f373687ca8fc40d5e42798620bb8f5ce77030d6d756a3defc3c8a925bf92"
+    },
+    "providers": {
+      "curated-public": {
+        "discrete_points": 444,
+        "materials": 63,
+        "properties": 93,
+        "revision": "c7daf7c8063df66b6eb1553c8ca153ced1b4491f132e1f478fff572f031ada11",
+        "sources": 10,
+        "version": "0.5.0"
+      },
+      "mil-hdbk-5": {
+        "discrete_points": 0,
+        "materials": 0,
+        "properties": 0,
+        "revision": "2ed4fff7912e41b41dfbbf781e1bfbf677bff732d2dafcc5330321e2d6059100",
+        "sources": 0,
+        "version": "0.5.0"
+      },
+      "nist-cryo": {
+        "discrete_points": 0,
+        "materials": 10,
+        "properties": 21,
+        "revision": "1f4a031e10e00bdfd2967048d07d3c070d1ce7aa358bb74ea968e41f7d46661c",
+        "sources": 10,
+        "version": "0.5.0"
+      },
+      "ntrs": {
+        "discrete_points": 16,
+        "materials": 8,
+        "properties": 16,
+        "revision": "ab271eaa43f8ba14eeb9e2e503ade48e59208e4abd2ccd6e2d49d05506b87639",
+        "sources": 1,
+        "version": "0.5.0"
+      }
+    }
+  },
+  "local_checks": {
+    "baseline_revision": "87d49703ab3b03c216131582a5cb35f419200442",
+    "browser": {
+      "checks": [
+        "Verified 9497 previews including 2912 gaps and 7765 dataset calls",
+        "Verified 22 profiles, 151 property pages, 81 reference links, 12 viewport widths and offline navigation",
+        "Verified 120 cells, 610 series, 2869 rows and 217 holds, 203 charts with 1468 discrete points, 9 viewport widths, no network"
+      ],
+      "installed_file": {
+        "browser": "Chrome 159.0.8154.113",
+        "cases": [
+          "installed CLI URL",
+          "6061 AM proxy",
+          "RAM2 T62 comparison",
+          "RAM2 held entries",
+          "CuCrZr direct age row",
+          "tab persistence",
+          "stale link refusal"
+        ],
+        "errors": 0,
+        "network_requests": 0,
+        "sha256": "804e13bc0fa61816fdd48e1b15c19c2b032da033e5f6a081a6b3d98107883c90",
+        "status": "passed"
+      },
+      "playwright": "1.66.1",
+      "rendered_examples": {
+        "alternatives": 1180,
+        "dataset": 7765,
+        "distinct_gap_calls": 1040,
+        "gap": 2912,
+        "main": 6585,
+        "network_requests": 0,
+        "page_errors": 0,
+        "preview_cells": 9497,
+        "profiles": 22,
+        "status": "passed"
+      },
+      "scope": "All gallery profile, property and sample combinations. Dataset counts include defaults and alternatives. Gaps can repeat the same snapshot call."
+    },
+    "bundled_observations": {
+      "conditions": 157,
+      "held": 217,
+      "records": 2409,
+      "revision": "08d3e88e92a50f8ecde001f277420605b05bf8af341ac598cdc7d8d4b5b2074d",
+      "sources": 34
+    },
+    "checked_at_utc": "2026-12-30T03:58:16+00:00",
+    "clean_checkout_without_research": {
+      "base_dependencies": {
+        "dependencies": {
+          "numpy": "1.26.0",
+          "pint": "0.25.3",
+          "requests": "2.31.0",
+          "scipy": "1.12.0"
+        },
+        "pytest": "8.0.0",
+        "python": "3.11.16",
+        "tests": {
+          "passed": 1148,
+          "skipped": 55
+        }
+      },
+      "identical_wheel_and_source_archive": true,
+      "release_receipts_match_installed": true,
+      "with_optional_readers": {
+        "dependencies": {
+          "numpy": "2.4.6",
+          "pint": "0.25.3",
+          "requests": "2.34.2",
+          "scipy": "1.17.1"
+        },
+        "pytest": "9.2.0",
+        "python": "3.11.16",
+        "tests": {
+          "passed": 1162,
+          "skipped": 41
+        }
+      }
+    },
+    "coverage": {
+      "covered_branches": 1885,
+      "covered_lines": 4910,
+      "excluded_lines": 14,
+      "missing_branches": 71,
+      "missing_lines": 79,
+      "num_branches": 1956,
+      "num_partial_branches": 69,
+      "num_statements": 4989,
+      "percent_branches_covered": 96.37014314928426,
+      "percent_covered": 97.8401727861771,
+      "percent_statements_covered": 98.41651633593906,
+      "profile_modules_fully_covered": 8,
+      "scope": "src/opensolids, statements and branches",
+      "software": "coverage.py 7.18.1"
+    },
+    "format_and_lint": {
+      "files": 208,
+      "git_diff_check": "passed",
+      "ruff": "0.17.8",
+      "status": "passed"
+    },
+    "gallery": {
+      "docs_catalog_and_release_tests": 101,
+      "illustrations": 18,
+      "markdown_profiles": 22,
+      "offline_bytes": 7369344,
+      "svg_plots": 20
+    },
+    "installed_examples": [
+      {
+        "property_key": "k",
+        "purpose": "reference",
+        "query": "cucrzr-lpbf-dat-zheng",
+        "row_ids": [
+          "97ccb8b22fe6fcb9f451eecf"
+        ],
+        "temperature_K": 298.15,
+        "units": "W/(m*K)",
+        "value": 326.53
+      },
+      {
+        "condition": "T6",
+        "input_basis": [
+          "published_fit"
+        ],
+        "method": "equation",
+        "origin": "equation",
+        "profile": "6061 AM",
+        "property_key": "k",
+        "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
+        "purpose": "estimate",
+        "source": "nist-cryo-src:aluminum-6061-t6",
+        "temperature_K": 300.0,
+        "units": "W/(m*K)",
+        "value": 155.31878979363248
+      },
+      {
+        "condition": "6061 plate model, temper unspecified",
+        "input_basis": [
+          "model",
+          "model"
+        ],
+        "method": "linear",
+        "origin": "model",
+        "profile": "6061 AM",
+        "property_key": "k",
+        "proxy": "Generic conventional 6061 without AM process or temper control.",
+        "purpose": "estimate",
+        "source": "rong-6061",
+        "temperature_K": 300.0,
+        "units": "W/(m*K)",
+        "value": 163.4017735334243
+      },
+      {
+        "condition": "EOS M290, HIP + T62, one specimen",
+        "input_basis": [
+          "secondary"
+        ],
+        "method": "point",
+        "origin": "secondary",
+        "profile": "A6061-RAM2",
+        "property_key": "k",
+        "proxy": "",
+        "purpose": "estimate",
+        "source": "wsu-ram2-t62",
+        "temperature_K": 298.15,
+        "units": "W/(m*K)",
+        "value": 188.0
+      }
+    ],
+    "installed_wheel": [
+      {
+        "dependencies": {
+          "numpy": "1.26.0",
+          "pint": "0.25.3",
+          "requests": "2.31.0",
+          "scipy": "1.12.0"
+        },
+        "dependency_check": "passed",
+        "mode": "minimum",
+        "optional_readers": {
+          "PyMuPDF": "1.28.2",
+          "openpyxl": "3.1.5",
+          "pypdf": "7.4.2"
+        },
+        "pytest": "8.0.0",
+        "python": "3.11.16",
+        "receipt_match": true,
+        "tests": {
+          "passed": 1203,
+          "skipped": 0
+        }
+      },
+      {
+        "dependencies": {
+          "numpy": "2.4.6",
+          "pint": "0.25.3",
+          "requests": "2.34.2",
+          "scipy": "1.17.1"
+        },
+        "dependency_check": "passed",
+        "mode": "current",
+        "optional_readers": {
+          "PyMuPDF": "1.28.2",
+          "openpyxl": "3.1.5",
+          "pypdf": "7.4.2"
+        },
+        "pytest": "9.2.0",
+        "python": "3.11.16",
+        "receipt_match": true,
+        "tests": {
+          "passed": 1203,
+          "skipped": 0
+        }
+      },
+      {
+        "dependencies": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "dependency_check": "passed",
+        "mode": "current",
+        "optional_readers": {
+          "PyMuPDF": "1.28.2",
+          "openpyxl": "3.1.5",
+          "pypdf": "7.4.2"
+        },
+        "pytest": "9.2.0",
+        "python": "3.12.14",
+        "receipt_match": true,
+        "tests": {
+          "passed": 1203,
+          "skipped": 0
+        }
+      },
+      {
+        "dependencies": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "dependency_check": "passed",
+        "mode": "current",
+        "optional_readers": {
+          "PyMuPDF": "1.28.2",
+          "openpyxl": "3.1.5",
+          "pypdf": "7.4.2"
+        },
+        "pytest": "9.2.0",
+        "python": "3.13.15",
+        "receipt_match": true,
+        "tests": {
+          "passed": 1203,
+          "skipped": 0
+        }
+      },
+      {
+        "dependencies": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "dependency_check": "passed",
+        "mode": "current",
+        "optional_readers": {
+          "PyMuPDF": "1.28.2",
+          "openpyxl": "3.1.5",
+          "pypdf": "7.4.2"
+        },
+        "pytest": "9.2.0",
+        "python": "3.14.7",
+        "receipt_match": true,
+        "tests": {
+          "passed": 1203,
+          "skipped": 0
+        }
+      }
+    ],
+    "limits": [
+      "Local macOS runs only. Linux, Windows and remote CI have not been run for this candidate.",
+      "No commit, push, release tag or publication.",
+      "An estimate can use different treatments, test specimens, room assumptions or proxy data. Numerical checks cannot establish physical equivalence, statistical reliability, design allowables or component suitability.",
+      "Some evidence digests identify normalized transcriptions. Raw study archives and the optional research index are outside the wheel.",
+      "The 57 legacy links to retired paths or line numbers need the original revision. All 527 local archive references resolved there.",
+      "Gallery surfaces are illustrations. They do not document the appearance or microstructure of any specimen."
+    ],
+    "linked_files_sha256": {
+      ".github/workflows/ci.yml": "e7a7672f01e5259a55a8fcb2eb2bf37af3406fab70dfe62a86fb7baf4ab03bcc",
+      "NOTICE.md": "46de54954a66d923951a7b15221b613c3e139e304acc01066536a4ee37ff3e7d",
+      "README.md": "427b73b1d53aa9d396d0a60cf3e55791ec4032720c89fc0dd6cf4ed3dfcd8ca9",
+      "README.pypi.md": "ce204d1480d8693b8bd755b615ce33cc0df656c268633ed9fa18d1d151931ae4",
+      "docs/assets/materials/README.md": "72aade5869703b9ef682ece4a85aa00f1d0ea55b2b5da66268f42936dc665af6",
+      "docs/assets/materials/finishes.jpg": "c0488441b6a156f22998a028ed8fc956613f678a75efc9b2ab66992726d7aa14",
+      "docs/assets/materials/surfaces.jpg": "bf8e1c519d6143ceb12075dd38f8474da8d7c27bc2d048be101766a229576fd7",
+      "docs/cryogenic_observations.md": "3ad3779b7aa6612ba5f77825444d68c35a04419f5f8912a164949d3316081bd9",
+      "docs/decisions/handbook.md": "d0b0495d68de272b8451e47af3c3a05c6b2b8183782c406fe625e9afbc67b1e1",
+      "docs/decisions/research_review.md": "235ca8648a91652a9f5ba4ef22f9e5926dccb50034e3e649d63bbd35f26841ec",
+      "docs/migration/replay.csv": "ef471edd4b5dc9f4f4beddf50515660d6ca8c98b8a8cd1cd71bdaa68b42d32f9",
+      "docs/migration/summary.csv": "79650b3286f9aa163328719538acc0e9a9aac5d21fd6793cc19eb68e65dce880",
+      "docs/profiles.md": "7da3e6ad5c8d1cb0e63ef171c6f3e715cd5e8fa0121b6a6efb500c000f78b3a2",
+      "docs/release.md": "2715633b25c738244ef51aded70b65d137750b7a34a6473eefa720fdc4257859",
+      "examples/14_material_profiles.py": "2697e1bf9db65112e566251254473f97f64a5b3e117a613cb03a01737b567129",
+      "llms.txt": "cd55269cea0a68383f98506be2f548838f98b54fe9d59995ab97726a3a2e3bbc",
+      "materials/explorer.html": "804e13bc0fa61816fdd48e1b15c19c2b032da033e5f6a081a6b3d98107883c90",
+      "materials/priority_coverage.csv": "2e46401ab403a0ee3631e0c8b5f51930da2fbf46f2b1436aa11a2bc7e12b49a3",
+      "materials/profiles.json": "d8acd600df7d86c901404260b103141a1d4d5de719fb17555c9ddf32ec852fce",
+      "materials/profiles/README.md": "6492950e9fb56b14465e63747b0474e7410e56a1754dd9c417760999655afee0",
+      "materials/property_coverage.csv": "1bbba82ab71f7f46be0efb5faee9894134350e234ccfdae3bac63c341d0b3a34",
+      "materials/reference_points.csv": "fd7bc3870da55621188f33857caf53e7773673653cb7ba1a57dba2c6bfa2763b",
+      "materials/review_queue.csv": "2f9e29376d7be26ecb32efaab407b90cbee90edf2d15a6b6ba13706690664364",
+      "tests/fixtures/verification/profile_controls.csv": "8c56267c46ad039b72cc64eb10469a183ce69db180a72e07e41a7c8a98bd0af0",
+      "tests/unit/test_profile_coordinates.py": "a09cdfa8d97eeae7b592edc5653c58236107c2c34403ccc4dcbb6903d805d85a",
+      "tests/unit/test_profile_integrity.py": "c786747407c594be27b9c3b64ad44a7c494b7e34065aeb7d4808dde1be4d4d6a",
+      "tools/gallery_check.py": "fbb6476c400cddf12d15b4d2b5a64096ed5013369b4b686d1aff906b3d5e75af",
+      "tools/handbook_tables.py": "33c438641d70e464947aa07879f27c2eb2fb5701149227f0be89af75d6fcf41a",
+      "tools/profile_catalog.py": "d27ceb286daf307a18f0e2972581532fe8ce56c6617e4cbd3c0135da33cab66b",
+      "tools/profile_gate.py": "12bd3be875e5b4bf01d35d482f180a37f8624a37cb51747d3b0724cd7c6a75c3",
+      "tools/release_check.py": "b92b343ad9b9a6be097f542887ba0def647137d40c65d4684c3986ab85abb86f"
+    },
+    "local_research_view": {
+      "conditions": 531,
+      "held": 1128,
+      "records": 5727,
+      "revision": "68641781a203863c37979fb0086ad08a8c984f943251bbee5688c14e65d7d9f6",
+      "scope": "Reviewed local index, including shared rows. Do not add to the packaged counts.",
+      "sources": 113
+    },
+    "packaging": {
+      "build_tools": {
+        "build": "1.6.1",
+        "hatchling": "1.33.0",
+        "twine": "7.0.0"
+      },
+      "combined_installation": "passed",
+      "compatibility_metapackages_checked": 4,
+      "dependency_check": "passed",
+      "editable_install": "Public verify, CLI, links, default and selected-source examples matched. The release verifier correctly rejected the editable source location as a wheel.",
+      "fresh_install": "passed without test or optional reader dependencies",
+      "receipt_match_all_environments_except_dependencies_and_python": true,
+      "strict_twine": "passed"
+    },
+    "platform": {
+      "architecture": "arm64",
+      "os": "Darwin",
+      "version": "26.6.2"
+    },
+    "priority_cells": {
+      "held_only": 3,
+      "missing": 72,
+      "observations_only": 23,
+      "reference": 22
+    },
+    "review_queue": {
+      "additional_local_rows": 572,
+      "additional_rows_held": 252,
+      "cells": 75,
+      "next_checks": {
+        "find_evidence": 48,
+        "resolve_hold": 10,
+        "review_basis": 8,
+        "review_source": 6,
+        "verify_temperature": 3
+      }
+    },
+    "scope": "Local working tree on main. The Git revision identifies the starting checkout. Identify the tested distributions by their SHA-256 digests.",
+    "source_rebuilds": {
+      "asset_comparison": "byte-for-byte",
+      "asset_files_rebuilt": 18,
+      "historical_inventory_files": 251,
+      "historical_local_references": 527,
+      "historical_snapshot_checks": 42,
+      "observation_builders": 16,
+      "policy_replay": {
+        "alias_control": {
+          "experiment": "alias_control",
+          "held_observation_rows": 0,
+          "new_clips": 0,
+          "new_finite": 0,
+          "observation_rows": 148,
+          "old_clips": 24,
+          "old_finite": 31,
+          "outside_interval": 0,
+          "point_rows": 11,
+          "property_unavailable": 0,
+          "requests": 32,
+          "requests_with_observations": 13,
+          "requests_with_point_rows": 11,
+          "requires_condition": 32,
+          "study_rows": 180,
+          "target": "ALL"
+        },
+        "priority": {
+          "experiment": "priority",
+          "held_observation_rows": 2,
+          "new_clips": 0,
+          "new_finite": 2,
+          "observation_rows": 317,
+          "old_clips": 73,
+          "old_finite": 197,
+          "outside_interval": 57,
+          "point_rows": 311,
+          "property_unavailable": 42,
+          "requests": 298,
+          "requests_with_observations": 95,
+          "requests_with_point_rows": 136,
+          "requires_condition": 197,
+          "study_rows": 974,
+          "target": "ALL"
+        }
+      },
+      "research_checks": [
+        "ambench_observations",
+        "bending_observations",
+        "compression_observations",
+        "creep_observations",
+        "cryogenic_observations",
+        "cucrzr_observations",
+        "eichler",
+        "expansion_observations",
+        "observations_experimental",
+        "observations_pilot",
+        "point_controls",
+        "priority_review",
+        "reference_tables",
+        "report_observations",
+        "reversals_observations",
+        "service_observations",
+        "steel_observations",
+        "supplement_observations",
+        "tensile_observations",
+        "thermal_observations",
+        "verify"
+      ]
+    },
+    "source_spot_checks": {
+      "ORNL_5384": {
+        "inconsistent_strength_pairs": 1,
+        "strength_pairs_checked": 264,
+        "temperature_pairs_checked": 132,
+        "unit_hold": "Table 7, test 15455, yield only"
+      },
+      "handbook": {
+        "by_fit": {
+          "GRCop-84/cp": 30,
+          "GRCop-84/k": 30,
+          "GRCop-84/rho": 27,
+          "IN718/E": 27,
+          "IN718/cp": 24,
+          "IN718/k": 26,
+          "IN718/nu": 27,
+          "IN718/rho": 29
+        },
+        "citation": "https://ntrs.nasa.gov/citations/20240004217",
+        "pdf_sha256": "acab337e7dcf88cc01ab15a70abab0978a0d2c94c827ffcd709bcfb54c305021",
+        "printed_cells": 220,
+        "status": "passed"
+      }
+    },
+    "source_tests": {
+      "passed": 1203,
+      "skipped": 0
+    },
+    "temperature_scale_checks": {
+      "by_scale": {
+        "degC": 7893,
+        "degF": 7893,
+        "degR": 7893,
+        "kelvin": 7893,
+        "millikelvin": 7893
+      },
+      "checks": 39465,
+      "disagreements": 0,
+      "scope": "Default and selected-source lookups at profile coordinates, breakpoints, ambient limits and adjacent inputs.",
+      "status": "passed"
+    },
+    "test_scope": "The same suite ran against each installed wheel. Do not sum the repeated runs. All pytest runs treated warnings as errors. Separate clean runs exclude the historical checkout and, for minimum dependencies, the optional readers."
+  },
+  "nist": {
+    "branches": 28,
+    "checkpoints": 287,
+    "checkpoints_accepted": 278,
+    "checkpoints_rejected": [
+      [
+        "nist-cryo:aluminum-6061-t6",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        4.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.15
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        300.0
+      ],
+      [
+        "nist-cryo:stainless-steel-304",
+        "k",
+        1.0
+      ],
+      [
+        "ss304",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:stainless-steel-316",
+        "k",
+        1.0
+      ],
+      [
+        "ss316",
+        "k",
+        1.0
+      ]
+    ],
+    "columns": 24,
+    "curves": 21,
+    "digits": 40,
+    "edition": "nist-trc-cryogenics-2026-12-29",
+    "grid_size": 4097,
+    "lookups": 20,
+    "opensolids": "0.5.0",
+    "rejected_temperatures_per_lookup_path": 68,
+    "relative_tolerance": 1e-09,
+    "samples_per_lookup_path": 229651,
+    "scalar_checks_per_lookup_path": 347,
+    "status": "passed",
+    "strain_absolute_tolerance": 1e-15,
+    "strain_relative_floor": 1e-06
+  },
+  "observation_checks": {
+    "observations": 2409,
+    "property_keys": 45,
+    "right_censored": {
+      "cycle": 16,
+      "reversal": 19
+    },
+    "status": "passed",
+    "temperature_labels": {
+      "RT": 944,
+      "numeric": 1340,
+      "unknown": 125
+    },
+    "uncertainties": 494,
+    "unit_pairs": 16
+  },
+  "points": {
+    "by_basis": {
+      "derived": 286,
+      "measured": 174
+    },
+    "control_sha256": [
+      "d30044739aadf876588e5a7f7a91117be89cc24c6ab4d35796fcc22e166dc941",
+      "607a8d21aaad32ad2bba89ff18891b4069fa56767519954cc070c04f078c54aa",
+      "333d00a8175ec87c4507ce51945f6ed22d50fbd3743cb0fa8cd38ff6f5a8240b"
+    ],
+    "curves": 109,
+    "excluded_inconsistent_cells": 4,
+    "points": 460,
+    "reported_uncertainties": 110,
+    "status": "passed",
+    "strength_pairs": 50,
+    "thermal_products": 10,
+    "version": "0.5.0"
+  },
+  "python": "3.11.16",
+  "status": "passed"
+}

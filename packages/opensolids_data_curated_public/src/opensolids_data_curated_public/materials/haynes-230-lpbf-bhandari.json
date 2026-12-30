@@ -1,0 +1,398 @@
+{
+  "aliases": [
+    "kt-haynes-230-lpbf"
+  ],
+  "condition": "stress relief 1066 °C 90 min, HIP, solution 1177 °C 60 min, quench",
+  "id": "curated-public:haynes-230-lpbf-bhandari",
+  "metadata": {
+    "catalog_id": "haynes-230-lpbf-bhandari",
+    "condition_id": "kt-haynes-230-lpbf",
+    "details": "L-PBF per source. Archimedes at RT, graphite coating, Netzsch LFA 467 HT with comparative heat capacity. Isotropic expansion assumed for corrections. Three disks described per condition, no per-cell replicate count. Table 1 procedures general.",
+    "family": "Haynes 230",
+    "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+    "grade": "Haynes 230",
+    "orientation": "unknown",
+    "reported_grade": "Haynes 230",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "stress relief 1066 °C 90 min, HIP, solution 1177 °C 60 min, quench",
+    "surface": "600-mesh SiC ground, graphite-coated"
+  },
+  "name": "Haynes 230 LPBF (kt-haynes-230-lpbf)",
+  "notes": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "kt-haynes-230-lpbf",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 25 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "310e473fd6bd00a107c3d108",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "8.8",
+            "value_SI": 8.8
+          },
+          {
+            "T_K": 373.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 100 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "c1a0e3fa8cf80ef7fd4b168d",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "10.2",
+            "value_SI": 10.2
+          },
+          {
+            "T_K": 473.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 200 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "466fc1784b988cbddd66d3d9",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "12.4",
+            "value_SI": 12.4
+          },
+          {
+            "T_K": 573.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 300 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "0b04a8ffddbfa522430be92e",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "15",
+            "value_SI": 15.0
+          },
+          {
+            "T_K": 673.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 400 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "e4d0f7eb6ccabd34e6e8b8d7",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "17.7",
+            "value_SI": 17.7
+          },
+          {
+            "T_K": 773.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 500 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "a56f8d9015d63f51b5ea93d5",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "17.2",
+            "value_SI": 17.2
+          },
+          {
+            "T_K": 873.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 600 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "3ecd6575eb62ff84360695df",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "19",
+            "value_SI": 19.0
+          },
+          {
+            "T_K": 973.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 700 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "56cf4131786b0946798fa1c2",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "21.4",
+            "value_SI": 21.4
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 800 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "8d6da08fc64e716f7d683439",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "21.9",
+            "value_SI": 21.9
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 900 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "2152dce9a25443dbda3bdb17",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "23.8",
+            "value_SI": 23.8
+          },
+          {
+            "T_K": 1273.15,
+            "basis": "derived",
+            "condition_id": "kt-haynes-230-lpbf",
+            "flags": [
+              "general process schedule",
+              "orientation unknown"
+            ],
+            "locator": "Table 2, p. 5 | Haynes 230, L-PBF | 1000 °C",
+            "n": "",
+            "notes": "Eq. 1. Conductivity calculated from diffusivity, heat capacity and density. No per-cell uncertainty. Distinguish test from treatment temperature.",
+            "protocol_discs": 3,
+            "row_id": "348288caf3fade24ed8e0aa7",
+            "source_id": "kt-bhandari",
+            "statistic": "reported condition value",
+            "temperature": "1000",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "25.2",
+            "value_SI": 25.2
+          }
+        ],
+        "form": "12.55 mm diameter × 2.5 mm wire EDM disks per method",
+        "heat_treatment": "stress relief 1066 °C 90 min, HIP, solution 1177 °C 60 min, quench",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Conductivity is calculated. The processing schedule is general, the test orientation and per-cell counts are unknown. Retain published local peaks without smoothing.",
+        "surface": "600-mesh SiC ground, graphite-coated"
+      },
+      "model": {
+        "temperatures": [
+          298.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15,
+          1273.15
+        ],
+        "type": "discrete",
+        "values": [
+          8.8,
+          10.2,
+          12.4,
+          15.0,
+          17.7,
+          17.2,
+          19.0,
+          21.4,
+          21.9,
+          23.8,
+          25.2
+        ]
+      },
+      "source_id": "curated-public-src:bhandari",
+      "units": "W/(m*K)",
+      "valid_T_max": 1273.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:bhandari"
+  ]
+}

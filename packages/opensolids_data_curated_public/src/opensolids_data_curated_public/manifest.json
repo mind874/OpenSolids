@@ -1,13 +1,13 @@
 {
-  "provider": "curated-public",
-  "version": "0.3.5",
-  "schema_version": 1,
-  "record_counts": {
-    "materials": 7,
-    "sources": 11
-  },
   "license_notes": [
-    "Material records are curated from publicly accessible source pages.",
-    "Verify source license terms before redistribution outside this package."
-  ]
+    "Source-specific notices in NOTICE.md."
+  ],
+  "provider": "curated-public",
+  "record_counts": {
+    "materials": 63,
+    "sources": 10
+  },
+  "schema_version": 2,
+  "status": "reference",
+  "version": "0.5.0"
 }

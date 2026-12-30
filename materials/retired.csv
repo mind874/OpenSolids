@@ -1,0 +1,14 @@
+provider_id,reason
+curated-public:alsi10mg-room-temp-nasa,Unspecified test temperature and unresolved NTRS use status.
+curated-public:alsi10mg-temp-mdpi-ma2023,Simulation inputs with transcription disagreements.
+curated-public:c101-room-temp,"Temper, property-specific conditions and redistribution need review."
+curated-public:c110-room-temp,"Temper, property-specific conditions and redistribution need review."
+curated-public:grcop-42-am-mdpi-ht,Unsupported knots. Select the Cortis geometry and treatment explicitly.
+curated-public:ss304-thermomech-alleima,Mixed fit and product data. Unresolved grade and revision.
+curated-public:ss316-thermomech-alleima,Mixed fit and product data. Unresolved grade and revision.
+mil-hdbk-5:H:al-6061-t6,"Unresolved handbook basis, product, exposure and numerical mapping."
+mil-hdbk-5:H:al-7075-t6,"Unresolved handbook basis, product, exposure and numerical mapping."
+mil-hdbk-5:H:inconel-718,"Unresolved handbook basis, product, exposure and numerical mapping."
+ntrs:20070017311:grcop-84,Incorrect AM attribution and unmatched numerical values.
+ntrs:20205003675:alsi10mg,Unspecified test temperature and unresolved NTRS use status.
+ntrs:20210010991:cucrzr,Unresolved cell mapping and NTRS use status.

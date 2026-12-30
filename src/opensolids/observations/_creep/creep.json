@@ -1,0 +1,2939 @@
+{
+  "credits": {
+    "dur-borges": {
+      "authors": "Daniel Augusto de Souza Borges, Gisele Fabiane Costa Almeida, Suzana Noronha Ferreira Ribeiro, Gleicy de Lima Xavier Ribeiro, Paulo Henrique Tedardi do Nascimento, Rodolfo Luiz Prazeres Gonçalves, Carlos Roberto Camello Lima, Marcos Massi and Antônio Augusto Couto",
+      "changes": "Selected three quantities per load case. Added case IDs, structured heat histories, SI conversions and review flags. Withheld failure strain.",
+      "doi": "10.3390/met16060641",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Table 2 p. 9, §2 pp. 3–5, §3.4 pp. 9–12, Figures 3, 9–11.",
+      "version": "Metals 16(6), 641, 10 June 2026"
+    },
+    "dur-palleda": {
+      "authors": "Thaviti Naidu Palleda, Santhosh Banoth, Yen-Ling Kuo and Koji Kakehi",
+      "changes": "Selected the five EB-PBF conditions. Added case IDs, structured heat histories, SI conversions and review flags. Expanded the printed rate multiplier.",
+      "doi": "10.3390/met12030446",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Table 3 p. 8, §2 pp. 2–3 including Table 2, §3.2 p. 8, Figures 8 and 10.",
+      "version": "Metals 12(3), 446, 4 March 2022"
+    }
+  },
+  "row_details": {
+    "046a805b65a907d57187f8b3": {
+      "history": {
+        "case_id": "dur-eb-da",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "16c98bdd2118976d16e57636": {
+      "history": {
+        "case_id": "dur-eb-sa",
+        "extraction": "Table 3 minimum from the authors. Fit interval unspecified.",
+        "factor_per_s": 1e-08,
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 980
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "label_note": "Tables 2–3 and Figure 10 use SA and HSA. Figure 8b uses STA and §3.2 mentions HT. No alias assumed.",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "printed_coefficient": "4.96",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "SA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Multiplied the Table 3 coefficient by 10⁻⁸ once to obtain 1/s."
+      ]
+    },
+    "1e115cfa44a678b56035ab86": {
+      "history": {
+        "case_id": "dur-lpbf-650-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "1fda93a15109856554f3a67f": {
+      "history": {
+        "case_id": "dur-eb-ha",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_3_2_elongation_pct": 9.66,
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "25367378c5e8f5ef6c486d73": {
+      "history": {
+        "case_id": "dur-eb-hsa",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 6,
+            "stage": "solution",
+            "temperature_degC": 955
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HSA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "264de8de209bb5c935279a39": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "2.64",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "293158bb2a40cd70de82d44c": {
+      "history": {
+        "case_id": "dur-eb-hsa",
+        "extraction": "Table 3 minimum from the authors. Fit interval unspecified.",
+        "factor_per_s": 1e-08,
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 6,
+            "stage": "solution",
+            "temperature_degC": 955
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "label_note": "Tables 2–3 and Figure 10 use SA and HSA. Figure 8b uses STA and §3.2 mentions HT. No alias assumed.",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "printed_coefficient": "5.52",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HSA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Multiplied the Table 3 coefficient by 10⁻⁸ once to obtain 1/s."
+      ]
+    },
+    "2a37a6024bed0783fba99e12": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "1.35",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "38a045ff8974a3e007fcc250": {
+      "history": {
+        "case_id": "dur-lpbf-590-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "47ba8e5d639e10a5f97f91ea": {
+      "history": {
+        "case_id": "dur-lpbf-650-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "4dc4c81aa938c599e0904b14": {
+      "history": {
+        "case_id": "dur-eb-ab",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "AB",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "52f032f03d65a67074f068c1": {
+      "history": {
+        "case_id": "dur-eb-ha",
+        "extraction": "Table 3 minimum from the authors. Fit interval unspecified.",
+        "factor_per_s": 1e-08,
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "printed_coefficient": "1.01",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Multiplied the Table 3 coefficient by 10⁻⁸ once to obtain 1/s."
+      ]
+    },
+    "5d27c48a3cd43d90dd7bc49d": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "63327f09eac31201fc47b588": {
+      "history": {
+        "case_id": "dur-lpbf-650-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.01,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "5.66",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "7c467b47a3d6e91dc8387b0e": {
+      "history": {
+        "case_id": "dur-eb-da",
+        "extraction": "Table 3 minimum from the authors. Fit interval unspecified.",
+        "factor_per_s": 1e-08,
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "printed_coefficient": "0.15",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Multiplied the Table 3 coefficient by 10⁻⁸ once to obtain 1/s."
+      ]
+    },
+    "7e5602e4a21be985b4884a6f": {
+      "history": {
+        "case_id": "dur-lpbf-650-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "7ea3e0c17e4a333f01c46299": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "80a5f7af29c759890c1fc7a6": {
+      "history": {
+        "case_id": "dur-eb-sa",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 980
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "SA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "8893ddcc1e01a86391da8a44": {
+      "history": {
+        "case_id": "dur-lpbf-590-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.0001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "4.24",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "890f6d57021d916c3c3cb859": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "8d41b8d5c7edb72599b0e7f4": {
+      "history": {
+        "case_id": "dur-eb-hsa",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 6,
+            "stage": "solution",
+            "temperature_degC": 955
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HSA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "8fe96dcc168350c40343a432": {
+      "history": {
+        "case_id": "dur-lpbf-650-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "99e1901f00054baf14a0cd4d": {
+      "history": {
+        "case_id": "dur-eb-ab",
+        "extraction": "Table 3 minimum from the authors. Fit interval unspecified.",
+        "factor_per_s": 1e-08,
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "printed_coefficient": "0.50",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "AB",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Multiplied the Table 3 coefficient by 10⁻⁸ once to obtain 1/s."
+      ]
+    },
+    "9b5c30832b1b4d41cb8a2c02": {
+      "history": {
+        "case_id": "dur-eb-ab",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "AB",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "a14315f191d0be86f3fa90bb": {
+      "history": {
+        "case_id": "dur-lpbf-590-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "a381f62a317c8f3dec042530": {
+      "history": {
+        "case_id": "dur-lpbf-650-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "6.63",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "aa7b91bf06e19e739b07dfc4": {
+      "history": {
+        "anomaly": "At 620 °C, life rises and steady rate falls from 500 to 550 MPa. See pp. 10–11.",
+        "case_id": "dur-lpbf-620-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "aad2fcacd5576d1ecda39930": {
+      "history": {
+        "case_id": "dur-lpbf-590-550",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 550000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "abfcfe712df3129726984826": {
+      "history": {
+        "case_id": "dur-lpbf-650-450",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 450000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "bb20df051eb7dd2bd59aad45": {
+      "history": {
+        "case_id": "dur-lpbf-650-450",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 450000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "bd125825aa7f56d6ee677fa9": {
+      "history": {
+        "case_id": "dur-eb-ha",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "homogenize",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "HA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "c0c84556a880d73f81c13226": {
+      "history": {
+        "case_id": "dur-lpbf-590-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.0001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "1.64",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "c2f760029fe539007a952cdd": {
+      "history": {
+        "case_id": "dur-eb-da",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "c4579032eddff878452c7c9f": {
+      "history": {
+        "case_id": "dur-eb-sa",
+        "gauge_length_mm": 19.6,
+        "heat_treatment": [
+          {
+            "cooling": "air",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 980
+          },
+          {
+            "cooling": "furnace",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 10,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "heating_rate_degC_per_min": 10,
+        "instrument": "RT-20",
+        "pdf_page": 8,
+        "post_fracture_cooling": "furnace",
+        "section_mm": [
+          2.5,
+          3.0
+        ],
+        "soak_min": 30,
+        "state_code": "SA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 650000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 3,
+        "temperature_control_limit_K": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    },
+    "c4c30dca0a19367261bdf799": {
+      "history": {
+        "case_id": "dur-lpbf-650-450",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' linear regression over the minimum-slope interval, p. 4.",
+        "factor_per_h": 0.001,
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "printed_coefficient": "1.43",
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_scale_note": "Rate retained in 1/h as labeled in Table 2 and Figures 10–11. Failure strain scale differs between Table 2 and p. 10. No rate reconstructed from Figure 9.",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 450000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history.",
+        "Expanded the printed power of ten in 1/h. No percent correction applied."
+      ]
+    },
+    "e6a3333aa31e5e6c948a7428": {
+      "history": {
+        "case_id": "dur-lpbf-590-500",
+        "dimensions_note": "Figure 3 omits dimension units. No gauge size or area inferred.",
+        "extraction": "Authors' primary-stage duration from strain versus time. No transition criterion supplied.",
+        "heat_treatment": [
+          {
+            "cooling": "water",
+            "duration_h": 1,
+            "stage": "solution",
+            "temperature_degC": 1095
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 720
+          },
+          {
+            "cooling": "air",
+            "duration_h": 8,
+            "stage": "age",
+            "temperature_degC": 620
+          }
+        ],
+        "instrument": "Kappa 10DS",
+        "pdf_page": 9,
+        "standard": "ASTM E139",
+        "state_code": "DA",
+        "strain_sensor": "LVDT",
+        "stress_Pa": 500000000,
+        "stress_basis": "Reported tensile stress under constant load. No true stress history supplied.",
+        "table": 2,
+        "temperature_role": "test"
+      },
+      "method": "tensile_creep",
+      "transformations": [
+        "Matched the printed result to its load case. Converted the reported stress from MPa to Pa in history."
+      ]
+    }
+  },
+  "support": {
+    "dur-borges": [
+      {
+        "locator": "Table 2 p. 9, §2 pp. 3–5, §3.4 pp. 9–12, Figures 3, 9–11.",
+        "sha256": "8e6ad4b9ab5e6c37cc46bc0f5b4279e2617cede416c97238828a86707b1b2205",
+        "url": "https://mdpi-res.com/d_attachment/metals/metals-16-00641/article_deploy/metals-16-00641.pdf"
+      }
+    ],
+    "dur-palleda": [
+      {
+        "locator": "Table 3 p. 8, §2 pp. 2–3 including Table 2, §3.2 p. 8, Figures 8 and 10.",
+        "sha256": "c96b2de81c4a6cc221b4e14b9138d534d26b97a59c4c807862df6650a26483fb",
+        "url": "https://mdpi-res.com/d_attachment/metals/metals-12-00446/article_deploy/metals-12-00446.pdf"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "dur-718-eb-ab",
+        "details": "Palleda §2 and Table 2. Arcam A2X, 45 mm cube sliced into 3 mm plates. No post-build heat treatment. RT-20 constant load, LVDT. Heat 10 °C/min, soak 30 min, 650 °C controlled within ±2 °C. Test to fracture.",
+        "family": "IN718",
+        "form": "Wire EDM dog bone, 19.6 mm gauge, 2.5 × 3.0 mm section",
+        "grade": "IN718 (Arcam Inco718 powder)",
+        "material": "IN718",
+        "orientation": "Tensile axis parallel to build",
+        "route": "EB-PBF",
+        "state": "As built (AB)",
+        "track": "durability"
+      },
+      {
+        "condition_id": "dur-718-eb-da",
+        "details": "Palleda §2 and Table 2. Arcam A2X, 45 mm cube sliced into 3 mm plates. Age at 720 °C 8 h, furnace cool to 620 °C, hold 10 h, air cool. Vacuum-sealed quartz capsules. RT-20 constant load, LVDT. Heat 10 °C/min, soak 30 min, 650 °C controlled within ±2 °C. Test to fracture.",
+        "family": "IN718",
+        "form": "Wire EDM dog bone, 19.6 mm gauge, 2.5 × 3.0 mm section",
+        "grade": "IN718 (Arcam Inco718 powder)",
+        "material": "IN718",
+        "orientation": "Tensile axis parallel to build",
+        "route": "EB-PBF",
+        "state": "Direct aged (DA)",
+        "track": "durability"
+      },
+      {
+        "condition_id": "dur-718-eb-ha",
+        "details": "Palleda §2 and Table 2. Arcam A2X, 45 mm cube sliced into 3 mm plates. 1095 °C 1 h air cool. Age at 720 °C 8 h, furnace cool to 620 °C, hold 10 h, air cool. Vacuum-sealed quartz capsules. RT-20 constant load, LVDT. Heat 10 °C/min, soak 30 min, 650 °C controlled within ±2 °C. Test to fracture.",
+        "family": "IN718",
+        "form": "Wire EDM dog bone, 19.6 mm gauge, 2.5 × 3.0 mm section",
+        "grade": "IN718 (Arcam Inco718 powder)",
+        "material": "IN718",
+        "orientation": "Tensile axis parallel to build",
+        "route": "EB-PBF",
+        "state": "Homogenized and aged (HA)",
+        "track": "durability"
+      },
+      {
+        "condition_id": "dur-718-eb-hsa",
+        "details": "Palleda §2 and Table 2. Arcam A2X, 45 mm cube sliced into 3 mm plates. 1095 °C 1 h air cool, 955 °C 6 h air cool. Age at 720 °C 8 h, furnace cool to 620 °C, hold 10 h, air cool. Vacuum-sealed quartz capsules. RT-20 constant load, LVDT. Heat 10 °C/min, soak 30 min, 650 °C controlled within ±2 °C. Test to fracture.",
+        "family": "IN718",
+        "form": "Wire EDM dog bone, 19.6 mm gauge, 2.5 × 3.0 mm section",
+        "grade": "IN718 (Arcam Inco718 powder)",
+        "material": "IN718",
+        "orientation": "Tensile axis parallel to build",
+        "route": "EB-PBF",
+        "state": "Homogenized, solution treated and aged (HSA)",
+        "track": "durability"
+      },
+      {
+        "condition_id": "dur-718-eb-sa",
+        "details": "Palleda §2 and Table 2. Arcam A2X, 45 mm cube sliced into 3 mm plates. 980 °C 1 h air cool. Age at 720 °C 8 h, furnace cool to 620 °C, hold 10 h, air cool. Vacuum-sealed quartz capsules. RT-20 constant load, LVDT. Heat 10 °C/min, soak 30 min, 650 °C controlled within ±2 °C. Test to fracture.",
+        "family": "IN718",
+        "form": "Wire EDM dog bone, 19.6 mm gauge, 2.5 × 3.0 mm section",
+        "grade": "IN718 (Arcam Inco718 powder)",
+        "material": "IN718",
+        "orientation": "Tensile axis parallel to build",
+        "route": "EB-PBF",
+        "state": "Solution treated and aged (SA)",
+        "track": "durability"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details": "Borges §2. OmniSint-160, 167 W, 700 mm/s, 70 µm hatch, 30 µm layer, 45° alternating rotation. Solution 1095 °C 1 h water cool, 720 °C 8 h air cool, 620 °C 8 h air cool. Figure 3 labels span 19.00 and diameter 3.00 without explicit units. ASTM E139, Kappa 10DS, constant load, LVDT.",
+        "family": "IN718",
+        "form": "Machined round creep bar",
+        "grade": "Inconel 718",
+        "material": "IN718",
+        "orientation": "Horizontal X, tensile axis perpendicular to build Z",
+        "route": "LPBF",
+        "state": "Solution treated and double aged (DA)",
+        "track": "durability"
+      }
+    ],
+    "holds": [
+      {
+        "condition_id": "",
+        "locator_contains": "",
+        "property": "",
+        "reason": "Atypical stress ordering. Preserve observations and investigate before fitting a stress law.",
+        "rule": "creep-anomaly",
+        "source_id": "dur-borges",
+        "temperature": "620"
+      },
+      {
+        "condition_id": "dur-718-eb-ha",
+        "locator_contains": "",
+        "property": "creep_elongation",
+        "reason": "Table 3 and prose give 9.64% and 9.66%.",
+        "rule": "creep-check",
+        "source_id": "dur-palleda",
+        "temperature": ""
+      }
+    ],
+    "loading": [
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-590-500\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 590 degC | 500 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"500\", \"temperature\": \"590\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 590 degC | 500 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-590-550\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 590 degC | 550 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"550\", \"temperature\": \"590\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 590 degC | 550 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-620-500\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 620 degC | 500 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"500\", \"temperature\": \"620\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 620 degC | 500 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-620-550\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 620 degC | 550 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"550\", \"temperature\": \"620\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 620 degC | 550 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-650-450\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 650 degC | 450 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"450\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 650 degC | 450 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-650-500\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 650 degC | 500 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"500\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 650 degC | 500 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-lpbf-x",
+        "details_json": "{\"case_id\": \"dur-lpbf-650-550\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-borges\", \"status_locator\": \"Table 2 p.9 | 650 degC | 550 MPa\", \"status_source_id\": \"dur-borges\", \"stress_MPa\": \"550\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 2 p.9 | 650 degC | 550 MPa",
+        "source_id": "dur-borges"
+      },
+      {
+        "condition_id": "dur-718-eb-ab",
+        "details_json": "{\"case_id\": \"dur-eb-ab\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-palleda\", \"status_locator\": \"Table 3 p.8 | AB\", \"status_source_id\": \"dur-palleda\", \"stress_MPa\": \"650\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 3 p.8 | AB",
+        "source_id": "dur-palleda"
+      },
+      {
+        "condition_id": "dur-718-eb-da",
+        "details_json": "{\"case_id\": \"dur-eb-da\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-palleda\", \"status_locator\": \"Table 3 p.8 | DA\", \"status_source_id\": \"dur-palleda\", \"stress_MPa\": \"650\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 3 p.8 | DA",
+        "source_id": "dur-palleda"
+      },
+      {
+        "condition_id": "dur-718-eb-ha",
+        "details_json": "{\"case_id\": \"dur-eb-ha\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-palleda\", \"status_locator\": \"Table 3 p.8 | HA\", \"status_source_id\": \"dur-palleda\", \"stress_MPa\": \"650\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 3 p.8 | HA",
+        "source_id": "dur-palleda"
+      },
+      {
+        "condition_id": "dur-718-eb-hsa",
+        "details_json": "{\"case_id\": \"dur-eb-hsa\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-palleda\", \"status_locator\": \"Table 3 p.8 | HSA\", \"status_source_id\": \"dur-palleda\", \"stress_MPa\": \"650\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 3 p.8 | HSA",
+        "source_id": "dur-palleda"
+      },
+      {
+        "condition_id": "dur-718-eb-sa",
+        "details_json": "{\"case_id\": \"dur-eb-sa\", \"control\": \"constant_load\", \"endpoint\": \"rupture\", \"mode\": \"tensile_creep\", \"protocol_source_id\": \"dur-palleda\", \"status_locator\": \"Table 3 p.8 | SA\", \"status_source_id\": \"dur-palleda\", \"stress_MPa\": \"650\", \"temperature\": \"650\", \"temperature_unit\": \"degC\"}",
+        "event_observed": 1,
+        "life_unit": "h",
+        "locator": "Table 3 p.8 | SA",
+        "source_id": "dur-palleda"
+      }
+    ],
+    "observations": [
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-da",
+        "csv_row": 27,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | DA",
+        "n": "",
+        "notes": "Creep elongation.",
+        "property": "creep_elongation",
+        "reference_K": null,
+        "row_id": "046a805b65a907d57187f8b3",
+        "source_id": "dur-palleda",
+        "statistic": "at rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "4.05",
+        "value_SI": 0.0405
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-eb-sa",
+        "csv_row": 31,
+        "expansion_kind": "",
+        "flags": "check treatment labels",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | SA",
+        "n": "",
+        "notes": "Table coefficient multiplied by 10^-8. Extraction interval unspecified.",
+        "property": "minimum_creep_rate",
+        "reference_K": null,
+        "row_id": "16c98bdd2118976d16e57636",
+        "source_id": "dur-palleda",
+        "statistic": "minimum",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/s",
+        "unit_SI": "1/s",
+        "value": "4.96e-8",
+        "value_SI": 4.96e-08
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 21,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 550 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "1e115cfa44a678b56035ab86",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "0.22",
+        "value_SI": 792.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-ha",
+        "csv_row": 36,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "creep-check",
+        "locator": "Table 3 p.8 | HA",
+        "n": "",
+        "notes": "Creep elongation. Table 3 gives 9.64% and §3.2 prose gives 9.66%. Review before use.",
+        "property": "creep_elongation",
+        "reference_K": null,
+        "row_id": "1fda93a15109856554f3a67f",
+        "source_id": "dur-palleda",
+        "statistic": "at rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "9.64",
+        "value_SI": 0.0964
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-hsa",
+        "csv_row": 33,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | HSA",
+        "n": "",
+        "notes": "Creep elongation.",
+        "property": "creep_elongation",
+        "reference_K": null,
+        "row_id": "25367378c5e8f5ef6c486d73",
+        "source_id": "dur-palleda",
+        "statistic": "at rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "7.16",
+        "value_SI": 0.0716
+      },
+      {
+        "T_K": 893.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 10,
+        "expansion_kind": "",
+        "flags": "specific hold|failure strain scale disputed",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 500 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "264de8de209bb5c935279a39",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "2.64e-3",
+        "value_SI": 7.333333333333333e-07
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-eb-hsa",
+        "csv_row": 34,
+        "expansion_kind": "",
+        "flags": "check treatment labels",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | HSA",
+        "n": "",
+        "notes": "Table coefficient multiplied by 10^-8. Extraction interval unspecified.",
+        "property": "minimum_creep_rate",
+        "reference_K": null,
+        "row_id": "293158bb2a40cd70de82d44c",
+        "source_id": "dur-palleda",
+        "statistic": "minimum",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/s",
+        "unit_SI": "1/s",
+        "value": "5.52e-8",
+        "value_SI": 5.52e-08
+      },
+      {
+        "T_K": 893.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 13,
+        "expansion_kind": "",
+        "flags": "specific hold|failure strain scale disputed",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 550 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "2a37a6024bed0783fba99e12",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "1.35e-3",
+        "value_SI": 3.75e-07
+      },
+      {
+        "T_K": 863.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 6,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 550 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "38a045ff8974a3e007fcc250",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "1.94",
+        "value_SI": 6984.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 17,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 500 MPa",
+        "n": "",
+        "notes": "Time to rupture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "47ba8e5d639e10a5f97f91ea",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "5.27",
+        "value_SI": 18972.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-ab",
+        "csv_row": 24,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | AB",
+        "n": "",
+        "notes": "Creep elongation.",
+        "property": "creep_elongation",
+        "reference_K": null,
+        "row_id": "4dc4c81aa938c599e0904b14",
+        "source_id": "dur-palleda",
+        "statistic": "at rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "4.20",
+        "value_SI": 0.042
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-eb-ha",
+        "csv_row": 37,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | HA",
+        "n": "",
+        "notes": "Table coefficient multiplied by 10^-8. Extraction interval unspecified.",
+        "property": "minimum_creep_rate",
+        "reference_K": null,
+        "row_id": "52f032f03d65a67074f068c1",
+        "source_id": "dur-palleda",
+        "statistic": "minimum",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/s",
+        "unit_SI": "1/s",
+        "value": "1.01e-8",
+        "value_SI": 1.01e-08
+      },
+      {
+        "T_K": 893.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 8,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 500 MPa",
+        "n": "",
+        "notes": "Time to rupture. Atypical stress trend discussed on pp. 10–11.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "5d27c48a3cd43d90dd7bc49d",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "20.02",
+        "value_SI": 72072.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 22,
+        "expansion_kind": "",
+        "flags": "failure strain scale disputed",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 550 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "63327f09eac31201fc47b588",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "5.66e-2",
+        "value_SI": 1.572222222222222e-05
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-eb-da",
+        "csv_row": 28,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | DA",
+        "n": "",
+        "notes": "Table coefficient multiplied by 10^-8. Extraction interval unspecified.",
+        "property": "minimum_creep_rate",
+        "reference_K": null,
+        "row_id": "7c467b47a3d6e91dc8387b0e",
+        "source_id": "dur-palleda",
+        "statistic": "minimum",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/s",
+        "unit_SI": "1/s",
+        "value": "0.15e-8",
+        "value_SI": 1.5e-09
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 20,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 550 MPa",
+        "n": "",
+        "notes": "Time to rupture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "7e5602e4a21be985b4884a6f",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "2.25",
+        "value_SI": 8100.0
+      },
+      {
+        "T_K": 893.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 12,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 550 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "7ea3e0c17e4a333f01c46299",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "2.73",
+        "value_SI": 9828.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-sa",
+        "csv_row": 30,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | SA",
+        "n": "",
+        "notes": "Creep elongation.",
+        "property": "creep_elongation",
+        "reference_K": null,
+        "row_id": "80a5f7af29c759890c1fc7a6",
+        "source_id": "dur-palleda",
+        "statistic": "at rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "6.05",
+        "value_SI": 0.0605
+      },
+      {
+        "T_K": 863.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 7,
+        "expansion_kind": "",
+        "flags": "failure strain scale disputed",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 550 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "8893ddcc1e01a86391da8a44",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "4.24e-4",
+        "value_SI": 1.1777777777777778e-07
+      },
+      {
+        "T_K": 893.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 9,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 500 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "890f6d57021d916c3c3cb859",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "0.67",
+        "value_SI": 2412.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-hsa",
+        "csv_row": 32,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | HSA",
+        "n": "",
+        "notes": "Test to fracture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "8d41b8d5c7edb72599b0e7f4",
+        "source_id": "dur-palleda",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "116.46",
+        "value_SI": 419256.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 18,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 500 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "8fe96dcc168350c40343a432",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "0.35",
+        "value_SI": 1260.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-eb-ab",
+        "csv_row": 25,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | AB",
+        "n": "",
+        "notes": "Table coefficient multiplied by 10^-8. Extraction interval unspecified.",
+        "property": "minimum_creep_rate",
+        "reference_K": null,
+        "row_id": "99e1901f00054baf14a0cd4d",
+        "source_id": "dur-palleda",
+        "statistic": "minimum",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/s",
+        "unit_SI": "1/s",
+        "value": "0.50e-8",
+        "value_SI": 5e-09
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-ab",
+        "csv_row": 23,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | AB",
+        "n": "",
+        "notes": "Test to fracture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "9b5c30832b1b4d41cb8a2c02",
+        "source_id": "dur-palleda",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "296.78",
+        "value_SI": 1068408.0
+      },
+      {
+        "T_K": 863.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 2,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 500 MPa",
+        "n": "",
+        "notes": "Time to rupture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "a14315f191d0be86f3fa90bb",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "164.67",
+        "value_SI": 592812.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 19,
+        "expansion_kind": "",
+        "flags": "failure strain scale disputed",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 500 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "a381f62a317c8f3dec042530",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "6.63e-3",
+        "value_SI": 1.8416666666666667e-06
+      },
+      {
+        "T_K": 893.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 11,
+        "expansion_kind": "",
+        "flags": "specific hold",
+        "hold_ids": "creep-anomaly",
+        "locator": "Table 2 p.9 | 620 degC | 550 MPa",
+        "n": "",
+        "notes": "Time to rupture. Atypical stress trend discussed on pp. 10–11.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "aa7b91bf06e19e739b07dfc4",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "620",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "34.71",
+        "value_SI": 124956.0
+      },
+      {
+        "T_K": 863.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 5,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 550 MPa",
+        "n": "",
+        "notes": "Time to rupture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "aad2fcacd5576d1ecda39930",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "57.84",
+        "value_SI": 208224.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 14,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 450 MPa",
+        "n": "",
+        "notes": "Time to rupture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "abfcfe712df3129726984826",
+        "source_id": "dur-borges",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "19.65",
+        "value_SI": 70740.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 15,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 450 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "bb20df051eb7dd2bd59aad45",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "0.65",
+        "value_SI": 2340.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-ha",
+        "csv_row": 35,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | HA",
+        "n": "",
+        "notes": "Test to fracture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "bd125825aa7f56d6ee677fa9",
+        "source_id": "dur-palleda",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "238.62",
+        "value_SI": 859032.0
+      },
+      {
+        "T_K": 863.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 4,
+        "expansion_kind": "",
+        "flags": "failure strain scale disputed",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 500 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "c0c84556a880d73f81c13226",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "1.64e-4",
+        "value_SI": 4.555555555555556e-08
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-da",
+        "csv_row": 26,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | DA",
+        "n": "",
+        "notes": "Test to fracture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "c2f760029fe539007a952cdd",
+        "source_id": "dur-palleda",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "617.05",
+        "value_SI": 2221380.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "measured",
+        "condition_id": "dur-718-eb-sa",
+        "csv_row": 29,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3 p.8 | SA",
+        "n": "",
+        "notes": "Test to fracture.",
+        "property": "creep_rupture_time",
+        "reference_K": null,
+        "row_id": "c4579032eddff878452c7c9f",
+        "source_id": "dur-palleda",
+        "statistic": "rupture",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "124.70",
+        "value_SI": 448920.0
+      },
+      {
+        "T_K": 923.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 16,
+        "expansion_kind": "",
+        "flags": "failure strain scale disputed",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 650 degC | 450 MPa",
+        "n": "",
+        "notes": "Slope fitted to the minimum-slope interval.",
+        "property": "steady_creep_rate",
+        "reference_K": null,
+        "row_id": "c4c30dca0a19367261bdf799",
+        "source_id": "dur-borges",
+        "statistic": "linear regression",
+        "temperature": "650",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1/h",
+        "unit_SI": "1/s",
+        "value": "1.43e-3",
+        "value_SI": 3.9722222222222224e-07
+      },
+      {
+        "T_K": 863.15,
+        "basis": "derived",
+        "condition_id": "dur-718-lpbf-x",
+        "csv_row": 3,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 2 p.9 | 590 degC | 500 MPa",
+        "n": "",
+        "notes": "Primary stage duration from strain against time.",
+        "property": "primary_creep_time",
+        "reference_K": null,
+        "row_id": "e6a3333aa31e5e6c948a7428",
+        "source_id": "dur-borges",
+        "statistic": "reported duration",
+        "temperature": "590",
+        "temperature_unit": "degC",
+        "track": "durability",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "h",
+        "unit_SI": "s",
+        "value": "21.96",
+        "value_SI": 79056.0
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "1fda93a15109856554f3a67f",
+        "rule": "creep-check"
+      },
+      {
+        "row_id": "264de8de209bb5c935279a39",
+        "rule": "creep-anomaly"
+      },
+      {
+        "row_id": "2a37a6024bed0783fba99e12",
+        "rule": "creep-anomaly"
+      },
+      {
+        "row_id": "5d27c48a3cd43d90dd7bc49d",
+        "rule": "creep-anomaly"
+      },
+      {
+        "row_id": "7ea3e0c17e4a333f01c46299",
+        "rule": "creep-anomaly"
+      },
+      {
+        "row_id": "890f6d57021d916c3c3cb859",
+        "rule": "creep-anomaly"
+      },
+      {
+        "row_id": "aa7b91bf06e19e739b07dfc4",
+        "rule": "creep-anomaly"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "046a805b65a907d57187f8b3",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "16c98bdd2118976d16e57636",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "1e115cfa44a678b56035ab86",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "1fda93a15109856554f3a67f",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "25367378c5e8f5ef6c486d73",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "264de8de209bb5c935279a39",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "293158bb2a40cd70de82d44c",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "2a37a6024bed0783fba99e12",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "38a045ff8974a3e007fcc250",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "47ba8e5d639e10a5f97f91ea",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "4dc4c81aa938c599e0904b14",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "52f032f03d65a67074f068c1",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "5d27c48a3cd43d90dd7bc49d",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "63327f09eac31201fc47b588",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "7c467b47a3d6e91dc8387b0e",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "7e5602e4a21be985b4884a6f",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "7ea3e0c17e4a333f01c46299",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "80a5f7af29c759890c1fc7a6",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "8893ddcc1e01a86391da8a44",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "890f6d57021d916c3c3cb859",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "8d41b8d5c7edb72599b0e7f4",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "8fe96dcc168350c40343a432",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "99e1901f00054baf14a0cd4d",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "9b5c30832b1b4d41cb8a2c02",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "a14315f191d0be86f3fa90bb",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "a381f62a317c8f3dec042530",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "aa7b91bf06e19e739b07dfc4",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "aad2fcacd5576d1ecda39930",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "abfcfe712df3129726984826",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "bb20df051eb7dd2bd59aad45",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "bd125825aa7f56d6ee677fa9",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "c0c84556a880d73f81c13226",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "c2f760029fe539007a952cdd",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "c4579032eddff878452c7c9f",
+        "split_block": "dur-palleda"
+      },
+      {
+        "row_id": "c4c30dca0a19367261bdf799",
+        "split_block": "dur-borges"
+      },
+      {
+        "row_id": "e6a3333aa31e5e6c948a7428",
+        "split_block": "dur-borges"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.3390/met16060641",
+        "notes": "Borges et al. Table 2 on p. 9. Methods in §2 and Figure 3. License on p. 1. Failure strain withheld due to inconsistent scaling.",
+        "publisher": "MDPI, Metals",
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "8e6ad4b9ab5e6c37cc46bc0f5b4279e2617cede416c97238828a86707b1b2205",
+        "source_id": "dur-borges",
+        "title": "Creep Behavior of Inconel 718 Produced by Laser Powder Bed Fusion (LPBF)",
+        "track": "durability",
+        "url": "https://mdpi-res.com/d_attachment/metals/metals-16-00641/article_deploy/metals-16-00641.pdf",
+        "year": "2026"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.3390/met12030446",
+        "notes": "Palleda et al. Table 3 on p. 8. Methods in §2 and Table 2. License on p. 1. Cast and wrought comparison excluded.",
+        "publisher": "MDPI, Metals",
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "c96b2de81c4a6cc221b4e14b9138d534d26b97a59c4c807862df6650a26483fb",
+        "source_id": "dur-palleda",
+        "title": "Influences of Post-Heat Treatment on the Microstructure Evolution and Creep Properties of Ni-Based Superalloy IN718 Fabricated by Electron Beam Melting",
+        "track": "durability",
+        "url": "https://mdpi-res.com/d_attachment/metals/metals-12-00446/article_deploy/metals-12-00446.pdf",
+        "year": "2022"
+      }
+    ]
+  }
+}

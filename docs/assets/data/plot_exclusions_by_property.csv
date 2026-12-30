@@ -1,7 +1,300 @@
-property,family,material_id,status,reason
-sigma_y,Copper Family,c101,single-point-or-constant,"valid range [293.15, 293.15] K"
-sigma_y,Copper Family,c110,single-point-or-constant,"valid range [293.15, 293.15] K"
-sigma_y,Copper Family,cucrzr-am,missing,property unavailable
-diffusivity,Copper Family,grcop-42-am,missing,property unavailable
-diffusivity,Copper Family,grcop-84-am,missing,property unavailable
-diffusivity,Nickel/Steel Family,in718-am,missing,property unavailable
+material_id,family,property,reason
+15-5-h1150-ded-bhandari,"15-5, H1150",k,Available outside selected examples
+15-5-h1150-ded-bhandari,"15-5, H1150",sigma_y,Property unavailable
+15-5-h1150-ded-bhandari,"15-5, H1150",diffusivity,Property unavailable
+17-4-h1150-ded-bhandari,"17-4, H1150",k,Available outside selected examples
+17-4-h1150-ded-bhandari,"17-4, H1150",sigma_y,Property unavailable
+17-4-h1150-ded-bhandari,"17-4, H1150",diffusivity,Property unavailable
+al-6061-t6-rod-continuous-300f-100h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-continuous-300f-100h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-continuous-300f-100h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-continuous-300f-200h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-continuous-300f-200h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-continuous-300f-200h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-continuous-400f-100h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-continuous-400f-100h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-continuous-400f-100h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-continuous-400f-200h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-continuous-400f-200h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-continuous-400f-200h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-intermittent-300f-100h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-intermittent-300f-100h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-intermittent-300f-100h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-intermittent-300f-200h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-intermittent-300f-200h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-intermittent-300f-200h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-intermittent-400f-100h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-intermittent-400f-100h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-intermittent-400f-100h,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6-rod-intermittent-400f-200h,Al6061-T6,k,Property unavailable
+al-6061-t6-rod-intermittent-400f-200h,Al6061-T6,sigma_y,Available outside selected examples
+al-6061-t6-rod-intermittent-400f-200h,Al6061-T6,diffusivity,Property unavailable
+alsi10mg,AlSi10Mg,k,"Specify the process, treatment and orientation."
+alsi10mg,AlSi10Mg,sigma_y,"Specify the process, treatment and orientation."
+alsi10mg,AlSi10Mg,diffusivity,"Specify the process, treatment and orientation."
+alsi10mg-am,AlSi10Mg,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+alsi10mg-am,AlSi10Mg,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+alsi10mg-am,AlSi10Mg,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+alsi10mg-lpbf-sr-0deg,AlSi10Mg,k,Property unavailable
+alsi10mg-lpbf-sr-0deg,AlSi10Mg,diffusivity,Property unavailable
+alsi10mg-lpbf-sr-45deg,AlSi10Mg,k,Property unavailable
+alsi10mg-lpbf-sr-45deg,AlSi10Mg,diffusivity,Property unavailable
+alsi10mg-lpbf-sr-90deg,AlSi10Mg,k,Property unavailable
+alsi10mg-lpbf-sr-90deg,AlSi10Mg,diffusivity,Property unavailable
+al-6061-am,Al6061,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+al-6061-am,Al6061,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+al-6061-am,Al6061,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+al-6061-t6,Al6061-T6,k,Available outside selected examples
+al-6061-t6,Al6061-T6,sigma_y,Property unavailable
+al-6061-t6,Al6061-T6,diffusivity,Property unavailable
+al-6061-t6511,Al6061-T6511,k,Extrusion certificates lack test temperatures. No verified T6511 curve.
+al-6061-t6511,Al6061-T6511,sigma_y,Extrusion certificates lack test temperatures. No verified T6511 curve.
+al-6061-t6511,Al6061-T6511,diffusivity,Extrusion certificates lack test temperatures. No verified T6511 curve.
+c101-annealed-krishna,C101,k,Available outside selected examples
+c101-annealed-krishna,C101,sigma_y,Property unavailable
+c101-annealed-krishna,C101,diffusivity,Property unavailable
+c101,C101,k,Specify temper and form. No verified C10100 lot RRR is assigned.
+c101,C101,sigma_y,Specify temper and form. No verified C10100 lot RRR is assigned.
+c101,C101,diffusivity,Specify temper and form. No verified C10100 lot RRR is assigned.
+c110,C110,k,Specify temper and form. OFHC fits are inapplicable to C11000.
+c110,C110,sigma_y,Specify temper and form. OFHC fits are inapplicable to C11000.
+c110,C110,diffusivity,Specify temper and form. OFHC fits are inapplicable to C11000.
+c110-am,C110,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+c110-am,C110,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+c110-am,C110,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+cucrzr,CuCrZr,k,Specify the process and treatment.
+cucrzr,CuCrZr,sigma_y,Specify the process and treatment.
+cucrzr,CuCrZr,diffusivity,Specify the process and treatment.
+cucrzr-am,CuCrZr,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+cucrzr-am,CuCrZr,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+cucrzr-am,CuCrZr,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+cucrzr-lpbf-bhandari,CuCrZr,k,Available outside selected examples
+cucrzr-lpbf-bhandari,CuCrZr,sigma_y,Property unavailable
+cucrzr-lpbf-bhandari,CuCrZr,diffusivity,Property unavailable
+cucrzr-lpbf-ab-zheng,CuCrZr,k,Available outside selected examples
+cucrzr-lpbf-ab-zheng,CuCrZr,sigma_y,Property unavailable
+cucrzr-lpbf-ab-zheng,CuCrZr,diffusivity,Property unavailable
+cucrzr-lpbf-dat-zheng,CuCrZr,k,Available outside selected examples
+cucrzr-lpbf-dat-zheng,CuCrZr,sigma_y,Property unavailable
+cucrzr-lpbf-dat-zheng,CuCrZr,diffusivity,Property unavailable
+cucrzr-lpbf-sat-zheng,CuCrZr,k,Available outside selected examples
+cucrzr-lpbf-sat-zheng,CuCrZr,sigma_y,Property unavailable
+cucrzr-lpbf-sat-zheng,CuCrZr,diffusivity,Property unavailable
+cucrzr-lpbf-st-zheng,CuCrZr,k,Available outside selected examples
+cucrzr-lpbf-st-zheng,CuCrZr,sigma_y,Property unavailable
+cucrzr-lpbf-st-zheng,CuCrZr,diffusivity,Property unavailable
+a6061-ram2,Al6061-modified,k,The cryogenic observations have unresolved process and treatment. No RAM2 reference curve is released.
+a6061-ram2,Al6061-modified,sigma_y,The cryogenic observations have unresolved process and treatment. No RAM2 reference curve is released.
+a6061-ram2,Al6061-modified,diffusivity,The cryogenic observations have unresolved process and treatment. No RAM2 reference curve is released.
+grcop-42,GRCop-42,k,Specify the process and specimen.
+grcop-42,GRCop-42,sigma_y,Specify the process and specimen.
+grcop-42,GRCop-42,diffusivity,Specify the process and specimen.
+grcop-42-am,GRCop-42,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-42-am,GRCop-42,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-42-am,GRCop-42,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-42-lpbf-ab-elastic,GRCop-42,k,Property unavailable
+grcop-42-lpbf-ab-elastic,GRCop-42,sigma_y,Property unavailable
+grcop-42-lpbf-ab-elastic,GRCop-42,diffusivity,Property unavailable
+grcop-42-lpbf-ab-tensile,GRCop-42,k,Property unavailable
+grcop-42-lpbf-ab-tensile,GRCop-42,sigma_y,Available outside selected examples
+grcop-42-lpbf-ab-tensile,GRCop-42,diffusivity,Property unavailable
+grcop-42-lpbf-ab-k,GRCop-42,sigma_y,Property unavailable
+grcop-42-lpbf-ab-k,GRCop-42,diffusivity,Property unavailable
+grcop-42-lpbf-ht-elastic,GRCop-42,k,Property unavailable
+grcop-42-lpbf-ht-elastic,GRCop-42,sigma_y,Property unavailable
+grcop-42-lpbf-ht-elastic,GRCop-42,diffusivity,Property unavailable
+grcop-42-lpbf-ht-tensile,GRCop-42,k,Property unavailable
+grcop-42-lpbf-ht-tensile,GRCop-42,sigma_y,Available outside selected examples
+grcop-42-lpbf-ht-tensile,GRCop-42,diffusivity,Property unavailable
+grcop-42-lpbf-ht-k,GRCop-42,sigma_y,Property unavailable
+grcop-42-lpbf-ht-k,GRCop-42,diffusivity,Property unavailable
+grcop-42-1-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-1-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-1-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-2-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-2-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-2-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-3-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-3-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-3-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-4-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-4-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-4-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-5-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-5-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-5-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-6-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-6-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-6-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-42-7-lpbf-bhandari,GRCop-42,k,Available outside selected examples
+grcop-42-7-lpbf-bhandari,GRCop-42,sigma_y,Property unavailable
+grcop-42-7-lpbf-bhandari,GRCop-42,diffusivity,Property unavailable
+grcop-84,GRCop-84,k,Specify the process and specimen.
+grcop-84,GRCop-84,sigma_y,Specify the process and specimen.
+grcop-84,GRCop-84,diffusivity,Specify the process and specimen.
+grcop-84-am,GRCop-84,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-84-am,GRCop-84,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-84-am,GRCop-84,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+grcop-84-1-lpbf-bhandari,GRCop-84,k,Available outside selected examples
+grcop-84-1-lpbf-bhandari,GRCop-84,sigma_y,Property unavailable
+grcop-84-1-lpbf-bhandari,GRCop-84,diffusivity,Property unavailable
+grcop-84-2-lpbf-bhandari,GRCop-84,k,Available outside selected examples
+grcop-84-2-lpbf-bhandari,GRCop-84,sigma_y,Property unavailable
+grcop-84-2-lpbf-bhandari,GRCop-84,diffusivity,Property unavailable
+hastelloy-x-ded-bhandari,Hastelloy X,k,Available outside selected examples
+hastelloy-x-ded-bhandari,Hastelloy X,sigma_y,Property unavailable
+hastelloy-x-ded-bhandari,Hastelloy X,diffusivity,Property unavailable
+hastelloy-x-lpbf-bhandari,Hastelloy X,k,Available outside selected examples
+hastelloy-x-lpbf-bhandari,Hastelloy X,sigma_y,Property unavailable
+hastelloy-x-lpbf-bhandari,Hastelloy X,diffusivity,Property unavailable
+hastelloy-x-wrought-bhandari,Hastelloy X,k,Available outside selected examples
+hastelloy-x-wrought-bhandari,Hastelloy X,sigma_y,Property unavailable
+hastelloy-x-wrought-bhandari,Hastelloy X,diffusivity,Property unavailable
+haynes-230-ded-bhandari,Haynes 230,k,Available outside selected examples
+haynes-230-ded-bhandari,Haynes 230,sigma_y,Property unavailable
+haynes-230-ded-bhandari,Haynes 230,diffusivity,Property unavailable
+haynes-230-lpbf-bhandari,Haynes 230,k,Available outside selected examples
+haynes-230-lpbf-bhandari,Haynes 230,sigma_y,Property unavailable
+haynes-230-lpbf-bhandari,Haynes 230,diffusivity,Property unavailable
+haynes-230-wrought-bhandari,Haynes 230,k,Available outside selected examples
+haynes-230-wrought-bhandari,Haynes 230,sigma_y,Property unavailable
+haynes-230-wrought-bhandari,Haynes 230,diffusivity,Property unavailable
+haynes-282-lpbf-bhandari,Haynes 282,k,Available outside selected examples
+haynes-282-lpbf-bhandari,Haynes 282,sigma_y,Property unavailable
+haynes-282-lpbf-bhandari,Haynes 282,diffusivity,Property unavailable
+in625-ded-bhandari,IN625,k,Available outside selected examples
+in625-ded-bhandari,IN625,sigma_y,Property unavailable
+in625-ded-bhandari,IN625,diffusivity,Property unavailable
+in625-lpbf-bhandari,IN625,sigma_y,Property unavailable
+in625-lpbf-bhandari,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-1-as-built,IN625,k,Property unavailable
+in625-lpbf-powder-1-as-built,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-1-as-built,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-1-sr,IN625,k,Property unavailable
+in625-lpbf-powder-1-sr,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-1-sr,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-1-st,IN625,k,Property unavailable
+in625-lpbf-powder-1-st,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-1-st,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-2-as-built,IN625,k,Property unavailable
+in625-lpbf-powder-2-as-built,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-2-as-built,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-2-sr,IN625,k,Property unavailable
+in625-lpbf-powder-2-sr,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-2-sr,IN625,diffusivity,Property unavailable
+in625-lpbf-powder-2-st,IN625,k,Property unavailable
+in625-lpbf-powder-2-st,IN625,sigma_y,Available outside selected examples
+in625-lpbf-powder-2-st,IN625,diffusivity,Property unavailable
+in625-wrought-bhandari,IN625,k,Available outside selected examples
+in625-wrought-bhandari,IN625,sigma_y,Property unavailable
+in625-wrought-bhandari,IN625,diffusivity,Property unavailable
+in718-waam-horizontal,IN718,k,Property unavailable
+in718-waam-horizontal,IN718,sigma_y,Available outside selected examples
+in718-waam-horizontal,IN718,diffusivity,Property unavailable
+in718-waam-vertical,IN718,k,Property unavailable
+in718-waam-vertical,IN718,sigma_y,Available outside selected examples
+in718-waam-vertical,IN718,diffusivity,Property unavailable
+in718-lpbf-ab-pht1,IN718,k,Property unavailable
+in718-lpbf-ab-pht1,IN718,sigma_y,Available outside selected examples
+in718-lpbf-ab-pht1,IN718,diffusivity,Property unavailable
+in718-lpbf-ab-pht2,IN718,k,Property unavailable
+in718-lpbf-ab-pht2,IN718,sigma_y,Available outside selected examples
+in718-lpbf-ab-pht2,IN718,diffusivity,Property unavailable
+in718-lpbf-ab-pht3,IN718,k,Property unavailable
+in718-lpbf-ab-pht3,IN718,sigma_y,Available outside selected examples
+in718-lpbf-ab-pht3,IN718,diffusivity,Property unavailable
+in718-lpbf-bhandari,IN718,k,Available outside selected examples
+in718-lpbf-bhandari,IN718,sigma_y,Property unavailable
+in718-lpbf-bhandari,IN718,diffusivity,Property unavailable
+in718-lpbf-hybrid-pht1,IN718,k,Property unavailable
+in718-lpbf-hybrid-pht1,IN718,sigma_y,Available outside selected examples
+in718-lpbf-hybrid-pht1,IN718,diffusivity,Property unavailable
+in718-lpbf-hybrid-pht2,IN718,k,Property unavailable
+in718-lpbf-hybrid-pht2,IN718,sigma_y,Available outside selected examples
+in718-lpbf-hybrid-pht2,IN718,diffusivity,Property unavailable
+in718-lpbf-hybrid-pht3,IN718,k,Property unavailable
+in718-lpbf-hybrid-pht3,IN718,sigma_y,Available outside selected examples
+in718-lpbf-hybrid-pht3,IN718,diffusivity,Property unavailable
+in718-lpbf-pm-pht1,IN718,k,Property unavailable
+in718-lpbf-pm-pht1,IN718,sigma_y,Available outside selected examples
+in718-lpbf-pm-pht1,IN718,diffusivity,Property unavailable
+in718-lpbf-pm-pht2,IN718,k,Property unavailable
+in718-lpbf-pm-pht2,IN718,sigma_y,Available outside selected examples
+in718-lpbf-pm-pht2,IN718,diffusivity,Property unavailable
+in718-lpbf-pm-pht3,IN718,k,Property unavailable
+in718-lpbf-pm-pht3,IN718,sigma_y,Available outside selected examples
+in718-lpbf-pm-pht3,IN718,diffusivity,Property unavailable
+in718-lpbf-as-deposited,IN718,sigma_y,Property unavailable
+inconel-939-lpbf-bhandari,IN939,k,Available outside selected examples
+inconel-939-lpbf-bhandari,IN939,sigma_y,Property unavailable
+inconel-939-lpbf-bhandari,IN939,diffusivity,Property unavailable
+in625,IN625,k,Specify a process and treatment.
+in625,IN625,sigma_y,Specify a process and treatment.
+in625,IN625,diffusivity,Specify a process and treatment.
+in625-am,IN625,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in625-am,IN625,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in625-am,IN625,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in718,IN718,k,Specify a process or the NIST reference.
+in718,IN718,sigma_y,Specify a process or the NIST reference.
+in718,IN718,diffusivity,Specify a process or the NIST reference.
+in718-am,IN718,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in718-am,IN718,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in718-am,IN718,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+in718-nist,IN718,sigma_y,Property unavailable
+in718-nist,IN718,diffusivity,Property unavailable
+jbk-75-ded-bhandari,JBK-75,k,Available outside selected examples
+jbk-75-ded-bhandari,JBK-75,sigma_y,Property unavailable
+jbk-75-ded-bhandari,JBK-75,diffusivity,Property unavailable
+nasa-hr-1-ded-bhandari,NASA HR-1,k,Available outside selected examples
+nasa-hr-1-ded-bhandari,NASA HR-1,sigma_y,Property unavailable
+nasa-hr-1-ded-bhandari,NASA HR-1,diffusivity,Property unavailable
+ofhc,OFHC,k,Property unavailable
+ofhc,OFHC,sigma_y,Property unavailable
+ofhc,OFHC,diffusivity,Property unavailable
+ofhc-rrr100,OFHC,k,Available outside selected examples
+ofhc-rrr100,OFHC,sigma_y,Property unavailable
+ofhc-rrr100,OFHC,diffusivity,Property unavailable
+ofhc-rrr150,OFHC,k,Available outside selected examples
+ofhc-rrr150,OFHC,sigma_y,Property unavailable
+ofhc-rrr150,OFHC,diffusivity,Property unavailable
+ofhc-rrr300,OFHC,k,Available outside selected examples
+ofhc-rrr300,OFHC,sigma_y,Property unavailable
+ofhc-rrr300,OFHC,diffusivity,Property unavailable
+ofhc-rrr50,OFHC,k,Available outside selected examples
+ofhc-rrr50,OFHC,sigma_y,Property unavailable
+ofhc-rrr50,OFHC,diffusivity,Property unavailable
+ofhc-rrr500,OFHC,k,Available outside selected examples
+ofhc-rrr500,OFHC,sigma_y,Property unavailable
+ofhc-rrr500,OFHC,diffusivity,Property unavailable
+ss316l-ded-bhandari,SS316L,k,Available outside selected examples
+ss316l-ded-bhandari,SS316L,sigma_y,Property unavailable
+ss316l-ded-bhandari,SS316L,diffusivity,Property unavailable
+ss316l-lpbf-fresh-eichler,SS316L,k,Available outside selected examples
+ss316l-lpbf-fresh-eichler,SS316L,sigma_y,Property unavailable
+ss316l-lpbf-fresh-eichler,SS316L,diffusivity,Property unavailable
+ss316l-lpbf-horizontal-eichler,SS316L,k,Available outside selected examples
+ss316l-lpbf-horizontal-eichler,SS316L,sigma_y,Property unavailable
+ss316l-lpbf-horizontal-eichler,SS316L,diffusivity,Property unavailable
+ss316l-lpbf-upright-eichler,SS316L,k,Available outside selected examples
+ss316l-lpbf-upright-eichler,SS316L,sigma_y,Property unavailable
+ss316l-lpbf-upright-eichler,SS316L,diffusivity,Property unavailable
+ss316l-rolled-eichler,SS316L,k,Available outside selected examples
+ss316l-rolled-eichler,SS316L,sigma_y,Property unavailable
+ss316l-rolled-eichler,SS316L,diffusivity,Property unavailable
+ss304,SS304,k,Available outside selected examples
+ss304,SS304,sigma_y,Property unavailable
+ss304,SS304,diffusivity,Property unavailable
+ss316,SS316,sigma_y,Property unavailable
+ss316,SS316,diffusivity,Property unavailable
+ss316-am,SS316,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+ss316-am,SS316,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+ss316-am,SS316,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.
+ss316-316l,SS316/316L,k,A dual-certified product requires its own review.
+ss316-316l,SS316/316L,sigma_y,A dual-certified product requires its own review.
+ss316-316l,SS316/316L,diffusivity,A dual-certified product requires its own review.
+ss316l,SS316L,k,Specify the process and specimen. SS316 data cannot establish SS316L properties.
+ss316l,SS316L,sigma_y,Specify the process and specimen. SS316 data cannot establish SS316L properties.
+ss316l,SS316L,diffusivity,Specify the process and specimen. SS316 data cannot establish SS316L properties.
+ss316l-am,SS316L,k,Specify a reported manufacturing condition. No generic AM curve is assigned.
+ss316l-am,SS316L,sigma_y,Specify a reported manufacturing condition. No generic AM curve is assigned.
+ss316l-am,SS316L,diffusivity,Specify a reported manufacturing condition. No generic AM curve is assigned.

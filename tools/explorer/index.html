@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-@@CSP@@'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSolids · Material explorer</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+<div class="bar shell">
+  <div class="brand">
+    <svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true">
+      <path d="M16 1 31 9 16 17 1 9Z" fill="#66e0cc"/>
+      <path d="M1 13 16 21 31 13V18L16 26 1 18Z" fill="#37afa9"/>
+      <path d="M1 22 16 30 31 22V26L16 34 1 26Z" fill="#fcfaf0"/>
+    </svg>
+    <span>OpenSolids</span><small id="version"></small>
+  </div>
+  <nav aria-label="Catalog view">
+    <button id="galleryTab" type="button" aria-pressed="true">Materials</button>
+    <button id="matrixTab" type="button" aria-pressed="false">Coverage</button>
+    <button id="lookupTab" type="button" aria-pressed="false">Browse data</button>
+  </nav>
+  <button type="button" id="showCredits">Sources &amp; terms</button>
+</div>
+</header>
+<main class="shell">
+<noscript>Enable JavaScript to use this local catalog. All data is embedded in the file.</noscript>
+<section id="galleryView" aria-label="Material library">
+  <div id="shelf">
+    <div class="opening collection">
+      <div>
+        <h1 id="shelfHeading" tabindex="-1">Material library</h1>
+        <p>Pick an alloy to explore properties, temperature plots and source data.</p>
+      </div>
+      <label class="profile-search"><span class="sr">Search materials and exact records</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input id="profileSearch" type="search" placeholder="Search all alloys and tempers" autocomplete="off">
+      </label>
+    </div>
+    <div class="gallery-toolbar">
+      <div id="branches" role="group" aria-label="Manufacturing process">
+        <button data-branch="AM" aria-pressed="true" type="button">Additive</button>
+        <button data-branch="stock" aria-pressed="false" type="button">Stock &amp; machined</button>
+        <button data-branch="all" aria-pressed="false" type="button">All metals</button>
+      </div>
+      <p id="cardCount" aria-live="polite"></p>
+    </div>
+    <p id="shelfChange" role="status"></p>
+    <div id="metalCards"></div>
+    <details id="moreMetals" class="panel" hidden>
+      <summary></summary>
+      <p>These metals have individual tests or equations. Pick one to see the conditions, temperatures and sources.</p>
+      <div id="referenceLinks"></div>
+    </details>
+    <p class="surface-note">Surface illustrations are for navigation. Estimates can combine conditions. <button id="exactBrowse" type="button" class="link">Browse exact records →</button></p>
+  </div>
+  <article id="profileDetail" hidden aria-label="Material profile">
+    <div class="profile-trail"><button class="link" id="backShelf" type="button">← Material library</button><span id="branchName"></span></div>
+    <div class="profile-heading">
+      <div class="swatch" id="chosenTexture" aria-hidden="true"></div>
+      <div><div class="eyebrow">Preliminary estimates</div><h1 id="profileName" tabindex="-1"></h1><p id="profileSummary"></p></div>
+      <label id="relatedLabel">Related profiles<select id="relatedProfile"></select></label>
+    </div>
+    <div class="panel preview-controls">
+      <label class="property-picker">Property<select id="smallProperty"></select></label>
+      <label>Preview temperature<select id="sampleT"></select></label>
+      <label>Scale<select id="profileScale"><option value="degC">°C</option><option value="K">K</option><option value="degF">°F</option></select></label>
+      <p>Choose a sampled temperature. Use Python for other values inside the source ranges.</p>
+      <button class="border" type="button" id="familyBrowser">All family records →</button>
+    </div>
+    <p id="previewChange" role="status"></p>
+    <div class="profile-layout">
+      <aside class="panel" id="propertyRail">
+        <div class="selector-head"><h2>Properties</h2><span id="railTemp"></span></div>
+        <div id="propertyChoices" role="group" aria-label="Choose a property"></div>
+        <p class="note">A proxy borrows a value from another condition or model. A dash means no estimate at this temperature.</p>
+      </aside>
+      <div class="profile-analysis">
+        <div class="panel profile-plot">
+          <div id="propertyHeading" aria-live="polite"></div>
+          <div id="graph"></div>
+          <div id="graphKey"></div>
+          <div id="traceCard"></div>
+        </div>
+        <details id="profileCompare" class="panel" hidden>
+          <summary></summary>
+          <div id="compareRows"></div>
+        </details>
+        <div class="lookup-code profile-code">
+          <div class="line"><span>Python</span><button type="button" id="copyQuick">Copy Python</button></div>
+          <pre id="quickSnippet"></pre>
+        </div>
+        <div class="panel" id="datasets"></div>
+      </div>
+    </div>
+    <p class="surface-note">Estimates may combine different tests, heat treatments or models. No result establishes a design allowable.</p>
+  </article>
+</section>
+<section id="matrixView" aria-labelledby="overview" hidden>
+  <div class="opening">
+    <div><div class="eyebrow">Offline catalog</div><h1 id="overview">Material coverage</h1>
+    <p>Choose a cell to see the exact conditions, temperatures and sources.</p></div>
+    <div class="totals" id="totals" aria-label="Catalog totals across all routes"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>Priority materials</h2>
+      <div class="legend">
+        <span class="fit-swatch">Reference</span><span class="obs-swatch">Observation only</span>
+        <span class="hold-swatch">Held only</span><span class="none-swatch">Missing</span>
+      </div>
+    </div>
+    <div id="mobilePicker">
+      <button id="previous" class="border" aria-label="Previous property" type="button">←</button>
+      <select id="matrixKey" aria-label="Property to compare"></select>
+      <button id="next" class="border" aria-label="Next property" type="button">→</button>
+    </div>
+    <div class="scroll" tabindex="0" aria-label="Scrollable coverage matrix">
+    <table id="matrix"><caption class="sr">Availability across twelve material and route combinations and ten properties</caption></table>
+    </div>
+    <p class="note">Each cell shows the strongest available type of evidence. A single test can populate a cell. Grades, heat treatments and build directions remain separate.</p>
+  </div>
+  <div class="explainer">
+    <div><h3>Which temperatures?</h3><p>Table values apply at individual setpoints. Source equations have closed intervals. Room temperature and unknown test temperatures keep their own labels.</p></div>
+    <div><h3>Why is a cell empty?</h3><p>Route filters exclude unspecified manufacturing methods. For example, the NIST Type 316 fit has no declared route. <button class="link" id="browseAll" type="button">Browse every route →</button></p></div>
+    <div><h3>What is a hold?</h3><p>A reviewer flagged a concern about a result, such as a missing input or conflicting label. Select the result to see the reason. No record establishes a design allowable.</p></div>
+  </div>
+</section>
+<section id="lookupView" aria-labelledby="lookupHeading" hidden>
+  <div class="opening small">
+    <div><div class="eyebrow">Study conditions</div><h1 id="lookupHeading">Browse data</h1></div>
+    <button class="border" id="clear" type="button">Reset filters</button>
+  </div>
+  <div class="filters">
+    <label>Material<select id="family"></select></label>
+    <label>Process<select id="route"></select></label>
+    <label>Property<select id="property"></select></label>
+    <label>Evidence<select id="kind">
+      <option value="">All evidence</option><option value="reference">All references</option>
+      <option value="point">Exact points</option><option value="fit">Source equations</option>
+      <option value="observation">Observations</option><option value="unheld">Unheld observations</option>
+      <option value="held">Held observations</option>
+    </select></label>
+    <div class="thermal">
+      <label for="temperature">Test temperature</label>
+      <div class="query-temp">
+        <input id="temperature" type="text" inputmode="decimal" placeholder="Any" maxlength="64" autocomplete="off" aria-describedby="temperatureNote">
+        <select id="scale" aria-label="Temperature scale or recorded label">
+          <option value="K">K</option><option value="degC">°C</option><option value="degF">°F</option>
+          <option value="RT">RT</option><option value="unknown">Unknown</option>
+        </select>
+      </div>
+      <span class="sr" id="temperatureNote">Choose K, Celsius or Fahrenheit for a numerical test. RT and Unknown are separate recorded labels.</span>
+    </div>
+    <label>Find a record<input id="term" type="search" placeholder="Grade, specimen or ID" autocomplete="off"></label>
+  </div>
+  <div class="workbench">
+    <div class="panel selector">
+      <div class="selector-head"><h2 id="matches" aria-live="polite"></h2><span class="subtle" id="position"></span></div>
+      <div id="series" role="group" aria-label="Matching condition and property series"></div>
+    </div>
+    <article class="panel" id="detail" tabindex="-1" aria-label="Selected series"></article>
+  </div>
+</section>
+<footer>
+  <span>OpenSolids · Reference use only</span>
+  <span id="revision"></span>
+</footer>
+</main>
+<dialog id="credits" aria-labelledby="creditsHeading"><div class="panel-head">
+<h2 id="creditsHeading">Sources &amp; terms</h2>
+<form method="dialog"><button class="border" id="closeCredits">Close</button></form>
+</div><pre id="notice"></pre></dialog>
+<div id="feedback" role="status" aria-live="polite"></div>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

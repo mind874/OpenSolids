@@ -1,0 +1,336 @@
+{
+  "credits": {
+    "sup-osipovich": {
+      "authors": "Kseniya Osipovich, Andrey Vorontsov, Andrey Chumaevskii, Evgeny Moskvichev, Ivan Zakharevich, Artem Dobrovolsky, Alexander Sudarikov, Anna Zykova, Valery Rubtsov and Evgeny Kolubaev",
+      "changes": "Selected two UTS results from the text. Classified the process as EB-DED, converted to SI and flagged direction and grade limitations.",
+      "doi": "10.3390/ma15030814",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Abstract, p. 1, §2, pp. 3–5, §3.4, pp. 15–16, and §4, p. 17.",
+      "version": "Materials 15(3), 814, 21 January 2022"
+    },
+    "sup-wright": {
+      "authors": "Jacey Wright, John Weatherford, Morgan Sikes and Siavash Sattar",
+      "changes": "Selected the bare unnotched tensile means and standard deviations. Added SI equivalents, method and temperature flags.",
+      "doi": "10.3390/fib14110132",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "§§2.1–2.3, pp. 3–5, Table 1 and §3.1, p. 8, including Fig. 4 caption.",
+      "version": "Fibers 14(11), 132, 9 November 2026"
+    }
+  },
+  "row_details": {
+    "13be5d75d988928293918f32": {
+      "history": {
+        "crosshead_mm_per_min": 1,
+        "extensometer_gauge_mm": 25,
+        "gross_area_mm2": 125,
+        "machine": "Shimadzu AGS-X, 50 kN",
+        "protocol": "Adapted from ASTM E8/E8M",
+        "reinforced": false,
+        "reported_scatter": "Fig. 4 caption, one standard deviation, n = 5",
+        "specimen_mm": [
+          127,
+          25,
+          5
+        ],
+        "unnotched": true
+      },
+      "method": "apparent_tensile_slope",
+      "transformations": [
+        "Table 1 and §3.1 describe one control group. No chart digitization."
+      ]
+    },
+    "68c9988bbc68bb85b51d9f94": {
+      "history": {
+        "axis_in_section_3_4": "OY, scan direction 2, transverse to growth OZ",
+        "block_mm": [
+          150,
+          40,
+          80
+        ],
+        "layer_mm": 1,
+        "machine": "UTS 110M",
+        "position": "upper part, height unspecified",
+        "post_build_heat_treatment": "unreported",
+        "scan": "Type C, perimeter then infill. Current and speed vary during the build.",
+        "strain_rate_as_printed": "1.4 × 10−3 c−1",
+        "substrate": "AISI 304",
+        "voltage_kV": 30,
+        "wire_diameter_mm": 1.6,
+        "working_section_mm": [
+          12,
+          2.7,
+          1.5
+        ]
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Section 3.4 text. Preserved printed ± without a statistical interpretation. No chart digitization."
+      ]
+    },
+    "aa0c5153db8cd56f1cb3b985": {
+      "history": {
+        "axis_in_section_3_4": "OY, scan direction 2, transverse to growth OZ",
+        "block_mm": [
+          150,
+          40,
+          80
+        ],
+        "layer_mm": 1,
+        "machine": "UTS 110M",
+        "position": "18–20 mm from substrate",
+        "post_build_heat_treatment": "unreported",
+        "scan": "Type C, perimeter then infill. Current and speed vary during the build.",
+        "strain_rate_as_printed": "1.4 × 10−3 c−1",
+        "substrate": "AISI 304",
+        "voltage_kV": 30,
+        "wire_diameter_mm": 1.6,
+        "working_section_mm": [
+          12,
+          2.7,
+          1.5
+        ]
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Section 3.4 text. Preserved printed ± without a statistical interpretation. No chart digitization."
+      ]
+    },
+    "eee60be61fd5e5e9fb373ce9": {
+      "history": {
+        "crosshead_mm_per_min": 1,
+        "extensometer_gauge_mm": 25,
+        "gross_area_mm2": 125,
+        "machine": "Shimadzu AGS-X, 50 kN",
+        "protocol": "Adapted from ASTM E8/E8M",
+        "reinforced": false,
+        "reported_scatter": "Fig. 4 caption, one standard deviation, n = 5",
+        "specimen_mm": [
+          127,
+          25,
+          5
+        ],
+        "unnotched": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Table 1 and §3.1 describe one control group. No chart digitization."
+      ]
+    }
+  },
+  "support": {},
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "sup-6061-unnotched",
+        "details": "Bare unnotched control from Metals Depot flat bar. No reinforcement. Loading axis relative to extrusion unspecified.",
+        "family": "Al6061-T6511",
+        "form": "extruded flat bar",
+        "grade": "6061",
+        "material": "Aluminum 6061-T6511",
+        "orientation": "unknown",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "supplement"
+      },
+      {
+        "condition_id": "sup-c110-centre",
+        "details": "Electron beam wire-feed additive manufacturing on AISI 304. Section 3.4 transverse series. The grade identifies the feedstock only. No local composition certification or post-build heat treatment reported.",
+        "family": "C110",
+        "form": "type C block",
+        "grade": "C11000 feed wire",
+        "material": "C11000 copper",
+        "orientation": "transverse",
+        "route": "EB-DED",
+        "state": "as deposited, 18–20 mm from substrate",
+        "track": "supplement"
+      },
+      {
+        "condition_id": "sup-c110-top",
+        "details": "Electron beam wire-feed additive manufacturing on AISI 304. Section 3.4 transverse series. The grade identifies the feedstock only. No local composition certification or post-build heat treatment reported.",
+        "family": "C110",
+        "form": "type C block",
+        "grade": "C11000 feed wire",
+        "material": "C11000 copper",
+        "orientation": "transverse",
+        "route": "EB-DED",
+        "state": "as deposited, upper part, height unspecified",
+        "track": "supplement"
+      }
+    ],
+    "holds": [
+      {
+        "reason": "The abstract assigns 145 ± 10 MPa to the growth direction. Section 3.4 assigns the upper result to the transverse series. Retain the section label for retrieval only. Verify the axis with the authors.",
+        "rule": "sup-cu-direction"
+      }
+    ],
+    "loading": [],
+    "observations": [
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "sup-6061-unnotched",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "temperature unknown|extrusion axis unknown",
+        "hold_ids": "",
+        "locator": "Table 1 p. 4, tensile strength. §3.1 p. 8, unnotched mean.",
+        "n": "5",
+        "notes": "Maximum load divided by original gross area. Adapted tensile procedure.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "eee60be61fd5e5e9fb373ce9",
+        "source_id": "sup-wright",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "supplement",
+        "uncertainty": "3",
+        "uncertainty_SI": 3000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "295.31",
+        "value_SI": 295310000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "sup-6061-unnotched",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "temperature unknown|extrusion axis unknown|apparent modulus",
+        "hold_ids": "",
+        "locator": "Table 1 p. 4, tensile modulus. §3.1 p. 8, unnotched mean.",
+        "n": "5",
+        "notes": "Initial linear slope of nominal engineering stress versus extensometer strain. Fit interval unspecified. Specimen response only.",
+        "property": "apparent_tensile_modulus",
+        "reference_K": null,
+        "row_id": "13be5d75d988928293918f32",
+        "source_id": "sup-wright",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "supplement",
+        "uncertainty": "2",
+        "uncertainty_SI": 2000000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "70.72",
+        "value_SI": 70720000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "sup-c110-centre",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "temperature unknown|feed wire grade only|uncertainty definition unknown|abstract direction ambiguous",
+        "hold_ids": "",
+        "locator": "§3.4 p. 16, transverse UTS, 18–20 mm from substrate.",
+        "n": "",
+        "notes": "No sample count or scatter definition. The abstract uses ambiguous language relative to growth. Section 3.4 identifies transverse UTS and Fig. 18 supports that assignment.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "aa0c5153db8cd56f1cb3b985",
+        "source_id": "sup-osipovich",
+        "statistic": "reported strength, statistic unspecified",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "supplement",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "reported ±, definition unspecified",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "249",
+        "value_SI": 249000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "sup-c110-top",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "temperature unknown|feed wire grade only|uncertainty definition unknown|direction disputed",
+        "hold_ids": "sup-cu-direction",
+        "locator": "§3.4 p. 16, transverse UTS, upper part, height unspecified.",
+        "n": "",
+        "notes": "No sample count or scatter definition. Direction disputed. The abstract identifies the growth axis, whereas §3.4 reports transverse UTS.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "68c9988bbc68bb85b51d9f94",
+        "source_id": "sup-osipovich",
+        "statistic": "reported strength, statistic unspecified",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "supplement",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "reported ±, definition unspecified",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "145",
+        "value_SI": 145000000.0
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "68c9988bbc68bb85b51d9f94",
+        "rule": "sup-cu-direction"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "eee60be61fd5e5e9fb373ce9",
+        "split_block": "sup-wright"
+      },
+      {
+        "row_id": "13be5d75d988928293918f32",
+        "split_block": "sup-wright"
+      },
+      {
+        "row_id": "aa0c5153db8cd56f1cb3b985",
+        "split_block": "sup-osipovich"
+      },
+      {
+        "row_id": "68c9988bbc68bb85b51d9f94",
+        "split_block": "sup-osipovich"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.3390/fib14110132",
+        "notes": "Unnotched bare aluminum control only. The 25 °C cure applies to reinforced specimens.",
+        "publisher": "MDPI",
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "218af6c698c893d8fbf01b544dea4646ae770ea8f8879589842ccc250b126ea2",
+        "source_id": "sup-wright",
+        "title": "Tensile and Flexural Behavior of CFRP-Reinforced Notched Aluminum Produced by Wet Layup and Vacuum Bagging",
+        "track": "supplement",
+        "url": "https://mdpi-res.com/d_attachment/fibers/fibers-14-00132/article_deploy/fibers-14-00132.pdf",
+        "year": "2026"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.3390/ma15030814",
+        "notes": "C11000 refers to wire. The substrate can introduce steel constituents into the deposit.",
+        "publisher": "MDPI",
+        "rights": "CC BY 4.0",
+        "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+        "sha256": "fd2cd3eb82946308c40cefa7a0c84f7bd153f03a5c04986ca81e8464bb3d35ec",
+        "source_id": "sup-osipovich",
+        "title": "Features of Microstructure and Texture Formation of Large-Sized Blocks of C11000 Copper Produced by Electron Beam Wire-Feed Additive Technology",
+        "track": "supplement",
+        "url": "https://mdpi-res.com/d_attachment/materials/materials-15-00814/article_deploy/materials-15-00814.pdf",
+        "year": "2022"
+      }
+    ]
+  }
+}

@@ -3,7 +3,6 @@ import pytest
 
 from opensolids.curve import curve_from_record
 
-
 SOURCE_LOOKUP = {}
 
 
@@ -60,13 +59,18 @@ def test_piecewise_evaluation():
 def test_out_of_range_policies():
     rec = {
         "units": "Pa",
-        "valid_T_min": 0,
+        "valid_T_min": 2,
         "valid_T_max": 10,
+        "extrapolation_T_min": 1,
+        "extrapolation_T_max": 12,
         "model": {"type": "polynomial", "coefficients": [0.0, 1.0]},
     }
     curve = curve_from_record("E", rec, SOURCE_LOOKUP)
 
-    assert curve(-2.0, policy="clamp") == pytest.approx(0.0)
+    with pytest.raises(ValueError):
+        curve(-2.0, policy="clamp")
+    assert curve(1.0, policy="clamp") == pytest.approx(2.0)
+    assert curve(2.0, policy="raise") == pytest.approx(2.0)
     assert curve(12.0, policy="clamp") == pytest.approx(10.0)
     assert curve(12.0, policy="extrapolate") == pytest.approx(12.0)
 

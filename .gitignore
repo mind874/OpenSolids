@@ -6,3 +6,7 @@ __pycache__/
 dist/
 build/
 .coverage
+
+.DS_Store
+.research-work/
+.ruff_cache/

@@ -1,0 +1,246 @@
+{
+  "aliases": [
+    "ni-718-waam-hd"
+  ],
+  "condition": "wire arc deposited wall, no post-treatment reported",
+  "id": "curated-public:in718-waam-horizontal",
+  "metadata": {
+    "catalog_id": "in718-waam-horizontal",
+    "condition_id": "ni-718-waam-hd",
+    "details": "Plasma arc WAAM with 1.2 mm wire, 2.5 m/min, 180 A, 24 V, 230 mm/min travel in Ar. Instron 100 kN, 5 °C/s heating and 300 s hold. Crosshead rate and count per condition unspecified.",
+    "family": "IN718",
+    "form": "Ø4 mm, gauge 22 mm, ASTM E8 geometry",
+    "grade": "Inconel 718",
+    "orientation": "horizontal",
+    "process_variant": "WAAM",
+    "reported_grade": "Inconel 718",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "DED",
+    "state": "wire arc deposited wall, no post-treatment reported",
+    "surface": "unknown"
+  },
+  "name": "IN718 DED (ni-718-waam-hd)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "ni-718-waam-hd",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 293.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 20 °C | sigma_uts",
+            "n": "",
+            "notes": "Authors note large scatter from variable fracture stresses.",
+            "row_id": "3be26ed52d2fc91f4c0f58da",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "20",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "40",
+            "uncertainty_SI": 40000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "684",
+            "value_SI": 684000000.0
+          },
+          {
+            "T_K": 923.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 650 °C | sigma_uts",
+            "n": "",
+            "notes": "Authors note large scatter from variable fracture stresses.",
+            "row_id": "d5c54b1e7741b25fc3f9b340",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "650",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "60",
+            "uncertainty_SI": 60000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "755",
+            "value_SI": 755000000.0
+          },
+          {
+            "T_K": 1473.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 1200 °C | sigma_uts",
+            "n": "",
+            "notes": "",
+            "row_id": "23e5339ec2ec71b29fdcdda5",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "1200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "10",
+            "uncertainty_SI": 10000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "118",
+            "value_SI": 118000000.0
+          }
+        ],
+        "form": "Ø4 mm, gauge 22 mm, ASTM E8 geometry",
+        "heat_treatment": "wire arc deposited wall, no post-treatment reported",
+        "orientation": "horizontal",
+        "process": "DED",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          293.15,
+          923.15,
+          1473.15
+        ],
+        "type": "discrete",
+        "values": [
+          684000000.0,
+          755000000.0,
+          118000000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-waam",
+      "units": "Pa",
+      "valid_T_max": 1473.15,
+      "valid_T_min": 293.15
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "ni-718-waam-hd",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 293.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 20 °C | sigma_y",
+            "n": "",
+            "notes": "0.2% yield.",
+            "row_id": "ed83abba50c6165160b6f89f",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "20",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "90",
+            "uncertainty_SI": 90000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "622",
+            "value_SI": 622000000.0
+          },
+          {
+            "T_K": 923.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 650 °C | sigma_y",
+            "n": "",
+            "notes": "0.2% yield.",
+            "row_id": "dbca0f1a8ed2c810e0257a23",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "650",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "45",
+            "uncertainty_SI": 45000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "552",
+            "value_SI": 552000000.0
+          },
+          {
+            "T_K": 1473.15,
+            "basis": "measured",
+            "condition_id": "ni-718-waam-hd",
+            "flags": [],
+            "locator": "Table 2, p. 7 | HD | 1200 °C | sigma_y",
+            "n": "",
+            "notes": "0.2% yield.",
+            "row_id": "2acb8de2cab51f59ad217669",
+            "source_id": "ni-718-waam",
+            "statistic": "mean",
+            "temperature": "1200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "15",
+            "uncertainty_SI": 15000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "108",
+            "value_SI": 108000000.0
+          }
+        ],
+        "form": "Ø4 mm, gauge 22 mm, ASTM E8 geometry",
+        "heat_treatment": "wire arc deposited wall, no post-treatment reported",
+        "orientation": "horizontal",
+        "process": "DED",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown",
+        "yield_definition": "0.2% yield"
+      },
+      "model": {
+        "temperatures": [
+          293.15,
+          923.15,
+          1473.15
+        ],
+        "type": "discrete",
+        "values": [
+          622000000.0,
+          552000000.0,
+          108000000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-waam",
+      "units": "Pa",
+      "valid_T_max": 1473.15,
+      "valid_T_min": 293.15
+    }
+  },
+  "sources": [
+    "curated-public-src:ni-718-waam"
+  ]
+}

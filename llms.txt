@@ -1,0 +1,37 @@
+# OpenSolids
+
+> Offline Python library for metal properties by material, process and temperature. Use the installed package or its JSON CLI for calculations. The repository includes source records and preliminary profiles. Neither supplies design allowables.
+
+## Choose the lookup
+
+- [Profiles](docs/profiles.md) give preliminary estimates. `osl.get("6061 AM").at(300)` returns available properties at 300 K. `.estimate("k", 300)` retains the source, assumptions and contributing coordinates.
+- [Offline explorer](materials/explorer.html) opens with `osl.explore()`. Use `opensolids explore "6061 AM" --url-only` for a file URL without launching an app. Use JSON for full-precision inputs and results.
+- The [recipe index](materials/profiles.json) lists profile names, aliases, variants, source priority, temperature support, native units and review revisions. Use `opensolids get "6061 AM" --describe` for the installed copy. The first series in a recipe has `series_number=1`. To keep one dataset through a sweep, pass its exact `source.identifier` to `.estimate(..., source=...)` or use `--source` with `--property`. A missing match fails without substitution. See [NASA fits](docs/decisions/handbook.md) for the restricted domains of `method="handbook"`.
+- The [reference catalog](materials/material_sources.md) lists exact conditions and equation domains. Use `osl.search`, `osl.describe` and `osl.evaluate(..., purpose="reference")` for condition-specific results. The `reference_only` list in the recipe index covers families with individual references and no estimate profile. Search these by name, then use the matching record ID.
+- [Observations](docs/observations.md) retain the original definition, method, individual specimen and holds. `osl.observations.bundled().get(row_id)` returns an observation. `osl.point(row_id, purpose="reference")` retrieves a discrete reference.
+- [Coverage](materials/priority_coverage.csv) counts strict evidence only. `osl.coverage` can restrict by route, property and temperature. A match in one cell gives no assurance that other properties share the same condition.
+
+## JSON examples
+
+```sh
+opensolids profiles --process AM
+opensolids get "6061 AM" --property k --temperature 300 --source rong-6061
+opensolids get "CuCrZr AM" --temperature 200 --temperature-unit degC --property cp
+opensolids get "A6061-RAM2 HIP T62" --temperature 298.15
+opensolids coverage "SS316L AM" --property k --temperature 298.15
+opensolids coverage "RAM2" --property E --temperature 20
+opensolids search IN718 --route LPBF --property k
+opensolids search "Haynes 230" --route LPBF
+opensolids explore haynes-230-lpbf-bhandari --url-only
+opensolids evaluate cucrzr-lpbf-dat-zheng k 298.15 --purpose reference
+```
+
+Successful queries write JSON to stdout. Check the exit code before parsing. Keep the query, code version and revisions with results. Use `opensolids verify` to record the installed inventory.
+
+## Reporting a result
+
+- Bare temperatures mean kelvin. The profile default is 298.15 K. Keep the original numeric coordinate and unit. A nominal or nearby ambient estimate has a separate 293.15–303.15 K assumption. The observation labels `RT` and `unknown` cannot be converted to numeric test temperatures.
+- Preserve profile name, process, actual source material, condition, route, URL and locator. Quote value, unit, method, input basis, endpoints, any proxy reason and applicable reference temperature. The process on the profile is a request. The source process can differ.
+- Treat absent keys and unsupported temperatures as missing. Never substitute zero. Check all holds. Do not extrapolate across a missing interval, join two studies into one measured curve, convert a dynamic modulus to static, or infer a design strength.
+- Keep 316 and 316L, C10100 and C11000, baseline 6061 and modified RAM2, and T6 and T6511 distinct. Specify the alloy with a temper. A bare 6061 profile defaults to T6. A bare copper profile defaults to C11000.
+- [Numerical conventions](docs/numerics.md) cover exact support, units and errors. [Notices](NOTICE.md) cover attribution and source terms.

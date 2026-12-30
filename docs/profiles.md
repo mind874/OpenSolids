@@ -1,0 +1,174 @@
+# Find a metal and call a property
+
+[Browse the gallery](../materials/profiles/README.md) · [Try the example](../examples/14_material_profiles.py) · [Read the JSON index](../materials/profiles.json) · [Inspect exact references](../materials/material_sources.md)
+
+For a first comparison, use `osl.get`. Give the alloy a name, add `AM` for a printed part, then ask for a number or a whole row of properties.
+
+```python
+import opensolids as osl
+
+metal = osl.get("CuCrZr AM")
+print(metal.k(500))                   # W/(m·K) at 500 K
+print(metal.k([400, 500, 600]))       # A NumPy array
+print(metal.at(500))                  # Available estimates with their sources
+```
+
+All profiles are **preliminary estimates**. One profile can describe several builds, treatments or simulations. Its properties may come from different specimens and need not satisfy a common material model. No value supplies a design allowable.
+
+## Browse offline
+
+Use `osl.explore()` to open the gallery or `osl.explore("CuCrZr AM")` to go straight to a material. Pick a property, choose a preview temperature, then open **Datasets** to inspect the source and inputs. Expand **Compare** to see how the same property varies across related profiles at that temperature. A dash leaves missing data visible. Switching to a related profile keeps that temperature whenever possible. The page tells you when the property or temperature changes.
+
+Search the gallery by alloy, temper or process. For [metals with exact records only](../materials/profiles/README.md#more-metals-with-exact-records), such as Haynes 230, open the matching link to inspect the tests or equations directly. In Python, use `osl.explore("Haynes 230")` to open the family or `osl.explore("haynes-230-lpbf-bhandari")` to go straight to a test series. Use `osl.search("Haynes 230", route="LPBF")` for a list of matching IDs. Choose **All metals** to include records where the process is unspecified.
+
+The plots use a bundled snapshot. They do not reflect providers added in your Python session. You can copy the [standalone HTML](../materials/explorer.html) to another computer. To get the local file URL on a machine without a browser, use `osl.explore("CuCrZr AM", open_browser=False)` or run
+
+```sh
+opensolids explore "CuCrZr AM" --url-only
+```
+
+## Pick the level of detail
+
+| I want to… | Use |
+| --- | --- |
+| See the available profiles | `osl.profiles()` or `osl.profiles(process="stock")` |
+| Browse a grade | `osl.get("6061")` |
+| Start from a printed part | `osl.get("6061 AM")` or `osl.get("Aluminum 6061", process="AM")` |
+| Choose a particular product or treatment | `osl.get("6061-T6511")` or `osl.get("A6061-RAM2 HIP T62")` |
+| Check a specific reference test | `osl.evaluate("cucrzr-lpbf-dat-zheng", "k", 298.15, purpose="reference")` |
+| Inspect an individual specimen | `osl.observations.bundled().get(specimen_id="IN_A_V_1", property="E", temperature=1073.15)` |
+
+- **Choosing a branch.** If both branches have a match, an unqualified name chooses stock. `6061` starts at [6061-T6](../materials/profiles/6061-t6.md). `copper` starts at [C11000](../materials/profiles/c11000.md). `machined` and `wrought` are search terms for the stock branch. They do not establish process history. A name unique to the printed branch, such as `GRCop-42`, selects that branch.
+- **Alloy identity.** [C10100](../materials/profiles/c10100.md) and C11000 refer to UNS grades. Use [316](../materials/profiles/ss316.md) and [316L](../materials/profiles/ss316l.md) separately. A bare `T6511` does not identify the alloy. Use the full [6061-T6511](../materials/profiles/6061-t6511.md) name.
+- **Cryogenic copper.** Only the C10100 profile can borrow specific heat from the [NIST OFHC fit for C10100/C10200](https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm). No profile chooses a residual resistivity ratio (RRR) from the grade. For low-temperature conductivity, look up a [specific RRR](nist.md) after identifying the material.
+- **Hot copper.** The [C11000 profile](../materials/profiles/c11000.md) keeps [CDA ETP room properties](https://alloys.copper.org/alloy/C11000) separate from [Su et al., §2.2, Table 4](https://doi.org/10.3390/met11010061). These [Cu-ETP](https://kupfer.de/wp-content/uploads/2019/11/Cu-ETP.pdf#page=10) welding inputs cover 20–600 °C. They carry a proxy label because the paper gives no verified C11000 heat or temper. The model holds density and Poisson’s ratio constant. Its yield values are excluded.
+- **Stainless steels.** [Type 316](../materials/profiles/ss316.md) uses the original Fahrenheit grid and million psi column for [tensile modulus](https://nickelinstitute.org/media/8da00e0d350e3e1/2980_nickelpubincoausteniticchromiumnickel.pdf#page=17). [Poisson’s ratio](https://nickelinstitute.org/media/8d91ba68dc288de/ni_inco_2978_austeniticchromium_nickelstainlesssteelsatambienttemperaturesmechanicalandphysicalproperties.pdf#page=39) comes from a separate compilation. Both run from 75 to 1500 °F. The [ASSDA table](https://www.assda.asn.au/images/2015/Technical_Pages/Typical_Physical_Properties_Annealed_Condition.pdf#page=1) gives mean expansion from 20 °C to 100, 300 and 500 °C. The annealed S31600 and S31603 rows agree at this precision. [Printed 316L](../materials/profiles/ss316l-am.md) borrows only the S31603 row for `alpha_mean` and marks that estimate as a proxy.
+- **Printed aluminum.** [6061 AM](../materials/profiles/6061-am.md) represents unmodified material. The [A6061-RAM2](../materials/profiles/a6061-ram2.md) formulation has its own [as-built](../materials/profiles/a6061-ram2-as-built.md), [T6](../materials/profiles/a6061-ram2-t6.md) and [HIP + T62](../materials/profiles/a6061-ram2-hip-t62.md) profiles. The combined RAM2 profile exposes all three histories and selected [cryogenic points](cryogenic_observations.md). Ordinary 6061 never fills a RAM2 gap.
+- **RAM2 estimates.** The general and as-built profiles flag the [Rosito et al. cube density](https://www.mdpi.com/2075-4701/13/6/1128) as an approximate [chart reading](../tests/fixtures/verification/README.md#ram2-cube-density). Effective bulk density remains unresolved. The HIP + T62 and T6 profiles leave density blank. The [supplier T6 sheet](https://www.elementum3d.com/wp-content/uploads/2024/10/MKT-EXT-00466-A6061-RAM2-Web-Data-Sheet.pdf) reports a theoretical maximum and relative density. Its 22.4 ppm/K expansion input appears only as a room proxy under `alpha_model`, since the reference temperature and interval are unspecified.
+- **Handbook estimates.** [NASA handbook fits](decisions/handbook.md) supply grade-level estimates for 718 and GRCop-84. They assume theoretical density and appear as proxies for printed materials. The profile keeps printed data first. GRCop-42 never uses the 84 fit.
+- **Process-specific evidence.** For LPBF, DED, wire arc, forging or other specific routes, use `osl.search` with the relevant route or search the [observation catalogs](observations.md). An unsupported condition can have no matching rows.
+
+## Read an estimate
+
+```python
+from opensolids.units import UREG
+
+part = osl.get("6061 AM")
+T = UREG.Quantity(100, "degC")
+r = part.estimate("E", T, units="GPa")
+print(r.value, r.units, r.method)
+print(r.source.material, r.source.condition)
+print(r.source.locator, r.source.url)
+print(r.proxy)
+print(r.as_dict())
+```
+
+At this temperature the profile uses [Hu et al., Table 2](https://doi.org/10.3390/ma17051039), an input to a T6 welding model. The printed density in the room estimate comes from a separate [LPBF study by Yilmaz et al.](https://doi.org/10.1016/j.msea.2025.149574). The printed process, porosity and orientation are unresolved for the borrowed modulus. A nonempty `r.proxy` explains that mismatch. An empty one still permits interpolation, source-derived values, models or an ambient assumption.
+
+For a calculation, `part.E(T, units="GPa")` returns a plain number. Numerical calls emit `osl.EstimateWarning` when they discard proxy information, a simulation input, a room assumption or a source change within an array. Use `estimate` or `at` to keep the source information without a warning. For values from multiple temperatures, check the trace at each temperature before using a continuous curve.
+
+## Know the units
+
+Temperatures default to **298.15 K (25 °C)**. Bare numbers are kelvin. Use an absolute Pint quantity for another temperature scale. Quantities such as `delta_degC` describe a difference and cannot stand for an absolute temperature.
+
+| Method | Default unit | Meaning |
+| --- | --- | --- |
+| `k` | W/(m·K) | Thermal conductivity. Some studies derive this from other measurements. |
+| `cp` | J/(kg·K) | Mass-specific heat capacity. |
+| `rho` | kg/m³ | Density. A room value may describe a porous print or a supplier typical. |
+| `diffusivity` | m²/s | Thermal diffusivity. Request `units="mm^2/s"` for common laser-flash units. |
+| `E` | Pa | Young’s modulus. Check for tensile, compression or model basis. |
+| `E_dynamic` | Pa | Dynamic modulus. The trace identifies flexural resonance or ultrasound. |
+| `nu` | 1 | Poisson’s ratio. Check for assumed isotropy or a constant model parameter. |
+| `alpha` | 1/K | Expansion derivative with the length normalization in the source. |
+| `alpha_mean` | 1/K | Mean expansion from `reference_K` to the requested endpoint. |
+| `alpha_model` | 1/K | Expansion input with an unspecified tangent or interval convention. |
+| `eps_th` | 1 | Thermal strain relative to the stated reference length. |
+| `sigma_y`, `sigma_uts` | Pa | Yield and ultimate tensile strengths for the particular test condition at a reported point only. |
+
+The profile does not turn dynamic stiffness into static stiffness, a model coefficient into a local expansion slope, or conductivity from one build into diffusivity using another build's density. In the [copper profiles](../materials/profiles/c11000.md), the conversion from conventional heat units assumes International Table Btu, written `Btu_it` in Pint.
+
+## Check availability
+
+```python
+alloy = osl.get("RAM2 HIP T62")
+print(alloy.available_properties())       # All keys with any support
+print(alloy.available_properties(300))    # Keys supported at 300 K
+print(alloy.at(500))                      # Empty dict beyond the last point
+try:
+    alloy.k(500)
+except osl.NoEstimateError as error:
+    print(error)
+```
+
+`at(T)` returns a dictionary of `osl.Estimate` values for one temperature. Absent keys mean there is no supported estimate there. Individual property calls refuse unsupported temperatures, including a single unsupported element of an array. Invalid units, malformed inputs and withdrawn reference data propagate as errors.
+
+## How values are selected
+
+Selection runs independently for each property and each temperature. The order within a tier follows `metal.describe()["series"]` and the source numbers on the material page.
+
+1. Use a direct series that covers this temperature numerically.
+2. If a direct source allows a room estimate, use it inside **293.15–303.15 K**.
+3. Check the explicitly listed proxies with numerical support.
+4. Check the explicitly listed room proxies in the same window.
+
+The room window is an OpenSolids convenience assumption. A nominal value has no numeric test coordinate. An ambient approximation reuses the source coordinate nearest 298.15 K. The original temperature, the label `RT` or the missing temperature stays intact in the source record. This rule never applies to strength.
+
+An individual table can interpolate between adjacent points within that series. A single point and a strength table support only their stated coordinates unless a non-strength point explicitly allows the room assumption. An analytical fit uses its own domain. There is no extrapolation across gaps or interpolation from the last point of one source to the first of another. A source change can still produce a jump. Plots show each input separately, including overlapping alternatives.
+
+For a mean expansion coefficient, check the temperature at which the interval begins. The [Chen measurements](expansion_observations.md) define this mean as thermal strain divided by the change from 20 °C. At a reported endpoint you can recover the corresponding estimate of strain.
+
+```python
+mean = osl.get("GRCop-42").estimate("alpha_mean", 773.15)
+assert mean.units == "1/K" and mean.reference_K == 293.15
+strain = mean.value * (mean.temperature_K - mean.reference_K)
+print(strain, mean.basis_K, len(mean.records()))
+```
+
+This relationship uses the specified reference length and a secant mean. A local coefficient or `alpha_model` does not supply the same information.
+
+The [GRCop-42 profile](../materials/profiles/grcop-42-am.md) illustrates a fixed-group mean. The hot conductivity series averages seven numbered series at shared temperatures, with equal weights. The trace retains all contributing IDs. The number of rows gives no assurance of statistical independence. The [expansion study](expansion_observations.md) uses its own specimen group.
+
+## Stay with one dataset
+
+Two studies can overlap and still give different results. To compare temperatures within one dataset, pass its exact `source` ID. The source table on each profile page lists the IDs. In the explorer, open **Datasets** and select the Python link for a series to copy its call.
+
+```python
+import opensolids as osl
+
+metal = osl.get("6061 AM")
+preferred = metal.estimate("k", 300)
+alternate = metal.estimate("k", 300, source="rong-6061")
+for value in (preferred, alternate):
+    print(value.value, value.units, value.source.identifier, value.proxy)
+
+# Keep one conventional model across the sweep.
+for t in (300, 400, 500):
+    print(metal.estimate("k", t, source=alternate.source.identifier))
+```
+
+Numeric calls accept the same selector, for example `metal.k([300, 400, 500], source="rong-6061")`. They warn when a plain number would hide an approximation. An unsupported temperature, a mismatched property or a source outside the profile raises `NoEstimateError`. A source can supply several properties with different limits or test specimens. Check the trace and condition. Save the version and revisions as well as the ID to reproduce the result.
+
+## Use with scripts and assistants
+
+```sh
+opensolids profiles --process AM
+opensolids get "6061 AM" --temperature 300
+opensolids get "A6061-RAM2" --temperature 100 --temperature-unit degC --property cp
+opensolids get "SS316L AM" --describe
+opensolids get "718 AM" --property k --temperature 500 --source snp-718
+```
+
+The CLI writes JSON to standard output. A failed lookup exits with status 2 and a JSON error on standard error. The [offline profile index](../materials/profiles.json) lists aliases, units, source coordinates, revisions and evaluation methods. Use the library to evaluate fits. Never fill absent fields with zero.
+
+Keep `purpose`, `temperature_K`, `units`, `source`, `proxy`, `method`, `basis_K`, `input_basis` and both revision fields with a reported value. Check `reference_K` for strain and expansion. `input_basis` distinguishes original measurements, digitized values, derived values, source fits and model inputs. Where available, `row_ids` identify each contributing record. A profile has no general uncertainty model. Retrieve original records for published scatter and review decisions.
+
+```python
+r = osl.get("CuCrZr AM").estimate("cp", 473.15)
+print(r.family, r.process, r.series_number)
+print(r.basis_K, r.input_values, r.input_unit)
+for row in r.records():
+    print(row.value, row.unit, row.locator, row.uncertainty_kind, row.holds)
+```
+
+The one-based `series_number` links back to the numbered source on the profile page. `input_values` holds the table values in `input_unit` before conversion or interpolation, including any fixed-group means. Equations have no tabulated inputs. `records()` returns the underlying observations or exact reference results in endpoint order. It returns an empty tuple for literature sources and equations without catalog row IDs. Use `source.url`, `source.locator` and `material_ids` to investigate those. The [reference catalog](../materials/material_sources.md) keeps exact setpoints and [NIST fits](nist.md) separate from profile choices. The [priority matrix](../materials/priority_coverage.csv) always describes the reference and observation layers alone.

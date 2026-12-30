@@ -1,0 +1,3893 @@
+{
+  "credits": {
+    "nl-kafka-log": {
+      "authors": "Orion Landauer Kafka, Jake Benzing, Nicholas Derimow, Philipp Schumacher, Lucas Koepke, Chad Beamer, Donald Godfrey, Nikolas Hrabe",
+      "changes": "OpenSolids, 2026-12-29. Selected 54 NIST logbook counts, calculated mean diameters, converted nominal stresses to Pa and recorded method and review flags. Retained end counts and represented runouts by the published lower bound, distinguishing inferred status. No endorsement or warranty by NIST. Check accuracy, currency, terms and suitability.",
+      "doi": "10.18434/mds2-3044",
+      "license": "NIST terms for non-SRD data",
+      "license_url": "https://www.nist.gov/open/license",
+      "version": "National Institute of Standards and Technology (NIST), mds2-3044 v1.0.3 (2023), accessed 2026-12-29"
+    },
+    "nl-kafka-paper": {
+      "authors": "Orion L. Kafka, Jake Benzing, Nicholas Derimow, Philipp Schumacher, Lucas Koepke, Chad Beamer, Donald Godfrey, Nikolas Hrabe",
+      "changes": "Cited for preparation, geometry, testing and stop definitions. No publication content reproduced.",
+      "doi": "10.1016/j.ijfatigue.2023.107872",
+      "license": "Publication rights retained, citation only",
+      "license_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936456",
+      "version": "International Journal of Fatigue (2023), article 107872, NIST manuscript"
+    },
+    "nl-kafka-plot": {
+      "authors": "Orion Landauer Kafka, Jake Benzing, Nicholas Derimow, Philipp Schumacher, Lucas Koepke, Chad Beamer, Donald Godfrey, Nikolas Hrabe",
+      "changes": "Status and count cross-check only. No software or figures reproduced.",
+      "doi": "10.18434/mds2-3044",
+      "license": "NIST software terms, citation only",
+      "license_url": "https://www.nist.gov/open/license",
+      "version": "National Institute of Standards and Technology (NIST), mds2-3044 v1.0.3 (2023), accessed 2026-12-29"
+    }
+  },
+  "row_details": {
+    "00ffbbcd3d8eb64d4f64efa2": {
+      "history": {
+        "case_id": "nl-23-3",
+        "criterion_cycles": 1192297,
+        "end_cycles": 1192297,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.993333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 250000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.997086111,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 65
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "0be0b1bb62176c9198ffb48b": {
+      "history": {
+        "case_id": "nl-16-2",
+        "criterion_cycles": 302985,
+        "end_cycles": 302985,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.03,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 15.56270077,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 43
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "125e479fbbb4c14bc57d4dff": {
+      "history": {
+        "case_id": "nl-8-2",
+        "criterion_cycles": 971292,
+        "end_cycles": 971292,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.03,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 325000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.836012789,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 31
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "1345adac19cb23dfb4097d00": {
+      "history": {
+        "case_id": "nl-1-2",
+        "criterion_cycles": null,
+        "end_cycles": 44650036,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.056667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 280000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 19.07225954,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 3
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "15ebdb8a5be608dc7a6ab808": {
+      "history": {
+        "case_id": "nl-6-1",
+        "criterion_cycles": null,
+        "end_cycles": 43205480,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 310000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.58556648,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 22
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "16f35934e5ebabb682cd3ff9": {
+      "history": {
+        "case_id": "nl-2-3",
+        "criterion_cycles": 761795,
+        "end_cycles": 761795,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.035,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.752459262,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 8
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "1bad6cb52a00e24f45bec856": {
+      "history": {
+        "case_id": "nl-6-4",
+        "count_resolution": "Unresolved. Capture ended above the nominal load-drop threshold.",
+        "criterion_cycles": 396119,
+        "end_cycles": 396119,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.058,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 700000000,
+        "plot_cycles": 396199,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.621386421,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 25
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "2b250603aca0ca4be4410709": {
+      "history": {
+        "case_id": "nl-24-3",
+        "criterion_cycles": null,
+        "end_cycles": 27555724,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.985,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 250000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 10.86472908,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 68
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "2dead22561b25c5512b61caa": {
+      "history": {
+        "case_id": "nl-5-3",
+        "criterion_cycles": 1078560,
+        "end_cycles": 1078560,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.97,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 340000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": false,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 6.104637119,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 20
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "37b2e428aeb3139d59b3dfb3": {
+      "history": {
+        "case_id": "nl-8-1",
+        "criterion_cycles": null,
+        "end_cycles": 42267496,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.046667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 325000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.607000801,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 30
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "4cbc03a91f40c87c7b4872b9": {
+      "history": {
+        "case_id": "nl-3-4",
+        "criterion_cycles": null,
+        "end_cycles": 18210866,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.064667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "inferred_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.37592083,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 13
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "4d6f5fda07d636fe898e7ebb": {
+      "history": {
+        "case_id": "nl-8-4",
+        "criterion_cycles": 1018525,
+        "end_cycles": 1018525,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.063,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 520000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.694962994,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 33
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "4f687a52af5cfcf00d6ce479": {
+      "history": {
+        "case_id": "nl-9-3",
+        "criterion_cycles": 114384,
+        "end_cycles": 114384,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.976667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 460000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 10.12331046,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 36
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "4fb46da32a36c8e625fd1090": {
+      "history": {
+        "case_id": "nl-2-2",
+        "criterion_cycles": 864139,
+        "end_cycles": 864139,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.031667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.771704084,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 7
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "59e220a2848fa82ac2fe9d9a": {
+      "history": {
+        "case_id": "nl-10-2",
+        "criterion_cycles": null,
+        "end_cycles": 15514094,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 325000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 23.17113296,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 39
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "5c21eb192beabf235da2fdb6": {
+      "history": {
+        "case_id": "nl-18-1",
+        "criterion_cycles": 466651,
+        "end_cycles": 466651,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.792783241,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 48
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "6493c76397710355c60a0388": {
+      "history": {
+        "case_id": "nl-10-4",
+        "criterion_cycles": null,
+        "end_cycles": 94090704,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.061667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 475000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "inferred_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.500955557,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 41
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "69645dd5b8996fb37f995b08": {
+      "history": {
+        "case_id": "nl-20-2",
+        "criterion_cycles": null,
+        "end_cycles": 10138072,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.03,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 310000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "inferred_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 19.45337596,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 55
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "69e61c83ae562cb29e068a13": {
+      "history": {
+        "case_id": "nl-5-4",
+        "criterion_cycles": 748142,
+        "end_cycles": 748142,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.066,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 650000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.682366619,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 21
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "6b047157fa2a93d1cfb3f011": {
+      "history": {
+        "case_id": "nl-4-4",
+        "criterion_cycles": null,
+        "end_cycles": 10010448,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.064667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 550000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "inferred_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 4.739967014,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 17
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "6b16659afbfdf28830d39aef": {
+      "history": {
+        "case_id": "nl-22-1",
+        "criterion_cycles": 6646916,
+        "end_cycles": 6646916,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 340000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 30.89484395,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 60
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "728bb634d0d217fab846707b": {
+      "history": {
+        "case_id": "nl-4-3",
+        "criterion_cycles": 298955,
+        "end_cycles": 298955,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.97,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 490000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 12.20927424,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 16
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "76e4b32d7bc780b9094daca2": {
+      "history": {
+        "case_id": "nl-16-3",
+        "criterion_cycles": 1398834,
+        "end_cycles": 1398834,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.993333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 325000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.997668889,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 44
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "77093458b4d44a710e07693e": {
+      "history": {
+        "case_id": "nl-2-1",
+        "criterion_cycles": 865348,
+        "end_cycles": 865348,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.041667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.714159821,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 6
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "7ac206da8d7d2ab97a487f06": {
+      "history": {
+        "case_id": "nl-10-1",
+        "criterion_cycles": null,
+        "end_cycles": 17781606,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.038333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 325000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 10.4399252,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 38
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "9b51afdb7c2c18f0f5a475d0": {
+      "history": {
+        "case_id": "nl-6-3",
+        "criterion_cycles": 1126767,
+        "end_cycles": 1126767,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.99,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 310000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 8.017729922,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 24
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "9c39b93805bdbbcc8d57f711": {
+      "history": {
+        "case_id": "nl-5-2",
+        "criterion_cycles": 1539262,
+        "end_cycles": 1539262,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.036667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 340000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.742860676,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 19
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "a0bb4514ad11eb8da5321544": {
+      "history": {
+        "case_id": "nl-9-2",
+        "criterion_cycles": 1075001,
+        "end_cycles": 1075001,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.041667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 460000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.642699777,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 35
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "a353f141426ad07629168103": {
+      "history": {
+        "case_id": "nl-17-3",
+        "criterion_cycles": 394024,
+        "end_cycles": 394024,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.993333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.997086111,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 47
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "a4585dcb67d29fed4ce69f12": {
+      "history": {
+        "case_id": "nl-5-1",
+        "criterion_cycles": null,
+        "end_cycles": 60424356,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.046667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 340000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.764200481,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 18
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "a725aed93d81b5ca29757773": {
+      "history": {
+        "case_id": "nl-19-3",
+        "criterion_cycles": 466576,
+        "end_cycles": 466576,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.005,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.89197008,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 53
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "a9724cbdf796d287b4e74529": {
+      "history": {
+        "case_id": "nl-4-2",
+        "criterion_cycles": 643010,
+        "end_cycles": 643010,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 490000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.654638735,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 15
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "ab70500e1d71872525f906f8": {
+      "history": {
+        "case_id": "nl-17-2",
+        "criterion_cycles": 1191721,
+        "end_cycles": 1191721,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.035,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.62868889,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 46
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "afa757f1cece2af5738ce682": {
+      "history": {
+        "case_id": "nl-1-4",
+        "criterion_cycles": 2776970,
+        "end_cycles": 2776970,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.066,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 490000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": null,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 5
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "b6d60b897e13a2c7059b4c8a": {
+      "history": {
+        "case_id": "nl-22-3",
+        "criterion_cycles": 3073689,
+        "end_cycles": 3073689,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.99,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 280000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 14.03102736,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 62
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "b97eb0226699485fd75b1e08": {
+      "history": {
+        "case_id": "nl-3-2",
+        "criterion_cycles": 150354,
+        "end_cycles": 150354,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 460000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 34.75669945,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 11
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "b9a3f1e92226af52d6d0fd53": {
+      "history": {
+        "case_id": "nl-3-1",
+        "criterion_cycles": 786916,
+        "end_cycles": 786916,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.043333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 460000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.778468297,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 10
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "be83c87a0a0b5d0d7cd4b76e": {
+      "history": {
+        "case_id": "nl-21-3",
+        "criterion_cycles": 657341,
+        "end_cycles": 657341,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.031667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.714630105,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 59
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "c01426d6ddc8791dfc827da0": {
+      "history": {
+        "case_id": "nl-16-1",
+        "criterion_cycles": 1083884,
+        "end_cycles": 1083884,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.03,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.726687982,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 42
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "c5872225972247e6a042a32f": {
+      "history": {
+        "case_id": "nl-25-3",
+        "criterion_cycles": 1888776,
+        "end_cycles": 1888776,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.98,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 265000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 13.32922313,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 71
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "c683791744bf6cfc26d45b16": {
+      "history": {
+        "case_id": "nl-21-2",
+        "criterion_cycles": 2979167,
+        "end_cycles": 2979167,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.025,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.762981556,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 58
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "c99ee07cfe1229645c56487f": {
+      "history": {
+        "case_id": "nl-22-2",
+        "criterion_cycles": 1727925,
+        "end_cycles": 1727925,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 340000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.792783241,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 61
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "ce390dfec5e0e30b1e8cac5f": {
+      "history": {
+        "case_id": "nl-6-2",
+        "criterion_cycles": null,
+        "end_cycles": 304730636,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.03,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 310000000,
+        "restarts": "multiple at same nominal stress",
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.781350385,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 23
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "d6adaf8bed1432b8ea76c675": {
+      "history": {
+        "case_id": "nl-2-4",
+        "criterion_cycles": null,
+        "end_cycles": 34136536,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.07,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.554172231,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 9
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "e0acf04809f75ae67ddfdcba": {
+      "history": {
+        "case_id": "nl-18-2",
+        "criterion_cycles": 904249,
+        "end_cycles": 904249,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.038333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 8.893269618,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 49
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "e158416af56551a8a221b9ea": {
+      "history": {
+        "case_id": "nl-18-3",
+        "criterion_cycles": 821877,
+        "end_cycles": 821877,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 3.99,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 400000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 6.013297441,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 50
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "e39c5b31c53e2a58ecece120": {
+      "history": {
+        "case_id": "nl-9-4",
+        "criterion_cycles": null,
+        "end_cycles": 15110488,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.061333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 460000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 5.70197707,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 37
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "e9c6f60522aab2e12549b4b1": {
+      "history": {
+        "case_id": "nl-19-1",
+        "criterion_cycles": 500237,
+        "end_cycles": 500237,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.043333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.55693659,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 51
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "eb6b91bf4b0a54bb3e423e04": {
+      "history": {
+        "case_id": "nl-1-1",
+        "criterion_cycles": 3971350,
+        "end_cycles": 3971350,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.045,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 280000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.69510468,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 2
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "f0f8ef228429bc4a9fb95b14": {
+      "history": {
+        "case_id": "nl-4-1",
+        "criterion_cycles": 482126,
+        "end_cycles": 482126,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.04,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 490000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.654638735,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 14
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "f8718d4100fd3fe72ce78398": {
+      "history": {
+        "case_id": "nl-21-1",
+        "criterion_cycles": null,
+        "end_cycles": 43070660,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.023333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 10.5571291,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 57
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "f8adbb480642b397b7d0ae13": {
+      "history": {
+        "case_id": "nl-19-2",
+        "criterion_cycles": 603902,
+        "end_cycles": 603902,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.035,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 430000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 11.62868889,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 52
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    },
+    "f8ffd632e4a1510b64b44868": {
+      "history": {
+        "case_id": "nl-17-1",
+        "criterion_cycles": null,
+        "end_cycles": 35161424,
+        "fillet_radius_mm": 10.15,
+        "gauge_diameter_mm": 4.033333,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 370000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "explicit_runout",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 9.702592151,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 45
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts.",
+        "Censored at 10⁷ cycles for comparison. Retained column I separately as end_cycles."
+      ]
+    },
+    "ffcd4bac4b4efa8f925892d5": {
+      "history": {
+        "case_id": "nl-7-4",
+        "criterion_cycles": 884556,
+        "end_cycles": 884556,
+        "fillet_radius_mm": 20,
+        "gauge_diameter_mm": 4.060667,
+        "load_drop_pct": 50,
+        "nominal_stress_amplitude_Pa": 600000000,
+        "restarts": null,
+        "rotation_rpm": 6000,
+        "runout_threshold_cycles": 10000000,
+        "separated": null,
+        "specimen_temperature_approx_degC": [
+          28,
+          32
+        ],
+        "status_basis": "load_drop_by_protocol",
+        "stress_basis": "Nominal rotating bending at R = −1. Warping can alter actual loads and stress ratio.",
+        "stress_variability_MPa": 7.606381235,
+        "temperature_role": "Approximate steady specimen range in lab air across the study. Individual test temperature unavailable.",
+        "uninterrupted_isothermal_verified": false,
+        "workbook_row": 29
+      },
+      "transformations": [
+        "Mean caliper diameter from D–F rounded to six decimal places in mm. Converted nominal G stress from MPa to Pa.",
+        "Used the paper and plotting rule for endpoint classification. Instrument captures cannot verify terminal counts."
+      ]
+    }
+  },
+  "support": {
+    "nl-kafka-log": [
+      {
+        "locator": "30um Layer Height rows 2–71, columns B–I and K–N. See observation locator for I cell.",
+        "sha256": "5b03cd4ab7c12ebbdb17cf4b9ca68cc50bd23b5990c1280612d02f992922f174",
+        "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-3044/fatigue_data/RBF_Results_30um.xlsx"
+      },
+      {
+        "locator": "Same logbook, second format.",
+        "sha256": "e4f96731bf6d1f54e72582bc4f9e8cd76f389e48c39029b4f81e5b0b5370fa1f",
+        "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-3044/fatigue_data/RBF_Results_30um.csv"
+      },
+      {
+        "locator": "Figure 8 count and status cross-check only. See loading.status_locator.",
+        "sha256": "f55d2806456835717fcf9f0b883374e3c43be350e725ba5f77cce550a0b5b449",
+        "url": "https://data.nist.gov/od/ds/mds2-3044/fatigue_data%2FFig8_SN_plotting.m"
+      },
+      {
+        "locator": "Methods §§2.1–2.5, pp. 9–10, runouts p. 16 and Fig. 8, contributions pp. 27–28.",
+        "sha256": "3d81fe68ad52791c511cdd68d27d516e8d1829845ae7441a36f9527e8c5c4002",
+        "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936456"
+      },
+      {
+        "locator": "Instrument CSVs. Partial traces only, terminal counts unavailable.",
+        "sha256": "9639f1d47aa9d99929e53de0c100bc8ca74664af78d127e822e7999ffb5e3de4",
+        "url": "https://data.nist.gov/od/ds/mds2-3044/fatigue_data%2FIN718_30um_RBF_test_logs.zip"
+      },
+      {
+        "locator": "Logbook and red-cell convention.",
+        "sha256": "725f5ea26a157ee58632fa907818b32f14af91dac73e4c850329533c16a812d6",
+        "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-3044/fatigue_data/readme.txt"
+      },
+      {
+        "locator": "NIST public data record v1.0.3, file digests, authors and terms.",
+        "sha256": "8b95a9e48312932f804c425bc7cd35c9795baac94726b7c04e6d31131396bbb0",
+        "url": "https://data.nist.gov/od/id/mds2-3044"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "nl-718-one",
+        "details": "Kafka §§2.1–2.5. Single virgin Ar-atomized lot, SLM 280 dual laser, overlap region excluded. Plate 200 °C, layer 30 µm, spot 75 µm, 7 mm stripes rotated 67° within 135° window. Hatch 90 µm, 200 W, 1200 mm/s. One border after hatch at 150 W and 450 mm/s. Grips ground to 12.7 mm before heat treatment. Fillet radius 10.15 mm. ADMET eXpert 9300 four-point rotating bending in lab air, steady specimen temperatures around 28–32 °C. ISO 1143 geometry with fillet deviations. Nominal gauge diameter 4.04 mm, length 22 mm.",
+        "family": "IN718",
+        "form": "Round bar, as-built gauge, one contour",
+        "grade": "IN718, see Kafka Table 1 powder and post-build assays",
+        "material": "IN718",
+        "orientation": "Vertical, specimen axis parallel to build Z",
+        "route": "LPBF",
+        "state": "Stress relieved in vacuum at 1065 °C for 1.5 h, air cooled. HIP in Ar at 1150 °C and 100 MPa for 4 h, furnace cooled. Solution at 1066 °C for 1 h, quenched to 95 °C then air cooled. Aged at 718 °C for 8 h, furnace cooled to 621 °C, held for 10 h, furnace cooled to RT.",
+        "track": "ni_life"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details": "Kafka §§2.1–2.5. Single virgin Ar-atomized lot, SLM 280 dual laser, overlap region excluded. Plate 200 °C, layer 30 µm, spot 75 µm, 7 mm stripes rotated 67° within 135° window. Hatch 90 µm, 200 W, 1200 mm/s. Cylindrical blanks heat treated before machining and polishing per ISO 1143 and ASTM E466-15 guidance. Fillet radius 20 mm. ADMET eXpert 9300 four-point rotating bending in lab air, steady specimen temperatures around 28–32 °C. ISO 1143 geometry with fillet deviations. Nominal gauge diameter 4.04 mm, length 22 mm.",
+        "family": "IN718",
+        "form": "Round bar, machined and polished gauge",
+        "grade": "IN718, see Kafka Table 1 powder and post-build assays",
+        "material": "IN718",
+        "orientation": "Vertical, specimen axis parallel to build Z",
+        "route": "LPBF",
+        "state": "Stress relieved in vacuum at 1065 °C for 1.5 h, air cooled. HIP in Ar at 1150 °C and 100 MPa for 4 h, furnace cooled. Solution at 1066 °C for 1 h, quenched to 95 °C then air cooled. Aged at 718 °C for 8 h, furnace cooled to 621 °C, held for 10 h, furnace cooled to RT.",
+        "track": "ni_life"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details": "Kafka §§2.1–2.5. Single virgin Ar-atomized lot, SLM 280 dual laser, overlap region excluded. Plate 200 °C, layer 30 µm, spot 75 µm, 7 mm stripes rotated 67° within 135° window. Hatch 90 µm, 200 W, 1200 mm/s. Two borders after hatch at 150 W and 450 mm/s, inside-out with 80 µm spacing. Grips ground to 12.7 mm before heat treatment. Fillet radius 10.15 mm. ADMET eXpert 9300 four-point rotating bending in lab air, steady specimen temperatures around 28–32 °C. ISO 1143 geometry with fillet deviations. Nominal gauge diameter 4.04 mm, length 22 mm.",
+        "family": "IN718",
+        "form": "Round bar, as-built gauge, two contours",
+        "grade": "IN718, see Kafka Table 1 powder and post-build assays",
+        "material": "IN718",
+        "orientation": "Vertical, specimen axis parallel to build Z",
+        "route": "LPBF",
+        "state": "Stress relieved in vacuum at 1065 °C for 1.5 h, air cooled. HIP in Ar at 1150 °C and 100 MPa for 4 h, furnace cooled. Solution at 1066 °C for 1 h, quenched to 95 °C then air cooled. Aged at 718 °C for 8 h, furnace cooled to 621 °C, held for 10 h, furnace cooled to RT.",
+        "track": "ni_life"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details": "Kafka §§2.1–2.5. Single virgin Ar-atomized lot, SLM 280 dual laser, overlap region excluded. Plate 200 °C, layer 30 µm, spot 75 µm, 7 mm stripes rotated 67° within 135° window. Hatch 90 µm, 200 W, 1200 mm/s. Hatch only. Grips ground to 12.7 mm before heat treatment. Fillet radius 10.15 mm. ADMET eXpert 9300 four-point rotating bending in lab air, steady specimen temperatures around 28–32 °C. ISO 1143 geometry with fillet deviations. Nominal gauge diameter 4.04 mm, length 22 mm.",
+        "family": "IN718",
+        "form": "Round bar, as-built gauge, no contours",
+        "grade": "IN718, see Kafka Table 1 powder and post-build assays",
+        "material": "IN718",
+        "orientation": "Vertical, specimen axis parallel to build Z",
+        "route": "LPBF",
+        "state": "Stress relieved in vacuum at 1065 °C for 1.5 h, air cooled. HIP in Ar at 1150 °C and 100 MPa for 4 h, furnace cooled. Solution at 1066 °C for 1 h, quenched to 95 °C then air cooled. Aged at 718 °C for 8 h, furnace cooled to 621 °C, held for 10 h, furnace cooled to RT.",
+        "track": "ni_life"
+      }
+    ],
+    "holds": [
+      {
+        "condition_id": "nl-718-polished",
+        "locator_contains": "I25",
+        "property": "fatigue_life_cycles",
+        "reason": "Specimen 6.4 has 396119 cycles in the two logbooks and 396199 in the plotting code. Check endpoint.",
+        "rule": "ni-cycles",
+        "source_id": "nl-kafka-log",
+        "temperature": ""
+      }
+    ],
+    "loading": [
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-3-2\", \"control\": \"force\", \"end_cycles\": \"150354\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"460\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"3.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 460 MPa, 150354 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I11 | specimen 3.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-4-2\", \"control\": \"force\", \"end_cycles\": \"643010\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"490\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"4.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 490 MPa, 643010 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I15 | specimen 4.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-5-2\", \"control\": \"force\", \"end_cycles\": \"1539262\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.036667\", \"max_stress_MPa\": \"340\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"5.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 340 MPa, 1539262 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I19 | specimen 5.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-6-2\", \"control\": \"force\", \"end_cycles\": \"304730636\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.03\", \"max_stress_MPa\": \"310\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"6.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_ro | 310 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I23 | specimen 6.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-1-2\", \"control\": \"force\", \"end_cycles\": \"44650036\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.056667\", \"max_stress_MPa\": \"280\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"1.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_ro | 280 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I3 | specimen 1.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-8-2\", \"control\": \"force\", \"end_cycles\": \"971292\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.03\", \"max_stress_MPa\": \"325\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"8.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 325 MPa, 971292 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I31 | specimen 8.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-9-2\", \"control\": \"force\", \"end_cycles\": \"1075001\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.041667\", \"max_stress_MPa\": \"460\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"9.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 460 MPa, 1075001 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I35 | specimen 9.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-10-2\", \"control\": \"force\", \"end_cycles\": \"15514094\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"325\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"10.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_ro | 325 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I39 | specimen 10.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-16-2\", \"control\": \"force\", \"end_cycles\": \"302985\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.03\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"16.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 430 MPa, 302985 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I43 | specimen 16.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-17-2\", \"control\": \"force\", \"end_cycles\": \"1191721\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.035\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"17.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 370 MPa, 1191721 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I46 | specimen 17.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-18-2\", \"control\": \"force\", \"end_cycles\": \"904249\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.038333\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"18.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 400 MPa, 904249 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I49 | specimen 18.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-19-2\", \"control\": \"force\", \"end_cycles\": \"603902\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.035\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"19.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 430 MPa, 603902 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I52 | specimen 19.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-20-2\", \"control\": \"force\", \"end_cycles\": \"10138072\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.03\", \"max_stress_MPa\": \"310\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"20.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_ro | 310 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I55 | specimen 20.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-21-2\", \"control\": \"force\", \"end_cycles\": \"2979167\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.025\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"21.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 370 MPa, 2979167 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I58 | specimen 21.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-22-2\", \"control\": \"force\", \"end_cycles\": \"1727925\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"340\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"22.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 340 MPa, 1727925 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I61 | specimen 22.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-one",
+        "details_json": "{\"case_id\": \"nl-2-2\", \"control\": \"force\", \"end_cycles\": \"864139\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.031667\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"2.2\", \"status_locator\": \"one_contour_30 rows 1–2, one_contour_30_no_ro | 400 MPa, 864139 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I7 | specimen 2.2",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-3-4\", \"control\": \"force\", \"end_cycles\": \"18210866\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.064667\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"3.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_ro | 430 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I13 | specimen 3.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-4-4\", \"control\": \"force\", \"end_cycles\": \"10010448\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.064667\", \"max_stress_MPa\": \"550\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"4.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_ro | 550 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I17 | specimen 4.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-5-4\", \"control\": \"force\", \"end_cycles\": \"748142\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.066\", \"max_stress_MPa\": \"650\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"5.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_no_ro | 650 MPa, 748142 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I21 | specimen 5.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-6-4\", \"control\": \"force\", \"end_cycles\": \"396119\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.058\", \"max_stress_MPa\": \"700\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"6.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_no_ro | 700 MPa, 396199 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I25 | specimen 6.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-7-4\", \"control\": \"force\", \"end_cycles\": \"884556\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.060667\", \"max_stress_MPa\": \"600\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"7.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_no_ro | 600 MPa, 884556 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I29 | specimen 7.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-8-4\", \"control\": \"force\", \"end_cycles\": \"1018525\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.063\", \"max_stress_MPa\": \"520\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"8.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_no_ro | 520 MPa, 1018525 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I33 | specimen 8.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-9-4\", \"control\": \"force\", \"end_cycles\": \"15110488\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.061333\", \"max_stress_MPa\": \"460\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"9.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_ro | 460 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I37 | specimen 9.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-10-4\", \"control\": \"force\", \"end_cycles\": \"94090704\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.061667\", \"max_stress_MPa\": \"475\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"10.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_ro | 475 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I41 | specimen 10.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-1-4\", \"control\": \"force\", \"end_cycles\": \"2776970\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.066\", \"max_stress_MPa\": \"490\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"1.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_no_ro | 490 MPa, 2776970 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I5 | specimen 1.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-polished",
+        "details_json": "{\"case_id\": \"nl-2-4\", \"control\": \"force\", \"end_cycles\": \"34136536\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.07\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"2.4\", \"status_locator\": \"polished_30 rows 1–2, polished_30_ro | 370 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I9 | specimen 2.4",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-3-1\", \"control\": \"force\", \"end_cycles\": \"786916\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.043333\", \"max_stress_MPa\": \"460\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"3.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 460 MPa, 786916 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I10 | specimen 3.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-4-1\", \"control\": \"force\", \"end_cycles\": \"482126\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"490\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"4.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 490 MPa, 482126 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I14 | specimen 4.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-5-1\", \"control\": \"force\", \"end_cycles\": \"60424356\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.046667\", \"max_stress_MPa\": \"340\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"5.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 340 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I18 | specimen 5.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-1-1\", \"control\": \"force\", \"end_cycles\": \"3971350\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.045\", \"max_stress_MPa\": \"280\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"1.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 280 MPa, 3971350 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I2 | specimen 1.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-6-1\", \"control\": \"force\", \"end_cycles\": \"43205480\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"310\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"6.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 310 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I22 | specimen 6.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-8-1\", \"control\": \"force\", \"end_cycles\": \"42267496\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.046667\", \"max_stress_MPa\": \"325\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"8.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 325 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I30 | specimen 8.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-10-1\", \"control\": \"force\", \"end_cycles\": \"17781606\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.038333\", \"max_stress_MPa\": \"325\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"10.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 325 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I38 | specimen 10.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-16-1\", \"control\": \"force\", \"end_cycles\": \"1083884\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.03\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"16.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 430 MPa, 1083884 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I42 | specimen 16.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-17-1\", \"control\": \"force\", \"end_cycles\": \"35161424\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.033333\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"17.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 370 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I45 | specimen 17.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-18-1\", \"control\": \"force\", \"end_cycles\": \"466651\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"18.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 400 MPa, 466651 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I48 | specimen 18.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-19-1\", \"control\": \"force\", \"end_cycles\": \"500237\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.043333\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"19.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 430 MPa, 500237 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I51 | specimen 19.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-21-1\", \"control\": \"force\", \"end_cycles\": \"43070660\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.023333\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"21.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_ro | 370 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I57 | specimen 21.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-2-1\", \"control\": \"force\", \"end_cycles\": \"865348\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.041667\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"2.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 400 MPa, 865348 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I6 | specimen 2.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-two",
+        "details_json": "{\"case_id\": \"nl-22-1\", \"control\": \"force\", \"end_cycles\": \"6646916\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.04\", \"max_stress_MPa\": \"340\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"22.1\", \"status_locator\": \"two_contour_30 rows 1–2, two_contour_30_no_ro | 340 MPa, 6646916 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I60 | specimen 22.1",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-4-3\", \"control\": \"force\", \"end_cycles\": \"298955\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.97\", \"max_stress_MPa\": \"490\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"4.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 490 MPa, 298955 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I16 | specimen 4.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"broken\": \"No\", \"case_id\": \"nl-5-3\", \"control\": \"force\", \"end_cycles\": \"1078560\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.97\", \"max_stress_MPa\": \"340\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"5.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 340 MPa, 1078560 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I20 | specimen 5.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-6-3\", \"control\": \"force\", \"end_cycles\": \"1126767\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.99\", \"max_stress_MPa\": \"310\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"6.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 310 MPa, 1126767 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I24 | specimen 6.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-9-3\", \"control\": \"force\", \"end_cycles\": \"114384\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.976667\", \"max_stress_MPa\": \"460\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"9.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 460 MPa, 114384 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I36 | specimen 9.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-16-3\", \"control\": \"force\", \"end_cycles\": \"1398834\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.993333\", \"max_stress_MPa\": \"325\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"16.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 325 MPa, 1398834 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I44 | specimen 16.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-17-3\", \"control\": \"force\", \"end_cycles\": \"394024\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.993333\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"17.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 370 MPa, 394024 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I47 | specimen 17.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-18-3\", \"control\": \"force\", \"end_cycles\": \"821877\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.99\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"18.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 400 MPa, 821877 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I50 | specimen 18.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-19-3\", \"control\": \"force\", \"end_cycles\": \"466576\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.005\", \"max_stress_MPa\": \"430\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"19.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 430 MPa, 466576 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I53 | specimen 19.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-21-3\", \"control\": \"force\", \"end_cycles\": \"657341\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.031667\", \"max_stress_MPa\": \"370\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"21.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 370 MPa, 657341 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I59 | specimen 21.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-22-3\", \"control\": \"force\", \"end_cycles\": \"3073689\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.99\", \"max_stress_MPa\": \"280\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"22.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 280 MPa, 3073689 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I62 | specimen 22.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-23-3\", \"control\": \"force\", \"end_cycles\": \"1192297\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.993333\", \"max_stress_MPa\": \"250\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"23.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 250 MPa, 1192297 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I65 | specimen 23.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-24-3\", \"control\": \"force\", \"end_cycles\": \"27555724\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.985\", \"max_stress_MPa\": \"250\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"24.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_ro | 250 MPa, 10000000 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 0,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I68 | specimen 24.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-25-3\", \"control\": \"force\", \"end_cycles\": \"1888776\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"3.98\", \"max_stress_MPa\": \"265\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"25.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 265 MPa, 1888776 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I71 | specimen 25.3",
+        "source_id": "nl-kafka-log"
+      },
+      {
+        "condition_id": "nl-718-zero",
+        "details_json": "{\"case_id\": \"nl-2-3\", \"control\": \"force\", \"end_cycles\": \"761795\", \"endpoint\": \"load_drop_50pct\", \"frequency_Hz\": \"100\", \"gauge_diameter_mm\": \"4.035\", \"max_stress_MPa\": \"400\", \"mode\": \"rotating_beam_fatigue\", \"protocol_source_id\": \"nl-kafka-paper\", \"ratio\": \"-1\", \"ratio_kind\": \"stress\", \"specimen_id\": \"2.3\", \"status_locator\": \"zero_contour_30 rows 1–2, zero_contour_30_no_ro | 400 MPa, 761795 cycles\", \"status_source_id\": \"nl-kafka-plot\"}",
+        "event_observed": 1,
+        "life_unit": "cycle",
+        "locator": "30um Layer Height!I8 | specimen 2.3",
+        "source_id": "nl-kafka-log"
+      }
+    ],
+    "observations": [
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 53,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I65 | specimen 23.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.997086111 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "00ffbbcd3d8eb64d4f64efa2",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1192297",
+        "value_SI": 1192297.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 35,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I43 | specimen 16.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 15.56270077 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "0be0b1bb62176c9198ffb48b",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "302985",
+        "value_SI": 302985.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 26,
+        "expansion_kind": "",
+        "flags": "test T unspecified|possible fillet failure",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I31 | specimen 8.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.836012789 MPa. Possible fillet failure (K).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "125e479fbbb4c14bc57d4dff",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "971292",
+        "value_SI": 971292.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-one",
+        "csv_row": 3,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I3 | specimen 1.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 19.07225954 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "1345adac19cb23dfb4097d00",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 20,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I22 | specimen 6.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 11.58556648 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "15ebdb8a5be608dc7a6ab808",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 7,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I8 | specimen 2.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.752459262 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "16f35934e5ebabb682cd3ff9",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "761795",
+        "value_SI": 761795.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-polished",
+        "csv_row": 23,
+        "expansion_kind": "",
+        "flags": "specific hold|test T unspecified|disputed count",
+        "hold_ids": "ni-cycles",
+        "locator": "30um Layer Height!I25 | specimen 6.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.621386421 MPa. Hold. Both logbooks give 396119 cycles, but polished_30 column 6 gives 396199.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "1bad6cb52a00e24f45bec856",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "396119",
+        "value_SI": 396119.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-zero",
+        "csv_row": 54,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I68 | specimen 24.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 10.86472908 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "2b250603aca0ca4be4410709",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 18,
+        "expansion_kind": "",
+        "flags": "test T unspecified|no separation",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I20 | specimen 5.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 6.104637119 MPa. Failure without separation (K).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "2dead22561b25c5512b61caa",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1078560",
+        "value_SI": 1078560.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 25,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I30 | specimen 8.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 9.607000801 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "37b2e428aeb3139d59b3dfb3",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-polished",
+        "csv_row": 11,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|inferred runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I13 | specimen 3.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. Runout by protocol and plotting rule, K blank. Stress variability (N column) 11.37592083 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "4cbc03a91f40c87c7b4872b9",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-polished",
+        "csv_row": 27,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I33 | specimen 8.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.694962994 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "4d6f5fda07d636fe898e7ebb",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1018525",
+        "value_SI": 1018525.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 29,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I36 | specimen 9.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 10.12331046 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "4f687a52af5cfcf00d6ce479",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "114384",
+        "value_SI": 114384.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 6,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I7 | specimen 2.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.771704084 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "4fb46da32a36c8e625fd1090",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "864139",
+        "value_SI": 864139.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-one",
+        "csv_row": 32,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I39 | specimen 10.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 23.17113296 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "59e220a2848fa82ac2fe9d9a",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 40,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I48 | specimen 18.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.792783241 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "5c21eb192beabf235da2fdb6",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "466651",
+        "value_SI": 466651.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-polished",
+        "csv_row": 33,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|inferred runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I41 | specimen 10.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. Runout by protocol and plotting rule, K blank. Stress variability (N column) 9.500955557 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "6493c76397710355c60a0388",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-one",
+        "csv_row": 46,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|inferred runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I55 | specimen 20.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. Runout by protocol and plotting rule, K blank. Stress variability (N column) 19.45337596 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "69645dd5b8996fb37f995b08",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-polished",
+        "csv_row": 19,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I21 | specimen 5.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.682366619 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "69e61c83ae562cb29e068a13",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "748142",
+        "value_SI": 748142.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-polished",
+        "csv_row": 15,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|inferred runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I17 | specimen 4.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. Runout by protocol and plotting rule, K blank. Stress variability (N column) 4.739967014 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "6b047157fa2a93d1cfb3f011",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 50,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I60 | specimen 22.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 30.89484395 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "6b16659afbfdf28830d39aef",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "6646916",
+        "value_SI": 6646916.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 14,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I16 | specimen 4.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 12.20927424 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "728bb634d0d217fab846707b",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "298955",
+        "value_SI": 298955.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 36,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I44 | specimen 16.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.997668889 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "76e4b32d7bc780b9094daca2",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1398834",
+        "value_SI": 1398834.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 5,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I6 | specimen 2.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.714159821 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "77093458b4d44a710e07693e",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "865348",
+        "value_SI": 865348.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 31,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I38 | specimen 10.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 10.4399252 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "7ac206da8d7d2ab97a487f06",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 22,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I24 | specimen 6.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 8.017729922 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "9b51afdb7c2c18f0f5a475d0",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1126767",
+        "value_SI": 1126767.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 17,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I19 | specimen 5.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.742860676 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "9c39b93805bdbbcc8d57f711",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1539262",
+        "value_SI": 1539262.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 28,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I35 | specimen 9.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.642699777 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "a0bb4514ad11eb8da5321544",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1075001",
+        "value_SI": 1075001.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 39,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I47 | specimen 17.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.997086111 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "a353f141426ad07629168103",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "394024",
+        "value_SI": 394024.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 16,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I18 | specimen 5.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 5.764200481 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "a4585dcb67d29fed4ce69f12",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 45,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I53 | specimen 19.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 11.89197008 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "a725aed93d81b5ca29757773",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "466576",
+        "value_SI": 466576.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 13,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I15 | specimen 4.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.654638735 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "a9724cbdf796d287b4e74529",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "643010",
+        "value_SI": 643010.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 38,
+        "expansion_kind": "",
+        "flags": "test T unspecified|possible fillet failure",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I46 | specimen 17.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 11.62868889 MPa. Possible failure near fillet (K).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "ab70500e1d71872525f906f8",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1191721",
+        "value_SI": 1191721.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-polished",
+        "csv_row": 4,
+        "expansion_kind": "",
+        "flags": "test T unspecified|possible anomaly",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I5 | specimen 1.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Possible anomaly (K), actual force and stress variability absent.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "afa757f1cece2af5738ce682",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "2776970",
+        "value_SI": 2776970.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 52,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I62 | specimen 22.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 14.03102736 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "b6d60b897e13a2c7059b4c8a",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "3073689",
+        "value_SI": 3073689.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 10,
+        "expansion_kind": "",
+        "flags": "test T unspecified|possible fillet failure or warping",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I11 | specimen 3.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 34.75669945 MPa. Possible fillet failure or warping (K).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "b97eb0226699485fd75b1e08",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "150354",
+        "value_SI": 150354.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 9,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I10 | specimen 3.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.778468297 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "b9a3f1e92226af52d6d0fd53",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "786916",
+        "value_SI": 786916.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 49,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I59 | specimen 21.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.714630105 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "be83c87a0a0b5d0d7cd4b76e",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "657341",
+        "value_SI": 657341.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 34,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I42 | specimen 16.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.726687982 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "c01426d6ddc8791dfc827da0",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1083884",
+        "value_SI": 1083884.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 55,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I71 | specimen 25.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 13.32922313 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "c5872225972247e6a042a32f",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1888776",
+        "value_SI": 1888776.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 48,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I58 | specimen 21.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.762981556 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "c683791744bf6cfc26d45b16",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "2979167",
+        "value_SI": 2979167.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 51,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I61 | specimen 22.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 5.792783241 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "c99ee07cfe1229645c56487f",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "1727925",
+        "value_SI": 1727925.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-one",
+        "csv_row": 21,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout|multiple restarts",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I23 | specimen 6.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 7.781350385 MPa. Multiple restarts at the same stress (K).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "ce390dfec5e0e30b1e8cac5f",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-polished",
+        "csv_row": 8,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I9 | specimen 2.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 7.554172231 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "d6adaf8bed1432b8ea76c675",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 41,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I49 | specimen 18.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 8.893269618 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "e0acf04809f75ae67ddfdcba",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "904249",
+        "value_SI": 904249.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-zero",
+        "csv_row": 42,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I50 | specimen 18.3",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 6.013297441 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "e158416af56551a8a221b9ea",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "821877",
+        "value_SI": 821877.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-polished",
+        "csv_row": 30,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I37 | specimen 9.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 5.70197707 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "e39c5b31c53e2a58ecece120",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 43,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I51 | specimen 19.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 11.55693659 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "e9c6f60522aab2e12549b4b1",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "500237",
+        "value_SI": 500237.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 2,
+        "expansion_kind": "",
+        "flags": "test T unspecified|possible force bias",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I2 | specimen 1.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.69510468 MPa. Cable effect suspected, force possibly about 3 N low (L).",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "eb6b91bf4b0a54bb3e423e04",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "3971350",
+        "value_SI": 3971350.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-two",
+        "csv_row": 12,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I14 | specimen 4.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 9.654638735 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "f0f8ef228429bc4a9fb95b14",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "482126",
+        "value_SI": 482126.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 47,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I57 | specimen 21.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 10.5571291 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "f8718d4100fd3fe72ce78398",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-one",
+        "csv_row": 44,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I52 | specimen 19.2",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 11.62868889 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "f8adbb480642b397b7d0ae13",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "603902",
+        "value_SI": 603902.0
+      },
+      {
+        "T_K": null,
+        "basis": "derived",
+        "condition_id": "nl-718-two",
+        "csv_row": 37,
+        "expansion_kind": "",
+        "flags": "test T unspecified|right censored|explicit runout",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I45 | specimen 17.1",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Lower bound at Figure 8 cutoff. See end_cycles for logbook count. K labels runout. Stress variability (N column) 9.702592151 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "f8ffd632e4a1510b64b44868",
+        "source_id": "nl-kafka-log",
+        "statistic": "right-censored runout at published limit",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "10000000",
+        "value_SI": 10000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "nl-718-polished",
+        "csv_row": 24,
+        "expansion_kind": "",
+        "flags": "test T unspecified",
+        "hold_ids": "",
+        "locator": "30um Layer Height!I29 | specimen 7.4",
+        "n": "1",
+        "notes": "Lab air, specimens around 28–32 °C. Nominal bending stress. Stress variability (N column) 7.606381235 MPa.",
+        "property": "fatigue_life_cycles",
+        "reference_K": null,
+        "row_id": "ffcd4bac4b4efa8f925892d5",
+        "source_id": "nl-kafka-log",
+        "statistic": "criterion reached",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "ni_life",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "1",
+        "unit_SI": "1",
+        "value": "884556",
+        "value_SI": 884556.0
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "1bad6cb52a00e24f45bec856",
+        "rule": "ni-cycles"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "00ffbbcd3d8eb64d4f64efa2",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "0be0b1bb62176c9198ffb48b",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "125e479fbbb4c14bc57d4dff",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "1345adac19cb23dfb4097d00",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "15ebdb8a5be608dc7a6ab808",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "16f35934e5ebabb682cd3ff9",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "1bad6cb52a00e24f45bec856",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "2b250603aca0ca4be4410709",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "2dead22561b25c5512b61caa",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "37b2e428aeb3139d59b3dfb3",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "4cbc03a91f40c87c7b4872b9",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "4d6f5fda07d636fe898e7ebb",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "4f687a52af5cfcf00d6ce479",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "4fb46da32a36c8e625fd1090",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "59e220a2848fa82ac2fe9d9a",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "5c21eb192beabf235da2fdb6",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "6493c76397710355c60a0388",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "69645dd5b8996fb37f995b08",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "69e61c83ae562cb29e068a13",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "6b047157fa2a93d1cfb3f011",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "6b16659afbfdf28830d39aef",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "728bb634d0d217fab846707b",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "76e4b32d7bc780b9094daca2",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "77093458b4d44a710e07693e",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "7ac206da8d7d2ab97a487f06",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "9b51afdb7c2c18f0f5a475d0",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "9c39b93805bdbbcc8d57f711",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "a0bb4514ad11eb8da5321544",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "a353f141426ad07629168103",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "a4585dcb67d29fed4ce69f12",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "a725aed93d81b5ca29757773",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "a9724cbdf796d287b4e74529",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "ab70500e1d71872525f906f8",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "afa757f1cece2af5738ce682",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "b6d60b897e13a2c7059b4c8a",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "b97eb0226699485fd75b1e08",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "b9a3f1e92226af52d6d0fd53",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "be83c87a0a0b5d0d7cd4b76e",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "c01426d6ddc8791dfc827da0",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "c5872225972247e6a042a32f",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "c683791744bf6cfc26d45b16",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "c99ee07cfe1229645c56487f",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "ce390dfec5e0e30b1e8cac5f",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "d6adaf8bed1432b8ea76c675",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "e0acf04809f75ae67ddfdcba",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "e158416af56551a8a221b9ea",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "e39c5b31c53e2a58ecece120",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "e9c6f60522aab2e12549b4b1",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "eb6b91bf4b0a54bb3e423e04",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "f0f8ef228429bc4a9fb95b14",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "f8718d4100fd3fe72ce78398",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "f8adbb480642b397b7d0ae13",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "f8ffd632e4a1510b64b44868",
+        "split_block": "nl-kafka-log"
+      },
+      {
+        "row_id": "ffcd4bac4b4efa8f925892d5",
+        "split_block": "nl-kafka-log"
+      }
+    ],
+    "source_links": [
+      {
+        "block": "nl-kafka-log",
+        "link": "protocol_source_id",
+        "source_a": "nl-kafka-log",
+        "source_b": "nl-kafka-paper"
+      },
+      {
+        "block": "nl-kafka-log",
+        "link": "same doi | status_source_id",
+        "source_a": "nl-kafka-log",
+        "source_b": "nl-kafka-plot"
+      }
+    ],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.18434/mds2-3044",
+        "notes": "O. L. Kafka et al., version 1.0.3, fatigue_data. Experimental logbook. Cycle counts include runouts. Compare CSV as described in README.",
+        "publisher": "NIST",
+        "rights": "NIST terms for non-SRD data",
+        "rights_url": "https://www.nist.gov/open/license",
+        "sha256": "5b03cd4ab7c12ebbdb17cf4b9ca68cc50bd23b5990c1280612d02f992922f174",
+        "source_id": "nl-kafka-log",
+        "title": "Effects of as-built surface with varying number of contour passes on high-cycle fatigue behavior of additively manufactured nickel alloy 718 | RBF_Results_30um.xlsx",
+        "track": "ni_life",
+        "url": "https://data.nist.gov/od/ds/ark:/88434/mds2-3044/fatigue_data/RBF_Results_30um.xlsx",
+        "year": "2023"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.1016/j.ijfatigue.2023.107872",
+        "notes": "O. L. Kafka et al. 36-page manuscript archived from NIST. Sections 2.1–2.5, Tables 1–3 and Figures 1, 2 and 8.",
+        "publisher": "International Journal of Fatigue / NIST manuscript",
+        "rights": "Publication rights retained, citation only",
+        "rights_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936456",
+        "sha256": "3d81fe68ad52791c511cdd68d27d516e8d1829845ae7441a36f9527e8c5c4002",
+        "source_id": "nl-kafka-paper",
+        "title": "Effects of as-built surface with varying number of contour passes on high-cycle fatigue behavior of additively manufactured nickel alloy 718",
+        "track": "ni_life",
+        "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=936456",
+        "year": "2023"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.18434/mds2-3044",
+        "notes": "O. L. Kafka et al., version 1.0.3, fatigue_data. Figure 8 runout rule and stress-life arrays. Read as text only. Disagreement with the logbook at 700 MPa.",
+        "publisher": "NIST",
+        "rights": "NIST software terms, citation only",
+        "rights_url": "https://www.nist.gov/open/license",
+        "sha256": "f55d2806456835717fcf9f0b883374e3c43be350e725ba5f77cce550a0b5b449",
+        "source_id": "nl-kafka-plot",
+        "title": "Effects of as-built surface with varying number of contour passes on high-cycle fatigue behavior of additively manufactured nickel alloy 718 | Fig8_SN_plotting.m",
+        "track": "ni_life",
+        "url": "https://data.nist.gov/od/ds/mds2-3044/fatigue_data%2FFig8_SN_plotting.m",
+        "year": "2023"
+      }
+    ]
+  }
+}

@@ -1,14 +1,13 @@
 {
-  "provider": "ntrs",
-  "version": "0.3.2",
-  "schema_version": 1,
-  "record_counts": {
-    "materials": 3,
-    "sources": 3
-  },
   "license_notes": [
-    "Citation-first storage policy.",
-    "Full-text redistribution disabled by default.",
-    "Copyright/third-party gating required for extraction."
-  ]
+    "Source-specific notices in NOTICE.md."
+  ],
+  "provider": "ntrs",
+  "record_counts": {
+    "materials": 8,
+    "sources": 1
+  },
+  "schema_version": 2,
+  "status": "reference",
+  "version": "0.5.0"
 }

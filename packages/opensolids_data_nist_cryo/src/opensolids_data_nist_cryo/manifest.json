@@ -1,13 +1,13 @@
 {
-  "provider": "nist-cryo",
-  "version": "0.3.3",
-  "schema_version": 1,
-  "record_counts": {
-    "materials": 7,
-    "sources": 7
-  },
+  "edition": "nist-trc-cryogenics-2026-12-29",
   "license_notes": [
-    "NIST attribution and disclaimer included.",
-    "Derived curves are engineering convenience representations."
-  ]
+    "Source: National Institute of Standards and Technology (NIST), Cryogenic Material Properties. OpenSolids adapted equations to SI, bounded their domains and assigned join ownership on 2026-12-29. See https://www.nist.gov/open/license for the applicable terms."
+  ],
+  "provider": "nist-cryo",
+  "record_counts": {
+    "materials": 10,
+    "sources": 10
+  },
+  "schema_version": 1,
+  "version": "0.5.0"
 }

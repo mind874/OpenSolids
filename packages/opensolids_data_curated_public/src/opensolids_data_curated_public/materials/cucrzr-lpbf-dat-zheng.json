@@ -1,0 +1,88 @@
+{
+  "aliases": [
+    "lc-zheng-dat-k"
+  ],
+  "condition": "direct age 490 °C for 60 min, air cooled",
+  "id": "curated-public:cucrzr-lpbf-dat-zheng",
+  "metadata": {
+    "catalog_id": "cucrzr-lpbf-dat-zheng",
+    "condition_id": "lc-zheng-dat-k",
+    "details": "DiMetal-150, Ar, 30 µm layers, 67° rotation, no plate preheat. Section 3.1 reports 430 W, 900 mm/s and 110 µm hatch for validation cubes. Exact coupon parameters need verification. LFA 467 under Ar, ASTM E1461. Comparative cp and measured bulk density.",
+    "family": "CuCrZr",
+    "form": "10 × 10 × 3 mm",
+    "grade": "CuCrZr",
+    "orientation": "unknown",
+    "reported_grade": "CuCrZr, certified powder Cr 0.62, Zr 0.17 wt%",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "direct age 490 °C for 60 min, air cooled",
+    "surface": "unknown"
+  },
+  "name": "CuCrZr LPBF (lc-zheng-dat-k)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "lc-zheng-dat-k",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "lc-zheng-dat-k",
+            "flags": [
+              "orientation unknown"
+            ],
+            "ledger_uncertainty": "0.4",
+            "locator": "Table 4 p. 16, DAT",
+            "n": "",
+            "notes": "Calculated from diffusivity, density and cp.",
+            "row_id": "97ccb8b22fe6fcb9f451eecf",
+            "source_id": "lc-zheng",
+            "statistic": "reported central value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale.",
+              "Restored the trailing zero in the published ±0.40."
+            ],
+            "uncertainty": "0.40",
+            "uncertainty_SI": 0.4,
+            "uncertainty_kind": "Reported ±, type unspecified",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "326.53",
+            "value_SI": 326.53
+          }
+        ],
+        "form": "10 × 10 × 3 mm",
+        "heat_treatment": "direct age 490 °C for 60 min, air cooled",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          326.53
+        ]
+      },
+      "source_id": "curated-public-src:lc-zheng",
+      "units": "W/(m*K)",
+      "valid_T_max": 298.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:lc-zheng"
+  ]
+}

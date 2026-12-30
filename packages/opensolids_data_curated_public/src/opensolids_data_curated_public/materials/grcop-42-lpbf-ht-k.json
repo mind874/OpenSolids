@@ -1,0 +1,299 @@
+{
+  "aliases": [
+    "gc-cortis-ht-c"
+  ],
+  "condition": "700 °C, 30 min in air, furnace cooled",
+  "id": "curated-public:grcop-42-lpbf-ht-k",
+  "metadata": {
+    "catalog_id": "grcop-42-lpbf-ht-k",
+    "condition_id": "gc-cortis-ht-c",
+    "details": "PRIMA Print Sharp 150, M4P powder, Ar, 90 °C platform, 270 W, 60 µm layers, 67° meander rotation. Optimum setting #3 (Table 3), 730 mm/s, 100 µm hatch. EDM cut. Polished sides, 63 mm sensor spacing, resistor heating in vacuum cryostat.",
+    "family": "GRCop-42",
+    "form": "Type C strip, 5 × 3 mm",
+    "grade": "GRCop-42",
+    "orientation": "vertical",
+    "reported_grade": "GRCop-42",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "700 °C, 30 min in air, furnace cooled",
+    "surface": "polished sides"
+  },
+  "name": "GRCop-42 LPBF (gc-cortis-ht-c)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "gc-cortis-ht-c",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 40.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "673bcdb1ee9af7f087fca038",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "40",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "252.4",
+            "value_SI": 252.4
+          },
+          {
+            "T_K": 60.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "b9385846ebb5b2839a7332d0",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "60",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "266.0",
+            "value_SI": 266.0
+          },
+          {
+            "T_K": 80.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "eb029f2e35ff9337aa75f88f",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "80",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "274.1",
+            "value_SI": 274.1
+          },
+          {
+            "T_K": 100.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "37144d65ae45026b331df39a",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "100",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "275.0",
+            "value_SI": 275.0
+          },
+          {
+            "T_K": 120.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "dbc55d8f969fc7dfbe94017b",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "120",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "277.2",
+            "value_SI": 277.2
+          },
+          {
+            "T_K": 140.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "bdb71aa773d0fb7681be04e7",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "140",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "279.5",
+            "value_SI": 279.5
+          },
+          {
+            "T_K": 160.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "bc750e8f2ed6334b0aeccca8",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "160",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "285.7",
+            "value_SI": 285.7
+          },
+          {
+            "T_K": 180.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "63b08d3d230f69dbd4c112e5",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "180",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "286.1",
+            "value_SI": 286.1
+          },
+          {
+            "T_K": 200.0,
+            "basis": "measured",
+            "condition_id": "gc-cortis-ht-c",
+            "flags": [],
+            "locator": "Table 7, p. 16, HT",
+            "n": "",
+            "notes": "Steady conduction, Eq. 7. Approximately 1 K temperature readout uncertainty, no k error stated.",
+            "row_id": "89f59848c36b1695a480ee59",
+            "source_id": "gc-cortis",
+            "statistic": "",
+            "temperature": "200",
+            "temperature_unit": "K",
+            "transformations": [
+              "Absolute K to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "291.6",
+            "value_SI": 291.6
+          }
+        ],
+        "form": "Type C strip, 5 × 3 mm",
+        "heat_treatment": "700 °C, 30 min in air, furnace cooled",
+        "orientation": "vertical",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "polished sides"
+      },
+      "model": {
+        "temperatures": [
+          40.0,
+          60.0,
+          80.0,
+          100.0,
+          120.0,
+          140.0,
+          160.0,
+          180.0,
+          200.0
+        ],
+        "type": "discrete",
+        "values": [
+          252.4,
+          266.0,
+          274.1,
+          275.0,
+          277.2,
+          279.5,
+          285.7,
+          286.1,
+          291.6
+        ]
+      },
+      "source_id": "curated-public-src:gc-cortis",
+      "units": "W/(m*K)",
+      "valid_T_max": 200.0,
+      "valid_T_min": 40.0
+    }
+  },
+  "sources": [
+    "curated-public-src:gc-cortis"
+  ]
+}

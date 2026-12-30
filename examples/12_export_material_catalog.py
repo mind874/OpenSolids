@@ -1,218 +1,253 @@
-"""Export provider and canonical material indexes to the materials/ folder."""
+"""Export the exact provider and catalog inventories. Use --check to detect drift."""
 
 from __future__ import annotations
 
+import argparse
 import csv
+import io
+from collections import defaultdict
 from pathlib import Path
 
 import opensolids as osl
-from opensolids.registry import default_registry
+from opensolids.providers._pack_io import data_lock
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / "materials"
 
 
-def _write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="") as f:
-        writer = csv.writer(f)
-        writer.writerow(header)
-        writer.writerows(rows)
+def to_csv(rows):
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return stream.getvalue()
 
 
-def _write_markdown(path: Path, lines: list[str]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines) + "\n")
+def identity(hit):
+    return {
+        "material_id": hit.id,
+        "name": hit.name,
+        "condition": hit.condition,
+        "properties": ",".join(hit.property_coverage),
+        "aliases": "|".join(hit.aliases),
+        "family": hit.family,
+        "grade": hit.grade,
+        "route": hit.route,
+        "process_variant": hit.process_variant,
+        "orientation": hit.orientation,
+        "form": hit.form,
+        "surface": hit.surface,
+        "condition_id": hit.condition_id,
+        "representation": hit.representation,
+        "revision": hit.data_revision,
+    }
 
 
-def _provider_rows() -> list[list[str]]:
-    reg = default_registry()
-    rows: list[list[str]] = []
+def priority_coverage():
+    """Keep the 12 requested scopes distinct from unqualified family searches."""
+    for group, families in (
+        (
+            "AM",
+            ("IN718", "IN625", "CuCrZr", "AlSi10Mg", "SS316L", "GRCop-42", "GRCop-84"),
+        ),
+        ("wrought", ("C101", "C110", "SS316", "Al6061-T6", "Al6061-T6511")),
+    ):
+        for family in families:
+            report = osl.coverage(family, route=group)["properties"]
+            for prop in (
+                "k",
+                "cp",
+                "rho",
+                "diffusivity",
+                "alpha",
+                "eps_th",
+                "E",
+                "nu",
+                "sigma_y",
+                "sigma_uts",
+            ):
+                entry = report[prop]
+                raw = entry["observations"]
+                yield {
+                    "family": family,
+                    "route": group,
+                    "property": prop,
+                    "status": entry["status"],
+                    "reference_conditions": len(entry["support"]),
+                    "exact_points": sum(
+                        len(item["temperatures_K"] or ()) for item in entry["support"]
+                    ),
+                    "continuous_fits": sum(
+                        item["interval_K"] is not None for item in entry["support"]
+                    ),
+                    "observations": raw["total"],
+                    "held": raw["held_total"],
+                    "room_temperature": raw["room_temperature"],
+                    "unknown_temperature": raw["unknown_temperature"],
+                    "model_ids": "|".join(entry["reference_ids"]),
+                    "observation_conditions": "|".join(raw["condition_ids"]),
+                }
 
-    for provider_name in reg.list_providers():
-        provider = reg.providers[provider_name]
-        for material_id in provider.list_material_ids():
-            mat = osl.material(material_id)
-            rows.append(
-                [
-                    provider_name,
-                    mat.id,
-                    mat.name,
-                    mat.condition or "",
-                    ",".join(mat.available_properties()),
-                    ",".join(mat.aliases),
-                ]
+
+def inventory():
+    canonical, providers, coverage, points = [], [], [], []
+    entries = defaultdict(list)
+    unique_sources = {}
+    for hit in osl.search(include_provider_records=True):
+        if hit.provider != "canonical":
+            providers.append({"provider": hit.provider, **identity(hit)})
+            continue
+        canonical.append(identity(hit))
+        material = osl.material(hit.id)
+        for key in hit.property_coverage:
+            curve = material.curve(key)
+            source = curve.source_ref
+            unique_sources[source.source_id] = source
+            series = curve.metadata.get("evidence", ())
+            temperatures = curve.temperatures
+            if temperatures is None:
+                support = f"[{curve.valid_T_min:g}, {curve.valid_T_max:g}]"
+                origin = "fit"
+            else:
+                support = ", ".join(str(t) for t in temperatures)
+                origin = curve.metadata["data_origin"]
+            proof = curve.metadata.get("yield_definition", "")
+            shared = {
+                "material_id": hit.id,
+                "condition_id": hit.condition_id,
+                "property": key,
+                "unit": curve.units,
+                "origin": origin,
+                "source_id": source.source_id,
+                "provider_id": curve.metadata["source_material_id"],
+                "url": source.url_or_citation_id,
+                "revision": hit.data_revision,
+            }
+            coverage.append(
+                {
+                    **shared,
+                    "support": "exact" if temperatures else "closed interval",
+                    "support_K": support,
+                    "model": curve.model_type,
+                    "reference_K": curve.reference_temperature,
+                    "yield_definition": proof,
+                    "source_locator": source.page_or_table,
+                }
             )
+            entries[hit.family].append(
+                (hit.id, key, curve.units, support, origin, proof, source)
+            )
+            for point in series:
+                points.append(
+                    {
+                        **shared,
+                        "row_id": point["row_id"],
+                        "T_K": point["T_K"],
+                        "value": point["value_SI"],
+                        "original_temperature": point["temperature"],
+                        "temperature_unit": point["temperature_unit"],
+                        "original_value": point["value"],
+                        "original_unit": point["unit"],
+                        "reported_uncertainty": point["uncertainty"],
+                        "uncertainty_kind": point["uncertainty_kind"],
+                        "uncertainty_SI": point["uncertainty_SI"],
+                        "n": point["n"],
+                        "statistic": point["statistic"],
+                        "yield_definition": proof,
+                        "locator": point["locator"],
+                        "notes": point["notes"],
+                        "flags": " | ".join(point["flags"]),
+                        "scope": curve.metadata["scope"],
+                    }
+                )
 
-    rows.sort(key=lambda r: (r[0], r[2], r[1]))
-    return rows
-
-
-def _canonical_rows() -> list[list[str]]:
-    rows: list[list[str]] = []
-
-    for material_id in osl.list_material_ids():
-        mat = osl.material(material_id)
-        rows.append(
+    text = [
+        "# Reference properties by material",
+        "",
+        (
+            f"OpenSolids {osl.__version__} · {len(canonical)} conditions or fits · {len(coverage)} property records "
+            f"· {len(points)} exact points · {len(unique_sources)} source records"
+        ),
+        "",
+        (
+            "**Brackets denote closed intervals in kelvin.** Every other temperature column lists "
+            "individual setpoints. The [point file](reference_points.csv) retains the original units, "
+            "locators and uncertainty types. Check the [catalog](canonical_materials.csv) for the "
+            "processing history and geometry. These are reference data without a design basis."
+        ),
+        "",
+        (
+            "Measured and calculated values are kept separate. An empty uncertainty field means "
+            "the source provides no assigned numerical uncertainty for that point. For individual test results, see the "
+            "[standalone observation packs](../docs/observations.md)."
+        ),
+        "",
+    ]
+    for family, rows in sorted(entries.items()):
+        text.extend(
             [
-                mat.id,
-                mat.name,
-                mat.condition or "",
-                ",".join(mat.available_properties()),
-                ",".join(mat.aliases),
+                f"## {family}",
+                "",
+                "| Condition or fit | Property | Unit | Support (K) | Origin | Source |",
+                "| --- | --- | --- | --- | --- | --- |",
             ]
         )
-
-    rows.sort(key=lambda r: (r[1], r[0]))
-    return rows
-
-
-def _origin_from_source(source) -> str:
-    if source is None:
-        return "n/a"
-    metadata = source.metadata or {}
-    origin = metadata.get("data_origin")
-    if origin:
-        return str(origin)
-    return source.extraction_method
-
-
-def _derived_diffusivity_details(mat) -> tuple[str, str, str, str, str, float, float]:
-    component_keys = ["k", "cp"]
-    component_curves = [mat.curve("k"), mat.curve("cp")]
-    source_parts: list[str] = []
-    origins: list[str] = []
-    citations: list[str] = []
-
-    for key, curve in zip(component_keys, component_curves):
-        source = curve.source_ref
-        if source:
-            source_parts.append(f"{key}:{source.source_id}")
-            origins.append(_origin_from_source(source))
-            citations.append(source.url_or_citation_id)
-
-    if "rho" in set(mat.available_properties()):
-        curve = mat.curve("rho")
-        component_curves.append(curve)
-        source = curve.source_ref
-        if source:
-            source_parts.append(f"rho:{source.source_id}")
-            origins.append(_origin_from_source(source))
-            citations.append(source.url_or_citation_id)
-    elif mat.density_ref is not None:
-        source_parts.append(f"rho:density_ref={mat.density_ref:.1f} kg/m^3")
-        origins.append("assumed-constant")
-
-    valid_t_min = max(curve.valid_T_min for curve in component_curves)
-    valid_t_max = min(curve.valid_T_max for curve in component_curves)
-
-    source_text = " | ".join(source_parts) if source_parts else "derived"
-    origin_text = " | ".join(dict.fromkeys(origins)) if origins else "derived"
-    citation_text = "<br>".join(dict.fromkeys(citations)) if citations else "derived"
-    range_text = f"[{valid_t_min:.6g}, {valid_t_max:.6g}]"
-    return "m^2/s", range_text, source_text, origin_text, citation_text, valid_t_min, valid_t_max
-
-
-def _temperature_dependent(valid_t_min: float, valid_t_max: float) -> str:
-    return "yes" if (valid_t_max - valid_t_min) > 1e-12 else "no"
-
-
-def _curve_metadata_summary(curve) -> str:
-    metadata = curve.metadata or {}
-    if not metadata:
-        return "-"
-    hidden_keys = {"selection_rank", "source_material_id", "source_provider"}
-    visible = {k: v for k, v in metadata.items() if k not in hidden_keys}
-    if not visible:
-        return "-"
-    parts = [f"{k}={v}" for k, v in sorted(visible.items())]
-    return "; ".join(parts)
-
-
-def _source_lines() -> list[str]:
-    lines = [
-        "# Material Sources",
-        "",
-        "This table shows where each canonical property curve comes from, including units,",
-        "valid temperature range, and whether data is modeled/computed or experimentally derived.",
-        "",
-        "Column notes:",
-        "",
-        "- `valid_T_range_K`: inclusive source-supported interval `[valid_T_min, valid_T_max]` in Kelvin.",
-        "- `temperature_dependent`: `yes` if `valid_T_max > valid_T_min`; `no` for single-temperature anchors.",
-        "- `data_origin`: uses `source.metadata.data_origin` when present; otherwise `source.extraction_method`.",
-        "- `curve_metadata`: property-specific metadata (for example yield definition, process, heat treatment).",
-        "",
-        "| canonical_id | property | units | valid_T_range_K | temperature_dependent | source_id / derivation | data_origin | curve_metadata | citation_or_url |",
-        "|---|---|---|---|---|---|---|---|---|",
-    ]
-
-    for material_id in osl.list_material_ids():
-        mat = osl.material(material_id)
-        props = mat.available_properties()
-        if not props:
-            lines.append(f"| `{mat.id}` | `-` | `-` | `-` | no bundled curves yet | `n/a` | n/a |")
-            continue
-
-        for property_key in props:
-            try:
-                curve = mat.curve(property_key)
-            except KeyError:
-                if property_key == "diffusivity":
-                    units, valid_range, source_text, origin_text, citation_text, tmin, tmax = (
-                        _derived_diffusivity_details(mat)
-                    )
-                    temp_dep = _temperature_dependent(tmin, tmax)
-                else:
-                    units, valid_range, source_text, origin_text, citation_text = (
-                        "-",
-                        "-",
-                        "derived",
-                        "derived",
-                        "derived",
-                    )
-                    temp_dep = "n/a"
-                lines.append(
-                    f"| `{mat.id}` | `{property_key}` | `{units}` | `{valid_range}` | "
-                    f"`{temp_dep}` | `{source_text}` | `{origin_text}` | `-` | {citation_text} |"
-                )
-                continue
-
-            source = curve.source_ref
-            source_id = source.source_id if source else "n/a"
-            origin = _origin_from_source(source)
-            citation = source.url_or_citation_id if source else "n/a"
-            valid_range = f"[{curve.valid_T_min:.6g}, {curve.valid_T_max:.6g}]"
-            temp_dep = _temperature_dependent(curve.valid_T_min, curve.valid_T_max)
-            curve_meta = _curve_metadata_summary(curve)
-            lines.append(
-                f"| `{mat.id}` | `{property_key}` | `{curve.units}` | `{valid_range}` | "
-                f"`{temp_dep}` | `{source_id}` | `{origin}` | `{curve_meta}` | {citation} |"
+        for mid, key, unit, support, origin, proof, source in sorted(rows):
+            detail = f"{origin} ({proof})" if proof else origin
+            text.append(
+                f"| `{mid}` | `{key}` | {unit} | {support} | {detail} | "
+                f"[{source.source_id}]({source.url_or_citation_id}) |"
             )
+        text.append("")
+    text.extend(["## Credits", ""])
+    for sid, source in sorted(unique_sources.items()):
+        authors = source.metadata.get("authors", source.publisher)
+        terms = source.license_notes
+        for url in (
+            "https://creativecommons.org/licenses/by/4.0/",
+            "https://creativecommons.org/licenses/by/3.0/",
+            "https://www.nist.gov/open/license",
+        ):
+            terms = terms.replace(url, f"[License]({url})")
+        text.append(
+            f"- [{sid}]({source.url_or_citation_id}) · {authors}. {source.title}. {terms}"
+        )
+    text += [
+        "",
+        (
+            "OpenSolids selected and regrouped published values, converted units and made scope "
+            "and temperature restrictions explicit. See [source notices](../NOTICE.md)."
+        ),
+        "",
+    ]
+    retired = [
+        {"provider_id": key, "reason": reason}
+        for pack in data_lock()["packs"].values()
+        for key, reason in pack["retired"].items()
+    ]
+    return {
+        "priority_coverage.csv": to_csv(list(priority_coverage())),
+        "material_catalog.csv": to_csv(providers),
+        "canonical_materials.csv": to_csv(canonical),
+        "property_coverage.csv": to_csv(coverage),
+        "reference_points.csv": to_csv(points),
+        "retired.csv": to_csv(retired),
+        "material_sources.md": "\n".join(text),
+    }
 
-    return lines
 
-
-def main() -> None:
-    provider_out = Path("materials/material_catalog.csv")
-    canonical_out = Path("materials/canonical_materials.csv")
-    sources_out = Path("materials/material_sources.md")
-
-    provider_rows = _provider_rows()
-    canonical_rows = _canonical_rows()
-
-    _write_csv(
-        provider_out,
-        ["provider", "material_id", "name", "condition", "properties", "aliases"],
-        provider_rows,
-    )
-    _write_csv(
-        canonical_out,
-        ["material_id", "name", "condition", "properties", "aliases"],
-        canonical_rows,
-    )
-    _write_markdown(sources_out, _source_lines())
-
-    print(f"Wrote {len(provider_rows)} provider materials to {provider_out}")
-    print(f"Wrote {len(canonical_rows)} canonical materials to {canonical_out}")
-    print(f"Wrote source mapping to {sources_out}")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    for filename, data in inventory().items():
+        path = OUTPUT / filename
+        if args.check:
+            if path.read_bytes() != data.encode():
+                raise ValueError(f"Stale catalog file {path}")
+        else:
+            path.write_bytes(data.encode())
+        print(filename, len(data.splitlines()) - 1, "lines after header")
 
 
 if __name__ == "__main__":

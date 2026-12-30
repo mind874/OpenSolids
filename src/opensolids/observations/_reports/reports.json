@@ -1,0 +1,4006 @@
+{
+  "credits": {
+    "cv-aerojet": {
+      "authors": "Aerojet-General Corporation, Rocket Engine Operations – Nuclear",
+      "changes": "Selected individual unnotched strengths in Tables 22–23. Added SI conversions, source-row context and holds on estimated strain.",
+      "license": "NASA NTRS GOV_PUBLIC_USE_PERMITTED. No third-party content flagged.",
+      "license_url": "https://ntrs.nasa.gov/citations/19660013527",
+      "locator": "PDF pp. 1–2, 17, 31–32 and 123–127",
+      "version": "Report 2712, 1 January 1964, NASA CR-71751"
+    },
+    "t6-casem": {
+      "authors": "Daniel Casem and Timothy Walter, DEVCOM Army Research Laboratory",
+      "changes": "Grouped individual Table 3 indentation pressures and digitized Figure 3 markers. Added SI values and review notes. The three ETP copper pressures extend the ledger.",
+      "license": "Distribution Statement A. Approved for public release, unlimited distribution.",
+      "license_url": "https://arl.devcom.army.mil/arlreport/arl-tr-10325/",
+      "locator": "PDF pp. 1, 3–4, 8–9, 12–13 and 19–20",
+      "version": "ARL-TR-10325, April 2026"
+    }
+  },
+  "row_details": {
+    "020a31f013bbbbbc7ecd40f6": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": false
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "0581d710475cc3323139528e": {
+      "history": {
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "07ae0032a6a80f2edfae0e38": {
+      "history": {
+        "diagonals_um": [
+          41.69,
+          42.61
+        ],
+        "dwell_s": 15,
+        "indentation": 6,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "0ab3c08e5b0e4c9780f00250": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "0b3719e187251e3e6f5c0d17": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "instrument uncertain",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "0b631bd81836f700e648b685": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "0e6542c39366c503b014cf01": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 39200.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "0f146d2617f28690461d3e54": {
+      "history": {
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "12784655d94a722da389518b": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "12a8ae9047e369130f60bb14": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "14cc938fef3ff70942969c7d": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "instrument uncertain",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "1740b45e08251feb4d99f97b": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "1772f8f5dc99f76637f97aff": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "183f7bf096760d3af0ed9fd1": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "1ce0ab2696f1fb98e5f62d26": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "1e015e4e20e38669d8f781b2": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "1e9d96b8d9e092b4290a7d54": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "2b2d87855d50e2b4d92ba85e": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "39b482898774f0738b121911": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 12200.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "3ba87b5405c92b19a254b217": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "40be4abc31c747e176d2c8cd": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "455b9ebb3db9d192d60a42dc": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "4866123e57581277914ebce9": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "4b4ef11a92b4be6c3e9572ef": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "4bbf9b71e2d3d0d856217074": {
+      "history": {
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "4c966556dbcfe399d4b038b4": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "524f38ea1bcd6957f76a3402": {
+      "history": {
+        "strain_basis": "estimated from head travel",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "54970c6dcadeb7c1f456abb6": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 23100.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "587ee191e6725adb41ed0a27": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 13400.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "6566381b83c79160ae7983c2": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 11700.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "65e106495e6217670f1a064e": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "6706b7aebe098edd7adccc1f": {
+      "history": {
+        "diagonals_um": [
+          40.16,
+          40.17
+        ],
+        "dwell_s": 15,
+        "indentation": 4,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "6d0d139d691dc627c2648e50": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "6e02ec71d574fdf65b423474": {
+      "history": {
+        "strain_basis": "estimated from head travel",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "6e317b1c466c49a1d2a5f095": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "6e9ff7f624d33ef6a47d2f78": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 75300.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "74c1979a620a0839b2adeef7": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "755d4a7db7c82050b0051b24": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "7d3646aaff90d19368b4af0f": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "8255e7d3f5488289f4c95ad4": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 7400.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "84576ffd0f1b33fd30cfbe70": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "8546754eae3d2a0864acaeb3": {
+      "history": {
+        "strain_basis": "estimated from head travel",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "860c80514a710a7d1d8d3759": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "869ba6628ea8ee235ebf2ace": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "8835e232a0b79a577b7d18f9": {
+      "history": {
+        "diagonals_um": [
+          41.67,
+          41.67
+        ],
+        "dwell_s": 15,
+        "indentation": 1,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "8cbdb7271a1288cc6b8243ac": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "9117ea4520c9651211c2563b": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "914bce680ad1e977a77e9e8d": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "93d929b9368dca3506942bff": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "95305152e4468b565f6ad4fe": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "97b9dad784d032f4d9c6f6ee": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "98a17ce3cd92af4b06f673e4": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "9ccf0eb6913e195b6f5761d8": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "9cec1d6d9a4fb57dd5fc8bdd": {
+      "history": {
+        "diagonals_um": [
+          41.72,
+          39.38
+        ],
+        "dwell_s": 15,
+        "indentation": 7,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "a1ce0d27f339a8bead70cb77": {
+      "history": {
+        "diagonals_um": [
+          40.93,
+          43.68
+        ],
+        "dwell_s": 15,
+        "indentation": 8,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "a579ebab22d4b6597578d2c6": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "a76958d04e8a9c4a99465a76": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 0.0014,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "largely isothermal",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "b941f64394dc01ec94f2bfab": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "ba7b3fe4d920dcf2475e1797": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "be11ac1150a4b59a1f074140": {
+      "history": {
+        "diagonals_um": [
+          38.88,
+          41.23
+        ],
+        "dwell_s": 15,
+        "indentation": 5,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "be26245ee53a3b43a457cecc": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "cac37af880c47c4c1ef84821": {
+      "history": {
+        "diagonals_um": [
+          175.1,
+          178.1
+        ],
+        "dwell_s": 15,
+        "indentation": 1,
+        "load_N": 9.81,
+        "load_gf": 1000,
+        "printed_label": "ETP Cu",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "cae3e66be007960db90f1d01": {
+      "history": {
+        "diagonals_um": [
+          173.2,
+          174.2
+        ],
+        "dwell_s": 15,
+        "indentation": 3,
+        "load_N": 9.81,
+        "load_gf": 1000,
+        "printed_label": "ETP Cu",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "cf3bbd12c8a66a0b14b4cb0b": {
+      "history": {
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "d959c0845fc4e477fa5b1233": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 18900.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "dba5f9a33fc34ce8c27e2307": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "df834ce87e98602201a2a1fb": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "instrument uncertain",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": true,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "e4e036e542f2778afa6a8bc6": {
+      "history": {
+        "diagonals_um": [
+          41.37,
+          37.7
+        ],
+        "dwell_s": 15,
+        "indentation": 2,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "e6917f2f9d86f6fa47dd7424": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 4,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "e76786c00a7f1d3f52457bd8": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 2,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "ebb86f03f3af1d17852d3dda": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 0.0014,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "largely isothermal",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "ed9ef5d03772f04e62a34696": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 55000.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "eea5904b59c15d1abf2bb6ac": {
+      "history": {
+        "diagonals_um": [
+          40.97,
+          40.53
+        ],
+        "dwell_s": 15,
+        "indentation": 3,
+        "load_N": 0.98,
+        "load_gf": 100,
+        "printed_label": "6061-T6511 Al",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "f4d2245547e5ee036cd3606a": {
+      "history": {
+        "heat": "4034",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "f8b5c626c6dfba47999d3e7c": {
+      "history": {
+        "diagonals_um": [
+          176.9,
+          175.7
+        ],
+        "dwell_s": 15,
+        "indentation": 2,
+        "load_N": 9.81,
+        "load_gf": 1000,
+        "printed_label": "ETP Cu",
+        "table": 3,
+        "temperature_role": "test"
+      },
+      "method": "vickers_indentation",
+      "transformations": [
+        "Retained the reported indentation pressure in MPa. No conventional HV scale or tensile conversion."
+      ]
+    },
+    "f9d63482775b19170fbe77b2": {
+      "history": {
+        "heat": "4034",
+        "strain_basis": "not identified by specimen",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 23,
+        "temperature_role": "test",
+        "unnotched_row": 3,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    },
+    "fd516675d13e9a0c6f0e8beb": {
+      "history": {
+        "figure": 3,
+        "instantaneous_strain_rate_per_s": 4500.0,
+        "rate_figure": 2,
+        "temperature_role": "initial",
+        "thermal_regime": "adiabatic",
+        "true_strain": 0.1
+      },
+      "method": "uniaxial_compression",
+      "transformations": [
+        "Read a Figure 3 marker at 0.1 true strain. Rate from Figure 2. The 0.5 MPa reading allowance covers placement and rounding only."
+      ]
+    },
+    "fedac8d72dc6c74e56168735": {
+      "history": {
+        "strain_basis": "estimated from head travel",
+        "strain_rate_nominal_per_min": 0.005,
+        "stress_control_possible": false,
+        "table": 22,
+        "temperature_role": "test",
+        "unnotched_row": 1,
+        "yield_cell_present": true,
+        "yield_definition": "0.2% as printed. Offset interpretation unverified."
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Unnotched individual strength. Row number resets within each temperature group."
+      ]
+    }
+  },
+  "support": {
+    "cv-aerojet": [
+      {
+        "notice": "GOV_PUBLIC_USE_PERMITTED",
+        "sha256": "478d6d261a0561a17bf21f93db670b3afa1f08feb15dca6d4d465871712ee9cb",
+        "url": "https://ntrs.nasa.gov/api/citations/19660013527"
+      }
+    ],
+    "t6-casem": [
+      {
+        "notice": "Distribution Statement A, PDF pp. 1, 3 and 4.",
+        "url": "https://arl.devcom.army.mil/arlreport/arl-tr-10325/"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "cv-plate",
+        "details": "0.25 in plate. Standard flat specimens. Yield strains estimated from test machine head travel. One −423 °F series used stress control after an extensometer failure, pp. 25–26. Affected IDs uncertain.",
+        "family": "Al6061-T6",
+        "form": "plate",
+        "grade": "6061",
+        "material": "Al6061-T6",
+        "orientation": "unknown",
+        "route": "wrought",
+        "state": "T6",
+        "track": "conventional"
+      },
+      {
+        "condition_id": "cv-ring",
+        "details": "Heat 4034. Source p. 11 records one hour solution treatment with water quench then 7.5 h precipitation hardening and air cooling. R-3 subsize. One −423 °F series used stress control and estimated strain after an extensometer failure, pp. 25–26. Affected IDs uncertain.",
+        "family": "Al6061-T6",
+        "form": "rolled ring forging",
+        "grade": "6061",
+        "material": "Al6061-T6",
+        "orientation": "unknown",
+        "route": "wrought",
+        "state": "T6",
+        "track": "conventional"
+      },
+      {
+        "condition_id": "t6-casem-direct",
+        "details": "One 6.35 mm plate as described in §3.1. T6511 explicitly reported. Verify product form and temper against lot certification. EDM, polished 3 µm. 1.6 mm direct impact bar. Compression positive. Rates vary over test. Initial 294 K, low rate largely isothermal and high rates adiabatic.",
+        "family": "Al6061-T6511",
+        "form": "0.7 mm nominal cubes from plate interior",
+        "grade": "6061",
+        "material": "Al6061-T6511",
+        "orientation": "through thickness",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "t6511"
+      },
+      {
+        "condition_id": "t6-casem-flyer",
+        "details": "One 6.35 mm plate as described in §3.1. T6511 explicitly reported. Verify product form and temper against lot certification. Wire saw, polished loading faces. 0.8 mm flyer-loaded bar. Compression positive. Rates vary over test. Initial 294 K, low rate largely isothermal and high rates adiabatic.",
+        "family": "Al6061-T6511",
+        "form": "0.35 mm nominal cubes from plate interior",
+        "grade": "6061",
+        "material": "Al6061-T6511",
+        "orientation": "through thickness",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "t6511"
+      },
+      {
+        "condition_id": "t6-casem-frame",
+        "details": "One 6.35 mm plate as described in §3.1. T6511 explicitly reported. Verify product form and temper against lot certification. EDM, polished 3 µm. Instron 5984 load frame. Compression positive. Rates vary over test. Initial 294 K, low rate largely isothermal and high rates adiabatic.",
+        "family": "Al6061-T6511",
+        "form": "1.5 mm nominal cubes from plate interior",
+        "grade": "6061",
+        "material": "Al6061-T6511",
+        "orientation": "through thickness",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "t6511"
+      },
+      {
+        "condition_id": "t6-casem-hv",
+        "details": "One 6.35 mm plate as described in §3.1. T6511 explicitly reported. Verify product form and temper against lot certification. CM-400AT, 0.98 N (100 gf), 15 s dwell, indentations on planes parallel to face.",
+        "family": "Al6061-T6511",
+        "form": "face of nominal 6.35 mm plate",
+        "grade": "6061",
+        "material": "Al6061-T6511",
+        "orientation": "through thickness",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "t6511"
+      },
+      {
+        "condition_id": "t6-casem-kolsky",
+        "details": "One 6.35 mm plate as described in §3.1. T6511 explicitly reported. Verify product form and temper against lot certification. EDM, polished 3 µm. 3 mm Kolsky bar. Compression positive. Rates vary over test. Initial 294 K, low rate largely isothermal and high rates adiabatic.",
+        "family": "Al6061-T6511",
+        "form": "1.5 mm nominal cubes from plate interior",
+        "grade": "6061",
+        "material": "Al6061-T6511",
+        "orientation": "through thickness",
+        "route": "wrought",
+        "state": "T6511",
+        "track": "t6511"
+      },
+      {
+        "condition_id": "arl-c110-hv",
+        "details": "ARL §3.2 names ETP copper as 110 or C11000. Lot chemistry unverified. Table 3 reports indentation on planes parallel to the plate face. CM-400AT, 9.81 N (1000 gf), 15 s dwell.",
+        "family": "C110",
+        "form": "face of nominal 6.35 mm plate",
+        "grade": "C11000",
+        "material": "ETP Cu",
+        "orientation": "through thickness",
+        "route": "unknown",
+        "state": "annealed",
+        "track": "report_extension"
+      }
+    ],
+    "holds": [
+      {
+        "condition_id": "",
+        "locator_contains": "",
+        "property": "sigma_y",
+        "reason": "Verify specimen IDs affected by failed extensometry and estimated strain. Retain printed yield values for review only.",
+        "rule": "aerojet-extensometer",
+        "source_id": "cv-aerojet",
+        "temperature": "-423"
+      },
+      {
+        "reason": "Table 22 estimates strain from machine head travel for all plate yields. Do not treat them as extensometer results.",
+        "rule": "aerojet-head-travel"
+      },
+      {
+        "reason": "Section 3.2 describes the ETP plate using the C11000 designation. Table 3 labels the material ETP Cu. Confirm lot identity before grade-specific use.",
+        "rule": "author-grade-link"
+      }
+    ],
+    "loading": [
+      {
+        "condition_id": "t6-casem-direct",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"13400\", \"x_pt\": \"451.916\", \"y_pt\": \"106.806\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, direct point 1, 13400 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-direct",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"23100\", \"x_pt\": \"462.285\", \"y_pt\": \"119.960\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, direct point 2, 23100 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-direct",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"39200\", \"x_pt\": \"472.343\", \"y_pt\": \"137.006\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, direct point 3, 39200 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-flyer",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"11700\", \"x_pt\": \"449.343\", \"y_pt\": \"195.928\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, flyer point 1, 11700 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-flyer",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"55000\", \"x_pt\": \"478.891\", \"y_pt\": \"106.339\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, flyer point 2, 55000 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-flyer",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"75300\", \"x_pt\": \"484.817\", \"y_pt\": \"101.279\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, flyer point 3, 75300 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-frame",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"0.0014\", \"x_pt\": \"144.976\", \"y_pt\": \"279.290\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, frame point 1, 0.0014 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-frame",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"0.0014\", \"x_pt\": \"144.587\", \"y_pt\": \"268.626\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, frame point 2, 0.0014 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-kolsky",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"4500\", \"x_pt\": \"430.944\", \"y_pt\": \"190.557\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, kolsky point 1, 4500 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-kolsky",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"7400\", \"x_pt\": \"440.456\", \"y_pt\": \"182.773\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, kolsky point 2, 7400 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-kolsky",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"12200\", \"x_pt\": \"450.123\", \"y_pt\": \"173.511\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, kolsky point 3, 12200 s⁻¹",
+        "source_id": "t6-casem"
+      },
+      {
+        "condition_id": "t6-casem-kolsky",
+        "details_json": "{\"compression_true_strain\": \"0.1\", \"rate_per_s\": \"18900\", \"x_pt\": \"458.465\", \"y_pt\": \"141.443\"}",
+        "event_observed": null,
+        "life_unit": null,
+        "locator": "Fig. 3, p. 6, kolsky point 4, 18900 s⁻¹",
+        "source_id": "t6-casem"
+      }
+    ],
+    "observations": [
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 183,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "020a31f013bbbbbc7ecd40f6",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "63800",
+        "value_SI": 439885515.30414146
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-plate",
+        "csv_row": 145,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 124, Table 22, -423, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "0581d710475cc3323139528e",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "72300",
+        "value_SI": 498490952.29607254
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 111,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 6",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 41.69 and 42.61 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "07ae0032a6a80f2edfae0e38",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1024",
+        "value_SI": 1024000000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 177,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "0ab3c08e5b0e4c9780f00250",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "64300",
+        "value_SI": 443332893.9507256
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 186,
+        "expansion_kind": "",
+        "flags": "specific hold|orientation unknown",
+        "hold_ids": "aerojet-extensometer",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "0b3719e187251e3e6f5c0d17",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "51100",
+        "value_SI": 352322097.68090326
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 188,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "0b631bd81836f700e648b685",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "68100",
+        "value_SI": 469532971.6647654
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-direct",
+        "csv_row": 122,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, direct point 3, 39200 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 39200 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "0e6542c39366c503b014cf01",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "419.4",
+        "value_SI": 419400000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-plate",
+        "csv_row": 139,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 124, Table 22, RT, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "0f146d2617f28690461d3e54",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "44800",
+        "value_SI": 308885126.73394257
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 198,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "12784655d94a722da389518b",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "46500",
+        "value_SI": 320606214.1323288
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 176,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "12a8ae9047e369130f60bb14",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "44200",
+        "value_SI": 304748272.3580416
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 191,
+        "expansion_kind": "",
+        "flags": "specific hold|orientation unknown",
+        "hold_ids": "aerojet-extensometer",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "14cc938fef3ff70942969c7d",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "53400",
+        "value_SI": 368180039.4551905
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 199,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "1740b45e08251feb4d99f97b",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41000",
+        "value_SI": 282685049.0199028
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 204,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "1772f8f5dc99f76637f97aff",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "35000",
+        "value_SI": 241316505.26089266
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 203,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "183f7bf096760d3af0ed9fd1",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "38200",
+        "value_SI": 263379728.5990314
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 152,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "1ce0ab2696f1fb98e5f62d26",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "38400",
+        "value_SI": 264758680.05766508
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 209,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "1e015e4e20e38669d8f781b2",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "34800",
+        "value_SI": 239937553.80225897
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 154,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "1e9d96b8d9e092b4290a7d54",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "43700",
+        "value_SI": 301300893.7114574
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 162,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "2b2d87855d50e2b4d92ba85e",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "44400",
+        "value_SI": 306127223.81667525
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-kolsky",
+        "csv_row": 118,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, kolsky point 3, 12200 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 12200 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "39b482898774f0738b121911",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "406.9",
+        "value_SI": 406900000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 158,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "3ba87b5405c92b19a254b217",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41100",
+        "value_SI": 283374524.74921966
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 178,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "40be4abc31c747e176d2c8cd",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "45900",
+        "value_SI": 316469359.75642776
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 159,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "455b9ebb3db9d192d60a42dc",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "48700",
+        "value_SI": 335774680.1772992
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 185,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "4866123e57581277914ebce9",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "65600",
+        "value_SI": 452296078.43184453
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 201,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "4b4ef11a92b4be6c3e9572ef",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "47200",
+        "value_SI": 325432544.2375467
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-plate",
+        "csv_row": 148,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 124, Table 22, -423, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "4bbf9b71e2d3d0d856217074",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "71600",
+        "value_SI": 493664622.19085467
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 196,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "4c966556dbcfe399d4b038b4",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41100",
+        "value_SI": 283374524.74921966
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "estimated",
+        "condition_id": "cv-plate",
+        "csv_row": 149,
+        "expansion_kind": "",
+        "flags": "specific hold|orientation unknown|estimated strain",
+        "hold_ids": "aerojet-extensometer|aerojet-head-travel",
+        "locator": "PDF p. 124, Table 22, -423, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified. Head travel estimate.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "524f38ea1bcd6957f76a3402",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "52000",
+        "value_SI": 358527379.2447548
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-direct",
+        "csv_row": 121,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, direct point 2, 23100 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 23100 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "54970c6dcadeb7c1f456abb6",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "425.1",
+        "value_SI": 425100000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-direct",
+        "csv_row": 120,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, direct point 1, 13400 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 13400 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "587ee191e6725adb41ed0a27",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "429.6",
+        "value_SI": 429600000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-flyer",
+        "csv_row": 123,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, flyer point 1, 11700 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 11700 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "6566381b83c79160ae7983c2",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "399.3",
+        "value_SI": 399300000.0
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 206,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "65e106495e6217670f1a064e",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "38300",
+        "value_SI": 264069204.32834825
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 109,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 4",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 40.16 and 40.17 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "6706b7aebe098edd7adccc1f",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1127",
+        "value_SI": 1127000000.0
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 211,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "6d0d139d691dc627c2648e50",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "38500",
+        "value_SI": 265448155.7869819
+      },
+      {
+        "T_K": null,
+        "basis": "estimated",
+        "condition_id": "cv-plate",
+        "csv_row": 143,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown|estimated strain|specific hold",
+        "hold_ids": "aerojet-head-travel",
+        "locator": "PDF p. 124, Table 22, RT, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified. Head travel estimate.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "6e02ec71d574fdf65b423474",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41800",
+        "value_SI": 288200854.85443753
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 190,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "6e317b1c466c49a1d2a5f095",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "68200",
+        "value_SI": 470222447.39408225
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-flyer",
+        "csv_row": 125,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, flyer point 3, 75300 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 75300 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "6e9ff7f624d33ef6a47d2f78",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "431.5",
+        "value_SI": 431500000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 175,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "74c1979a620a0839b2adeef7",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "62800",
+        "value_SI": 432990758.0109731
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 212,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "755d4a7db7c82050b0051b24",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "35500",
+        "value_SI": 244763883.9074768
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 192,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "7d3646aaff90d19368b4af0f",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "45900",
+        "value_SI": 316469359.75642776
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-kolsky",
+        "csv_row": 117,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, kolsky point 2, 7400 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 7400 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "8255e7d3f5488289f4c95ad4",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "403.8",
+        "value_SI": 403800000.0
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 171,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "84576ffd0f1b33fd30cfbe70",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "44300",
+        "value_SI": 305437748.0873584
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "estimated",
+        "condition_id": "cv-plate",
+        "csv_row": 146,
+        "expansion_kind": "",
+        "flags": "specific hold|orientation unknown|estimated strain",
+        "hold_ids": "aerojet-extensometer|aerojet-head-travel",
+        "locator": "PDF p. 124, Table 22, -423, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified. Head travel estimate.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "8546754eae3d2a0864acaeb3",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "53000",
+        "value_SI": 365422136.53792316
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 161,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "860c80514a710a7d1d8d3759",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "46900",
+        "value_SI": 323364117.04959613
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 155,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "869ba6628ea8ee235ebf2ace",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "39500",
+        "value_SI": 272342913.08015025
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 106,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 1",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 41.67 and 41.67 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "8835e232a0b79a577b7d18f9",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1047",
+        "value_SI": 1047000000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 173,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "8cbdb7271a1288cc6b8243ac",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "61800",
+        "value_SI": 426096000.71780473
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 202,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "9117ea4520c9651211c2563b",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41700",
+        "value_SI": 287511379.12512064
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 193,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "914bce680ad1e977a77e9e8d",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "40800",
+        "value_SI": 281306097.56126916
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 157,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "93d929b9368dca3506942bff",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "45400",
+        "value_SI": 313021981.1098436
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 167,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "95305152e4468b565f6ad4fe",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "51700",
+        "value_SI": 356458952.0568043
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 170,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "97b9dad784d032f4d9c6f6ee",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "53500",
+        "value_SI": 368869515.1845073
+      },
+      {
+        "T_K": 366.483333333333,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 195,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 200, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "98a17ce3cd92af4b06f673e4",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "200",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "46400",
+        "value_SI": 319916738.403012
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 207,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "9ccf0eb6913e195b6f5761d8",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "35500",
+        "value_SI": 244763883.9074768
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 112,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 7",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 41.72 and 39.38 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "9cec1d6d9a4fb57dd5fc8bdd",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1106",
+        "value_SI": 1106000000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 113,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 8",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 40.93 and 43.68 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "a1ce0d27f339a8bead70cb77",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1016",
+        "value_SI": 1016000000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 174,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "a579ebab22d4b6597578d2c6",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "46500",
+        "value_SI": 320606214.1323288
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-frame",
+        "csv_row": 115,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, frame point 2, 0.0014 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 0.0014 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "a76958d04e8a9c4a99465a76",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "374.6",
+        "value_SI": 374600000.0
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 164,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "b941f64394dc01ec94f2bfab",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "48400",
+        "value_SI": 333706252.9893487
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 151,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 1",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "ba7b3fe4d920dcf2475e1797",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "41400",
+        "value_SI": 285442951.93717015
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 110,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 5",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 38.88 and 41.23 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "be11ac1150a4b59a1f074140",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1133",
+        "value_SI": 1133000000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 180,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 4",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "be26245ee53a3b43a457cecc",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "64700",
+        "value_SI": 446090796.867993
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "arl-c110-hv",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "report extension|specific hold",
+        "hold_ids": "author-grade-link",
+        "locator": "Table 3, p. 13, ETP Cu row 1",
+        "n": "1",
+        "notes": "Table 3 reports a Vickers pressure in MPa. Diagonals 175.10 and 178.10 µm. No tensile strength measurement. Additional transcription outside the research snapshot.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "cac37af880c47c4c1ef84821",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "report_extension",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "583",
+        "value_SI": 583000000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "arl-c110-hv",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "report extension|specific hold",
+        "hold_ids": "author-grade-link",
+        "locator": "Table 3, p. 13, ETP Cu row 3",
+        "n": "1",
+        "notes": "Table 3 reports a Vickers pressure in MPa. Diagonals 173.20 and 174.20 µm. No tensile strength measurement. Additional transcription outside the research snapshot.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "cae3e66be007960db90f1d01",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "report_extension",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "603",
+        "value_SI": 603000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-plate",
+        "csv_row": 142,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 124, Table 22, RT, unnotched row 2",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "cf3bbd12c8a66a0b14b4cb0b",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "45100",
+        "value_SI": 310953553.9218931
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-kolsky",
+        "csv_row": 119,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, kolsky point 4, 18900 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 18900 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "d959c0845fc4e477fa5b1233",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "417.8",
+        "value_SI": 417800000.0
+      },
+      {
+        "T_K": 77.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 181,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -320, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "dba5f9a33fc34ce8c27e2307",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-320",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "49100",
+        "value_SI": 338532583.0945665
+      },
+      {
+        "T_K": 20.372222222222,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 189,
+        "expansion_kind": "",
+        "flags": "specific hold|orientation unknown",
+        "hold_ids": "aerojet-extensometer",
+        "locator": "PDF p. 125, Table 23, -423, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "df834ce87e98602201a2a1fb",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-423",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "54300",
+        "value_SI": 374385321.019042
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 107,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 2",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 41.37 and 37.70 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "e4e036e542f2778afa6a8bc6",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1163",
+        "value_SI": 1163000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 160,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, RT, unnotched row 4",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "e6917f2f9d86f6fa47dd7424",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "43400",
+        "value_SI": 299232466.5235069
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 165,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 2",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "e76786c00a7f1d3f52457bd8",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "43500",
+        "value_SI": 299921942.2528237
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-frame",
+        "csv_row": 114,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, frame point 1, 0.0014 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 0.0014 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "ebb86f03f3af1d17852d3dda",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "371.0",
+        "value_SI": 371000000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-flyer",
+        "csv_row": 124,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, flyer point 2, 55000 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 55000 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "ed9ef5d03772f04e62a34696",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "429.8",
+        "value_SI": 429800000.0
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "t6-casem-hv",
+        "csv_row": 108,
+        "expansion_kind": "",
+        "flags": "",
+        "hold_ids": "",
+        "locator": "Table 3, p. 13, Al row 3",
+        "n": "1",
+        "notes": "Reported as pressure in MPa. Diagonals 40.97 and 40.53 µm. Do not read as a conventional HV number or yield.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "eea5904b59c15d1abf2bb6ac",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "1095",
+        "value_SI": 1095000000.0
+      },
+      {
+        "T_K": 477.594444444444,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 208,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, 400, unnotched row 3",
+        "n": "1",
+        "notes": "",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "f4d2245547e5ee036cd3606a",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "400",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "38400",
+        "value_SI": 264758680.05766508
+      },
+      {
+        "T_K": 294.0,
+        "basis": "derived",
+        "condition_id": "arl-c110-hv",
+        "csv_row": null,
+        "expansion_kind": "",
+        "flags": "report extension|specific hold",
+        "hold_ids": "author-grade-link",
+        "locator": "Table 3, p. 13, ETP Cu row 2",
+        "n": "1",
+        "notes": "Table 3 reports a Vickers pressure in MPa. Diagonals 176.90 and 175.70 µm. No tensile strength measurement. Additional transcription outside the research snapshot.",
+        "property": "vickers_hardness",
+        "reference_K": null,
+        "row_id": "f8b5c626c6dfba47999d3e7c",
+        "source_id": "t6-casem",
+        "statistic": "single indentation",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "report_extension",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "585",
+        "value_SI": 585000000.0
+      },
+      {
+        "T_K": 199.816666666667,
+        "basis": "measured",
+        "condition_id": "cv-ring",
+        "csv_row": 168,
+        "expansion_kind": "",
+        "flags": "orientation unknown",
+        "hold_ids": "",
+        "locator": "PDF p. 125, Table 23, -100, unnotched row 3",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "f9d63482775b19170fbe77b2",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "-100",
+        "temperature_unit": "degF",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "43000",
+        "value_SI": 296474563.60623956
+      },
+      {
+        "T_K": 294.0,
+        "basis": "digitized",
+        "condition_id": "t6-casem-kolsky",
+        "csv_row": 116,
+        "expansion_kind": "",
+        "flags": "figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 3, p. 6, kolsky point 1, 4500 s⁻¹",
+        "n": "1",
+        "notes": "True stress in compression at 0.1 true strain. Rate 4500 s⁻¹ from Fig. 2 legend. Initial test temperature. Distinct from tensile strength.",
+        "property": "compressive_flow_stress",
+        "reference_K": null,
+        "row_id": "fd516675d13e9a0c6f0e8beb",
+        "source_id": "t6-casem",
+        "statistic": "approximate marker",
+        "temperature": "294",
+        "temperature_unit": "K",
+        "track": "t6511",
+        "uncertainty": "0.5",
+        "uncertainty_SI": 500000.0,
+        "uncertainty_kind": "estimated vector reading error including rounding",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "401.1",
+        "value_SI": 401100000.0
+      },
+      {
+        "T_K": null,
+        "basis": "estimated",
+        "condition_id": "cv-plate",
+        "csv_row": 140,
+        "expansion_kind": "",
+        "flags": "RT only|orientation unknown|estimated strain|specific hold",
+        "hold_ids": "aerojet-head-travel",
+        "locator": "PDF p. 124, Table 22, RT, unnotched row 1",
+        "n": "1",
+        "notes": "0.2% yield as printed. Offset interpretation unverified. Head travel estimate.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "fedac8d72dc6c74e56168735",
+        "source_id": "cv-aerojet",
+        "statistic": "individual",
+        "temperature": "RT",
+        "temperature_unit": "",
+        "track": "conventional",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "psi",
+        "unit_SI": "Pa",
+        "value": "42000",
+        "value_SI": 289579806.3130712
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "0b3719e187251e3e6f5c0d17",
+        "rule": "aerojet-extensometer"
+      },
+      {
+        "row_id": "14cc938fef3ff70942969c7d",
+        "rule": "aerojet-extensometer"
+      },
+      {
+        "row_id": "524f38ea1bcd6957f76a3402",
+        "rule": "aerojet-extensometer"
+      },
+      {
+        "row_id": "8546754eae3d2a0864acaeb3",
+        "rule": "aerojet-extensometer"
+      },
+      {
+        "row_id": "df834ce87e98602201a2a1fb",
+        "rule": "aerojet-extensometer"
+      },
+      {
+        "row_id": "524f38ea1bcd6957f76a3402",
+        "rule": "aerojet-head-travel"
+      },
+      {
+        "row_id": "6e02ec71d574fdf65b423474",
+        "rule": "aerojet-head-travel"
+      },
+      {
+        "row_id": "8546754eae3d2a0864acaeb3",
+        "rule": "aerojet-head-travel"
+      },
+      {
+        "row_id": "cac37af880c47c4c1ef84821",
+        "rule": "author-grade-link"
+      },
+      {
+        "row_id": "cae3e66be007960db90f1d01",
+        "rule": "author-grade-link"
+      },
+      {
+        "row_id": "f8b5c626c6dfba47999d3e7c",
+        "rule": "author-grade-link"
+      },
+      {
+        "row_id": "fedac8d72dc6c74e56168735",
+        "rule": "aerojet-head-travel"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "020a31f013bbbbbc7ecd40f6",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "0581d710475cc3323139528e",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "07ae0032a6a80f2edfae0e38",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "0ab3c08e5b0e4c9780f00250",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "0b3719e187251e3e6f5c0d17",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "0b631bd81836f700e648b685",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "0e6542c39366c503b014cf01",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "0f146d2617f28690461d3e54",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "12784655d94a722da389518b",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "12a8ae9047e369130f60bb14",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "14cc938fef3ff70942969c7d",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "1740b45e08251feb4d99f97b",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "1772f8f5dc99f76637f97aff",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "183f7bf096760d3af0ed9fd1",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "1ce0ab2696f1fb98e5f62d26",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "1e015e4e20e38669d8f781b2",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "1e9d96b8d9e092b4290a7d54",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "2b2d87855d50e2b4d92ba85e",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "39b482898774f0738b121911",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "3ba87b5405c92b19a254b217",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "40be4abc31c747e176d2c8cd",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "455b9ebb3db9d192d60a42dc",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "4866123e57581277914ebce9",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "4b4ef11a92b4be6c3e9572ef",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "4bbf9b71e2d3d0d856217074",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "4c966556dbcfe399d4b038b4",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "524f38ea1bcd6957f76a3402",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "54970c6dcadeb7c1f456abb6",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "587ee191e6725adb41ed0a27",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "6566381b83c79160ae7983c2",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "65e106495e6217670f1a064e",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "6706b7aebe098edd7adccc1f",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "6d0d139d691dc627c2648e50",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "6e02ec71d574fdf65b423474",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "6e317b1c466c49a1d2a5f095",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "6e9ff7f624d33ef6a47d2f78",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "74c1979a620a0839b2adeef7",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "755d4a7db7c82050b0051b24",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "7d3646aaff90d19368b4af0f",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "8255e7d3f5488289f4c95ad4",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "84576ffd0f1b33fd30cfbe70",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "8546754eae3d2a0864acaeb3",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "860c80514a710a7d1d8d3759",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "869ba6628ea8ee235ebf2ace",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "8835e232a0b79a577b7d18f9",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "8cbdb7271a1288cc6b8243ac",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "9117ea4520c9651211c2563b",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "914bce680ad1e977a77e9e8d",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "93d929b9368dca3506942bff",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "95305152e4468b565f6ad4fe",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "97b9dad784d032f4d9c6f6ee",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "98a17ce3cd92af4b06f673e4",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "9ccf0eb6913e195b6f5761d8",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "9cec1d6d9a4fb57dd5fc8bdd",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "a1ce0d27f339a8bead70cb77",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "a579ebab22d4b6597578d2c6",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "a76958d04e8a9c4a99465a76",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "b941f64394dc01ec94f2bfab",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "ba7b3fe4d920dcf2475e1797",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "be11ac1150a4b59a1f074140",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "be26245ee53a3b43a457cecc",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "cf3bbd12c8a66a0b14b4cb0b",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "d959c0845fc4e477fa5b1233",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "dba5f9a33fc34ce8c27e2307",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "df834ce87e98602201a2a1fb",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "e4e036e542f2778afa6a8bc6",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "e6917f2f9d86f6fa47dd7424",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "e76786c00a7f1d3f52457bd8",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "ebb86f03f3af1d17852d3dda",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "ed9ef5d03772f04e62a34696",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "eea5904b59c15d1abf2bb6ac",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "f4d2245547e5ee036cd3606a",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "f9d63482775b19170fbe77b2",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "fd516675d13e9a0c6f0e8beb",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "fedac8d72dc6c74e56168735",
+        "split_block": "cv-aerojet"
+      },
+      {
+        "row_id": "cac37af880c47c4c1ef84821",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "cae3e66be007960db90f1d01",
+        "split_block": "t6-casem"
+      },
+      {
+        "row_id": "f8b5c626c6dfba47999d3e7c",
+        "split_block": "t6-casem"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "",
+        "notes": "Report dated January 1964. Methods p. 11 and p. 111. Only unnotched specimens. Blank cells omitted.",
+        "publisher": "Aerojet General, report 2712",
+        "rights": "NASA NTRS metadata states GOV_PUBLIC_USE_PERMITTED. Verify underlying works.",
+        "rights_url": "https://ntrs.nasa.gov/citations/19660013527",
+        "sha256": "1954be3a5f61e1f54f9b9d96b96ad4469e247b669763271b337512121bc18a84",
+        "source_id": "cv-aerojet",
+        "title": "Cryogenic tensile properties of selected materials, NASA CR-71751",
+        "track": "conventional",
+        "url": "https://ntrs.nasa.gov/api/citations/19660013527/downloads/19660013527.pdf",
+        "year": "1964"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "",
+        "notes": "D. Casem and T. Walter. April 2026. §3.1 explicitly names 6061-T6511 and calls product plate. Verify mill form before extending results. Excludes generic background properties.",
+        "publisher": "DEVCOM Army Research Laboratory, ARL-TR-10325",
+        "rights": "Distribution Statement A, public release and unlimited distribution. Check third-party rights separately.",
+        "rights_url": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-10325.pdf",
+        "sha256": "acafb0ac5495184f2fa06a7565ab8237db22ca8390dfede45fb9196b9be4d01d",
+        "source_id": "t6-casem",
+        "title": "Mechanical Response of Five Metals at Strain Rates Approaching 100 k/s",
+        "track": "t6511",
+        "url": "https://arl.devcom.army.mil/wp-content/uploads/sites/3/ARL-TR-10325.pdf",
+        "year": "2026"
+      }
+    ]
+  }
+}

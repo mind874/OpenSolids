@@ -1,36 +1,28 @@
-"""Search and provenance inspection."""
+"""Find a specific processing route and trace conductivity back to its table."""
 
 import opensolids as osl
 
 
 def main() -> None:
-    print("Providers:", osl.list_providers())
-    print()
+    for hit in osl.search(family="CuCrZr", route="LPBF", required_properties=["k"]):
+        print(hit.id, hit.state, hit.orientation)
 
-    query = "in718"
-    hits = osl.search(query)
-    print(f"Search hits for {query!r}:")
-    for hit in hits:
-        print(
-            f"- {hit.id} | {hit.name} | provider={hit.provider} | "
-            f"properties={','.join(hit.property_coverage)}"
-        )
-    print()
+    # Select a named condition. The first search result has no special status.
+    result = osl.evaluate("cucrzr-lpbf-sat-zheng", "k", 298.15, purpose="reference")
+    row = result.evidence[0]
+    error = result.uncertainty[0]
+    print(result.material_id, result.provenance["condition"])
+    print(f"{row['basis']} k = {result.value:g} ± {error['value']:g} {result.units}")
+    print(error["kind"], row["notes"])
+    print(row["row_id"], row["locator"], row["flags"])
+    for source in result.sources:
+        print(source.title, source.url_or_citation_id)
+        print(source.license_notes)
+    print("Data revision", result.data_revision)
 
-    mat = osl.material("cucrzr")
-    print(f"Provenance for {mat.id}:")
-    for src in mat.sources:
-        print(f"source_id       : {src.source_id}")
-        print(f"title           : {src.title}")
-        print(f"url/citation    : {src.url_or_citation_id}")
-        print(f"extraction      : {src.extraction_method}")
-        print(f"license notes   : {src.license_notes}")
-        print()
-
-    print("Provider records remain available when needed:")
-    for hit in osl.search("cucrzr", include_provider_records=True):
-        if ":" in hit.id:
-            print(f"- {hit.id}")
+    # Requests without a suitable record stay visible on demand.
+    for hit in osl.search(family="Al6061-T6511", include_unavailable=True):
+        print(hit.id, hit.unavailable_reason or hit.property_coverage)
 
 
 if __name__ == "__main__":

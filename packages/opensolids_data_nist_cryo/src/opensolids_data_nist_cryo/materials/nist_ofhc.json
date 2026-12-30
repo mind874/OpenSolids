@@ -1,39 +1,122 @@
 {
+  "aliases": [
+    "OFHC Copper"
+  ],
+  "composition": null,
+  "condition": "OFHC",
   "id": "nist-cryo:oxygen-free-copper",
   "name": "Oxygen-Free Copper",
-  "aliases": ["OFHC Copper", "UNS C10100", "UNS C10200"],
-  "composition": "Cu",
-  "condition": "OFHC",
-  "notes": "Cryogenic OFHC specific-heat and expansion-coefficient fits from NIST.",
-  "sources": ["nist-cryo-src:oxygen-free-copper"],
+  "notes": "NIST reference fits. Manufacturing route, orientation and lot unspecified. Grouped OFHC source. No individual UNS assignment.",
   "properties": {
-    "cp": {
-      "units": "J/(kg*K)",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:oxygen-free-copper",
-      "model": {
-        "type": "log_polynomial",
-        "coefficients": [-1.91844, -0.15973, 8.61013, -18.996, 21.9661, -12.7328, 3.54322, -0.3797, 0.0]
-      }
-    },
     "alpha": {
-      "units": "1/K",
-      "valid_T_min": 4.0,
-      "valid_T_max": 300.0,
-      "recommended_T_min": 20.0,
-      "recommended_T_max": 293.15,
-      "source_id": "nist-cryo-src:oxygen-free-copper",
       "metadata": {
-        "original_units": "10^-6 /K",
-        "conversion_note": "Converted to 1/K by shifting log-polynomial intercept by -6."
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "source_fits": [
+          {
+            "coefficients": [
+              "-17.9081289",
+              "67.131914",
+              "-118.809316",
+              "109.9845997",
+              "-53.8696089",
+              "13.30247491",
+              "-1.30843441"
+            ],
+            "column": 2,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "10 (T < 50K); 5 (T \u2265 50K)",
+            "formula": "log10_polynomial",
+            "property": "alpha",
+            "table": 2,
+            "unit": "ppm/K"
+          }
+        ]
       },
       "model": {
-        "type": "log_polynomial",
-        "coefficients": [-23.9081289, 67.131914, -118.809316, 109.9845997, -53.8696089, 13.30247491, -1.30843441, 0.0, 0.0]
-      }
+        "coefficients": [
+          -23.9081289,
+          67.131914,
+          -118.809316,
+          109.9845997,
+          -53.8696089,
+          13.30247491,
+          -1.30843441
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:oxygen-free-copper",
+      "units": "1/K",
+      "valid_T_max": 300,
+      "valid_T_min": 4
+    },
+    "cp": {
+      "metadata": {
+        "data_origin": "published_fit",
+        "domain_basis": "equation_intersect_data",
+        "edition_note": "TRC coefficient d = -18.996. The 2000 paper, Table 2, has -18.99640. The intended precision is unresolved. This curve uses the TRC page.",
+        "source_fits": [
+          {
+            "coefficients": [
+              "-1.91844",
+              "-0.15973",
+              "8.61013",
+              "-18.996",
+              "21.9661",
+              "-12.7328",
+              "3.54322",
+              "-0.3797",
+              "0"
+            ],
+            "column": 1,
+            "data_K": [
+              4,
+              300
+            ],
+            "equation_K": [
+              4,
+              300
+            ],
+            "fit_error_pct": "10 (T < 15K); 5 (T \u2265 15K)",
+            "formula": "log10_polynomial",
+            "property": "cp",
+            "table": 2,
+            "unit": "J/(kg*K)"
+          }
+        ]
+      },
+      "model": {
+        "coefficients": [
+          -1.91844,
+          -0.15973,
+          8.61013,
+          -18.996,
+          21.9661,
+          -12.7328,
+          3.54322,
+          -0.3797,
+          0.0
+        ],
+        "type": "log_polynomial"
+      },
+      "recommended_T_max": 300,
+      "recommended_T_min": 4,
+      "source_id": "nist-cryo-src:oxygen-free-copper",
+      "units": "J/(kg*K)",
+      "valid_T_max": 300,
+      "valid_T_min": 4
     }
-  }
+  },
+  "sources": [
+    "nist-cryo-src:oxygen-free-copper"
+  ]
 }

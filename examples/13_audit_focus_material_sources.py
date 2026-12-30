@@ -1,86 +1,76 @@
-"""Audit focused materials and print per-property SI values with source IDs."""
+"""Trace every bundled test family and its reference coverage by exact condition."""
 
-from __future__ import annotations
+from collections import defaultdict
 
 import opensolids as osl
-from opensolids.units import CANONICAL_UNITS
-
-TEMPERATURE_K = 293.15
-MATERIAL_IDS = ("c101", "c110", "alsi10mg-am")
 
 
-def _value_at_temperature_si(mat, property_key: str, temperature_k: float) -> tuple[float, str]:
-    units = CANONICAL_UNITS.get(property_key, "")
-    value = float(getattr(mat, property_key)(temperature_k, units=units))
-    return value, units
-
-
-def _property_range_and_source(mat, property_key: str) -> tuple[float, float, str]:
-    if property_key != "diffusivity":
-        curve = mat.curve(property_key)
-        source_id = curve.source_ref.source_id if curve.source_ref else "n/a"
-        return curve.valid_T_min, curve.valid_T_max, source_id
-
-    try:
-        curve = mat.curve("diffusivity")
-        source_id = curve.source_ref.source_id if curve.source_ref else "n/a"
-        return curve.valid_T_min, curve.valid_T_max, source_id
-    except KeyError:
-        component_curves = [mat.curve("k"), mat.curve("cp")]
-        if "rho" in mat.available_properties():
-            component_curves.append(mat.curve("rho"))
-
-        valid_t_min = max(curve.valid_T_min for curve in component_curves)
-        valid_t_max = min(curve.valid_T_max for curve in component_curves)
-        return valid_t_min, valid_t_max, "derived"
-
-
-def _format_float(value: float) -> str:
-    return f"{value:.6g}"
-
-
-def _print_table(headers: list[str], rows: list[list[str]]) -> None:
-    widths = [len(header) for header in headers]
-    for row in rows:
-        for idx, cell in enumerate(row):
-            widths[idx] = max(widths[idx], len(cell))
-
-    header_line = " | ".join(header.ljust(widths[idx]) for idx, header in enumerate(headers))
-    separator_line = "-+-".join("-" * width for width in widths)
-    print(header_line)
-    print(separator_line)
-    for row in rows:
-        print(" | ".join(cell.ljust(widths[idx]) for idx, cell in enumerate(row)))
+def reference_support(hit):
+    if hit.unavailable_reason:
+        print(hit.id, hit.unavailable_reason)
+        return
+    mat = osl.material(hit.id)
+    print(mat.id, "reference data revision", hit.data_revision)
+    for key in mat.available_properties():
+        curve = mat.curve(key)
+        if curve.temperatures is None:
+            print(mat.id, key, "fit in K", curve.valid_T_min, curve.valid_T_max)
+            continue
+        result = mat.evaluate(key, curve.temperatures, purpose="reference")
+        print(mat.id, key, result.units, result.sources[0].url_or_citation_id)
+        for row in result.evidence:
+            print(
+                f"  {row['T_K']:g} K  {row['value_SI']:g}  "
+                f"{row['basis']}  {row['row_id']}  {row['locator']}"
+            )
 
 
 def main() -> None:
-    headers = [
-        "material",
-        "property",
-        "value_at_293.15K_SI",
-        "value_units",
-        "valid_T_range_K",
-        "source_id",
-    ]
-    rows: list[list[str]] = []
-
-    for material_id in MATERIAL_IDS:
-        mat = osl.material(material_id)
-        for property_key in mat.available_properties():
-            value, units = _value_at_temperature_si(mat, property_key, TEMPERATURE_K)
-            valid_t_min, valid_t_max, source_id = _property_range_and_source(mat, property_key)
-            rows.append(
-                [
-                    mat.id,
-                    property_key,
-                    _format_float(value),
-                    units,
-                    f"[{_format_float(valid_t_min)}, {_format_float(valid_t_max)}]",
-                    source_id,
-                ]
+    db = osl.observations.bundled()
+    groups = defaultdict(list)
+    for hit in db.discover():
+        groups[hit.condition.material].append(hit)
+    print("Combined observation revision", db.revision)
+    for family in sorted(set(groups) | {"C101", "GRCop-42"}):
+        print(f"\n{family}")
+        for ref in osl.search(family=family, include_unavailable=True):
+            reference_support(ref)
+        for hit in groups[family]:
+            condition = hit.condition
+            print(hit.pack_id, hit.source_id, hit.condition_id, hit.methods)
+            print(
+                " ",
+                condition.grade,
+                condition.route,
+                condition.state,
+                condition.orientation,
+                f"\n  {len(hit.row_ids)} observations including {hit.held_count} held",
+                f"\n  {hit.room_temperature_count} RT and "
+                f"{hit.unknown_temperature_count} unknown temperature across all rows",
             )
+            rows = db.find(
+                pack_id=hit.pack_id,
+                source_id=hit.source_id,
+                condition_id=hit.condition_id,
+            )
+            holds = {rule: why for r in rows for rule, why in r.holds.items()}
+            for rule, reason in sorted(holds.items()):
+                print("  Hold", rule, reason)
 
-    _print_table(headers, rows)
+    # C11000 identifies the EB-DED feed wire. The deposit has no local grade certificate.
+    for result in db.find(material="C110", route="EB-DED", property="sigma_uts"):
+        print(
+            result.condition_id,
+            result.condition.grade,
+            result.temperature_kind,
+            result.value,
+            result.unit,
+            result.uncertainty,
+            result.uncertainty_kind,
+            result.review_status,
+            result.flags,
+            result.row_id,
+        )
 
 
 if __name__ == "__main__":

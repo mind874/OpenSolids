@@ -1,0 +1,86 @@
+{
+  "aliases": [
+    "lc-zheng-ab-k"
+  ],
+  "condition": "as-built",
+  "id": "curated-public:cucrzr-lpbf-ab-zheng",
+  "metadata": {
+    "catalog_id": "cucrzr-lpbf-ab-zheng",
+    "condition_id": "lc-zheng-ab-k",
+    "details": "DiMetal-150, Ar, 30 µm layers, 67° rotation, no plate preheat. Section 3.1 reports 430 W, 900 mm/s and 110 µm hatch for validation cubes. Exact coupon parameters need verification. LFA 467 under Ar, ASTM E1461. Comparative cp and measured bulk density.",
+    "family": "CuCrZr",
+    "form": "10 × 10 × 3 mm",
+    "grade": "CuCrZr",
+    "orientation": "unknown",
+    "reported_grade": "CuCrZr, certified powder Cr 0.62, Zr 0.17 wt%",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "as-built",
+    "surface": "unknown"
+  },
+  "name": "CuCrZr LPBF (lc-zheng-ab-k)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "lc-zheng-ab-k",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 298.15,
+            "basis": "derived",
+            "condition_id": "lc-zheng-ab-k",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table 4 p. 16, AB",
+            "n": "",
+            "notes": "Calculated from diffusivity, density and cp.",
+            "row_id": "790382c4847fa0cfdb831f8b",
+            "source_id": "lc-zheng",
+            "statistic": "reported central value",
+            "temperature": "25",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "2.44",
+            "uncertainty_SI": 2.44,
+            "uncertainty_kind": "Reported ±, type unspecified",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "122.01",
+            "value_SI": 122.01
+          }
+        ],
+        "form": "10 × 10 × 3 mm",
+        "heat_treatment": "as-built",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          298.15
+        ],
+        "type": "discrete",
+        "values": [
+          122.01
+        ]
+      },
+      "source_id": "curated-public-src:lc-zheng",
+      "units": "W/(m*K)",
+      "valid_T_max": 298.15,
+      "valid_T_min": 298.15
+    }
+  },
+  "sources": [
+    "curated-public-src:lc-zheng"
+  ]
+}

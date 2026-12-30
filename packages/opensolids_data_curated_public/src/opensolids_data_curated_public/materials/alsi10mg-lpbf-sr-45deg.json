@@ -1,0 +1,331 @@
+{
+  "aliases": [
+    "lc-lehmhus-45"
+  ],
+  "condition": "stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface",
+  "id": "curated-public:alsi10mg-lpbf-sr-45deg",
+  "metadata": {
+    "catalog_id": "alsi10mg-lpbf-sr-45deg",
+    "condition_id": "lc-lehmhus-45",
+    "details": "EOS M290, 200 °C plate, bulk 370 W at 2000 mm/s, 90 µm hatch, 60 µm layers, 67° rotation. One hour ramp to stress relief. Strain rate 0.001/s. DIN EN 50125 at RT and DIN EN ISO 6892-2 elevated, ~20 min heating plus equilibration total.",
+    "family": "AlSi10Mg",
+    "form": "DIN 50125 round bar, 12 mm diameter, 60 mm gauge",
+    "grade": "AlSi10Mg",
+    "orientation": "45° polar from Z, azimuth 10°",
+    "reported_grade": "AlSi10Mg, printed Si 10.661 and Mg 0.2769 wt% mean",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface",
+    "surface": "as-built"
+  },
+  "name": "AlSi10Mg LPBF (lc-lehmhus-45)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "E": {
+      "metadata": {
+        "condition_id": "lc-lehmhus-45",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 398.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "",
+            "row_id": "c9cb60c01d8f3101209f2a95",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "125",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "7.66",
+            "uncertainty_SI": 7660000000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "67.48",
+            "value_SI": 67480000000.0
+          },
+          {
+            "T_K": 523.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "",
+            "row_id": "84f07617eaeaaaeaa455db94",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "250",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "GPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "1.20",
+            "uncertainty_SI": 1200000000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "GPa",
+            "unit_SI": "Pa",
+            "value": "50.74",
+            "value_SI": 50740000000.0
+          }
+        ],
+        "form": "DIN 50125 round bar, 12 mm diameter, 60 mm gauge",
+        "heat_treatment": "stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface",
+        "orientation": "45° polar from Z, azimuth 10°",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built"
+      },
+      "model": {
+        "temperatures": [
+          398.15,
+          523.15
+        ],
+        "type": "discrete",
+        "values": [
+          67480000000.0,
+          50740000000.0
+        ]
+      },
+      "source_id": "curated-public-src:lc-lehmhus",
+      "units": "Pa",
+      "valid_T_max": 523.15,
+      "valid_T_min": 398.15
+    },
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "lc-lehmhus-45",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 398.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "",
+            "row_id": "88381c8253851c413cc339a2",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "125",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "9.23",
+            "uncertainty_SI": 9230000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "238.26",
+            "value_SI": 238260000.0
+          },
+          {
+            "T_K": 523.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "",
+            "row_id": "04bab930d63da4c5165633a0",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "250",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "2.42",
+            "uncertainty_SI": 2420000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "174.11",
+            "value_SI": 174110000.0
+          },
+          {
+            "T_K": 723.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "2",
+            "notes": "",
+            "row_id": "0662ca6593e34ab3996b69e3",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "450",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "18.19",
+            "uncertainty_SI": 18190000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "39.30",
+            "value_SI": 39300000.0
+          }
+        ],
+        "form": "DIN 50125 round bar, 12 mm diameter, 60 mm gauge",
+        "heat_treatment": "stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface",
+        "orientation": "45° polar from Z, azimuth 10°",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built"
+      },
+      "model": {
+        "temperatures": [
+          398.15,
+          523.15,
+          723.15
+        ],
+        "type": "discrete",
+        "values": [
+          238260000.0,
+          174110000.0,
+          39300000.0
+        ]
+      },
+      "source_id": "curated-public-src:lc-lehmhus",
+      "units": "Pa",
+      "valid_T_max": 723.15,
+      "valid_T_min": 398.15
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "lc-lehmhus-45",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 398.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "Yield definition unspecified.",
+            "row_id": "903bd2bdff48a7b833be0bcd",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "125",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "4.11",
+            "uncertainty_SI": 4110000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "151.70",
+            "value_SI": 151700000.0
+          },
+          {
+            "T_K": 523.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "3",
+            "notes": "Yield definition unspecified.",
+            "row_id": "7f6070bdd053fe0a23713873",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "250",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "3.26",
+            "uncertainty_SI": 3260000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "135.75",
+            "value_SI": 135750000.0
+          },
+          {
+            "T_K": 723.15,
+            "basis": "measured",
+            "condition_id": "lc-lehmhus-45",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table A2 p. 32, 45° unturned",
+            "n": "2",
+            "notes": "Yield definition unspecified.",
+            "row_id": "1e030725099d54cb7981bad5",
+            "source_id": "lc-lehmhus",
+            "statistic": "mean",
+            "temperature": "450",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "18.21",
+            "uncertainty_SI": 18210000.0,
+            "uncertainty_kind": "standard deviation",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "37.96",
+            "value_SI": 37960000.0
+          }
+        ],
+        "form": "DIN 50125 round bar, 12 mm diameter, 60 mm gauge",
+        "heat_treatment": "stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface",
+        "orientation": "45° polar from Z, azimuth 10°",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "as-built",
+        "yield_definition": "reported yield, offset unspecified"
+      },
+      "model": {
+        "temperatures": [
+          398.15,
+          523.15,
+          723.15
+        ],
+        "type": "discrete",
+        "values": [
+          151700000.0,
+          135750000.0,
+          37960000.0
+        ]
+      },
+      "source_id": "curated-public-src:lc-lehmhus",
+      "units": "Pa",
+      "valid_T_max": 723.15,
+      "valid_T_min": 398.15
+    }
+  },
+  "sources": [
+    "curated-public-src:lc-lehmhus"
+  ]
+}

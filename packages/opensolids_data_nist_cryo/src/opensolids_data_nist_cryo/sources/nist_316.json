@@ -1,15 +1,26 @@
 {
+  "extraction_method": "reviewed equation transcription",
+  "license_notes": "Source: National Institute of Standards and Technology (NIST), Cryogenic Material Properties. OpenSolids adapted equations to SI, bounded their domains and assigned join ownership on 2026-12-29. See https://www.nist.gov/open/license for the applicable terms.",
+  "metadata": {
+    "disclaimer": "Users are responsible for verifying accuracy, currency and suitability of NIST data and derived products. No certification or design allowable is implied.",
+    "edition": "nist-trc-cryogenics-2026-12-29",
+    "original_units": {
+      "E": "GPa",
+      "cp": "J/(kg*K)",
+      "eps_th": "1e-5",
+      "k": "W/(m*K)"
+    },
+    "provider": "nist-cryo",
+    "revision": null,
+    "sha256": "382401031093d183450f601f285c156a4f7128ab3fcaa4df84729e658d31a659",
+    "sha256_basis": "Normalized source columns for the complete TRC page before SI conversion",
+    "temperature_unit": "K"
+  },
+  "organization": "National Institute of Standards and Technology",
+  "page_or_table": "k table 1 column 1, cp table 1 column 2, cp table 1 column 3, E table 2 column 1, E table 2 column 2, eps_th table 2 column 3",
+  "publisher": "NIST",
+  "retrieved_at": "2026-12-29",
   "source_id": "nist-cryo-src:stainless-steel-316",
   "title": "316 Stainless",
-  "publisher": "NIST",
-  "organization": "National Institute of Standards and Technology",
-  "url_or_citation_id": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm",
-  "license_notes": "NIST fair use/license statement applies; include attribution.",
-  "retrieved_at": "2026-02-15T00:00:00Z",
-  "page_or_table": "cryogenic property equation table",
-  "extraction_method": "fit-parse",
-  "metadata": {
-    "provider": "nist-cryo",
-    "disclaimer": "Engineering use requires independent verification for certification workflows."
-  }
+  "url_or_citation_id": "https://trc.nist.gov/cryogenics/materials/316Stainless/316Stainless_rev.htm"
 }

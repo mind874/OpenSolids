@@ -1,0 +1,195 @@
+{
+  "aliases": [
+    "ni-625-fe-1-sr"
+  ],
+  "condition": "stress relief 870 °C 1 h, forced air cool",
+  "id": "curated-public:in625-lpbf-powder-1-sr",
+  "metadata": {
+    "catalog_id": "in625-lpbf-powder-1-sr",
+    "condition_id": "ni-625-fe-1-sr",
+    "details": "Alloy 1, 4.28 wt% Fe and 0.024 wt% C as printed, Carpenter 15–45 µm powder. EOSINT M280, Ar, ~300 W, ~1000 mm/s, ~0.1 mm hatch, ~40 µm layers, 67° scan rotation. MTS 810 at 0.001/s. At 760 °C, Ar, 1 °C/s ramp and 10 min hold. Three tests per condition. LVDT strains.",
+    "family": "IN625",
+    "form": "EDM dogbone from 85 × 18 × 4 mm blank",
+    "grade": "Inconel 625",
+    "orientation": "horizontal",
+    "reported_grade": "IN625, UNS N06625 per source",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "stress relief 870 °C 1 h, forced air cool",
+    "surface": "unknown"
+  },
+  "name": "IN625 LPBF (ni-625-fe-1-sr)",
+  "notes": "Published points only. No interpolation or design allowable.",
+  "properties": {
+    "sigma_uts": {
+      "metadata": {
+        "condition_id": "ni-625-fe-1-sr",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 293.15,
+            "basis": "measured",
+            "condition_id": "ni-625-fe-1-sr",
+            "flags": [],
+            "locator": "Table 2, p. 14 | SR | Alloy 1 | 20 °C | sigma_uts",
+            "n": "3",
+            "notes": "",
+            "row_id": "0530be9affd9059c292658a5",
+            "source_id": "ni-625-fe",
+            "statistic": "reported central value",
+            "temperature": "20",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "15",
+            "uncertainty_SI": 15000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "1000",
+            "value_SI": 1000000000.0
+          },
+          {
+            "T_K": 1033.15,
+            "basis": "measured",
+            "condition_id": "ni-625-fe-1-sr",
+            "flags": [],
+            "locator": "Table 2, p. 14 | SR | Alloy 1 | 760 °C | sigma_uts",
+            "n": "3",
+            "notes": "",
+            "row_id": "bab9a62bbf93d681cf679a28",
+            "source_id": "ni-625-fe",
+            "statistic": "reported central value",
+            "temperature": "760",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "10",
+            "uncertainty_SI": 10000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "370",
+            "value_SI": 370000000.0
+          }
+        ],
+        "form": "EDM dogbone from 85 × 18 × 4 mm blank",
+        "heat_treatment": "stress relief 870 °C 1 h, forced air cool",
+        "orientation": "horizontal",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          293.15,
+          1033.15
+        ],
+        "type": "discrete",
+        "values": [
+          1000000000.0,
+          370000000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-625-fe",
+      "units": "Pa",
+      "valid_T_max": 1033.15,
+      "valid_T_min": 293.15
+    },
+    "sigma_y": {
+      "metadata": {
+        "condition_id": "ni-625-fe-1-sr",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 293.15,
+            "basis": "measured",
+            "condition_id": "ni-625-fe-1-sr",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 2, p. 14 | SR | Alloy 1 | 20 °C | sigma_y",
+            "n": "3",
+            "notes": "Yield offset unspecified.",
+            "row_id": "df55ae185919b082bb84ee03",
+            "source_id": "ni-625-fe",
+            "statistic": "reported central value",
+            "temperature": "20",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "10",
+            "uncertainty_SI": 10000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "645",
+            "value_SI": 645000000.0
+          },
+          {
+            "T_K": 1033.15,
+            "basis": "measured",
+            "condition_id": "ni-625-fe-1-sr",
+            "flags": [
+              "check tensile definition or conditions"
+            ],
+            "locator": "Table 2, p. 14 | SR | Alloy 1 | 760 °C | sigma_y",
+            "n": "3",
+            "notes": "Yield offset unspecified.",
+            "row_id": "1046447046165f4e12fe927c",
+            "source_id": "ni-625-fe",
+            "statistic": "reported central value",
+            "temperature": "760",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "MPa to Pa for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "15",
+            "uncertainty_SI": 15000000.0,
+            "uncertainty_kind": "reported ±, definition unspecified",
+            "unit": "MPa",
+            "unit_SI": "Pa",
+            "value": "360",
+            "value_SI": 360000000.0
+          }
+        ],
+        "form": "EDM dogbone from 85 × 18 × 4 mm blank",
+        "heat_treatment": "stress relief 870 °C 1 h, forced air cool",
+        "orientation": "horizontal",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable.",
+        "surface": "unknown",
+        "yield_definition": "reported yield, offset unspecified"
+      },
+      "model": {
+        "temperatures": [
+          293.15,
+          1033.15
+        ],
+        "type": "discrete",
+        "values": [
+          645000000.0,
+          360000000.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-625-fe",
+      "units": "Pa",
+      "valid_T_max": 1033.15,
+      "valid_T_min": 293.15
+    }
+  },
+  "sources": [
+    "curated-public-src:ni-625-fe"
+  ]
+}

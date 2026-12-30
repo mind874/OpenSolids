@@ -1,0 +1,81 @@
+{
+  "aliases": [
+    "Eichler 316L series 4"
+  ],
+  "condition": "fresh powder, no post-build heat treatment",
+  "id": "curated-public:ss316l-lpbf-fresh-eichler",
+  "metadata": {
+    "catalog_id": "ss316l-lpbf-fresh-eichler",
+    "condition_id": "ss316l-lpbf-fresh-eichler",
+    "details": "Steady-state heat flow meter, ISO 8301. Thermal impedance under ASTM D5470 with a thickness regression to remove contact losses. Series protocol with one 6 h measurement and five 90 min measurements. Mean weighting and aggregate uncertainty unspecified. Conceptlaser M1, nitrogen shielding, no plate preheat or post-build heat treatment. Reported laser setting 180 W. Turned to Ra 1.6 µm. Separate cubes supplied the density results. Line scanning at 800 mm/s, reported energy density 62.5 J/mm³.",
+    "family": "SS316L",
+    "form": "Nominal Ø42 mm discs, 5, 10 and 15 mm thickness series",
+    "grade": "316L",
+    "orientation": "unknown",
+    "representation": "discrete",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "fresh powder, no post-build heat treatment",
+    "surface": "turned, Ra 1.6 µm"
+  },
+  "name": "SS316L LPBF fresh powder (Eichler series 4)",
+  "notes": "Series 4 at 50 °C only. The three thicknesses support a single study result. No independent replicate count, numerical uncertainty or directional tensor is assigned.",
+  "properties": {
+    "k": {
+      "metadata": {
+        "condition_id": "ss316l-lpbf-fresh-eichler",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 323.15,
+            "basis": "measured",
+            "condition_id": "ss316l-lpbf-fresh-eichler",
+            "flags": [
+              "series weighting unspecified",
+              "no aggregate uncertainty",
+              "orientation unknown"
+            ],
+            "locator": "Figure 7 caption, p. 9, series 4",
+            "n": null,
+            "notes": "Individual build orientation unspecified. The paper's relative density statements for the separate cubes disagree.",
+            "protocol_discs": 3,
+            "row_id": "c9ef000f4cfb5601186e8e91",
+            "source_id": "curated-public-src:eichler-2024",
+            "statistic": "reported series mean",
+            "temperature": "50",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Converted °C to kelvin by adding 273.15. Retained the published series result."
+            ],
+            "uncertainty": null,
+            "uncertainty_SI": null,
+            "uncertainty_kind": null,
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "15.12",
+            "value_SI": 15.12
+          }
+        ],
+        "method": "Steady-state heat flow meter, ISO 8301. Thermal impedance under ASTM D5470 with a thickness regression to remove contact losses.",
+        "review_status": "reference",
+        "scope": "Series 4 at 50 °C only. The three thicknesses support a single study result. No independent replicate count, numerical uncertainty or directional tensor is assigned."
+      },
+      "model": {
+        "temperatures": [
+          323.15
+        ],
+        "type": "discrete",
+        "values": [
+          15.12
+        ]
+      },
+      "source_id": "curated-public-src:eichler-2024",
+      "units": "W/(m*K)",
+      "valid_T_max": 323.15,
+      "valid_T_min": 323.15
+    }
+  },
+  "sources": [
+    "curated-public-src:eichler-2024"
+  ]
+}

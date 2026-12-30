@@ -1,7 +1,6 @@
 from opensolids.providers.ntrs_openapi.compliance import apply_redistributions
 
 
-
 def test_apply_redistributions_marks_records_inactive():
     records = [
         {

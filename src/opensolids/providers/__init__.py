@@ -5,7 +5,7 @@ from .ntrs_openapi.provider import NTRSOpenAPIProvider
 
 __all__ = [
     "CuratedPublicProvider",
+    "MilHdbk5Provider",
     "NISTCryoProvider",
     "NTRSOpenAPIProvider",
-    "MilHdbk5Provider",
 ]

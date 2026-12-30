@@ -1,0 +1,4586 @@
+{
+  "credits": {
+    "lc-candela": {
+      "authors": "Valentina Candela, Luca Zanini, Marialaura Tocci, Massimiliano Bonesso, Carlo Scian, Mourad El Idrissi, Giacomo Favero, Michele Ballan, Stefano Corradetti, Razvan Dima, Girogio Keppel, Simone Mancin, Adriano Pepato and Piergiorgio Sonato",
+      "changes": "Regrouped the direction-specific tensile and thermal results. Added SI conversions, sample counts, uncertainty labels and a hold for conflicting average strength.",
+      "doi": "10.1016/j.jnucmat.2024.155135",
+      "license": "© the authors. CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Tables 2 and 3, page 12",
+      "sha256_basis": "Normalized transcription of Tables 2 and 3 and the comparison from the conclusion in tools/data/candela2024.json. The PDF bytes are not archived.",
+      "version": "Journal of Nuclear Materials 597 (2024) 155135"
+    },
+    "lc-xie": {
+      "authors": "Haofeng Xie, Xiangpeng Tang, Fujia Sun, Rui Zhao, Gangqiang Li, Chao Zhang, Guoliang Huang, Shaoli Fu, Bo Peng, Liyan Dong, Hao Chu, Honglei Zhou, Xiaohong Chen and Ping Liu",
+      "changes": "Selected the authors’ CuCrZr series. Transcribed results, digitized original markers, cross-checked plotted tensile and thermal data and added SI conversions, flags and holds.",
+      "doi": "10.1016/j.jmrt.2025.10.172",
+      "license": "© the authors. CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Sections 2 and 3. Figures 2b–d, 3 and 11a–c. Table 4, present work only.",
+      "sha256_basis": "Normalized controls in tools/data/xie2025.json, including the approximate density input and three publisher figure digests. Full article bytes are not archived.",
+      "version": "Journal of Materials Research and Technology 39 (2025), 5468–5479"
+    }
+  },
+  "row_details": {
+    "01b2e6baffa8e8e98ff30e2d": {
+      "history": {
+        "cell": "117.33±8.4",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1080f11fd56ddcf85c25496c": {
+      "history": {
+        "cell": "119.9±3.2",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1205b47a798e0bda89555cfa": {
+      "history": {
+        "cell": "439±10",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "128bb857cbaa28e88835a3e9": {
+      "history": {
+        "cell": "319±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1476cc259b5301ae7ab0e7dc": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 482.7465,
+        "current_induced_ablation_reported": false,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          1237,
+          286
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          257,
+          191
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "1956f15543f6da4432ee751e": {
+      "history": {
+        "cell": "258.36±2.5",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1992da5b052667669719c87a": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 302.9008,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2750,
+          268
+        ],
+        "thermal_balance": {
+          "density_control": {
+            "locator": "Section 2.3, Eq. 1",
+            "method": "Archimedes",
+            "statistic": "approximately",
+            "temperature": "unspecified",
+            "unit": "g/cm^3",
+            "value": "8.85"
+          },
+          "implied_W_per_mK": 303.732,
+          "implied_minus_source_W_per_mK": 0.732,
+          "readings_cp_J_per_gK_and_D_mm2_per_s": [
+            "0.440",
+            "78.0"
+          ],
+          "rule": "Diagnostic from rounded inputs only. Density test temperature unspecified."
+        },
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "1aaeff08e7a5e170fd878f67": {
+      "history": {
+        "cell": "320±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1cea60ae22d7acaba95963b7": {
+      "history": {
+        "cell": "400±10",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "1dbc216dbdb3a4fdb438c90d": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 86.0,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          1891,
+          196
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "1e87e36f1d8fff9f8ab0fd8e": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 487.4388,
+        "current_induced_ablation_reported": false,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1126,
+          148
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "20d4b41ac071fc20db43e4c5": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 319.9491,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2416,
+          134
+        ],
+        "thermal_balance": {
+          "density_control": {
+            "locator": "Section 2.3, Eq. 1",
+            "method": "Archimedes",
+            "statistic": "approximately",
+            "temperature": "unspecified",
+            "unit": "g/cm^3",
+            "value": "8.85"
+          },
+          "implied_W_per_mK": 329.2377,
+          "implied_minus_source_W_per_mK": 9.2377,
+          "readings_cp_J_per_gK_and_D_mm2_per_s": [
+            "0.38",
+            "97.9"
+          ],
+          "rule": "Diagnostic from rounded inputs only. Density test temperature unspecified."
+        },
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "2176e72b6f9a4772ed21091e": {
+      "history": {
+        "cell": "15.8±0.3",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 2,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "2219e514ad721f304ebd970c": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 97.9,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          1671,
+          77
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "279a73f4aa8cd15b7c88dc35": {
+      "history": {
+        "cell": "377±7",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 2,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "2d92ea4ee546ce4ff99bc383": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 92.0,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          1781,
+          136
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "34ed7135aab440c4a4409de9": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 175.2039,
+        "current_induced_ablation_reported": false,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1528,
+          467
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "39fa4823570864622a1a724e": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 492.2535,
+        "current_induced_ablation_reported": false,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          1386,
+          258
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          426,
+          182
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "3b5796c49a68aff164131e0c": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 420.8809,
+        "current_induced_ablation_reported": false,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1190,
+          216
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "3b5ad69a67681b524cee39cc": {
+      "history": {
+        "cell": "462±11",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 2,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "3e1307765e32ffe17030c1f3": {
+      "history": {
+        "cell": "17.5±4.4",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "47602b2ac0090ba4c2a6ca77": {
+      "history": {
+        "cell": "382±8",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "4a0e8fe5502038c2a468174b": {
+      "history": {
+        "cell": "309±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "4a90771f4ab34ca12403a7cf": {
+      "history": {
+        "cell": "13.0±1.6",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "4ae74989477b9e7a8f6cb3c2": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 6.194,
+        "current_induced_ablation_reported": false,
+        "figure": "11c",
+        "figure_3_last_px": [
+          573,
+          1096
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          673,
+          1321
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "4b8dd3cb8ba222df3c8cac05": {
+      "history": {
+        "cell": "85.6±2.1",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "56911200209fc829f18ae982": {
+      "history": {
+        "cell": "31.8±2.3",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "5e20c59bccaf4fcf9c65ae39": {
+      "history": {
+        "cell": "127.41±10.9",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 2,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "6960c00b85d37104764ca28a": {
+      "history": {
+        "cell": "117.02±6.9",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "6aa93a7dd7c1d118e4b92332": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 140.493,
+        "current_induced_ablation_reported": true,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          410,
+          932
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          766,
+          515
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "6b582e94ae9f8281f2cbb9cc": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 0.004,
+          "v1": 0.35,
+          "v2": 0.55,
+          "x1_px": 923,
+          "x2_px": 1474,
+          "y1_px": 454,
+          "y2_px": 10
+        },
+        "comparison_tolerance": 0.004,
+        "control_in_source_units": 0.4,
+        "figure": "2b",
+        "marker": "green star, present work",
+        "pixel": [
+          1198,
+          343
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "differential_scanning_calorimetry",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "6c392f1ee2a916d488d20aa2": {
+      "history": {
+        "cell": "353±12",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "75301df5b257a1c5148a869f": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 8.6567,
+        "current_induced_ablation_reported": true,
+        "figure": "11c",
+        "figure_3_last_px": [
+          450,
+          1154
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          756,
+          1288
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "7611a72d490a6df80e92800d": {
+      "history": {
+        "cell": "341±8",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "79210bbd25942a2876c5d242": {
+      "history": {
+        "cell": "189.61±3",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "79f68eee40fd34276b980151": {
+      "history": {
+        "cell": "313±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "7db2b2a7f35d116b4bafebb3": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 21.194,
+        "current_induced_ablation_reported": false,
+        "figure": "11c",
+        "figure_3_last_px": [
+          1424,
+          1076
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          424,
+          1120
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "7e4b2477fdc974e3ef7ceba5": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 0.004,
+          "v1": 0.35,
+          "v2": 0.55,
+          "x1_px": 923,
+          "x2_px": 1474,
+          "y1_px": 454,
+          "y2_px": 10
+        },
+        "comparison_tolerance": 0.004,
+        "control_in_source_units": 0.3901,
+        "figure": "2b",
+        "marker": "green star, present work",
+        "pixel": [
+          1088,
+          365
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "differential_scanning_calorimetry",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "7ef2c2c9a6c40b9bd5bc2d7c": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 65.0,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          2112,
+          406
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "7fd6190e99257d2971dc94dd": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 0.004,
+          "v1": 0.35,
+          "v2": 0.55,
+          "x1_px": 923,
+          "x2_px": 1474,
+          "y1_px": 454,
+          "y2_px": 10
+        },
+        "comparison_tolerance": 0.004,
+        "control_in_source_units": 0.4396,
+        "figure": "2b",
+        "marker": "green star, present work",
+        "pixel": [
+          1308,
+          255
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "differential_scanning_calorimetry",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "8a8ed6382b6416ff40fb10d8": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 14.0299,
+        "current_induced_ablation_reported": false,
+        "figure": "11c",
+        "figure_3_last_px": [
+          1020,
+          1150
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          196,
+          1216
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "915805cf68fed957fc214bea": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 566.1972,
+        "current_induced_ablation_reported": false,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          745,
+          86
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          193,
+          112
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "967a3c7a7f54446d83fc4670": {
+      "history": {
+        "cell": "338±11",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "991c045a09fe70ba3cbf0452": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 432.6264,
+        "current_induced_ablation_reported": false,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1359,
+          204
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "9b25b9fd7aec24078f6460d1": {
+      "history": {
+        "cell": "104.44±6.3",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "9b9b4d1db3c1afff96376634": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 159.5432,
+        "current_induced_ablation_reported": false,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1613,
+          483
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "9dddebccefa5c2d59b8935f7": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 0.004,
+          "v1": 0.35,
+          "v2": 0.55,
+          "x1_px": 923,
+          "x2_px": 1474,
+          "y1_px": 454,
+          "y2_px": 10
+        },
+        "comparison_tolerance": 0.004,
+        "control_in_source_units": 0.5,
+        "figure": "2b",
+        "marker": "green star, present work",
+        "pixel": [
+          1418,
+          121
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "differential_scanning_calorimetry",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "a17c04fbe2fe25fb651fcf38": {
+      "history": {
+        "cell": "336±6",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "a3bf2c9137cd18d7befb76c0": {
+      "history": {
+        "cell": "212±6",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "a625d1e9ac78b51cdbb311f5": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 10,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 1105,
+          "x2_px": 1782,
+          "y1_px": 646,
+          "y2_px": 33
+        },
+        "comparison_tolerance": 10,
+        "control_in_source_units": 109.6248,
+        "current_induced_ablation_reported": true,
+        "figure": "11b",
+        "marker": "green star, present work",
+        "pixel": [
+          1698,
+          534
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "a8821396ec8981ef7067c2dc": {
+      "history": {
+        "cell": "291±11",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "ab287ddc7581b079b16d67fe": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 330.0,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2374,
+          55
+        ],
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "aba03ac8e76adc88f7333436": {
+      "history": {
+        "cell": "12.9±0.2",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "ac17ee3aaf15d6b36b9ae84a": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 98.9,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          1629,
+          67
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "b473b5a21e2c948b892d9879": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 303.9186,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2638,
+          260
+        ],
+        "thermal_balance": {
+          "density_control": {
+            "locator": "Section 2.3, Eq. 1",
+            "method": "Archimedes",
+            "statistic": "approximately",
+            "temperature": "unspecified",
+            "unit": "g/cm^3",
+            "value": "8.85"
+          },
+          "implied_W_per_mK": 304.44,
+          "implied_minus_source_W_per_mK": 0.44,
+          "readings_cp_J_per_gK_and_D_mm2_per_s": [
+            "0.400",
+            "86.0"
+          ],
+          "rule": "Diagnostic from rounded inputs only. Density test temperature unspecified."
+        },
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "be09da4db355981f1f607429": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 286.9975,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2862,
+          393
+        ],
+        "thermal_balance": {
+          "density_control": {
+            "locator": "Section 2.3, Eq. 1",
+            "method": "Archimedes",
+            "statistic": "approximately",
+            "temperature": "unspecified",
+            "unit": "g/cm^3",
+            "value": "8.85"
+          },
+          "implied_W_per_mK": 287.625,
+          "implied_minus_source_W_per_mK": 0.625,
+          "readings_cp_J_per_gK_and_D_mm2_per_s": [
+            "0.50",
+            "65"
+          ],
+          "rule": "Diagnostic from rounded inputs only. Density test temperature unspecified."
+        },
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "c0ba3abb7cb4b9f62b462a33": {
+      "history": {
+        "cell": "17.4±0.8",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "c2cfa5b1965d2cce5a8fc140": {
+      "history": {
+        "cell": "316±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "c391c8d6ce80825f62fe5ad7": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 0.004,
+          "v1": 0.35,
+          "v2": 0.55,
+          "x1_px": 923,
+          "x2_px": 1474,
+          "y1_px": 454,
+          "y2_px": 10
+        },
+        "comparison_tolerance": 0.004,
+        "control_in_source_units": 0.3802,
+        "figure": "2b",
+        "marker": "green star, present work",
+        "pixel": [
+          978,
+          387
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "differential_scanning_calorimetry",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "c5e6ffbad3fa25e8a62d50b8": {
+      "history": {
+        "cell": "155±5",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "cf2b16429b5497a647a4b1de": {
+      "history": {
+        "cell": "101±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "d4c5bfa030e67ab85b66f579": {
+      "history": {
+        "cell": "101±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "dc9ced51541da5005ef7be06": {
+      "history": {
+        "cell": "115±10.5",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "dcfcc6b044186ea5cf0a7b24": {
+      "history": {
+        "cell": "121.3±0.1",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "deacd7cc25e5289eaed152de": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 1,
+          "v1": 60,
+          "v2": 100,
+          "x1_px": 1616,
+          "x2_px": 2167,
+          "y1_px": 456,
+          "y2_px": 56
+        },
+        "comparison_tolerance": 1,
+        "control_in_source_units": 78.0,
+        "figure": "2c",
+        "marker": "green star, present work",
+        "pixel": [
+          2001,
+          276
+        ],
+        "underlying_basis": "measured"
+      },
+      "method": "laser_flash",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "e539532f80c4b132a69dc7bf": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 236.6197,
+        "current_induced_ablation_reported": false,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          791,
+          749
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          596,
+          424
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "edb46709aee4e874176c5242": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 10.5224,
+        "current_induced_ablation_reported": false,
+        "figure": "11c",
+        "figure_3_last_px": [
+          818,
+          1000
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          590,
+          1263
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "f43c33873b335f86c9cfedb3": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 6,
+          "v1": 0,
+          "v2": 600,
+          "x1_px": 171,
+          "x2_px": 850,
+          "y1_px": 648,
+          "y2_px": 80
+        },
+        "comparison_tolerance": 6,
+        "control_in_source_units": 180.6338,
+        "current_induced_ablation_reported": false,
+        "figure": "11a",
+        "figure_3_peak_px": [
+          555,
+          853
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          681,
+          477
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "f9e1d9c95f7610879d448fe6": {
+      "history": {
+        "cell": "313±5",
+        "heat_flux_count": 3,
+        "machined": true,
+        "reference": "pure Cu",
+        "samples": 1,
+        "standard": "ASTM E1225-20",
+        "test_temperature": "unknown"
+      },
+      "method": "guarded_comparative_longitudinal_heat_flow",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "fa28a1d16ee5ec2396f12a9f": {
+      "history": {
+        "cell": "313±8",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "fa4aec926e9e145d99fcdb00": {
+      "history": {
+        "cell": "12.8±0.8",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "fa87015c2b17f6248afdb378": {
+      "history": {
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 1000,
+          "check_tolerance_in_source_unit": 2,
+          "v1": 280,
+          "v2": 330,
+          "x1_px": 2359,
+          "x2_px": 2918,
+          "y1_px": 448,
+          "y2_px": 55
+        },
+        "comparison_tolerance": 2,
+        "control_in_source_units": 316.0051,
+        "figure": "2d",
+        "marker": "green star, present work",
+        "pixel": [
+          2527,
+          165
+        ],
+        "thermal_balance": {
+          "density_control": {
+            "locator": "Section 2.3, Eq. 1",
+            "method": "Archimedes",
+            "statistic": "approximately",
+            "temperature": "unspecified",
+            "unit": "g/cm^3",
+            "value": "8.85"
+          },
+          "implied_W_per_mK": 317.538,
+          "implied_minus_source_W_per_mK": 1.538,
+          "readings_cp_J_per_gK_and_D_mm2_per_s": [
+            "0.390",
+            "92.0"
+          ],
+          "rule": "Diagnostic from rounded inputs only. Density test temperature unspecified."
+        },
+        "underlying_basis": "derived"
+      },
+      "method": "conductivity_from_diffusivity_cp_density",
+      "transformations": [
+        "Digitized the authors’ marker. The tolerance describes the reading only."
+      ]
+    },
+    "fb02cd72341edc43f5766814": {
+      "history": {
+        "cell": "379±5",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    },
+    "fba48564befb19578d93dfef": {
+      "history": {
+        "aggregation": "unspecified",
+        "calibration": {
+          "T1_degC": 0,
+          "T2_degC": 800,
+          "check_tolerance_in_source_unit": 0.6,
+          "v1": 0,
+          "v2": 40,
+          "x1_px": 176,
+          "x2_px": 839,
+          "y1_px": 1404,
+          "y2_px": 868
+        },
+        "comparison_tolerance": 0.6,
+        "control_in_source_units": 18.0597,
+        "current_induced_ablation_reported": false,
+        "figure": "11c",
+        "figure_3_last_px": [
+          1280,
+          841
+        ],
+        "marker": "green star, present work",
+        "pixel": [
+          258,
+          1162
+        ],
+        "underlying_basis": "measured",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Cross-checked the reported result against the authors’ graphics. No reported reading was replaced by a digitization."
+      ]
+    },
+    "ff02bbe7bb2c7683f4f45408": {
+      "history": {
+        "cell": "34.1±4.6",
+        "crosshead_mm_min": [
+          1,
+          2
+        ],
+        "machined": true,
+        "samples": 3,
+        "strain_measurement": "knife-edge extensometer",
+        "test_temperature": "unknown",
+        "yield_definition": "unspecified"
+      },
+      "method": "uniaxial_tensile",
+      "transformations": [
+        "Retained the original directional mean and uncertainty definition."
+      ]
+    }
+  },
+  "support": {
+    "lc-candela": [
+      {
+        "locator": "Normalized transcription of Tables 2 and 3 and the comparison from the conclusion in tools/data/candela2024.json. The PDF bytes are not archived.",
+        "sha256": "f3675091faa73b1019920cc536b98b9446026d17f74b3cdab8e3dc5ef1f37887",
+        "url": "https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf"
+      }
+    ],
+    "lc-xie": [
+      {
+        "locator": "Normalized controls in tools/data/xie2025.json, including the approximate density input and three publisher figure digests. Full article bytes are not archived.",
+        "sha256": "7be1dd1d5c1d93f08323fcb7601eef15463d765f332757af1f78dda43590761f",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2238785425027139"
+      },
+      {
+        "locator": "Publisher JPEG for Figure 2",
+        "sha256": "e8285417ddf45f55a8803b2042c00de2a2d536448599c0281af250bc8d3b8648",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2238785425027139-gr2_lrg.jpg"
+      },
+      {
+        "locator": "Publisher JPEG for Figure 3",
+        "sha256": "3f5db4793886e8ad735f14bb7b7a23e832763819906cade0cb18415762e34dfc",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2238785425027139-gr3_lrg.jpg"
+      },
+      {
+        "locator": "Publisher JPEG for Figure 11",
+        "sha256": "b67bf5285846f2df0f2b74a8fae37b80218223d27b6983e830bacbebfddf887d",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2238785425027139-gr11_lrg.jpg"
+      }
+    ]
+  },
+  "tables": {
+    "chemistry": [],
+    "conditions": [
+      {
+        "condition_id": "lc-candela-0h",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "as-built",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-0h-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "as-built",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-0v",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "as-built",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-0v-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "as-built",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-1h",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 1 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-1h-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 1 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-1v",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 1 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-1v-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 1 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-3h",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 3 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-3h-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 3 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-3v",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 3 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-3v-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 3 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-6h",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 6 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-6h-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "horizontal",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 6 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-6v",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ISO 6892, Instron 3369, 1 mm/min elastic and 2 mm/min plastic. Test temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "tensile bar, Fig. 3",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 6 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-candela-6v-k",
+        "details": "EOSINT M280, 370 W at 450 mm/s, 0.07 mm hatch, 0.03 mm layers, 5 mm stripes. Machined surfaces. ASTM E1225-20 comparative longitudinal heat flow with pure Cu reference. Three fluxes per specimen. Temperature unspecified.",
+        "family": "CuCrZr",
+        "form": "cylindrical sample, 1 cm² cross section",
+        "grade": "CuCrZr powder, 0.88 Cr and 0.06 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "vertical",
+        "route": "LPBF",
+        "state": "direct age 550 °C for 6 h in nitrogen, oven cooling, 150 °C/h heating and cooling",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-xie-hot",
+        "details": "TruPrint 1000, 515 nm, 485 W, 400 mm/s, 90 µm hatch, 30 µm layers, 67° rotation, 316L substrate, Ar. Gleeble 3500, LVDT. Heating at 4 °C/s, holding 5 min and testing at 1 mm/min.",
+        "family": "CuCrZr",
+        "form": "machined tensile bar, 5 mm diameter and 10 mm gauge",
+        "grade": "CuCrZr powder 0.50–0.70 Cr and 0.06–0.15 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "XOY plane",
+        "route": "LPBF",
+        "state": "direct age 500 °C for 1 h, furnace cool under nitrogen",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-xie-rt",
+        "details": "TruPrint 1000, 515 nm, 485 W, 400 mm/s, 90 µm hatch, 30 µm layers, 67° rotation, 316L substrate, Ar. Ambient tensile test with Zwick laser extensometer. Fig. 3 identifies 25 °C, displacement rate 1 mm/min.",
+        "family": "CuCrZr",
+        "form": "EDM tensile bar",
+        "grade": "CuCrZr powder 0.50–0.70 Cr and 0.06–0.15 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "XOY plane",
+        "route": "LPBF",
+        "state": "direct age 500 °C for 1 h, furnace cool under nitrogen",
+        "track": "light_copper"
+      },
+      {
+        "condition_id": "lc-xie-thermal",
+        "details": "TruPrint 1000, 515 nm, 485 W, 400 mm/s, 90 µm hatch, 30 µm layers, 67° rotation, 316L substrate, Ar. LFA 467. Sapphire reference DSC, ISO 11357-4:2021, Ar at 20 K/min. Archimedes density. Heat-flow direction unspecified.",
+        "family": "CuCrZr",
+        "form": "LFA disc, 12.7 × 2.5 mm and 23 mg DSC sample",
+        "grade": "CuCrZr powder 0.50–0.70 Cr and 0.06–0.15 Zr wt%",
+        "material": "CuCrZr",
+        "orientation": "XOY plane",
+        "route": "LPBF",
+        "state": "direct age 500 °C for 1 h, furnace cool under nitrogen",
+        "track": "light_copper"
+      }
+    ],
+    "holds": [
+      {
+        "reason": "The two as-built UTS means in Table 2 average to 235.18 MPa. The conclusion gives 253 MPa. Confirm the directional numbers before use.",
+        "rule": "candela-average"
+      },
+      {
+        "reason": "The 25 °C conductivity uses a heat capacity taken from a different source. No matching calorimetry was established here.",
+        "rule": "xie-ambient"
+      },
+      {
+        "reason": "At 100 °C the published rounded inputs imply about 329 W/(m·K). Figure 2d gives about 320. Check the inputs and their rounding.",
+        "rule": "xie-inputs"
+      },
+      {
+        "reason": "At 25 °C the reported UTS and Figure 3 peak are about 585 MPa. Figure 11a shows about 566 MPa. The plotted and reported results disagree.",
+        "rule": "xie-peak"
+      },
+      {
+        "reason": "The abstract and discussion give 180 MPa. Table 4 gives 199 MPa. Do not average.",
+        "rule": "xie-conflict"
+      },
+      {
+        "reason": "The authors report current-induced ablation during testing at 700 °C. Verify specimen integrity and thermal history.",
+        "rule": "xie-ablation"
+      },
+      {
+        "reason": "At 700 °C the text gives 3.8% and Figure 3 ends near 3.9%. Figure 11c places its marker near 8.7%.",
+        "rule": "xie-extension"
+      }
+    ],
+    "loading": [],
+    "observations": [
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3h",
+        "csv_row": 460,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "01b2e6baffa8e8e98ff30e2d",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "8.4",
+        "uncertainty_SI": 8400000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "117.33",
+        "value_SI": 117330000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1v",
+        "csv_row": 455,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "1080f11fd56ddcf85c25496c",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "3.2",
+        "uncertainty_SI": 3200000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "119.9",
+        "value_SI": 119900000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3h",
+        "csv_row": 457,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "1205b47a798e0bda89555cfa",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "439",
+        "value_SI": 439000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6h-k",
+        "csv_row": 471,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, horizontal",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "128bb857cbaa28e88835a3e9",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "319",
+        "value_SI": 319.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0h",
+        "csv_row": 437,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions|specific hold",
+        "hold_ids": "candela-average",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "1956f15543f6da4432ee751e",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "2.5",
+        "uncertainty_SI": 2500000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "258.36",
+        "value_SI": 258360000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3v-k",
+        "csv_row": 466,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, vertical",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1aaeff08e7a5e170fd878f67",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "320",
+        "value_SI": 320.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6h",
+        "csv_row": 467,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "1cea60ae22d7acaba95963b7",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "400",
+        "value_SI": 400000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1h",
+        "csv_row": 449,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "2",
+        "notes": "Test temperature unspecified. Total elongation. Only two successful tests per section 3.6.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "2176e72b6f9a4772ed21091e",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "0.3",
+        "uncertainty_SI": 0.003,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "15.8",
+        "value_SI": 0.158
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1h",
+        "csv_row": 448,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "2",
+        "notes": "Test temperature unspecified. Yield definition unspecified. Only two successful tests per section 3.6.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "279a73f4aa8cd15b7c88dc35",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "7",
+        "uncertainty_SI": 7000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "377",
+        "value_SI": 377000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1h",
+        "csv_row": 447,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "2",
+        "notes": "Test temperature unspecified.  Only two successful tests per section 3.6.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "3b5ad69a67681b524cee39cc",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "11",
+        "uncertainty_SI": 11000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "462",
+        "value_SI": 462000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3h",
+        "csv_row": 459,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "3e1307765e32ffe17030c1f3",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "4.4",
+        "uncertainty_SI": 0.044,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "17.5",
+        "value_SI": 0.175
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1v",
+        "csv_row": 452,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "47602b2ac0090ba4c2a6ca77",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "8",
+        "uncertainty_SI": 8000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "382",
+        "value_SI": 382000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3h-k",
+        "csv_row": 461,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, horizontal",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "4a0e8fe5502038c2a468174b",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "309",
+        "value_SI": 309.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6v",
+        "csv_row": 474,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "4a90771f4ab34ca12403a7cf",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "1.6",
+        "uncertainty_SI": 0.016,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "13.0",
+        "value_SI": 0.13
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0v",
+        "csv_row": 445,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "4b8dd3cb8ba222df3c8cac05",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "2.1",
+        "uncertainty_SI": 2100000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "85.6",
+        "value_SI": 85600000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0h",
+        "csv_row": 439,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "56911200209fc829f18ae982",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "2.3",
+        "uncertainty_SI": 0.023,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "31.8",
+        "value_SI": 0.318
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1h",
+        "csv_row": 450,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "2",
+        "notes": "Test temperature unspecified.  Only two successful tests per section 3.6.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "5e20c59bccaf4fcf9c65ae39",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "10.9",
+        "uncertainty_SI": 10900000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "127.41",
+        "value_SI": 127410000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6v",
+        "csv_row": 475,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "6960c00b85d37104764ca28a",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "6.9",
+        "uncertainty_SI": 6900000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "117.02",
+        "value_SI": 117020000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3h",
+        "csv_row": 458,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "6c392f1ee2a916d488d20aa2",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "12",
+        "uncertainty_SI": 12000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "353",
+        "value_SI": 353000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1v",
+        "csv_row": 453,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "7611a72d490a6df80e92800d",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "8",
+        "uncertainty_SI": 8000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "341",
+        "value_SI": 341000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0h",
+        "csv_row": 438,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "79210bbd25942a2876c5d242",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "3",
+        "uncertainty_SI": 3000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "189.61",
+        "value_SI": 189610000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1v-k",
+        "csv_row": 456,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, vertical",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "79f68eee40fd34276b980151",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "313",
+        "value_SI": 313.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6v",
+        "csv_row": 472,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "967a3c7a7f54446d83fc4670",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "11",
+        "uncertainty_SI": 11000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "338",
+        "value_SI": 338000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0h",
+        "csv_row": 440,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "9b25b9fd7aec24078f6460d1",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "6.3",
+        "uncertainty_SI": 6300000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "104.44",
+        "value_SI": 104440000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3v",
+        "csv_row": 463,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "a17c04fbe2fe25fb651fcf38",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "6",
+        "uncertainty_SI": 6000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "336",
+        "value_SI": 336000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0v",
+        "csv_row": 442,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions|specific hold",
+        "hold_ids": "candela-average",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "a3bf2c9137cd18d7befb76c0",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "6",
+        "uncertainty_SI": 6000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "212",
+        "value_SI": 212000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6v",
+        "csv_row": 473,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "a8821396ec8981ef7067c2dc",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "11",
+        "uncertainty_SI": 11000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "291",
+        "value_SI": 291000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3v",
+        "csv_row": 464,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "aba03ac8e76adc88f7333436",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "0.2",
+        "uncertainty_SI": 0.002,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "12.9",
+        "value_SI": 0.129
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6h",
+        "csv_row": 469,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "c0ba3abb7cb4b9f62b462a33",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "0.8",
+        "uncertainty_SI": 0.008,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "17.4",
+        "value_SI": 0.174
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1h-k",
+        "csv_row": 451,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, horizontal",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "c2cfa5b1965d2cce5a8fc140",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "316",
+        "value_SI": 316.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0v",
+        "csv_row": 443,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "c5e6ffbad3fa25e8a62d50b8",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "155",
+        "value_SI": 155000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0v-k",
+        "csv_row": 446,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, vertical",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "cf2b16429b5497a647a4b1de",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "101",
+        "value_SI": 101.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0h-k",
+        "csv_row": 441,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, horizontal",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "d4c5bfa030e67ab85b66f579",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "101",
+        "value_SI": 101.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6h",
+        "csv_row": 470,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "dc9ced51541da5005ef7be06",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "10.5",
+        "uncertainty_SI": 10500000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "115",
+        "value_SI": 115000000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3v",
+        "csv_row": 465,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "E",
+        "reference_K": null,
+        "row_id": "dcfcc6b044186ea5cf0a7b24",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "0.1",
+        "uncertainty_SI": 100000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "GPa",
+        "unit_SI": "Pa",
+        "value": "121.3",
+        "value_SI": 121300000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6v-k",
+        "csv_row": 476,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 3 p. 12, vertical",
+        "n": "1",
+        "notes": "One specimen at three fluxes. Temperature unspecified. Ageing temperature is a processing condition.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "f9e1d9c95f7610879d448fe6",
+        "source_id": "lc-candela",
+        "statistic": "mean across three heat fluxes",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5.0,
+        "uncertainty_kind": "Reported ±, type unspecified",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "313",
+        "value_SI": 313.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-6h",
+        "csv_row": 468,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, horizontal",
+        "n": "3",
+        "notes": "Test temperature unspecified. Yield definition unspecified.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "fa28a1d16ee5ec2396f12a9f",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "8",
+        "uncertainty_SI": 8000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "313",
+        "value_SI": 313000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-1v",
+        "csv_row": 454,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "fa4aec926e9e145d99fcdb00",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "0.8",
+        "uncertainty_SI": 0.008,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "12.8",
+        "value_SI": 0.128
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-3v",
+        "csv_row": 462,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "fb02cd72341edc43f5766814",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "5",
+        "uncertainty_SI": 5000000.0,
+        "uncertainty_kind": "standard deviation",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "379",
+        "value_SI": 379000000.0
+      },
+      {
+        "T_K": null,
+        "basis": "measured",
+        "condition_id": "lc-candela-0v",
+        "csv_row": 444,
+        "expansion_kind": "",
+        "flags": "file unverified|test T unspecified",
+        "hold_ids": "",
+        "locator": "Table 2 p. 12, vertical",
+        "n": "3",
+        "notes": "Test temperature unspecified. Total elongation.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "ff02bbe7bb2c7683f4f45408",
+        "source_id": "lc-candela",
+        "statistic": "mean",
+        "temperature": "",
+        "temperature_unit": "",
+        "track": "light_copper",
+        "uncertainty": "4.6",
+        "uncertainty_SI": 0.046,
+        "uncertainty_kind": "standard deviation",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "34.1",
+        "value_SI": 0.341
+      },
+      {
+        "T_K": 373.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 130,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.1, Fig. 2b text",
+        "n": "",
+        "notes": "DSC. Authors borrow the ambient value from their Ref. 26. That point is excluded.",
+        "property": "cp",
+        "reference_K": null,
+        "row_id": "c391c8d6ce80825f62fe5ad7",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "J/(g*K)",
+        "unit_SI": "J/(kg*K)",
+        "value": "0.38",
+        "value_SI": 380.0
+      },
+      {
+        "T_K": 573.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 279,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2b, green star",
+        "n": "",
+        "notes": "DSC with sapphire reference.",
+        "property": "cp",
+        "reference_K": null,
+        "row_id": "7e4b2477fdc974e3ef7ceba5",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "0.004",
+        "uncertainty_SI": 4.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "J/(g*K)",
+        "unit_SI": "J/(kg*K)",
+        "value": "0.390",
+        "value_SI": 390.0
+      },
+      {
+        "T_K": 773.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 280,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2b, green star",
+        "n": "",
+        "notes": "DSC with sapphire reference.",
+        "property": "cp",
+        "reference_K": null,
+        "row_id": "6b582e94ae9f8281f2cbb9cc",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "0.004",
+        "uncertainty_SI": 4.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "J/(g*K)",
+        "unit_SI": "J/(kg*K)",
+        "value": "0.400",
+        "value_SI": 400.0
+      },
+      {
+        "T_K": 973.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 281,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2b, green star",
+        "n": "",
+        "notes": "DSC with sapphire reference.",
+        "property": "cp",
+        "reference_K": null,
+        "row_id": "7fd6190e99257d2971dc94dd",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "0.004",
+        "uncertainty_SI": 4.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "J/(g*K)",
+        "unit_SI": "J/(kg*K)",
+        "value": "0.440",
+        "value_SI": 440.0
+      },
+      {
+        "T_K": 1173.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 131,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.1, Fig. 2b text",
+        "n": "",
+        "notes": "DSC. Authors borrow the ambient value from their Ref. 26. That point is excluded.",
+        "property": "cp",
+        "reference_K": null,
+        "row_id": "9dddebccefa5c2d59b8935f7",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "900",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "J/(g*K)",
+        "unit_SI": "J/(kg*K)",
+        "value": "0.50",
+        "value_SI": 500.0
+      },
+      {
+        "T_K": 298.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 132,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.1, Fig. 2c text",
+        "n": "",
+        "notes": "Direct laser flash diffusivity.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "ac17ee3aaf15d6b36b9ae84a",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "25",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "99",
+        "value_SI": 9.9e-05
+      },
+      {
+        "T_K": 373.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 282,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2c, green star",
+        "n": "",
+        "notes": "Laser flash.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "2219e514ad721f304ebd970c",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "1",
+        "uncertainty_SI": 1e-06,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "97.9",
+        "value_SI": 9.79e-05
+      },
+      {
+        "T_K": 573.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 283,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2c, green star",
+        "n": "",
+        "notes": "Laser flash.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "2d92ea4ee546ce4ff99bc383",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "1",
+        "uncertainty_SI": 1e-06,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "92.0",
+        "value_SI": 9.2e-05
+      },
+      {
+        "T_K": 773.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 284,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2c, green star",
+        "n": "",
+        "notes": "Laser flash.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "1dbc216dbdb3a4fdb438c90d",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "1",
+        "uncertainty_SI": 1e-06,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "86.0",
+        "value_SI": 8.6e-05
+      },
+      {
+        "T_K": 973.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 285,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2c, green star",
+        "n": "",
+        "notes": "Laser flash.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "deacd7cc25e5289eaed152de",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "1",
+        "uncertainty_SI": 1e-06,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "78.0",
+        "value_SI": 7.8e-05
+      },
+      {
+        "T_K": 1173.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 133,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.1, Fig. 2c text",
+        "n": "",
+        "notes": "Direct laser flash diffusivity.",
+        "property": "diffusivity",
+        "reference_K": null,
+        "row_id": "7ef2c2c9a6c40b9bd5bc2d7c",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "900",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "mm^2/s",
+        "unit_SI": "m^2/s",
+        "value": "65",
+        "value_SI": 6.5e-05
+      },
+      {
+        "T_K": 298.15,
+        "basis": "derived",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 134,
+        "expansion_kind": "",
+        "flags": "file unverified|specific hold",
+        "hold_ids": "xie-ambient",
+        "locator": "Section 3.1, Fig. 2d text",
+        "n": "",
+        "notes": "Eq. 1 uses density, diffusivity and cp. Ambient cp taken from authors’ reference 26. Fig. 2d marker appears near 330.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "ab287ddc7581b079b16d67fe",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "25",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "329",
+        "value_SI": 329.0
+      },
+      {
+        "T_K": 373.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 286,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading|specific hold",
+        "hold_ids": "xie-inputs",
+        "locator": "Fig. 2d, green star",
+        "n": "",
+        "notes": "Author-derived product of diffusivity, density and cp. At 100 °C published rounded components imply ~329 W/(m K), check against this marker.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "20d4b41ac071fc20db43e4c5",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "2",
+        "uncertainty_SI": 2.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "320",
+        "value_SI": 320.0
+      },
+      {
+        "T_K": 573.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 287,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2d, green star",
+        "n": "",
+        "notes": "Author-derived product of diffusivity, density and cp.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "fa87015c2b17f6248afdb378",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "2",
+        "uncertainty_SI": 2.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "316",
+        "value_SI": 316.0
+      },
+      {
+        "T_K": 773.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 288,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2d, green star",
+        "n": "",
+        "notes": "Author-derived product of diffusivity, density and cp.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "b473b5a21e2c948b892d9879",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "2",
+        "uncertainty_SI": 2.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "304",
+        "value_SI": 304.0
+      },
+      {
+        "T_K": 973.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 289,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 2d, green star",
+        "n": "",
+        "notes": "Author-derived product of diffusivity, density and cp.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "1992da5b052667669719c87a",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "2",
+        "uncertainty_SI": 2.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "303",
+        "value_SI": 303.0
+      },
+      {
+        "T_K": 1173.15,
+        "basis": "derived",
+        "condition_id": "lc-xie-thermal",
+        "csv_row": 135,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.1, Fig. 2d text",
+        "n": "",
+        "notes": "Eq. 1 uses density, diffusivity and cp.",
+        "property": "k",
+        "reference_K": null,
+        "row_id": "be09da4db355981f1f607429",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "900",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "W/(m*K)",
+        "unit_SI": "W/(m*K)",
+        "value": "287",
+        "value_SI": 287.0
+      },
+      {
+        "T_K": 298.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-rt",
+        "csv_row": 117,
+        "expansion_kind": "",
+        "flags": "file unverified|check tensile definition or conditions|specific hold",
+        "hold_ids": "xie-peak",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "915805cf68fed957fc214bea",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "25",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "585",
+        "value_SI": 585000000.0
+      },
+      {
+        "T_K": 373.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 119,
+        "expansion_kind": "",
+        "flags": "file unverified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "1476cc259b5301ae7ab0e7dc",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "482",
+        "value_SI": 482000000.0
+      },
+      {
+        "T_K": 573.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 121,
+        "expansion_kind": "",
+        "flags": "file unverified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "39fa4823570864622a1a724e",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "493",
+        "value_SI": 493000000.0
+      },
+      {
+        "T_K": 773.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 123,
+        "expansion_kind": "",
+        "flags": "file unverified|check tensile definition or conditions",
+        "hold_ids": "",
+        "locator": "Table 4, present work, 500 °C",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "e539532f80c4b132a69dc7bf",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "237",
+        "value_SI": 237000000.0
+      },
+      {
+        "T_K": 873.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 125,
+        "expansion_kind": "",
+        "flags": "specific hold|file unverified|check tensile definition or conditions",
+        "hold_ids": "xie-conflict",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified. Conflict with Table 4 (199 MPa at 600 °C). Retained §3.2, consistent with abstract, Fig. 3 and conclusion. Hold for review.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "f43c33873b335f86c9cfedb3",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "600",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "180",
+        "value_SI": 180000000.0
+      },
+      {
+        "T_K": 973.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 127,
+        "expansion_kind": "",
+        "flags": "file unverified|check tensile definition or conditions|specific hold",
+        "hold_ids": "xie-ablation",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified. Authors report current-induced ablation at 700 °C.",
+        "property": "sigma_uts",
+        "reference_K": null,
+        "row_id": "6aa93a7dd7c1d118e4b92332",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "140",
+        "value_SI": 140000000.0
+      },
+      {
+        "T_K": 298.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-rt",
+        "csv_row": 290,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "1e87e36f1d8fff9f8ab0fd8e",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "25",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "487",
+        "value_SI": 487000000.0
+      },
+      {
+        "T_K": 373.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 291,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "3b5796c49a68aff164131e0c",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "421",
+        "value_SI": 421000000.0
+      },
+      {
+        "T_K": 573.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 292,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "991c045a09fe70ba3cbf0452",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "433",
+        "value_SI": 433000000.0
+      },
+      {
+        "T_K": 773.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 293,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "34ed7135aab440c4a4409de9",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "175",
+        "value_SI": 175000000.0
+      },
+      {
+        "T_K": 873.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 294,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading",
+        "hold_ids": "",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "9b9b4d1db3c1afff96376634",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "600",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "160",
+        "value_SI": 160000000.0
+      },
+      {
+        "T_K": 973.15,
+        "basis": "digitized",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 295,
+        "expansion_kind": "",
+        "flags": "file unverified|figure reading|specific hold",
+        "hold_ids": "xie-ablation",
+        "locator": "Fig. 11b, present work",
+        "n": "4",
+        "notes": "Yield convention and aggregation unknown. Section 3.2 reports poorly defined elastic stage. Review before use.",
+        "property": "sigma_y",
+        "reference_K": null,
+        "row_id": "a625d1e9ac78b51cdbb311f5",
+        "source_id": "lc-xie",
+        "statistic": "approximate marker centre",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "10",
+        "uncertainty_SI": 10000000.0,
+        "uncertainty_kind": "estimated read-off tolerance only",
+        "unit": "MPa",
+        "unit_SI": "Pa",
+        "value": "110",
+        "value_SI": 110000000.0
+      },
+      {
+        "T_K": 298.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-rt",
+        "csv_row": 118,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "8a8ed6382b6416ff40fb10d8",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "25",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "14.4",
+        "value_SI": 0.144
+      },
+      {
+        "T_K": 373.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 120,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "fba48564befb19578d93dfef",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "100",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "18.0",
+        "value_SI": 0.18
+      },
+      {
+        "T_K": 573.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 122,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "7db2b2a7f35d116b4bafebb3",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "300",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "21.1",
+        "value_SI": 0.211
+      },
+      {
+        "T_K": 773.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 124,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Table 4, present work, 500 °C",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "edb46709aee4e874176c5242",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "500",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "10.2",
+        "value_SI": 0.102
+      },
+      {
+        "T_K": 873.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 126,
+        "expansion_kind": "",
+        "flags": "file unverified",
+        "hold_ids": "",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "4ae74989477b9e7a8f6cb3c2",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "600",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "6.1",
+        "value_SI": 0.061
+      },
+      {
+        "T_K": 973.15,
+        "basis": "measured",
+        "condition_id": "lc-xie-hot",
+        "csv_row": 128,
+        "expansion_kind": "",
+        "flags": "file unverified|specific hold",
+        "hold_ids": "xie-extension|xie-ablation",
+        "locator": "Section 3.2, Fig. 3 discussion",
+        "n": "4",
+        "notes": "Four tests per temperature. Aggregation unspecified. Authors report current-induced ablation at 700 °C.",
+        "property": "elongation",
+        "reference_K": null,
+        "row_id": "75301df5b257a1c5148a869f",
+        "source_id": "lc-xie",
+        "statistic": "reported",
+        "temperature": "700",
+        "temperature_unit": "degC",
+        "track": "light_copper",
+        "uncertainty": "",
+        "uncertainty_SI": null,
+        "uncertainty_kind": "",
+        "unit": "%",
+        "unit_SI": "1",
+        "value": "3.8",
+        "value_SI": 0.038
+      }
+    ],
+    "row_holds": [
+      {
+        "row_id": "1956f15543f6da4432ee751e",
+        "rule": "candela-average"
+      },
+      {
+        "row_id": "a3bf2c9137cd18d7befb76c0",
+        "rule": "candela-average"
+      },
+      {
+        "row_id": "ab287ddc7581b079b16d67fe",
+        "rule": "xie-ambient"
+      },
+      {
+        "row_id": "20d4b41ac071fc20db43e4c5",
+        "rule": "xie-inputs"
+      },
+      {
+        "row_id": "915805cf68fed957fc214bea",
+        "rule": "xie-peak"
+      },
+      {
+        "row_id": "f43c33873b335f86c9cfedb3",
+        "rule": "xie-conflict"
+      },
+      {
+        "row_id": "6aa93a7dd7c1d118e4b92332",
+        "rule": "xie-ablation"
+      },
+      {
+        "row_id": "a625d1e9ac78b51cdbb311f5",
+        "rule": "xie-ablation"
+      },
+      {
+        "row_id": "75301df5b257a1c5148a869f",
+        "rule": "xie-extension"
+      },
+      {
+        "row_id": "75301df5b257a1c5148a869f",
+        "rule": "xie-ablation"
+      }
+    ],
+    "screening": [
+      {
+        "row_id": "01b2e6baffa8e8e98ff30e2d",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1080f11fd56ddcf85c25496c",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1205b47a798e0bda89555cfa",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "128bb857cbaa28e88835a3e9",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1476cc259b5301ae7ab0e7dc",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "1956f15543f6da4432ee751e",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1992da5b052667669719c87a",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "1aaeff08e7a5e170fd878f67",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1cea60ae22d7acaba95963b7",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "1dbc216dbdb3a4fdb438c90d",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "1e87e36f1d8fff9f8ab0fd8e",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "20d4b41ac071fc20db43e4c5",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "2176e72b6f9a4772ed21091e",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "2219e514ad721f304ebd970c",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "279a73f4aa8cd15b7c88dc35",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "2d92ea4ee546ce4ff99bc383",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "34ed7135aab440c4a4409de9",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "39fa4823570864622a1a724e",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "3b5796c49a68aff164131e0c",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "3b5ad69a67681b524cee39cc",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "3e1307765e32ffe17030c1f3",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "47602b2ac0090ba4c2a6ca77",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "4a0e8fe5502038c2a468174b",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "4a90771f4ab34ca12403a7cf",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "4ae74989477b9e7a8f6cb3c2",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "4b8dd3cb8ba222df3c8cac05",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "56911200209fc829f18ae982",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "5e20c59bccaf4fcf9c65ae39",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "6960c00b85d37104764ca28a",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "6aa93a7dd7c1d118e4b92332",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "6b582e94ae9f8281f2cbb9cc",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "6c392f1ee2a916d488d20aa2",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "75301df5b257a1c5148a869f",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "7611a72d490a6df80e92800d",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "79210bbd25942a2876c5d242",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "79f68eee40fd34276b980151",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "7db2b2a7f35d116b4bafebb3",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "7e4b2477fdc974e3ef7ceba5",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "7ef2c2c9a6c40b9bd5bc2d7c",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "7fd6190e99257d2971dc94dd",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "8a8ed6382b6416ff40fb10d8",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "915805cf68fed957fc214bea",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "967a3c7a7f54446d83fc4670",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "991c045a09fe70ba3cbf0452",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "9b25b9fd7aec24078f6460d1",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "9b9b4d1db3c1afff96376634",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "9dddebccefa5c2d59b8935f7",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "a17c04fbe2fe25fb651fcf38",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "a3bf2c9137cd18d7befb76c0",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "a625d1e9ac78b51cdbb311f5",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "a8821396ec8981ef7067c2dc",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "ab287ddc7581b079b16d67fe",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "aba03ac8e76adc88f7333436",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "ac17ee3aaf15d6b36b9ae84a",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "b473b5a21e2c948b892d9879",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "be09da4db355981f1f607429",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "c0ba3abb7cb4b9f62b462a33",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "c2cfa5b1965d2cce5a8fc140",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "c391c8d6ce80825f62fe5ad7",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "c5e6ffbad3fa25e8a62d50b8",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "cf2b16429b5497a647a4b1de",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "d4c5bfa030e67ab85b66f579",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "dc9ced51541da5005ef7be06",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "dcfcc6b044186ea5cf0a7b24",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "deacd7cc25e5289eaed152de",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "e539532f80c4b132a69dc7bf",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "edb46709aee4e874176c5242",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "f43c33873b335f86c9cfedb3",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "f9e1d9c95f7610879d448fe6",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "fa28a1d16ee5ec2396f12a9f",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "fa4aec926e9e145d99fcdb00",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "fa87015c2b17f6248afdb378",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "fb02cd72341edc43f5766814",
+        "split_block": "lc-candela"
+      },
+      {
+        "row_id": "fba48564befb19578d93dfef",
+        "split_block": "lc-xie"
+      },
+      {
+        "row_id": "ff02bbe7bb2c7683f4f45408",
+        "split_block": "lc-candela"
+      }
+    ],
+    "source_links": [],
+    "sources": [
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.1016/j.jnucmat.2024.155135",
+        "notes": "Normalized transcription of Tables 2 and 3 and the comparison from the conclusion in tools/data/candela2024.json. The PDF bytes are not archived.",
+        "publisher": "Elsevier, Journal of Nuclear Materials",
+        "rights": "CC BY 4.0. Credit authors and identify modifications. Check third-party material separately.",
+        "rights_url": "https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf",
+        "sha256": "f3675091faa73b1019920cc536b98b9446026d17f74b3cdab8e3dc5ef1f37887",
+        "source_id": "lc-candela",
+        "title": "Influence of heat treatments on low-power-LPBFed CuCrZr for nuclear fusion applications",
+        "track": "light_copper",
+        "url": "https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf",
+        "year": "2024"
+      },
+      {
+        "accessed": "2026-12-29",
+        "doi": "10.1016/j.jmrt.2025.10.172",
+        "notes": "Normalized controls in tools/data/xie2025.json, including the approximate density input and three publisher figure digests. Full article bytes are not archived.",
+        "publisher": "Elsevier, Journal of Materials Research and Technology",
+        "rights": "CC BY 4.0. Credit authors and identify modifications. Check third-party material separately.",
+        "rights_url": "https://www.sciencedirect.com/science/article/pii/S2238785425027139",
+        "sha256": "7be1dd1d5c1d93f08323fcb7601eef15463d765f332757af1f78dda43590761f",
+        "source_id": "lc-xie",
+        "title": "Tensile and thermal properties, and microstructural evolution of additive-manufactured CuCrZr alloy at elevated temperature",
+        "track": "light_copper",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2238785425027139",
+        "year": "2025"
+      }
+    ]
+  }
+}

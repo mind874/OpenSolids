@@ -1,111 +1,101 @@
-# Contributing Temperature-Dependent Data
+# Contributing material data
 
-This guide covers adding new `k(T)` and `sigma_y(T)` datasets to OpenSolids with
-consistent SI units and provenance metadata.
+Start with one source, one condition and one property definition. Preserve what the source actually says, including uncertainty about identity. For the current gaps, filter the [priority matrix](../materials/priority_coverage.csv) by route and property and inspect the [catalog](../materials/explorer.html) before adding a new experiment. Use the [review queue](decisions/research_review.md) to distinguish a missing source, a reported reference value and a held result.
 
-## Scope
+## Choose how to represent the result
 
-- Temperature-dependent curves only (not single-point room-temperature anchors).
-- Curves are stored in provider data packs under `packages/*/src/*/materials/*.json`.
-- Source metadata is stored under `packages/*/src/*/sources/*.json`.
+| Evidence | Destination | What the reader can do |
+| --- | --- | --- |
+| Original measurement, method-specific result, derived observation, digitized marker or reported room-temperature result | [Observation catalog](observations.md) | Retrieve the record, specimen, method and limitations. No interpolation or numerical fallback. |
+| Conflicting units, identity, table cells, test history or status | Hold with a stable reason and supporting locator, or keep outside distribution if rights are unresolved | Inspect the disagreement where distribution permits. A held record cannot be a numerical reference. |
+| Reviewed property with an explicit numerical temperature and a reproducible source cell | A discrete reference in a numerical provider | Evaluate the exact published coordinates. A singleton is valid. |
+| Published equation with reviewed coefficients, units, branch convention and independent controls | A continuous reference, currently limited to [NIST](nist.md) in the release packs | Evaluate strictly within the intersection of supported data and equation intervals. |
+| Selected unheld data, a published simulation input, a derived value or a same-alloy approximation | Explicitly reviewed [profile](profiles.md) with its actual basis | Make preliminary comparisons. Never silently substitute it for a test. |
+| Unconfirmed grade, inferred condition or unresolved source terms | Separate research record | Investigate before including any values. |
 
-## 1. Normalize to SI Before Writing JSON
+A chart marker inherits the precision of the chart and its calibration. Record page, panel, marker identity, axis transforms, control points and residuals. Keep digitization error separate from experimental scatter. An isolated room-temperature label remains `RT`. A missing test temperature remains `unknown`. A furnace setting, heat treatment or pretest temperature does not identify a specimen’s test temperature.
 
-OpenSolids stores curve values in canonical SI:
+## Adding a preliminary profile
 
-- Temperature axis `T`: `K`
-- Thermal conductivity `k`: `W/(m*K)`
-- Yield strength `sigma_y`: `Pa`
+Keep the source records separate. Add an ordered recipe to [the profile library](../src/opensolids/_profiles/), then register its name, aliases, process, related profile and illustration. Preserve the true source material, route, condition, test method, locator and units. State why a proxy is relevant and what the transfer leaves unresolved. Document any assumed room value. A nominal value has no test coordinate. Only explicitly ordered inputs from a compatible series may interpolate. Never connect unrelated builds or interpolate strength setpoints.
 
-Common conversions:
+Check every transcription independently, including any unit conversion, source terms and group selection. Add controls in [the profile tests](../tests/unit/test_profiles.py). Review the change to each profile before running `python tools/profile_gate.py --write`. Rebuild the [notices](../tools/notices.py), [gallery pages](../tools/profile_catalog.py) and [offline explorer](../tools/catalog_explorer.py), then run the [release checks](release.md). A new revision pin records an agreed recipe. It cannot validate source accuracy.
 
-- `T_K = T_C + 273.15`
-- `T_K = (T_F - 32) * 5/9 + 273.15`
-- `sigma_y(Pa) = sigma_y(MPa) * 1e6`
-- `sigma_y(Pa) = sigma_y(GPa) * 1e9`
-- `k(W/(m*K)) = k(W/(cm*K)) * 100`
+## Capture the evidence
 
-If the source uses other units, convert to SI first, then store SI values only.
+1. **Find the primary record.** Store a stable source ID, creators, title, publisher, edition, retrieval date, DOI or URL, exact file digest with its scope and an unambiguous locator. Include page and table, worksheet and cell, or the plotted series and marker. Link corrections, supplements, methods and shared datasets. Count a duplicated table once.
+2. **Review reuse and attribution.** Record the terms and link, credit, changes and any restrictions on each component. Public access alone is insufficient. Keep private documents, workbooks and raw caches outside the release. The [source notices](../NOTICE.md) identify distributed extracts. If redistribution remains unclear, restrict the source to local review.
+3. **Separate conditions.** Keep the reported grade and the reviewed grade, chemistry and specification, heat or lot, product form, dimensions, temper, orientation with coordinate convention, surface and thermal history. For AM add feedstock and reuse, machine and process variant, parameter set, layer and scanning details, atmosphere, build and specimen locations, support removal, stress relief, HIP, heat treatment, machining, porosity and density method where known. Label missing information explicitly. Feed wire identity alone cannot establish deposit chemistry.
+4. **Keep test definitions.** Preserve the original test standard and edition when reported, specimen ID and geometry, method, loading mode and direction, strain or stress rate, temperature sensor and location, exposure duration and atmosphere. Separate proof offset from unspecified yield, tensile from compressive response, flexural or torsional dynamic measurements from static tests, engineering from true stress, and engineering strain from a mean expansion coefficient. Thermal strain needs a length reference.
+5. **Record population and uncertainty.** Preserve printed strings, units, reported central statistic, sample count, uncertainty type, coverage level and correlations when supplied. A missing uncertainty stays absent. An undefined ± term retains its original label. Multiple outputs from one bar or repeated readings from one build do not supply independent lots.
+6. **Keep time history and censoring.** Store cycles versus reversals, amplitude versus range, stress ratio, waveform, dwell, environment and failure criterion for fatigue. For creep, preserve initial stress, control mode, changes in load or geometry, time scale, rate definition, interruptions and the endpoint. Separate a runout, a criterion reached without rupture and an unknown event status. See [the interrupted test](observations.md#a-held-fatigue-result) and [hot service data](service_observations.md).
 
-## 2. Add or Update Source Metadata (`sources/*.json`)
+Do not merge SS316 with SS316L or a dual grade, C10100 with C11000 or generic OFHC, or 6061-T6 with 6061-T6511. A bare `T6511` is a temper. Confirm the alloy. An unqualified AM 6061 result stays outside both temper families. See the [C10100 decision](decisions/c101.md) for a disputed copper identity.
 
-Each source record should include:
+## Normalize without losing the original
 
-- Required in practice: `source_id`, `title`, `publisher`, `url_or_citation_id`, `retrieved_at`
-- Strongly recommended: `organization`, `license_notes`, `page_or_table`, `extraction_method`, `metadata`
+The [canonical units](../src/opensolids/units.py) for numerical properties are listed below. Keep the original unit and value alongside each normalized point. Observations may use additional method-specific properties. Never replace an unidentified scale with an assumed unit.
 
-Use `metadata.data_origin` to tag how numbers were produced. Recommended tags:
+| Quantity | Keys | SI unit |
+| --- | --- | --- |
+| Absolute temperature | `T_K` | K |
+| Conductivity | `k` | W/(m·K) |
+| Mass-specific heat | `cp` | J/(kg·K) |
+| Density | `rho` | kg/m³ |
+| Thermal diffusivity | `diffusivity` | m²/s |
+| Modulus, yield, ultimate tensile strength | `E`, `sigma_y`, `sigma_uts` | Pa |
+| Poisson ratio, thermal strain | `nu`, `eps_th` | 1 |
+| Thermal expansion coefficient | `alpha` | 1/K |
 
-- `experimental`: measured data
-- `computed`: model-derived data (for example JMatPro/CALPHAD-based tables)
-- `tabular-digitized`: digitized from figure/table
-- `fit-parse`: parsed from published fit/equation
-- `manual`: hand-entered from a tabulated source
+Convert absolute temperatures using `K = °C + 273.15` or `K = (°F + 459.67) × 5/9`. Convert temperature **differences** with the scale only. Preserve the printed setpoint so conversions across offset scales can be checked without an arbitrary tolerance. For each discrete curve, use strictly increasing, unique temperatures with one corresponding value and one evidence record per point. A repeated setpoint from another condition or specimen needs separate identity or an explicitly reported statistic.
 
-`materials/material_sources.md` uses:
+Inspect the [direct-aged CuCrZr record](../packages/opensolids_data_curated_public/src/opensolids_data_curated_public/materials/cucrzr-lpbf-dat-zheng.json) together with its [source](../packages/opensolids_data_curated_public/src/opensolids_data_curated_public/sources/lc-zheng.json). Its conductivity is a reported product of diffusivity, mass-specific heat and density. Retain that derived basis. Compare a product only where temperature, specimen, definition and units agree. A closure failure merits a hold and a source check. Never silently correct the paper or fit through a missing point.
 
-- `metadata.data_origin` when present
-- otherwise `extraction_method`
+## Stage new source material
 
-## 3. Add or Update Material Record (`materials/*.json`)
+Normal queries are offline. The two `sync` commands below access remote sources. Use a separate, new or empty output directory for each invocation. Choose the date and citation IDs appropriate to your review.
 
-Material records must include:
-
-- `id`, `name`, `aliases`, `sources`, `properties`
-
-For each property curve (`k`, `sigma_y`), include:
-
-- `units` (SI canonical units above)
-- `valid_T_min`, `valid_T_max` (Kelvin)
-- `source_id` (must match a source record)
-- `model`
-
-For tabular curves, use:
-
-```json
-"model": {
-  "type": "tabular",
-  "interpolation": "linear",
-  "T": [293.15, 500.0, 700.0],
-  "y": [/* SI values */]
-}
+```sh
+python -m opensolids sync nist-cryo --output .research-work/stage-nist
+python -m opensolids sync ntrs --since 2026-12-22 --citation-id 19660013527 --output .research-work/stage-ntrs
+python -m opensolids import mil-hdbk-5 --help
 ```
 
-Curve hygiene requirements:
+- The NIST path verifies reviewed pages and equations. To check saved pages without a network request, add [`--html-dir`](nist.md#checking-saved-pages-offline). A changed column requires source review and a fresh independent check.
+- NTRS stages metadata and a withdrawal list. Use a real calendar date in `YYYY-MM-DD` format and repeat `--citation-id` for each numeric identifier. Redirects, partial feeds and estimated totals fail the check. If a supplied registry has already processed withdrawals from a complete feed, those restrictions survive a later citation failure. Check current dissemination, copyright, identity and the underlying pages separately. An API status cannot settle all rights or approve a numerical extraction.
+- The local handbook importer needs an authorized PDF and `opensolids[pdf]` or a local `pdftotext` executable. Supply a one-based page, unique header, exact row count, printed units, revision, condition, product details and basis. It accepts a contiguous two-column block. Review extracted text against the page, including footnotes and exposure. The distributed handbook pack is empty.
 
-- `T` and `y` arrays are same length
-- `T` is strictly increasing
-- `valid_T_min == min(T)` and `valid_T_max == max(T)`
-- No extrapolated points outside the cited source range
+These commands write staging files. They do not activate the records or change an installed package. Discard an incomplete staging run and investigate its cause before retrying with a new destination.
 
-For `sigma_y`, add `properties.sigma_y.metadata.yield_definition` when known
-(for example `0.2% offset`) so downstream users can interpret the strength basis.
+## Review a change for release
 
-## 4. Set `valid_T_range` Correctly
+1. Keep the original evidence immutable. Add source-specific transformations and holds in a builder. For worked examples see [reference tables](../tools/reference_tables.py), [AM Bench](../tools/ambench_observations.py) and [supplemental observations](../tools/supplement_observations.py). Source IDs and row IDs are stable across corrected values. A changed measurement identity needs a new ID and an explicit review of the old one.
+2. Check every included value against the primary source independently of the generator. Add separate controls, exclusions, edge tests and a documented numerical tolerance. Cover exact endpoints, adjacent representable values, mixed vectors, temperature units, aliases, competing conditions and unavailable properties. Test a negative case for each positive lookup.
+3. Review release eligibility, source dependencies, attribution, counts and IDs. Run builders in comparison mode first. For an intentional reviewed change, update the particular pins and use its `--write` option only on the relevant outputs. Refresh `tools/notices.py --write` and `tools/pack_lock.py --write` with Python after reviewing the data diff. Preserve retired IDs. Avoid accepting changes by mechanically replacing expected values or hashes.
+4. Rebuild the material catalog with `python examples/12_export_material_catalog.py` and `python tools/catalog_explorer.py`. Review affected charts and [migration results](migration/README.md). Update the release expectations and run the full [release checks](release.md) on the actual installed candidate.
 
-`valid_T_range_K` shown in `materials/material_sources.md` is the inclusive
-source-supported interval `[valid_T_min, valid_T_max]` in Kelvin.
+If validating a future interpolation or prediction model, keep entire source families, builds and heats together in held-out tests. Report errors and interval coverage by condition and temperature. Check out-of-domain refusals separately. Software agreement with printed values supplies no statistical basis for extrapolation, fatigue life, safety margins or design allowables.
 
-- It is a provenance/validity bound, not an uncertainty band.
-- For derived properties (for example diffusivity from `k`, `cp`, `rho`), the
-  exported range is the overlap/intersection of component ranges.
+## Respond to a withdrawal
 
-## 5. Regenerate Material Index Docs
+A registry can immediately revoke a material, source or provider in its in-memory numerical snapshot. Cached handles sharing the snapshot follow the withdrawal. The following demonstration creates a separate registry.
 
-After updating data files:
+```python
+from opensolids import WithdrawnError
+from opensolids.registry import bundled_registry
 
-```bash
-.venv/bin/python examples/12_export_material_catalog.py
+registry = bundled_registry()
+steel = registry.material("ss316")
+prior = steel.evaluate("k", 77, purpose="reference")
+affected = registry.withdraw("ss316", reason="Example source investigation")
+assert "ss316" in affected
+try:
+    steel.k(77)
+except WithdrawnError:
+    pass
+else:
+    raise AssertionError("A cached handle survived withdrawal")
+assert prior.value > 0
 ```
 
-This refreshes:
-
-- `materials/material_catalog.csv`
-- `materials/canonical_materials.csv`
-- `materials/material_sources.md`
-
-## 6. Quick Sanity Checks
-
-- Load the material and evaluate both curves at representative temperatures.
-- Confirm units round-trip (for example `Pa <-> MPa`, `K <-> degC` in API calls).
-- Confirm out-of-range behavior is expected with `policy="raise"` and `policy="clamp"`.
+For a reviewed NTRS withdrawal list, `registry.apply_redistributions(payload)` revokes matching numerical records and their dependants. This affects the live snapshot. Other processes, immutable observation packs, previously exported analyses and newly constructed snapshots require separate action. Record the reason and scope, identify all derived and mirrored records, exclude or hold the affected rows, preserve retired IDs, regenerate notices, locks and exports, and verify a replacement distribution. Notify downstream users of the affected revisions and row IDs before they rely on a historical result.

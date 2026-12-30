@@ -1,0 +1,1345 @@
+{
+  "aliases": [
+    "ni-718-thermal"
+  ],
+  "condition": "as-deposited",
+  "id": "curated-public:in718-lpbf-as-deposited",
+  "metadata": {
+    "catalog_id": "in718-lpbf-as-deposited",
+    "condition_id": "ni-718-thermal",
+    "details": "Ø5 × 15 mm dilatometry, Ø10 × 3 mm LFA 457, Ø5 × 1 mm DSC. Two samples per method. Table 2 describes RenAM 400 lattice printing, 200 W, 1250 mm/s, 80 µm hatch, 60 µm layers, Ar, Osprey 718. Identical settings for extracted cylinders unconfirmed.",
+    "family": "IN718",
+    "form": "solid wire EDM cylinders",
+    "grade": "Inconel 718",
+    "orientation": "unknown",
+    "reported_grade": "Inconel 718",
+    "representation": "discrete",
+    "research_revision": "f667beade9ba3034f945e02823aa80658abbb45d39051f878269116af389c653",
+    "review_status": "reference",
+    "route": "LPBF",
+    "state": "as-deposited",
+    "surface": "unknown"
+  },
+  "name": "IN718 LPBF (ni-718-thermal)",
+  "notes": "Published points only. No interpolation or design allowable. Separate specimens per method. The 1000 °C row is withheld pending reconciliation.",
+  "properties": {
+    "cp": {
+      "metadata": {
+        "condition_id": "ni-718-thermal",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 323.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 50 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "1e6648a856de0d23f625f969",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "50",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "462.345",
+            "value_SI": 462.345
+          },
+          {
+            "T_K": 373.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 100 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "8efc99e67bd5af3c0c4cbbd8",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "464.060",
+            "value_SI": 464.06
+          },
+          {
+            "T_K": 473.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 200 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "6706549f946510863126856c",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "489.665",
+            "value_SI": 489.665
+          },
+          {
+            "T_K": 573.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 300 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "f237776caf03d53aded62be6",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "506.020",
+            "value_SI": 506.02
+          },
+          {
+            "T_K": 673.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 400 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "c6c1b927a80af2beca1158a7",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "512.165",
+            "value_SI": 512.165
+          },
+          {
+            "T_K": 773.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 500 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "16ae9b94320b02871f22e1ce",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "547.670",
+            "value_SI": 547.67
+          },
+          {
+            "T_K": 873.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 600 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "4cd30691b53e6b2938644b9a",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "634.025",
+            "value_SI": 634.025
+          },
+          {
+            "T_K": 973.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 700 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "80217eeae542d5ea17fef792",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "627.000",
+            "value_SI": 627.0
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 800 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "d91f5c7987c1b5b990901d87",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "722.965",
+            "value_SI": 722.965
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 900 °C | cp",
+            "n": "2",
+            "notes": "DSC.",
+            "row_id": "24b2f1958cef2ce33eb2c573",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "J/(kg*K) to J/(kg*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "J/(kg*K)",
+            "unit_SI": "J/(kg*K)",
+            "value": "602.065",
+            "value_SI": 602.065
+          }
+        ],
+        "form": "solid wire EDM cylinders",
+        "heat_treatment": "as-deposited",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Separate specimens per method. The 1000 °C row is withheld pending reconciliation.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          323.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15
+        ],
+        "type": "discrete",
+        "values": [
+          462.345,
+          464.06,
+          489.665,
+          506.02,
+          512.165,
+          547.67,
+          634.025,
+          627.0,
+          722.965,
+          602.065
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-thermal",
+      "units": "J/(kg*K)",
+      "valid_T_max": 1173.15,
+      "valid_T_min": 323.15
+    },
+    "diffusivity": {
+      "metadata": {
+        "condition_id": "ni-718-thermal",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 323.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 50 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "833c8efed63bd3e69837e56a",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "50",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "3.077",
+            "value_SI": 3.077e-06
+          },
+          {
+            "T_K": 373.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 100 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "0ea3a1390e2029094a0b3986",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "3.208",
+            "value_SI": 3.208e-06
+          },
+          {
+            "T_K": 473.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 200 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "6b6425abbb9d6514a158d92e",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "3.504",
+            "value_SI": 3.504e-06
+          },
+          {
+            "T_K": 573.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 300 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "fa37562e991c8e89a2d0cb83",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "3.803",
+            "value_SI": 3.803e-06
+          },
+          {
+            "T_K": 673.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 400 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "087cb66757a2131b91cda653",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.056",
+            "value_SI": 4.056e-06
+          },
+          {
+            "T_K": 773.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 500 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "e34a0d279f20c434d7c24d8c",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.293",
+            "value_SI": 4.293e-06
+          },
+          {
+            "T_K": 873.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 600 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "731b9e53e3ae341ffcc5f023",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.540",
+            "value_SI": 4.54e-06
+          },
+          {
+            "T_K": 973.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 700 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "429c0c99f135ffa2a530f41a",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.862",
+            "value_SI": 4.862e-06
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 800 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "9088268350129d70750d77c6",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.700",
+            "value_SI": 4.7e-06
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 900 °C | diffusivity",
+            "n": "2",
+            "notes": "Laser flash.",
+            "row_id": "5f7e6ae1f15cf66722b59826",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "mm^2/s to m^2/s for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "mm^2/s",
+            "unit_SI": "m^2/s",
+            "value": "4.743",
+            "value_SI": 4.743e-06
+          }
+        ],
+        "form": "solid wire EDM cylinders",
+        "heat_treatment": "as-deposited",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Separate specimens per method. The 1000 °C row is withheld pending reconciliation.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          323.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15
+        ],
+        "type": "discrete",
+        "values": [
+          3.077e-06,
+          3.208e-06,
+          3.504e-06,
+          3.803e-06,
+          4.056e-06,
+          4.293e-06,
+          4.54e-06,
+          4.862e-06,
+          4.7e-06,
+          4.743e-06
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-thermal",
+      "units": "m^2/s",
+      "valid_T_max": 1173.15,
+      "valid_T_min": 323.15
+    },
+    "k": {
+      "metadata": {
+        "condition_id": "ni-718-thermal",
+        "data_origin": "derived",
+        "evidence": [
+          {
+            "T_K": 323.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "1e6648a856de0d23f625f969",
+              "diffusivity": "833c8efed63bd3e69837e56a",
+              "rho": "a53d8d6276c5a7c58aa35f4c"
+            },
+            "locator": "Table A1, p. 15 | 50 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "ad43ec086db6b397d12ba187",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "50",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "11.666",
+            "value_SI": 11.666
+          },
+          {
+            "T_K": 373.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "8efc99e67bd5af3c0c4cbbd8",
+              "diffusivity": "0ea3a1390e2029094a0b3986",
+              "rho": "893371ecd79b19587f7af0ad"
+            },
+            "locator": "Table A1, p. 15 | 100 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "c0930b50a5d6f4e8faee8dd2",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "12.178",
+            "value_SI": 12.178
+          },
+          {
+            "T_K": 473.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "6706549f946510863126856c",
+              "diffusivity": "6b6425abbb9d6514a158d92e",
+              "rho": "bdc6d4bd14f9982d48f00aed"
+            },
+            "locator": "Table A1, p. 15 | 200 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "d833ef820b2b684d42dc306b",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "13.965",
+            "value_SI": 13.965
+          },
+          {
+            "T_K": 573.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "f237776caf03d53aded62be6",
+              "diffusivity": "fa37562e991c8e89a2d0cb83",
+              "rho": "deefd367550df8d78246b2e2"
+            },
+            "locator": "Table A1, p. 15 | 300 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "0fd2551ef4e58c4d5e5833e0",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "15.605",
+            "value_SI": 15.605
+          },
+          {
+            "T_K": 673.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "c6c1b927a80af2beca1158a7",
+              "diffusivity": "087cb66757a2131b91cda653",
+              "rho": "c1cb5f092e7d3bb951c805bd"
+            },
+            "locator": "Table A1, p. 15 | 400 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "882496402c9488a59097028e",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "16.762",
+            "value_SI": 16.762
+          },
+          {
+            "T_K": 773.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "16ae9b94320b02871f22e1ce",
+              "diffusivity": "e34a0d279f20c434d7c24d8c",
+              "rho": "d66f77999cd6e18c46bc8b53"
+            },
+            "locator": "Table A1, p. 15 | 500 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "bee4380f53bd896c9dabc54f",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "18.880",
+            "value_SI": 18.88
+          },
+          {
+            "T_K": 873.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "4cd30691b53e6b2938644b9a",
+              "diffusivity": "731b9e53e3ae341ffcc5f023",
+              "rho": "afc3cc485b347cc40c55ce59"
+            },
+            "locator": "Table A1, p. 15 | 600 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "815e48511eb68958e48e5642",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "22.999",
+            "value_SI": 22.999
+          },
+          {
+            "T_K": 973.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "80217eeae542d5ea17fef792",
+              "diffusivity": "429c0c99f135ffa2a530f41a",
+              "rho": "f6cb431e8f11c97b77deaf31"
+            },
+            "locator": "Table A1, p. 15 | 700 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "ebe0b8d5f817d6386fbefe1c",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "24.266",
+            "value_SI": 24.266
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "d91f5c7987c1b5b990901d87",
+              "diffusivity": "9088268350129d70750d77c6",
+              "rho": "00ea8ecfd2fa02c9ea0389ba"
+            },
+            "locator": "Table A1, p. 15 | 800 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "fa9a9a91719da27618509160",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "26.912",
+            "value_SI": 26.912
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "derived",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "inputs": {
+              "cp": "24b2f1958cef2ce33eb2c573",
+              "diffusivity": "5f7e6ae1f15cf66722b59826",
+              "rho": "1b58a18fc87cceafeaa12fee"
+            },
+            "locator": "Table A1, p. 15 | 900 °C | k",
+            "n": "2",
+            "notes": "Calculated via Eq. 1.",
+            "row_id": "ecb8e7137c3a1c587d48d376",
+            "source_id": "ni-718-thermal",
+            "statistic": "reported conductivity with mean inputs",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "W/(m*K) to W/(m*K) for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "W/(m*K)",
+            "unit_SI": "W/(m*K)",
+            "value": "22.502",
+            "value_SI": 22.502
+          }
+        ],
+        "form": "solid wire EDM cylinders",
+        "heat_treatment": "as-deposited",
+        "method": "reported product of diffusivity, mass-specific heat and density",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Separate specimens per method. The 1000 °C row is withheld pending reconciliation.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          323.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15
+        ],
+        "type": "discrete",
+        "values": [
+          11.666,
+          12.178,
+          13.965,
+          15.605,
+          16.762,
+          18.88,
+          22.999,
+          24.266,
+          26.912,
+          22.502
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-thermal",
+      "units": "W/(m*K)",
+      "valid_T_max": 1173.15,
+      "valid_T_min": 323.15
+    },
+    "rho": {
+      "metadata": {
+        "condition_id": "ni-718-thermal",
+        "data_origin": "measured",
+        "evidence": [
+          {
+            "T_K": 323.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 50 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "a53d8d6276c5a7c58aa35f4c",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "50",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.200",
+            "value_SI": 8200.0
+          },
+          {
+            "T_K": 373.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 100 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "893371ecd79b19587f7af0ad",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "100",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.180",
+            "value_SI": 8180.0
+          },
+          {
+            "T_K": 473.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 200 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "bdc6d4bd14f9982d48f00aed",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "200",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.140",
+            "value_SI": 8140.0
+          },
+          {
+            "T_K": 573.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 300 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "deefd367550df8d78246b2e2",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "300",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.110",
+            "value_SI": 8110.0
+          },
+          {
+            "T_K": 673.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 400 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "c1cb5f092e7d3bb951c805bd",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "400",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.070",
+            "value_SI": 8070.0
+          },
+          {
+            "T_K": 773.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 500 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "d66f77999cd6e18c46bc8b53",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "500",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "8.030",
+            "value_SI": 8030.0
+          },
+          {
+            "T_K": 873.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 600 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "afc3cc485b347cc40c55ce59",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "600",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "7.990",
+            "value_SI": 7990.0
+          },
+          {
+            "T_K": 973.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 700 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "f6cb431e8f11c97b77deaf31",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "700",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "7.960",
+            "value_SI": 7960.0
+          },
+          {
+            "T_K": 1073.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 800 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "00ea8ecfd2fa02c9ea0389ba",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "800",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "7.920",
+            "value_SI": 7920.0
+          },
+          {
+            "T_K": 1173.15,
+            "basis": "measured",
+            "condition_id": "ni-718-thermal",
+            "flags": [
+              "orientation unknown"
+            ],
+            "locator": "Table A1, p. 15 | 900 °C | rho",
+            "n": "2",
+            "notes": "Dilatometry.",
+            "row_id": "1b58a18fc87cceafeaa12fee",
+            "source_id": "ni-718-thermal",
+            "statistic": "mean",
+            "temperature": "900",
+            "temperature_unit": "degC",
+            "transformations": [
+              "Absolute degC to K, grouped at 12 decimal places.",
+              "g/cm^3 to kg/m^3 for value and any uncertainty using the ledger scale."
+            ],
+            "uncertainty": "",
+            "uncertainty_SI": null,
+            "uncertainty_kind": "",
+            "unit": "g/cm^3",
+            "unit_SI": "kg/m^3",
+            "value": "7.880",
+            "value_SI": 7880.0
+          }
+        ],
+        "form": "solid wire EDM cylinders",
+        "heat_treatment": "as-deposited",
+        "orientation": "unknown",
+        "process": "LPBF",
+        "review_status": "reference",
+        "scope": "Published points only. No interpolation or design allowable. Separate specimens per method. The 1000 °C row is withheld pending reconciliation.",
+        "surface": "unknown"
+      },
+      "model": {
+        "temperatures": [
+          323.15,
+          373.15,
+          473.15,
+          573.15,
+          673.15,
+          773.15,
+          873.15,
+          973.15,
+          1073.15,
+          1173.15
+        ],
+        "type": "discrete",
+        "values": [
+          8200.0,
+          8180.0,
+          8140.0,
+          8110.0,
+          8070.0,
+          8030.0,
+          7990.0,
+          7960.0,
+          7920.0,
+          7880.0
+        ]
+      },
+      "source_id": "curated-public-src:ni-718-thermal",
+      "units": "kg/m^3",
+      "valid_T_max": 1173.15,
+      "valid_T_min": 323.15
+    }
+  },
+  "sources": [
+    "curated-public-src:ni-718-thermal"
+  ]
+}

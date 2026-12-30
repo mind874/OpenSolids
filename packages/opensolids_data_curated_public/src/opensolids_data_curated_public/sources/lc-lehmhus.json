@@ -1,0 +1,25 @@
+{
+  "extraction_method": "published table, regrouped and normalized",
+  "license_notes": "© 2022 the authors. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+  "metadata": {
+    "authors": "D. Lehmhus, T. Rahn, A. Struss, P. Gromzig, T. Wischeropp and H. Becker",
+    "changes": "Selected published rows, separated specimen conditions, summarized methods, converted temperatures and properties to SI and added identifiers and limitations. Original units are retained. No interpolation, independent validation or design basis.",
+    "doi": "10.3390/ma15207386",
+    "ledger_ids": [
+      "lc-lehmhus"
+    ],
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "review_status": "reference",
+    "scope": "exact published temperatures and stated experimental conditions only",
+    "sha256": "d85864683c0f86c6ea48b84542513673de459fa3f9511850072cb034a4b756da",
+    "sha256_basis": "source PDF",
+    "year": "2022"
+  },
+  "organization": null,
+  "page_or_table": "Table A2 and section 2",
+  "publisher": "MDPI, Materials",
+  "retrieved_at": "2026-12-29",
+  "source_id": "curated-public-src:lc-lehmhus",
+  "title": "High-Temperature Mechanical Properties of Stress-Relieved AlSi10Mg Produced via Laser Powder Bed Fusion Additive Manufacturing",
+  "url_or_citation_id": "https://doi.org/10.3390/ma15207386"
+}

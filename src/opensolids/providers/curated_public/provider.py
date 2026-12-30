@@ -17,7 +17,7 @@ class CuratedPublicProvider(LocalDataPackProvider):
         )
         super().__init__(
             name="curated-public",
-            version="0.3.5",
+            version="0.5.0",
             package_name="opensolids_data_curated_public",
             fallback_path=fallback,
         )
