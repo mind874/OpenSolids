@@ -50,7 +50,7 @@ jobs:
         dependencies: [current]
         include:
           - {os: ubuntu-latest, python: "3.11", dependencies: minimum}
-          - {os: macos-latest, python: "3.13", dependencies: current}
+          - {os: macos-26-intel, python: "3.13", dependencies: current}
           - {os: windows-latest, python: "3.13", dependencies: current}
     defaults:
       run:
