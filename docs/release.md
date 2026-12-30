@@ -1,5 +1,7 @@
 # Verifying a release
 
+[OpenSolids](../README.md) · [0.5.1 verification report](../verification/opensolids-0.5.1.json) · [Numerical policies](numerics.md) · [Coverage by alloy](coverage.md)
+
 For an installed copy, run `python -m opensolids verify`. Keep its JSON output with the results. It identifies all 22 profile revisions, four provider snapshots and sixteen observation packs. It also checks the declared files and revisions against the installed pins, including the SHA-256 digest of the bundled offline explorer. A digest detects differences from a reviewed snapshot. It cannot authenticate the publisher, prove that a source is correct or establish a design basis.
 
 For a candidate build, start from the repository root. The checks below run offline after installing dependencies. The original research archive, a PDF reader, plotting software and a browser are optional unless a step explicitly requests them.
@@ -29,7 +31,7 @@ python tools/catalog_explorer.py --check
 
 The normal tests run against the source tree. They exercise aliases, withdrawal, conflicting conditions, vector shapes, input validation, SI conversions, range refusals, fitted branches, observation methods and holds. Tests requiring a matching local research inventory skip in a release checkout. The optional PDF cases require `pypdf`.
 
-| Check | Acceptance condition for 0.5.0 |
+| Check | Acceptance condition for 0.5.1 |
 | --- | --- |
 | [Provider lock](../tools/pack_lock.py) | All source dependencies resolve. Every live source is used. Files, digests, revisions and retired IDs match. No constant density or extrapolation permission is active in the reference providers. |
 | [Point controls](../tests/fixtures/verification/README.md) | 454 independently selected table cells, two annealed C10100 points and four [316L series](decisions/ss316l.md) agree with the source transcription, locator, method metadata, temperature, SI conversion and numerical lookup. The checker uses 44-digit decimal arithmetic. |
@@ -63,7 +65,7 @@ Switch to another clean environment without an editable install. Unset any `PYTH
 python -m pip install dist/*.whl pytest pypdf
 python -m pip check
 python -m opensolids verify
-python tools/release_check.py --dist dist --tag v0.5.0 > verified.json
+python tools/release_check.py --dist dist --tag v0.5.1 > verified.json
 python -m pytest -o pythonpath= -W error -ra
 python tools/replay.py
 python examples/12_export_material_catalog.py --check
@@ -73,7 +75,7 @@ python tools/catalog_explorer.py --check
 
 The [release verifier](../tools/release_check.py) checks tag, version, exact file inventory, source and wheel contents, wheel `RECORD` hashes, installed ownership, data and notice bytes, retired lookups, evidence counts, exclusions, profile checks and numerical controls. The resulting JSON includes the Python and dependency versions, artifact SHA-256 digests, provider, observation and profile revisions, and numerical diagnostics. A failed check exits nonzero. Preserve the artifacts and successful receipt together.
 
-The [CI workflow](../.github/workflows/ci.yml) builds once and exercises that same wheel on Python 3.11–3.14 on Linux, plus Python 3.13 on macOS and Windows. A separate Python 3.11 run uses NumPy 1.26.0, SciPy 1.12.0, Pint 0.25.3, Requests 2.31.0 and pytest 8.0.0 without the PDF extra. The Linux 3.12 job also [installs Playwright and Chromium](https://playwright.dev/python/docs/ci) for the offline gallery and record navigation tests. These are configured jobs. Confirm the actual job results for each candidate. The [publication workflow](../.github/workflows/publish-pypi.yml) reuses that verified artifact. A manual run on a branch performs verification only. Publishing requires a matching version tag, such as `v0.5.0`. This uses [GitHub’s ref type](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context) and [caller context for reusable workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations).
+The [CI workflow](../.github/workflows/ci.yml) builds once and exercises that same wheel on Python 3.11–3.14 on Linux, plus Python 3.13 on macOS and Windows. A separate Python 3.11 run uses NumPy 1.26.0, SciPy 1.12.0, Pint 0.25.3, Requests 2.31.0 and pytest 8.0.0 without the PDF extra. The Linux 3.12 job also [installs Playwright and Chromium](https://playwright.dev/python/docs/ci) for the offline gallery and record navigation tests. These are configured jobs. Confirm the actual job results for each candidate. The [publication workflow](../.github/workflows/publish-pypi.yml) reuses that verified artifact. A manual run on a branch performs verification only. Publishing requires a matching version tag, such as `v0.5.1`. This uses [GitHub’s ref type](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#github-context) and [caller context for reusable workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations).
 
 ## 3. Optional visual and historical checks
 
@@ -114,4 +116,4 @@ python -B tools/expansion_observations.py --raw .research-work
 python -B tools/verify_baseline.py --raw --browser "$BROWSER"
 ```
 
-The last command extracts the original Git revision into a temporary directory under the project and checks the original research snapshot there. When following older `research/` links to provider files, use [the archived package layout](https://github.com/mind874/OpenSolids/tree/87d49703ab3b03c216131582a5cb35f419200442/packages). The historical review refers to filenames and line numbers in that revision, including files retired in 0.5.0 or earlier. It requires that commit locally, the complete historical inventory, its analysis dependencies and the browser. It leaves the current checkout and branch in place. Historical acceptance never grants permission to activate a row in the current release. See the [review workflow](contributing_data.md) before changing any control or digest.
+The last command extracts the original Git revision into a temporary directory under the project and checks the original research snapshot there. When following older `research/` links to provider files, use [the archived package layout](https://github.com/mind874/OpenSolids/tree/87d49703ab3b03c216131582a5cb35f419200442/packages). The historical review refers to filenames and line numbers in that revision, including files retired in 0.5.1 or earlier. It requires that commit locally, the complete historical inventory, its analysis dependencies and the browser. It leaves the current checkout and branch in place. Historical acceptance never grants permission to activate a row in the current release. See the [review workflow](contributing_data.md) before changing any control or digest.

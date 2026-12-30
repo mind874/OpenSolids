@@ -2,6 +2,8 @@
 
 # Browse by property
 
+[Python guide](../../docs/profiles.md) · [Units](../../docs/profiles.md#know-the-units) · [Source selection](../../docs/profiles.md#how-values-are-selected) · [Coverage by alloy](../../docs/coverage.md)
+
 Pick a property to compare preliminary estimates at **25 °C (298.15 K)**. Open a profile for plots or select the source number for the exact inputs. A dash leaves the 25 °C value blank and points to the nearest available preview.
 
 A **proxy** borrows a condition or model. Nearby and nominal room values use the 20 to 30 °C window. Grades and methods can differ, and equal values may share an input. These estimates provide no design allowables.

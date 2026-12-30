@@ -8,18 +8,24 @@
 
 LPBF conductivity, miniature tensile tests at room temperature and a separate solution-treated strength series.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [Inconel 625](inconel-625.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **10.3 W/(m·K)** · source point · [S01 · IN625 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("Inconel 625 AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -90,11 +96,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("in625-ded-bhandari")["properties"].keys())
-groups = osl.observations.bundled().discover(material="IN625")
+
+record = "in625-ded-bhandari"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="IN625"
+)
 print(len(groups))
 ```
 
 [← SS316L AM](ss316l-am.md) · [All materials](README.md) · [GRCop-84 AM →](grcop-84-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `7ccb671e6df1c538`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `75b1ec15ca097d39`

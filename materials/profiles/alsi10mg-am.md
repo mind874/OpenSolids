@@ -8,16 +8,22 @@
 
 LPBF thermal measurements, supplier typicals and stress-relieved vertical specimens. Model inputs cover selected gaps.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **100 W/(m·K)** · nominal room value · [S06 · AlSi10Mg · LPBF](#s06)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("AlSi10Mg AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -100,11 +106,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("alsi10mg-lpbf-sr-0deg")["properties"].keys())
-groups = osl.observations.bundled().discover(material="AlSi10Mg")
+
+record = "alsi10mg-lpbf-sr-0deg"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="AlSi10Mg"
+)
 print(len(groups))
 ```
 
 [← GRCop-42 AM](grcop-42-am.md) · [All materials](README.md) · [SS316L AM →](ss316l-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `1e60c1e7e712b07c`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `e1d6261c2e1993cc`

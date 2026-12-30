@@ -8,18 +8,25 @@
 
 One M290 specimen. Thermal estimates from 25 to 180 °C, with the original nine temperatures preserved.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [6061 AM](6061-am.md) · [A6061-RAM2](a6061-ram2.md) · [A6061-RAM2 as-built](a6061-ram2-as-built.md) · [A6061-RAM2 T6](a6061-ram2-t6.md) · [6061-T6](6061-t6.md) · [6061-T6511](6061-t6511.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **188 W/(m·K)** · source point · [S01 · A6061-RAM2 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
-metal = osl.get("A6061-RAM2 HIP T62")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+alloy = "A6061-RAM2 HIP T62"
+metal = osl.get(alloy)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -62,10 +69,14 @@ These records cover the family across **all routes**. Check each condition befor
 
 ```python
 import opensolids as osl
-groups = osl.observations.bundled().discover(material="Al6061-modified")
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="Al6061-modified"
+)
 print(len(groups))
 ```
 
 [← A6061-RAM2 T6](a6061-ram2-t6.md) · [All materials](README.md) · [GRCop-42 AM →](grcop-42-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `0323eaf38728ea52`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `0323eaf38728ea52`

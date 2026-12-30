@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="326" viewBox="0 0 960 326" role="img" aria-labelledby="title desc">
+<title id="title">CuCrZr · thermal conductivity after four treatments</title>
+<desc id="desc">Values at 25 °C in W/(m·K). Each bar starts at zero. The article does not define the type of reported spread. Adapted from Zheng et al., Table 4, doi:10.3390/coatings16060705, CC BY 4.0.</desc>
+<rect width="960" height="326" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<text x="30" y="49" font-size="33" font-weight="750">CuCrZr · LPBF</text>
+<text x="930" y="48" text-anchor="end" font-size="24" font-weight="600">Conductivity at 25 °C · W/(m·K)</text>
+<path d="M30 74H930" stroke="#ccd5cf" stroke-width="2"/>
+<text x="30" y="121" font-size="23" font-weight="600">As-built</text>
+<rect x="315" y="101" width="152.51" height="24" fill="#00756c"/>
+<text x="930" y="122" font-size="23" text-anchor="end" font-family="monospace" font-weight="bold">122.01 ± 2.44</text>
+<text x="30" y="177" font-size="23" font-weight="600">Solution treated</text>
+<rect x="315" y="157" width="240.04" height="24" fill="#00756c"/>
+<text x="930" y="178" font-size="23" text-anchor="end" font-family="monospace" font-weight="bold">192.03 ± 1.58</text>
+<text x="30" y="233" font-size="23" font-weight="600">Solution treated + aged</text>
+<rect x="315" y="213" width="388.22" height="24" fill="#00756c"/>
+<text x="930" y="234" font-size="23" text-anchor="end" font-family="monospace" font-weight="bold">310.58 ± 2.39</text>
+<text x="30" y="289" font-size="23" font-weight="600">Direct aged</text>
+<rect x="315" y="269" width="408.16" height="24" fill="#cf5319"/>
+<text x="930" y="290" font-size="23" text-anchor="end" font-family="monospace" font-weight="bold">326.53 ± 0.40</text>
+</g></svg>

@@ -217,3 +217,22 @@ def test_coverage_protects_service_and_supplement_distinctions():
     rate = cells["ht-hr-creep", "minimum_creep_rate"]
     assert rate["count"] == "5" and rate["held_count"] == "1"
     assert rate["hold_ids"] == "avila-rate-gap"
+
+
+def test_temperature_sweep_keeps_one_source_and_marks_interpolation(capsys):
+    runpy.run_path(str(ROOT / "examples/15_temperature_sweep.py"), run_name="__main__")
+    rows = list(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert [float(row["T_K"]) for row in rows] == [473.15, 500, 673.15, 873.15]
+    assert [row["k_method"] for row in rows] == ["point", "linear", "point", "point"]
+    wall = osl.get("Inconel 718 as-deposited")
+    for row in rows:
+        assert row["version"] == osl.__version__
+        for field, key in (("k_W_mK", "k"), ("cp_J_kgK", "cp"), ("rho_kg_m3", "rho")):
+            trace = wall.estimate(key, float(row["T_K"]))
+            assert float(row[field]) == pytest.approx(trace.value)
+            assert (
+                row["source"]
+                == trace.source.url
+                == "https://doi.org/10.3390/app15031372"
+            )
+            assert not trace.proxy

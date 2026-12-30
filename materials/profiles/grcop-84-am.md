@@ -8,18 +8,24 @@
 
 LPBF conductivity, calculated heat capacity and mean expansion from cycled samples. Density and additional thermal ranges use handbook estimates.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [GRCop-42 AM](grcop-42-am.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **299.95 W/(m·K)** · source point · [S01 · GRCop-84 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("GRCop-84 AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -77,11 +83,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("grcop-84-1-lpbf-bhandari")["properties"].keys())
-groups = osl.observations.bundled().discover(material="GRCop-84")
+
+record = "grcop-84-1-lpbf-bhandari"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="GRCop-84"
+)
 print(len(groups))
 ```
 
 [← Inconel 625 AM](inconel-625-am.md) · [All materials](README.md) · [6061-T6 →](6061-t6.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `30345b8849a42f12`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `0b8bb32c32432dc1`

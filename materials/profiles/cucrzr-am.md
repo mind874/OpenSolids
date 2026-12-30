@@ -8,18 +8,24 @@
 
 Solution-treated conductivity and direct-aged heat capacity and diffusivity. Rolled CuCrZr and C18150 model inputs fill selected gaps.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [CuCrZr](cucrzr.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **271.2 W/(m·K)** · source point · [S01 · CuCrZr · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("CuCrZr AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -90,11 +96,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("cucrzr-lpbf-bhandari")["properties"].keys())
-groups = osl.observations.bundled().discover(material="CuCrZr")
+
+record = "cucrzr-lpbf-bhandari"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="CuCrZr"
+)
 print(len(groups))
 ```
 
 [← Inconel 625](inconel-625.md) · [All materials](README.md) · [Inconel 718 AM →](inconel-718-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `f5a099306deded45`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `d663b3824c3c2272`

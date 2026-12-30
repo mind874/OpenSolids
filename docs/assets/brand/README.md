@@ -24,6 +24,10 @@ Keep the labels with the colors. The [gallery](../../../materials/profiles/READM
 | Gold `#FFCF65` | Second stripe and property comparisons |
 | Turquoise `#80D8C9` | Third stripe and stock materials |
 
+## Worked examples
+
+The [718 temperature sweep](../../../examples/README.md#build-a-temperature-table) and [CuCrZr treatment comparison](../../lookups.md#check-an-exact-condition) use the same palette. The [catalog generator](../../../tools/profile_catalog.py) draws the two charts from library lookups. The [GitHub](../../../README.md) and [PyPI](../../../README.pypi.md) introductions use the same 718 chart.
+
 ## Updating the artwork
 
 The banner contains the source groups `wordmark` and `stripes`. After editing it, run both commands from the repository root to refresh the icon, profile pages and explorer.

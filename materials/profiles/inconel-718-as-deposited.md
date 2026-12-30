@@ -8,18 +8,25 @@
 
 A single LPBF study. Heat capacity, density, diffusivity and conductivity from 50 to 900 °C.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [Inconel 718 AM](inconel-718-am.md) · [Inconel 718](inconel-718.md)
+
+## Use in Python
+
+Thermal conductivity at 323.15 K · **11.666 W/(m·K)** · source point · [S01 · IN718 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
-metal = osl.get("Inconel 718 as-deposited")
-print(metal.at(323.15))
-result = metal.estimate("k", 323.15)
-print(result.source)
+alloy = "Inconel 718 as-deposited"
+metal = osl.get(alloy)
+reading = metal.estimate("k", 323.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(323.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 50 °C
 
@@ -89,11 +96,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("in718-waam-horizontal")["properties"].keys())
-groups = osl.observations.bundled().discover(material="IN718")
+
+record = "in718-waam-horizontal"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="IN718"
+)
 print(len(groups))
 ```
 
 [← Inconel 718 AM](inconel-718-am.md) · [All materials](README.md) · [6061 AM →](6061-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `ddbf4386f5aa8de8`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `27c18d7b8b7dbef5`

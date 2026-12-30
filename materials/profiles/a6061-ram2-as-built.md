@@ -8,18 +8,27 @@
 
 Horizontal LPBF tensile bars and polished cubes. The paper reports incomplete reaction of the additives. Cube pycnometry supplies an approximate density.
 
-[Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [6061 AM](6061-am.md) · [A6061-RAM2](a6061-ram2.md) · [A6061-RAM2 T6](a6061-ram2-t6.md) · [A6061-RAM2 HIP T62](a6061-ram2-hip-t62.md) · [6061-T6](6061-t6.md) · [6061-T6511](6061-t6511.md)
+
+## Use in Python
+
+Young’s modulus at 298.15 K · **73 GPa** · nominal room value · [S01 · A6061-RAM2 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
-metal = osl.get("A6061-RAM2 as-built")
-print(metal.at(298.15))
-result = metal.estimate("E", 298.15)
-print(result.source)
+alloy = "A6061-RAM2 as-built"
+metal = osl.get(alloy)
+reading = metal.estimate(
+    "E", 298.15, units="GPa"
+)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -57,10 +66,14 @@ These records cover the family across **all routes**. Check each condition befor
 
 ```python
 import opensolids as osl
-groups = osl.observations.bundled().discover(material="Al6061-modified")
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="Al6061-modified"
+)
 print(len(groups))
 ```
 
 [← A6061-RAM2](a6061-ram2.md) · [All materials](README.md) · [A6061-RAM2 T6 →](a6061-ram2-t6.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `86ce0e9ba794da8d`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `86ce0e9ba794da8d`

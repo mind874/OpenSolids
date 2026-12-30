@@ -207,7 +207,7 @@ def pack_files(records: list[tuple[dict, dict]]) -> dict[str, dict]:
         files[f"sources/{stem}.json"] = source
     files["manifest.json"] = {
         "provider": "nist-cryo",
-        "version": "0.5.0",
+        "version": "0.5.1",
         "schema_version": 1,
         "edition": EDITION,
         "record_counts": {"materials": len(records), "sources": len(records)},

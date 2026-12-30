@@ -17,7 +17,7 @@ class NISTCryoProvider(LocalDataPackProvider):
         )
         super().__init__(
             name="nist-cryo",
-            version="0.5.0",
+            version="0.5.1",
             package_name="opensolids_data_nist_cryo",
             fallback_path=fallback,
         )

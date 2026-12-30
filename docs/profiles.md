@@ -1,42 +1,37 @@
 # Find a metal and call a property
 
-[Browse the gallery](../materials/profiles/README.md) · [Compare by property](../materials/profiles/properties.md) · [Try the example](../examples/14_material_profiles.py) · [Read the JSON index](../materials/profiles.json) · [Inspect exact references](../materials/material_sources.md)
+[OpenSolids](../README.md) · [Browse the gallery](../materials/profiles/README.md) · [Compare by property](../materials/profiles/properties.md) · [Temperature sweep](../examples/README.md#build-a-temperature-table) · [Reference examples](lookups.md) · [Inspect exact references](../materials/material_sources.md)
 
-For a first comparison, use `osl.get`. Give the alloy a name, add `AM` for a printed part, then ask for a number or a whole row of properties.
+Install once with `python -m pip install opensolids` on Python 3.11 or newer. For a first comparison, use `osl.get`. Give the alloy a name, add `AM` for a printed part, then ask for a number or a whole row of properties.
 
 ```python
 import opensolids as osl
 
 metal = osl.get("CuCrZr AM")
-print(metal.k(500))                   # W/(m·K) at 500 K
-print(metal.k([400, 500, 600]))       # A NumPy array
-print(metal.at(500))                  # Available estimates with their sources
+print(metal.k(500))  # W/(m·K)
+print(metal.k([400, 500, 600]))
+keys = metal.available_properties(500)
+print(keys)
 ```
+
+Pass a list of temperatures for a NumPy array. Plain temperatures use kelvin. `metal.at(500)` returns the available values and their sources at 500 K.
 
 All profiles are **preliminary estimates**. One profile can describe several builds, treatments or simulations. Its properties may come from different specimens and need not satisfy a common material model. No value supplies a design allowable.
 
-## Browse offline
-
-Use `osl.explore()` to open the gallery or `osl.explore("CuCrZr AM")` to go straight to a material. Pick a property, choose a preview temperature, then open **Datasets** to inspect the source and inputs. Expand **Compare** to see how the same property varies across related profiles at that temperature. A dash leaves missing data visible. Switching to a related profile keeps that temperature whenever possible. The page tells you when the property or temperature changes.
-
-Search the gallery by alloy, temper or process. For [metals with exact records only](../materials/profiles/README.md#more-metals-with-exact-records), such as Haynes 230, open the matching link to inspect the tests or equations directly. In Python, use `osl.explore("Haynes 230")` to open the family or `osl.explore("haynes-230-lpbf-bhandari")` to go straight to a test series. Use `osl.search("Haynes 230", route="LPBF")` for a list of matching IDs. Choose **All metals** to include records where the process is unspecified.
-
-The plots use a bundled snapshot. They do not reflect providers added in your Python session. You can copy the [standalone HTML](../materials/explorer.html) to another computer. To get the local file URL on a machine without a browser, use `osl.explore("CuCrZr AM", open_browser=False)` or run
-
-```sh
-opensolids explore "CuCrZr AM" --url-only
-```
+[Choose a profile](#pick-the-level-of-detail) · [Units](#know-the-units) · [Gaps](#check-availability) · [One dataset](#stay-with-one-dataset) · [JSON](#use-with-scripts-and-assistants) · [Offline plots](#browse-offline)
 
 ## Pick the level of detail
 
-| I want to… | Use |
+| Goal | Python or example |
 | --- | --- |
-| See the available profiles | `osl.profiles()` or `osl.profiles(process="stock")` |
-| Browse a grade | `osl.get("6061")` |
-| Start from a printed part | `osl.get("6061 AM")` or `osl.get("Aluminum 6061", process="AM")` |
-| Choose a particular product or treatment | `osl.get("6061-T6511")` or `osl.get("A6061-RAM2 HIP T62")` |
-| Check a specific reference test | `osl.evaluate("cucrzr-lpbf-dat-zheng", "k", 298.15, purpose="reference")` |
-| Inspect an individual specimen | `osl.observations.bundled().get(specimen_id="IN_A_V_1", property="E", temperature=1073.15)` |
+| List profiles | `osl.profiles()` |
+| Browse an alloy | `osl.get("6061")` |
+| Printed part | `osl.get("6061 AM")` |
+| Specific temper | `osl.get("6061-T6511")` |
+| Test condition | [Select a treatment](lookups.md#check-an-exact-condition) |
+| Specimen | [Inspect a test](lookups.md#check-availability-before-calculating) |
+
+To filter by process, try `osl.profiles(process="stock")` or `osl.get("Aluminum 6061", process="AM")`. For a specific printed product and treatment, use the full profile name, such as `osl.get("A6061-RAM2 HIP T62")`.
 
 - **Choosing a branch.** If both branches have a match, an unqualified name chooses stock. `6061` starts at [6061-T6](../materials/profiles/6061-t6.md). `copper` starts at [C11000](../materials/profiles/c11000.md). `machined` and `wrought` are search terms for the stock branch. They do not establish process history. A name unique to the printed branch, such as `GRCop-42`, selects that branch.
 - **Alloy identity.** [C10100](../materials/profiles/c10100.md) and C11000 refer to UNS grades. Use [316](../materials/profiles/ss316.md) and [316L](../materials/profiles/ss316l.md) separately. A bare `T6511` does not identify the alloy. Use the full [6061-T6511](../materials/profiles/6061-t6511.md) name.
@@ -71,20 +66,22 @@ For a calculation, `part.E(T, units="GPa")` returns a plain number. Numerical ca
 
 Temperatures default to **298.15 K (25 °C)**. Bare numbers are kelvin. Use an absolute Pint quantity for another temperature scale. Quantities such as `delta_degC` describe a difference and cannot stand for an absolute temperature.
 
-| Method | Default unit | Meaning |
-| --- | --- | --- |
-| `k` | W/(m·K) | Thermal conductivity. Some studies derive this from other measurements. |
-| `cp` | J/(kg·K) | Mass-specific heat capacity. |
-| `rho` | kg/m³ | Density. A room value may describe a porous print or a supplier typical. |
-| `diffusivity` | m²/s | Thermal diffusivity. Request `units="mm^2/s"` for common laser-flash units. |
-| `E` | Pa | Young’s modulus. Check for tensile, compression or model basis. |
-| `E_dynamic` | Pa | Dynamic modulus. The trace identifies flexural resonance or ultrasound. |
-| `nu` | 1 | Poisson’s ratio. Check for assumed isotropy or a constant model parameter. |
-| `alpha` | 1/K | Expansion derivative with the length normalization in the source. |
-| `alpha_mean` | 1/K | Mean expansion from `reference_K` to the requested endpoint. |
-| `alpha_model` | 1/K | Expansion input with an unspecified tangent or interval convention. |
-| `eps_th` | 1 | Thermal strain relative to the stated reference length. |
-| `sigma_y`, `sigma_uts` | Pa | Yield and ultimate tensile strengths for the particular test condition at a reported point only. |
+| Method and unit | Meaning |
+| --- | --- |
+| `k`<br>W/(m·K) | Thermal conductivity. Some studies derive this from other measurements. |
+| `cp`<br>J/(kg·K) | Mass-specific heat capacity. |
+| `rho`<br>kg/m³ | Density. A room value may describe a porous print or a supplier typical. |
+| `diffusivity`<br>m²/s | Thermal diffusivity. Use the unit option below for mm²/s. |
+| `E`<br>Pa | Young’s modulus. Check for tensile, compression or model basis. |
+| `E_dynamic`<br>Pa | Dynamic modulus. The trace identifies flexural resonance or ultrasound. |
+| `nu`<br>1 | Poisson’s ratio. Check for assumed isotropy or a constant model parameter. |
+| `alpha`<br>1/K | Expansion derivative with the length normalization in the source. |
+| `alpha_mean`<br>1/K | Mean expansion from `reference_K` to the requested endpoint. |
+| `alpha_model`<br>1/K | Expansion input with an unspecified tangent or interval convention. |
+| `eps_th`<br>1 | Thermal strain relative to the stated reference length. |
+| `sigma_y`, `sigma_uts`<br>Pa | Yield and ultimate tensile strengths for the particular test condition at a reported point only. |
+
+For laser-flash units, try `osl.get("RAM2").diffusivity(300, units="mm^2/s")`. The shorthand methods return SI units by default. Profile pages use display units such as GPa or MPa and show the conversion in the example when needed.
 
 The profile does not turn dynamic stiffness into static stiffness, a model coefficient into a local expansion slope, or conductivity from one build into diffusivity using another build's density. In the [copper profiles](../materials/profiles/c11000.md), the conversion from conventional heat units assumes International Table Btu, written `Btu_it` in Pint.
 
@@ -172,3 +169,15 @@ for row in r.records():
 ```
 
 The one-based `series_number` links back to the numbered source on the profile page. `input_values` holds the table values in `input_unit` before conversion or interpolation, including any fixed-group means. Equations have no tabulated inputs. `records()` returns the underlying observations or exact reference results in endpoint order. It returns an empty tuple for literature sources and equations without catalog row IDs. Use `source.url`, `source.locator` and `material_ids` to investigate those. The [reference catalog](../materials/material_sources.md) keeps exact setpoints and [NIST fits](nist.md) separate from profile choices. The [priority matrix](../materials/priority_coverage.csv) always describes the reference and observation layers alone.
+
+## Browse offline
+
+Use `osl.explore()` to open the gallery or `osl.explore("CuCrZr AM")` to go straight to a material. Pick a property, choose a preview temperature, then open **Datasets** to inspect the source and inputs. Expand **Compare** to see how the same property varies across related profiles at that temperature. A dash leaves missing data visible. Switching to a related profile keeps that temperature whenever possible. The page tells you when the property or temperature changes.
+
+Search the gallery by alloy, temper or process. For [metals with exact records only](../materials/profiles/README.md#more-metals-with-exact-records), such as Haynes 230, open the matching link to inspect the tests or equations directly. In Python, use `osl.explore("Haynes 230")` to open the family or `osl.explore("haynes-230-lpbf-bhandari")` to go straight to a test series. Use `osl.search("Haynes 230", route="LPBF")` for a list of matching IDs. Choose **All metals** to include records where the process is unspecified.
+
+The plots use a bundled snapshot. They do not reflect providers added in your Python session. You can copy the [standalone HTML](../materials/explorer.html) to another computer. To get the local file URL on a machine without a browser, use `osl.explore("CuCrZr AM", open_browser=False)` or run
+
+```sh
+opensolids explore "CuCrZr AM" --url-only
+```

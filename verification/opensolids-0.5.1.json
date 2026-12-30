@@ -1,0 +1,543 @@
+{
+  "artifacts": {
+    "opensolids-0.5.1-py3-none-any.whl": {
+      "sha256": "5b285570a26a9ab0678d249bf63baac6f15d5b9100a8fd0fb22e893c8dbf2a78",
+      "size": 2599218
+    },
+    "opensolids-0.5.1.tar.gz": {
+      "sha256": "e37ebf75895b7dac3969c128f78275e6722844c2f8663ac280c56d07b0b811a2",
+      "size": 2423674
+    }
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pint": "0.25.3",
+    "requests": "2.34.2",
+    "scipy": "1.17.1"
+  },
+  "estimate_checks": {
+    "am_profiles": 13,
+    "checked_table_values_including_reuse": 978,
+    "distinct_input_rows": 456,
+    "expected_refusals": 1071,
+    "handbook_checks": 9562,
+    "handbook_fits": 8,
+    "linked_equations": 11,
+    "lookup_probes": 5619,
+    "profiles": 22,
+    "replayed_knots": 315,
+    "series_uses": 215,
+    "standalone_controls": 102,
+    "standalone_source_ids": 36,
+    "standalone_values": 465,
+    "status": "passed"
+  },
+  "installation": {
+    "code_version": "0.5.1",
+    "data_lock_sha256": "c9a5a093b44e3f56dc577854ef66de01ff609c6e09d391a82d116b8497283419",
+    "explorer_sha256": "ec3fa945d78150dfe77d13d2c0f3fc834b56a1f41f9b07d77c61ab6b4ac7d034",
+    "materials": 81,
+    "observation_conditions": 157,
+    "observation_revision": "08d3e88e92a50f8ecde001f277420605b05bf8af341ac598cdc7d8d4b5b2074d",
+    "observation_sources": 34,
+    "observations": {
+      "ambench": {
+        "held": 8,
+        "records": 744,
+        "revision": "a52f0bc963707354eaefd35320d29c2efc38c59160340acc1166c563ad19db07"
+      },
+      "bam-pilot": {
+        "held": 1,
+        "records": 234,
+        "revision": "0fb590a16086bea50742133d0988430ae28bacfb60b37715e41461eb8e06ec3f"
+      },
+      "bending": {
+        "held": 1,
+        "records": 54,
+        "revision": "bedf690998296efd5670dab7e4f46c4b4c8e3782cb06b4d04699c5dbf36255a6"
+      },
+      "compression": {
+        "held": 0,
+        "records": 57,
+        "revision": "720441d6ab97cf360ac7a151a4d260208618c9d2f131b558bbf9e482f8af80f6"
+      },
+      "creep": {
+        "held": 7,
+        "records": 36,
+        "revision": "d2c7ee510aa547167272a3fee011044cb07fbe9c7711a3e5ce16f5025e1fcff5"
+      },
+      "cryogenic": {
+        "held": 20,
+        "records": 64,
+        "revision": "b81b73a384a6abb5dd0f34974830c8ab76135f91f263a88eea09b740798f84d0"
+      },
+      "cucrzr": {
+        "held": 9,
+        "records": 75,
+        "revision": "651d0a9421e773c046a7e2efc79ae43a06a9c210a3da358d3f7d0aca3cc56d73"
+      },
+      "expansion": {
+        "held": 96,
+        "records": 192,
+        "revision": "dbdf5d1164f2222d8790811a991533437c79ae52aa30bda5fe172e64eff381a4"
+      },
+      "experimental": {
+        "held": 43,
+        "records": 451,
+        "revision": "6ac45cdd5ec6035c5b414fc8aabb0841736f3e913c222f630a0e5d6db5b77129"
+      },
+      "reports": {
+        "held": 10,
+        "records": 78,
+        "revision": "5ffe7e7f18d5fd7409104be6f9394aced5ae329fc1ee5c3ddb3f591bb85f4a6f"
+      },
+      "reversals": {
+        "held": 0,
+        "records": 72,
+        "revision": "b717e7f149051243cbbf3e64dba9e29334d430f713b9a4349fdc65bcdc9282ed"
+      },
+      "service": {
+        "held": 1,
+        "records": 90,
+        "revision": "fc47224835f459dc5dd3456454e055cf7310dafb508efa39b86dbcd665ed6b0b"
+      },
+      "steel": {
+        "held": 2,
+        "records": 61,
+        "revision": "777059dbeaa9b070c8429fc009e7214ca32f0ced9982aba3bd52d726042a941f"
+      },
+      "supplement": {
+        "held": 1,
+        "records": 4,
+        "revision": "30f772b0afac1c4c8662c3636f32098184e137e8cac5c8a29db196dc0a21b196"
+      },
+      "tensile": {
+        "held": 2,
+        "records": 92,
+        "revision": "df449d1c75526ac5669b658a4132cd3520669d5dfadc6b3cb5dce5a2ee6cb780"
+      },
+      "thermal": {
+        "held": 16,
+        "records": 105,
+        "revision": "1f688eedcb6ea488d172fd7c6e2a185bcee72496f385cd130e710195e769efc9"
+      }
+    },
+    "profiles": {
+      "6061 AM": "54abcd6f86532a88ca886c51b9eff3b82558c46a938a25950c49be50508dfdc4",
+      "6061-T6": "ee5f99ac99becb96127ff5106758a4e74940d3839b238dba3b0202319182c0e0",
+      "6061-T6511": "06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2",
+      "A6061-RAM2": "7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b",
+      "A6061-RAM2 HIP T62": "0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5",
+      "A6061-RAM2 T6": "a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a",
+      "A6061-RAM2 as-built": "86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67",
+      "AlSi10Mg AM": "e1d6261c2e1993cc0a24ac212dfc33c3e1cee97830d4b6ab593b1f627b8af797",
+      "C10100": "e090374a17aa21b3a0dd017bc7417dda2f92aa0fc8254cec9c58085eefe16575",
+      "C11000": "ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2",
+      "CuCrZr": "e2a035380690311ec0c5de7f9126518f6eabc853b65882426ee9e18a7aec0759",
+      "CuCrZr AM": "d663b3824c3c22728383cdb93c8cdafa52ef30c09725a579dfe1e62b52793c06",
+      "GRCop-42 AM": "d7e6d719a04a08d52e590f1080e2d4a97b1768180f4105875db6d96d273101f6",
+      "GRCop-84 AM": "0b8bb32c32432dc12cc4add93923a28fd196c99c50bbf6cd6b2720c86d1fd271",
+      "Inconel 625": "6a80e703bdc1ad84dd7d063471bf5c7325a35bc2c910861c35693a0e62266be2",
+      "Inconel 625 AM": "75b1ec15ca097d39e9bf33091ceaf00410f78150eefe1239e68c1f77f829d4f8",
+      "Inconel 718": "78930e405f693fe59b846ecf356772a67a7bddca8ec264f8733e22f09c004a4d",
+      "Inconel 718 AM": "450885811cc0f8f149e9eb6346af0b4f87f8b86a5eccc4dcfa9e53db4fb0bfc6",
+      "Inconel 718 as-deposited": "27c18d7b8b7dbef5d6f373e91c65029258d24b5a07cdfdebe151d008a0234613",
+      "SS316": "bf1d3102469f954cc5b8f85c5e966e936ac0b79602c460d81ee426785fef19bd",
+      "SS316L": "d93e0e27b294aa3241f7e7078bc5ce3ca9ef20a11804807dfe2eb58758563c5f",
+      "SS316L AM": "337308795933a58c5a22ed5a0ead1f3d2d2cb93d8ea2fdfa56c7dd7d01a73418"
+    },
+    "providers": {
+      "curated-public": {
+        "discrete_points": 444,
+        "materials": 63,
+        "properties": 93,
+        "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+        "sources": 10,
+        "version": "0.5.1"
+      },
+      "mil-hdbk-5": {
+        "discrete_points": 0,
+        "materials": 0,
+        "properties": 0,
+        "revision": "9b9458da978c20015a160b37a4b17cc47082508c161b66529803c0b547e6eaa9",
+        "sources": 0,
+        "version": "0.5.1"
+      },
+      "nist-cryo": {
+        "discrete_points": 0,
+        "materials": 10,
+        "properties": 21,
+        "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+        "sources": 10,
+        "version": "0.5.1"
+      },
+      "ntrs": {
+        "discrete_points": 16,
+        "materials": 8,
+        "properties": 16,
+        "revision": "a07854f7237664300fd746bf08d4a4683ba7f3daf0cf2950bc5aafe4e304f9ab",
+        "sources": 1,
+        "version": "0.5.1"
+      }
+    }
+  },
+  "local_checks": {
+    "baseline_revision": "2bc9a62e14edddceedc5e9086b048d75df086cb6",
+    "checked_at_utc": "2026-12-30T16:36:37+00:00",
+    "data_comparison": {
+      "comparison_tag": "v0.5.0",
+      "figures_with_identical_pixel_data": 7,
+      "index_changed_fields": {
+        "code_version": 22,
+        "revision": 61,
+        "version": 1
+      },
+      "recipe_changed_fields": {
+        "revision": 61
+      },
+      "recipes_compared": 22,
+      "tables": {
+        "docs/assets/data/al6061_naca_sigma_y.csv": {
+          "changed_fields": {},
+          "rows": 8
+        },
+        "docs/assets/data/al6061_nist_k.csv": {
+          "changed_fields": {},
+          "rows": 151
+        },
+        "docs/assets/data/diffusivity_comparison_selected.csv": {
+          "changed_fields": {},
+          "rows": 20
+        },
+        "docs/assets/data/focus_material_plot_status.csv": {
+          "changed_fields": {
+            "revision": 198
+          },
+          "rows": 936
+        },
+        "docs/assets/data/focus_materials_coverage.csv": {
+          "changed_fields": {
+            "revision": 81
+          },
+          "rows": 260
+        },
+        "docs/assets/data/focus_materials_missing_data.csv": {
+          "changed_fields": {
+            "revision": 175
+          },
+          "rows": 840
+        },
+        "docs/assets/data/k_comparison_regen.csv": {
+          "changed_fields": {},
+          "rows": 331
+        },
+        "docs/assets/data/observation_methods.csv": {
+          "changed_fields": {},
+          "rows": 67
+        },
+        "docs/assets/data/plot_exclusions_by_property.csv": {
+          "changed_fields": {},
+          "rows": 299
+        },
+        "docs/assets/data/policy_cucrzr_k.csv": {
+          "changed_fields": {},
+          "rows": 21
+        },
+        "docs/assets/data/sigma_y_comparison_regen.csv": {
+          "changed_fields": {},
+          "rows": 9
+        },
+        "docs/migration/replay.csv": {
+          "changed_fields": {
+            "new_revision": 101,
+            "new_version": 330
+          },
+          "rows": 330
+        },
+        "materials/canonical_materials.csv": {
+          "changed_fields": {
+            "revision": 81
+          },
+          "rows": 81
+        },
+        "materials/material_catalog.csv": {
+          "changed_fields": {
+            "revision": 81
+          },
+          "rows": 81
+        },
+        "materials/priority_coverage.csv": {
+          "changed_fields": {},
+          "rows": 120
+        },
+        "materials/property_coverage.csv": {
+          "changed_fields": {
+            "revision": 130
+          },
+          "rows": 130
+        },
+        "materials/reference_points.csv": {
+          "changed_fields": {
+            "revision": 460
+          },
+          "rows": 460
+        },
+        "materials/retired.csv": {
+          "changed_fields": {},
+          "rows": 13
+        },
+        "materials/review_queue.csv": {
+          "changed_fields": {},
+          "rows": 75
+        }
+      }
+    },
+    "documentation": {
+      "browser": [
+        "Verified 9497 previews including 2912 gaps and 7765 dataset calls",
+        "Verified 22 profiles, 151 property pages, 81 reference links, 12 viewport widths and offline navigation",
+        "Verified 120 cells, 610 series, 2869 rows and 217 holds, 203 charts with 1468 discrete points, 9 viewport widths, no network"
+      ],
+      "layouts": 160,
+      "package_page": {
+        "code_blocks": 5,
+        "heading_labels": [
+          "Quick start",
+          "Use a temperature array",
+          "Pick a metal",
+          "Check the condition",
+          "Tools and installation"
+        ],
+        "images": [
+          "https://raw.githubusercontent.com/mind874/OpenSolids/v0.5.1/docs/assets/brand/opensolids.svg",
+          "https://raw.githubusercontent.com/mind874/OpenSolids/v0.5.1/docs/assets/plots/718-conductivity.svg"
+        ],
+        "links": 40,
+        "project_urls": 6
+      },
+      "preview_scope": "Local Markdown and package-description previews. Checked image decoding and page and table width. Code fences allow local scrolling.",
+      "validation": "Rendered the wheel description with readme-renderer 46.0 and ran its four Python samples in isolation. Verified versioned destinations against checkout files.",
+      "viewport_widths_px": [
+        320,
+        375,
+        520,
+        768,
+        924
+      ]
+    },
+    "format_and_lint": {
+      "git_diff_check": "passed",
+      "ruff": "0.17.8",
+      "status": "passed"
+    },
+    "installed_wheel": [
+      {
+        "dependency_check": "passed",
+        "mode": "current",
+        "passed": 1214,
+        "pytest": "9.2.0",
+        "python": "3.11.16",
+        "readers": {
+          "openpyxl": "3.1.5",
+          "pymupdf": "2.3",
+          "pypdf": "7.4.2"
+        },
+        "runtime": {
+          "numpy": "2.4.6",
+          "pint": "0.25.3",
+          "requests": "2.34.2",
+          "scipy": "1.17.1"
+        },
+        "skipped": 0
+      },
+      {
+        "dependency_check": "passed",
+        "mode": "minimum",
+        "passed": 1195,
+        "pytest": "8.0.0",
+        "python": "3.11.16",
+        "readers": {},
+        "runtime": {
+          "numpy": "1.26.0",
+          "pint": "0.25.3",
+          "requests": "2.31.0",
+          "scipy": "1.12.0"
+        },
+        "skipped": 19
+      },
+      {
+        "dependency_check": "passed",
+        "mode": "current",
+        "passed": 1209,
+        "pytest": "9.2.0",
+        "python": "3.12.14",
+        "readers": {
+          "pypdf": "7.4.2"
+        },
+        "runtime": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "skipped": 5
+      },
+      {
+        "dependency_check": "passed",
+        "mode": "current",
+        "passed": 1209,
+        "pytest": "9.2.0",
+        "python": "3.13.15",
+        "readers": {
+          "pypdf": "7.4.2"
+        },
+        "runtime": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "skipped": 5
+      },
+      {
+        "dependency_check": "passed",
+        "mode": "current",
+        "passed": 1209,
+        "pytest": "9.2.0",
+        "python": "3.14.2",
+        "readers": {
+          "pypdf": "7.4.2"
+        },
+        "runtime": {
+          "numpy": "2.6.0",
+          "pint": "0.26.2",
+          "requests": "2.34.2",
+          "scipy": "1.18.1"
+        },
+        "skipped": 5
+      }
+    ],
+    "limits": [
+      "These checks test the software and its data reproduction. They do not establish uncertainty or suitability for design."
+    ],
+    "packaging": {
+      "compatibility_wheels": 4,
+      "independent_rebuild_identical": true,
+      "twine_strict": "passed"
+    },
+    "platform": {
+      "architecture": "arm64",
+      "os": "Darwin",
+      "version": "26.6.2"
+    },
+    "scope": "Local release candidate built from the working tree. The two artifact digests identify the tested files. CI verifies the tagged release separately.",
+    "source_tests": {
+      "passed": 1214,
+      "skipped": 0
+    },
+    "test_scope": "One suite run with warnings treated as errors in each environment. Skips reflect optional PDF or spreadsheet readers. The full local run uses both."
+  },
+  "nist": {
+    "branches": 28,
+    "checkpoints": 287,
+    "checkpoints_accepted": 278,
+    "checkpoints_rejected": [
+      [
+        "nist-cryo:aluminum-6061-t6",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        4.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.15
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        300.0
+      ],
+      [
+        "nist-cryo:stainless-steel-304",
+        "k",
+        1.0
+      ],
+      [
+        "ss304",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:stainless-steel-316",
+        "k",
+        1.0
+      ],
+      [
+        "ss316",
+        "k",
+        1.0
+      ]
+    ],
+    "columns": 24,
+    "curves": 21,
+    "digits": 40,
+    "edition": "nist-trc-cryogenics-2026-12-29",
+    "grid_size": 4097,
+    "lookups": 20,
+    "opensolids": "0.5.1",
+    "rejected_temperatures_per_lookup_path": 68,
+    "relative_tolerance": 1e-09,
+    "samples_per_lookup_path": 229651,
+    "scalar_checks_per_lookup_path": 347,
+    "status": "passed",
+    "strain_absolute_tolerance": 1e-15,
+    "strain_relative_floor": 1e-06
+  },
+  "observation_checks": {
+    "observations": 2409,
+    "property_keys": 45,
+    "right_censored": {
+      "cycle": 16,
+      "reversal": 19
+    },
+    "status": "passed",
+    "temperature_labels": {
+      "RT": 944,
+      "numeric": 1340,
+      "unknown": 125
+    },
+    "uncertainties": 494,
+    "unit_pairs": 16
+  },
+  "points": {
+    "by_basis": {
+      "derived": 286,
+      "measured": 174
+    },
+    "control_sha256": [
+      "d30044739aadf876588e5a7f7a91117be89cc24c6ab4d35796fcc22e166dc941",
+      "607a8d21aaad32ad2bba89ff18891b4069fa56767519954cc070c04f078c54aa",
+      "333d00a8175ec87c4507ce51945f6ed22d50fbd3743cb0fa8cd38ff6f5a8240b"
+    ],
+    "curves": 109,
+    "excluded_inconsistent_cells": 4,
+    "points": 460,
+    "reported_uncertainties": 110,
+    "status": "passed",
+    "strength_pairs": 50,
+    "thermal_products": 10,
+    "version": "0.5.1"
+  },
+  "python": "3.11.16",
+  "status": "passed"
+}

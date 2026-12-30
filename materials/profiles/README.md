@@ -4,7 +4,7 @@
 
 [Additive](#additive-manufacturing) · [Stock and machined](#stock-and-machined) · [By property](properties.md) · [More metals](#more-metals-with-exact-records) · [Exact records](../material_sources.md)
 
-Pick a surface to open a profile. The counts link to plots and sources. Choose a treatment under the alloy for a single condition.
+Pick a metal to get a Python example, or choose a treatment under its name. The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · [Python guide](../../docs/profiles.md)
 
 These are preliminary estimates. **Proxy** marks a borrowed input. The [surface illustrations](../../docs/assets/materials/README.md) are for navigation only.
 
@@ -18,7 +18,7 @@ These are preliminary estimates. **Proxy** marks a borrowed input. The [surface 
 | [![Open SS316L AM plots and sources](../../docs/assets/materials/steel-struts.jpg)](ss316l-am.md) | [![Open Inconel 625 AM plots and sources](../../docs/assets/materials/nickel-turning.jpg)](inconel-625-am.md) | [![Open GRCop-84 AM plots and sources](../../docs/assets/materials/copper-gyroid.jpg)](grcop-84-am.md) |
 | **[SS316L AM](ss316l-am.md)**<br>[8 plots](ss316l-am.md#temperature-plots) · [6 sources](ss316l-am.md#sources-and-conditions) | **[Inconel 625 AM](inconel-625-am.md)**<br>[7 plots](inconel-625-am.md#temperature-plots) · [5 sources](inconel-625-am.md#sources-and-conditions) | **[GRCop-84 AM](grcop-84-am.md)**<br>[4 plots](grcop-84-am.md#temperature-plots) · [6 sources](grcop-84-am.md#sources-and-conditions) |
 
-[↑ Material library](#material-library) · [Compare properties](properties.md) · [Explorer guide](../README.md)
+[↑ Material library](#material-library) · [Compare properties](properties.md) · [Coverage by alloy](../../docs/coverage.md)
 
 ## Stock and machined
 
@@ -30,7 +30,7 @@ These are preliminary estimates. **Proxy** marks a borrowed input. The [surface 
 | [![Open CuCrZr plots and sources](../../docs/assets/materials/milled-copper.jpg)](cucrzr.md) | [![Open Inconel 718 plots and sources](../../docs/assets/materials/turned-nickel.jpg)](inconel-718.md) | [![Open Inconel 625 plots and sources](../../docs/assets/materials/nickel-bars.jpg)](inconel-625.md) |
 | **[CuCrZr](cucrzr.md)**<br>[7 plots](cucrzr.md#temperature-plots) · [2 sources](cucrzr.md#sources-and-conditions) | **[Inconel 718](inconel-718.md)**<br>[7 plots](inconel-718.md#temperature-plots) · [7 sources](inconel-718.md#sources-and-conditions) | **[Inconel 625](inconel-625.md)**<br>[5 plots](inconel-625.md#temperature-plots) · [3 sources](inconel-625.md#sources-and-conditions) |
 
-[↑ Material library](#material-library) · [Compare properties](properties.md) · [Explorer guide](../README.md)
+[↑ Material library](#material-library) · [Compare properties](properties.md) · [Coverage by alloy](../../docs/coverage.md)
 
 ## More metals with exact records
 
@@ -52,8 +52,13 @@ These materials have individual tests or equations. Open a link for the exact te
 ```python
 import opensolids as osl
 
-for match in osl.search("Haynes 230", route="LPBF"):
-    print(match.id, osl.describe(match.id)["properties"].keys())
+matches = osl.search(
+    "Haynes 230", route="LPBF"
+)
+for item in matches:
+    data = osl.describe(item.id)
+    keys = list(data["properties"])
+    print(item.id, keys)
 ```
 
 ## Exact lookups
@@ -62,4 +67,4 @@ Use [the reference index](../material_sources.md) to look up an individual condi
 
 [<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
 
-[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline explorer](../explorer.html)
+[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline plots](../README.md#browse-the-field-guide)

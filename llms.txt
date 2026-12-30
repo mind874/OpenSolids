@@ -2,6 +2,21 @@
 
 > Offline Python library for metal properties by material, process and temperature. Use the installed package or its JSON CLI for calculations. The repository includes source records and preliminary profiles. Neither supplies design allowables.
 
+## Python quick start
+
+Install `opensolids` from PyPI with `python -m pip install opensolids` on Python 3.11 or later. Plain temperatures use kelvin. Use this pattern when the task needs a property with provenance.
+
+```python
+import opensolids as osl
+
+wall = osl.get("Inconel 718 as-deposited")
+point = wall.estimate("k", 473.15)
+assert point.value == 13.965 and point.units == "W/(m*K)"
+print(point.as_dict())
+```
+
+[Temperature sweep](examples/15_temperature_sweep.py) · [Exact condition lookup](docs/lookups.md#check-an-exact-condition) · [Coverage and gaps](docs/coverage.md) · [Numerical policies](docs/numerics.md)
+
 ## Choose the lookup
 
 - [Material gallery](materials/profiles/README.md) groups profiles by process. The [property index](materials/profiles/properties.md) compares display values at 298.15 K. A dash marks a gap. Any alternate preview temperature applies only to its own source. For calculations use the API at the requested temperature.

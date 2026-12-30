@@ -104,6 +104,138 @@ def stripe_icon():
     )
 
 
+def guide_plate(title, description, content, height):
+    """A self-contained, light-on-dark-safe illustration for GitHub and PyPI."""
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img" aria-labelledby="title desc">',
+            f'<title id="title">{html.escape(title)}</title>',
+            f'<desc id="desc">{html.escape(description)}</desc>',
+            f'<rect width="960" height="{height}" rx="16" fill="#f8f4e9"/>',
+            '<g font-family="system-ui, sans-serif" fill="#0c283e">',
+            *content,
+            "</g></svg>\n",
+        ]
+    )
+
+
+def conductivity_plate():
+    """Illustrate the first Python example using one continuous profile series."""
+    name = "Inconel 718 as-deposited"
+    profile = next(p for p in interactive()["profiles"] if p["name"] == name)
+    (series,) = (s for s in profile["series"] if s["key"] == "k")
+    points = series["points"]
+    t = 473.15
+    sample = osl.get(name).estimate("k", t)
+    if (
+        series["method"] != "linear"
+        or series["breaks"]
+        or series["proxy"]
+        or sample.method != "point"
+        or sample.value != dict(points)[t]
+        or not all(300 <= x <= 1200 and 10 <= y <= 30 for x, y in points)
+    ):
+        raise ValueError("Review the 718 chart scale and the introductory example")
+
+    def sx(x):
+        return 348 + 560 * (x - 300) / 900
+
+    def sy(y):
+        return 248 - (y - 10) * 9
+
+    content = [
+        '<rect width="287" height="318" rx="16" fill="#0c283e"/>',
+        '<rect x="260" width="27" height="318" fill="#0c283e"/>',
+        (
+            '<g transform="translate(42 0) skewX(-22)">'
+            '<rect width="16" height="34" fill="#ff792e"/>'
+            '<rect x="21" width="16" height="34" fill="#ffcf65"/>'
+            '<rect x="42" width="16" height="34" fill="#80d8c9"/></g>'
+        ),
+        '<g fill="#fff5db">',
+        '<text x="27" y="85" font-size="36" font-weight="750">Inconel 718</text>',
+        '<text x="28" y="121" font-size="21" fill="#bbd7dc">LPBF · as-deposited</text>',
+        '<path d="M28 147H257" stroke="#516574" stroke-width="2"/>',
+        f'<text x="24" y="213" font-size="64" font-weight="750" letter-spacing="-2" fill="#ff9250">{sample.value:g}</text>',
+        f'<text x="28" y="252" font-size="25" font-weight="600">{UNITS["k"][2]}</text>',
+        f'<text x="28" y="287" font-size="23">at {t:g} K</text></g>',
+        '<text x="320" y="41" font-size="26" font-weight="700">Thermal conductivity</text>',
+        '<text x="924" y="41" text-anchor="end" font-size="21">W/(m·K)</text>',
+        '<g font-size="20" fill="#3b5868">',
+    ]
+    for y in range(10, 31, 5):
+        content.append(
+            f'<path d="M348 {sy(y)}H908" stroke="#c8d3d0" stroke-width="1.6"/>'
+            f'<text x="334" y="{sy(y) + 7}" text-anchor="end">{y}</text>'
+        )
+    for x in range(300, 1201, 300):
+        content.append(
+            f'<path d="M{sx(x):.2f} 68V248" stroke="#d9ded9" stroke-width="1.5"/>'
+            f'<text x="{sx(x):.2f}" y="274" text-anchor="middle">{x}</text>'
+        )
+    line = " ".join(f"{sx(x):.2f},{sy(y):.2f}" for x, y in points)
+    content += [
+        '<text x="628" y="304" text-anchor="middle" font-weight="600">Temperature (K)</text></g>',
+        f'<path d="M{sx(t):.2f} 248V{sy(sample.value):.2f}" stroke="#bf501d" stroke-width="3" stroke-dasharray="6 4"/>',
+        f'<polyline points="{line}" fill="none" stroke="#006f69" stroke-width="5" stroke-linejoin="round"/>',
+    ]
+    for x, y in points:
+        color, radius, edge = (
+            ("#ff792e", 10, "#0c283e") if x == t else ("#f8f4e9", 6, "#006f69")
+        )
+        content.append(
+            f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="{radius}" fill="{color}" stroke="{edge}" stroke-width="3.5">'
+            f"<title>{x:g} K · {y:g} W/(m·K)</title></circle>"
+        )
+    return guide_plate(
+        f"{name} · thermal conductivity",
+        f"{len(points)} reported inputs from {points[0][0]:g} to {points[-1][0]:g} K. "
+        f"Linear estimates between inputs. Highlighted value {sample.value:g} W/(m·K) at {t:g} K. "
+        "Adapted from Arrizubieta et al., Table A1, doi:10.3390/app15031372, CC BY 4.0.",
+        content,
+        318,
+    )
+
+
+def treatment_plate():
+    """Compare only the four LPBF CuCrZr treatments from one table."""
+    cases = (
+        ("ab", "As-built"),
+        ("st", "Solution treated"),
+        ("sat", "Solution treated + aged"),
+        ("dat", "Direct aged"),
+    )
+    content = [
+        '<text x="30" y="49" font-size="33" font-weight="750">CuCrZr · LPBF</text>',
+        '<text x="930" y="48" text-anchor="end" font-size="24" font-weight="600">Conductivity at 25 °C · W/(m·K)</text>',
+        '<path d="M30 74H930" stroke="#ccd5cf" stroke-width="2"/>',
+    ]
+    for index, (key, label) in enumerate(cases):
+        record = f"cucrzr-lpbf-{key}-zheng"
+        result = osl.evaluate(record, "k", 298.15, purpose="reference")
+        if result.units != UNITS["k"][1] or not 0 <= result.value <= 350:
+            raise ValueError(f"Check CuCrZr plot units or scale for {record}")
+        y = 113 + index * 56
+        color = "#cf5319" if key == "dat" else "#00756c"
+        content.extend(
+            [
+                f'<text x="30" y="{y + 8}" font-size="23" font-weight="600">{label}</text>',
+                f'<rect x="315" y="{y - 12}" width="{result.value * 1.25:.2f}" height="24" fill="{color}"/>',
+                (
+                    f'<text x="930" y="{y + 9}" font-size="23" text-anchor="end" font-family="monospace" font-weight="bold">'
+                    f"{result.value:.2f} ± {result.uncertainty[0]['reported']}</text>"
+                ),
+            ]
+        )
+    return guide_plate(
+        "CuCrZr · thermal conductivity after four treatments",
+        "Values at 25 °C in W/(m·K). Each bar starts at zero. The article does not define the type of reported spread. "
+        "Adapted from Zheng et al., Table 4, doi:10.3390/coatings16060705, CC BY 4.0.",
+        content,
+        326,
+    )
+
+
 def anchor(title):
     return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
@@ -560,10 +692,19 @@ def evidence_lines(family):
             )
     lines += ["", "```python", "import opensolids as osl"]
     if refs:
-        lines += [f'print(osl.describe("{refs[0].id}")["properties"].keys())']
+        lines += [
+            "",
+            f'record = "{refs[0].id}"',
+            "data = osl.describe(record)",
+            'print(list(data["properties"]))',
+        ]
     if obs:
         lines += [
-            f'groups = osl.observations.bundled().discover(material="{family}")',
+            "",
+            "tests = osl.observations.bundled()",
+            "groups = tests.discover(",
+            f'    material="{family}"',
+            ")",
             "print(len(groups))",
         ]
     return [*lines, "```"]
@@ -583,6 +724,18 @@ def page(data, chart, neighbors):
     sample = data["samples"][kelvin_text(T)]
     key = next(iter(sample))
     series = data["series"]
+    value, index, method, _ = sample[key]
+    selected = series[index]
+    label, unit, symbol = UNITS[key]
+    display = (
+        "" if unit == osl.get(name).estimate(key, T).units else f', units="{unit}"'
+    )
+    call = f'metal = osl.get("{name}")'
+    if len(call) > 36:
+        call = f'alloy = "{name}"\nmetal = osl.get(alloy)'
+    lookup = f'reading = metal.estimate("{key}", {kelvin_text(T)}{display})'
+    if len(lookup) > 37:
+        lookup = f'reading = metal.estimate(\n    "{key}", {kelvin_text(T)}{display}\n)'
     top = [
         library_nav(),
         "",
@@ -594,20 +747,30 @@ def page(data, chart, neighbors):
         "",
         data["description"],
         "",
-        f"{jump}[Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)",
+        f"[Python](#use-in-python) · {jump}[Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)",
         "",
     ]
     if related_links:
         top += [f"**Related profiles**  {related_links}", ""]
     top += [
+        "## Use in Python",
+        "",
+        f"{label} at {kelvin_text(T)} K · **{value:.6g} {symbol}** · {basis_for(selected, method)} · {source_link(data, index, here=True)}",
+        "",
         "```python",
         "import opensolids as osl",
         "",
-        f'metal = osl.get("{name}")',
-        f"print(metal.at({kelvin_text(T)}))",
-        f'result = metal.estimate("{key}", {kelvin_text(T)})',
-        "print(result.source)",
+        call,
+        lookup,
+        "print(reading.value, reading.units)",
+        "print(reading.source.url)",
+        *(["print(reading.proxy)"] if selected["proxy"] else []),
         "```",
+        "",
+        (
+            f"Use `metal.at({kelvin_text(T)})` for all available estimates in SI units. "
+            "[Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)"
+        ),
         "",
         f"## Estimates at {T - 273.15:g} °C",
         "",
@@ -706,7 +869,7 @@ def page(data, chart, neighbors):
         "",
         f"[← {previous['name']}]({previous['slug']}.md) · [All materials](README.md) · [{following['name']} →]({following['slug']}.md)",
         "",
-        f"[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids {osl.__version__} · `{data['revision'][:16]}`",
+        f"[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids {osl.__version__} · `{data['revision'][:16]}`",
     ]
     return "\n".join(top) + "\n"
 
@@ -761,8 +924,9 @@ def index():
         ),
         "",
         (
-            "Pick a surface to open a profile. The counts link to plots and sources. "
-            "Choose a treatment under the alloy for a single condition."
+            "Pick a metal to get a Python example, or choose a treatment under its name. "
+            "The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · "
+            "[Python guide](../../docs/profiles.md)"
         ),
         "",
         (
@@ -783,7 +947,7 @@ def index():
                 ]
             ),
             "",
-            "[↑ Material library](#material-library) · [Compare properties](properties.md) · [Explorer guide](../README.md)",
+            "[↑ Material library](#material-library) · [Compare properties](properties.md) · [Coverage by alloy](../../docs/coverage.md)",
             "",
         ]
     out += [
@@ -811,8 +975,13 @@ def index():
         "```python",
         "import opensolids as osl",
         "",
-        'for match in osl.search("Haynes 230", route="LPBF"):',
-        '    print(match.id, osl.describe(match.id)["properties"].keys())',
+        "matches = osl.search(",
+        '    "Haynes 230", route="LPBF"',
+        ")",
+        "for item in matches:",
+        "    data = osl.describe(item.id)",
+        '    keys = list(data["properties"])',
+        "    print(item.id, keys)",
         "```",
         "",
     ]
@@ -830,7 +999,7 @@ def index():
     out += [
         library_nav(),
         "",
-        "[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline explorer](../explorer.html)",
+        "[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline plots](../README.md#browse-the-field-guide)",
         "",
     ]
     return "\n".join(out)
@@ -842,6 +1011,11 @@ def property_index(profiles):
         library_nav(),
         "",
         "# Browse by property",
+        "",
+        (
+            "[Python guide](../../docs/profiles.md) · [Units](../../docs/profiles.md#know-the-units) · "
+            "[Source selection](../../docs/profiles.md#how-values-are-selected) · [Coverage by alloy](../../docs/coverage.md)"
+        ),
         "",
         (
             "Pick a property to compare preliminary estimates at **25 °C (298.15 K)**. "
@@ -905,6 +1079,8 @@ def files():
         json.dumps(table, allow_nan=False, ensure_ascii=False, indent=2) + "\n",
     )
     yield BRAND / "stripes.svg", stripe_icon()
+    yield BRAND.parent / "plots/718-conductivity.svg", conductivity_plate()
+    yield BRAND.parent / "plots/cucrzr-treatments.svg", treatment_plate()
     yield DEST / "README.md", index()
     # Follow the visible card order and keep each treatment beside its parent.
     ordered = [

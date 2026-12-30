@@ -8,18 +8,24 @@
 
 General Alloy 718. NIST fits, NASA handbook estimates and literature inputs to a process model.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [Inconel 718 AM](inconel-718-am.md) · [Inconel 718 as-deposited](inconel-718-as-deposited.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **10.9958 W/(m·K)** · handbook fit · [S03 · IN718 · unspecified](#s03)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("Inconel 718")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -106,11 +112,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("in718-waam-horizontal")["properties"].keys())
-groups = osl.observations.bundled().discover(material="IN718")
+
+record = "in718-waam-horizontal"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="IN718"
+)
 print(len(groups))
 ```
 
 [← CuCrZr](cucrzr.md) · [All materials](README.md) · [Inconel 625 →](inconel-625.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `21bfaafa3edfb783`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `78930e405f693fe5`

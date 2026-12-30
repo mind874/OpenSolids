@@ -8,18 +8,24 @@
 
 As-deposited thermal data, a heat-treated conductivity series and vertical bar stiffness. Handbook fits and model inputs fill gaps. The thermal source changes with temperature.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [Inconel 718 as-deposited](inconel-718-as-deposited.md) · [Inconel 718](inconel-718.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **10.3 W/(m·K)** · source point · [S05 · IN718 · LPBF](#s05)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("Inconel 718 AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -122,11 +128,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("in718-waam-horizontal")["properties"].keys())
-groups = osl.observations.bundled().discover(material="IN718")
+
+record = "in718-waam-horizontal"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="IN718"
+)
 print(len(groups))
 ```
 
 [← CuCrZr AM](cucrzr-am.md) · [All materials](README.md) · [Inconel 718 as-deposited →](inconel-718-as-deposited.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `94e55b85b4ba922a`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `450885811cc0f8f1`

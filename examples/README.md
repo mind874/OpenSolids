@@ -1,18 +1,52 @@
 # OpenSolids examples
 
-Run from the repository root in an activated Python 3.11+ environment. The visual examples use the optional `viz` extra. The scripts read the installed library offline.
+[OpenSolids](../README.md) · [Python guide](../docs/profiles.md) · [Material gallery](../materials/profiles/README.md) · [Choose a lookup](#choose-a-lookup) · [Recreate plots](#recreate-the-figures)
+
+## Build a temperature table
+
+Use a single study for conductivity, specific heat and density. This example reads the installed data offline and prints CSV for use in another program.
 
 ```sh
-python -m pip install -e '.[viz]'
-python examples/14_material_profiles.py
-python examples/01_quickstart.py
-python examples/08_database_workflows.py
+python -m pip install opensolids
+python examples/15_temperature_sweep.py > wall.csv
 ```
+
+Run the second command from the repository root or [save the script](15_temperature_sweep.py) and run it by filename. The same property calls work in a Python session. Temperatures use kelvin. The arrays hold conductivity in W/(m·K), specific heat in J/(kg·K) and density in kg/m³.
+
+```python
+import opensolids as osl
+
+wall = osl.get("IN718 as-deposited")
+T = [473.15, 500, 673.15, 873.15]
+first = wall.estimate("k", T[0])
+source = first.source.identifier
+k = wall.k(T, source=source)
+cp = wall.cp(T, source=source)
+rho = wall.rho(T, source=source)
+```
+
+[![Conductivity for as-deposited Inconel 718 with the first CSV row highlighted](../docs/assets/plots/718-conductivity.svg)](../materials/profiles/inconel-718-as-deposited.md#temperature-plots)
+
+Redrawn from [Arrizubieta et al., Table A1](https://doi.org/10.3390/app15031372) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The profile covers 323.15 to 1173.15 K, excluding the disputed 1000 °C row. The tests used different specimens. The first row is a published point. The 500 K row is an estimate between two points.
+
+```python
+reading = wall.estimate(
+    "k",
+    500,
+    source=source,
+)
+print(reading.method)  # linear
+print(reading.basis_K)  # two inputs
+print(reading.source.url)
+```
+
+For a different process, [choose a profile](../materials/profiles/README.md) and check each property's sources and limits. The [CuCrZr treatment comparison](../docs/lookups.md#check-an-exact-condition) shows how to select an individual test instead.
 
 ## Choose a lookup
 
 | Goal | Example |
 | --- | --- |
+| Export conductivity, specific heat and density for a thermal model | [15 · Temperature sweep](15_temperature_sweep.py) |
 | Find an alloy, compare typical values at one temperature and identify borrowed data | [14 · Material profiles](14_material_profiles.py) |
 | Evaluate a NIST fit and read a measured modulus with its reported spread | [01 · Quickstart](01_quickstart.py) |
 | Supply absolute Celsius, change output units and inspect the temperature actually used | [02 · Units and policies](02_units_and_policies.py) |
@@ -94,6 +128,8 @@ The EB-DED grade identifies the **feed wire**. The paper gives no local grade ce
 
 ## Recreate the figures
 
+Run the scripts from the repository root. The plotting scripts need the optional `viz` extra. Use `python -m pip install 'opensolids[viz]'` for the release or `python -m pip install -e '.[viz]'` to use this checkout.
+
 ```sh
 python examples/07_generate_all_visuals.py
 python examples/12_export_material_catalog.py
@@ -101,15 +137,15 @@ python examples/12_export_material_catalog.py
 
 [07](07_generate_all_visuals.py) runs 05, 06, 09 and 10 with the current interpreter. It replaces the seven PNGs and eleven CSVs in [docs/assets](../docs/assets/) using the noninteractive Agg backend. Run 12 separately to refresh [materials](../materials/). Run `python examples/07_generate_all_visuals.py --check` to render to a temporary directory and compare all 18 files byte for byte without changing them. Use the same library revision, numerical dependencies, Matplotlib and font stack for this check.
 
-| Script | Figure | Supporting values |
-| --- | --- | --- |
-| [05](05_plot_property_curves.py) | [Fitted, measured and derived conductivity](../docs/assets/plots/curve_k_regen.png) | [NIST, GRCop-42 and IN625](../docs/assets/data/k_comparison_regen.csv) |
-| [05](05_plot_property_curves.py) | [AlSi10Mg yield by build orientation](../docs/assets/plots/curve_sigma_y_regen.png) | [Means, standard deviations and counts](../docs/assets/data/sigma_y_comparison_regen.csv) |
-| [05](05_plot_property_curves.py) | [IN718 flash diffusivity and derived conductivity](../docs/assets/plots/curve_diffusivity_selected.png) | [Released setpoints](../docs/assets/data/diffusivity_comparison_selected.csv) |
-| [06](06_plot_policy_behavior.py) | [Fit endpoints and gaps in discrete data](../docs/assets/plots/policy_cucrzr_k.png) | [Requests, adjustments and refusals](../docs/assets/data/policy_cucrzr_k.csv) |
-| [09](09_plot_focus_materials.py) | [Selected conditions and property coverage](../docs/assets/plots/focus_materials_properties.png) | [Each cell and its exact support](../docs/assets/data/focus_material_plot_status.csv) |
-| [09](09_plot_focus_materials.py) | [All bundled observations by source and method](../docs/assets/plots/observation_methods.png) | [Temperature labels, holds and counts](../docs/assets/data/observation_methods.csv) |
-| [10](10_plot_multidatabase_6061.py) | [6061-T6 from two independent sources](../docs/assets/plots/al6061_multidatabase.png) | [NIST conductivity](../docs/assets/data/al6061_nist_k.csv) and [NACA rod yield](../docs/assets/data/al6061_naca_sigma_y.csv) |
+| Plot and script | Supporting values |
+| --- | --- |
+| [Fitted, measured and derived conductivity](../docs/assets/plots/curve_k_regen.png)<br>Script [05](05_plot_property_curves.py) | [NIST, GRCop-42 and IN625](../docs/assets/data/k_comparison_regen.csv) |
+| [AlSi10Mg yield by build orientation](../docs/assets/plots/curve_sigma_y_regen.png)<br>Script [05](05_plot_property_curves.py) | [Means, standard deviations and counts](../docs/assets/data/sigma_y_comparison_regen.csv) |
+| [IN718 flash diffusivity and derived conductivity](../docs/assets/plots/curve_diffusivity_selected.png)<br>Script [05](05_plot_property_curves.py) | [Released setpoints](../docs/assets/data/diffusivity_comparison_selected.csv) |
+| [Fit endpoints and gaps in discrete data](../docs/assets/plots/policy_cucrzr_k.png)<br>Script [06](06_plot_policy_behavior.py) | [Requests, adjustments and refusals](../docs/assets/data/policy_cucrzr_k.csv) |
+| [Selected conditions and property coverage](../docs/assets/plots/focus_materials_properties.png)<br>Script [09](09_plot_focus_materials.py) | [Each cell and its exact support](../docs/assets/data/focus_material_plot_status.csv) |
+| [All bundled observations by source and method](../docs/assets/plots/observation_methods.png)<br>Script [09](09_plot_focus_materials.py) | [Temperature labels, holds and counts](../docs/assets/data/observation_methods.csv) |
+| [6061-T6 from two independent sources](../docs/assets/plots/al6061_multidatabase.png)<br>Script [10](10_plot_multidatabase_6061.py) | [NIST conductivity](../docs/assets/data/al6061_nist_k.csv) and [NACA rod yield](../docs/assets/data/al6061_naca_sigma_y.csv) |
 
 - [Coverage](../docs/assets/data/focus_materials_coverage.csv) includes reference records, unavailable identities and sixteen separate observation packs. Each line identifies a condition with its grade, route and revision. The eighteen property columns show the model type, temperature kind of the unheld observations or a status of held or missing. `all_properties` includes additional properties and held records. `observation_count` includes `held_count`.
 - The methods figure counts each observation once by source, family, route and method. Across the sixteen packs, 1,119 unheld results have numeric temperatures, 930 have RT labels and 121 have unknown temperatures. A row with multiple hold reasons contributes one held count and stays outside the unheld temperature columns. AM Bench’s 744 results come from 93 miniature bars with eight properties each. Results on the same bar are related. Both the methods and coverage CSVs store `hold_reasons` as a JSON object keyed by rule, or a blank for no holds.

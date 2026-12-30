@@ -8,18 +8,24 @@
 
 Low-carbon stainless. DED conductivity and vertical LPBF dynamic stiffness have different histories. The static modulus estimate comes from a model.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [SS316](ss316.md) · [SS316L](ss316l.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **13.3 W/(m·K)** · source point · [S01 · SS316L · DED](#s01)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("SS316L AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -93,11 +99,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("ss316l-ded-bhandari")["properties"].keys())
-groups = osl.observations.bundled().discover(material="SS316L")
+
+record = "ss316l-ded-bhandari"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="SS316L"
+)
 print(len(groups))
 ```
 
 [← AlSi10Mg AM](alsi10mg-am.md) · [All materials](README.md) · [Inconel 625 AM →](inconel-625-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `d345f373687ca8fc`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `337308795933a58c`

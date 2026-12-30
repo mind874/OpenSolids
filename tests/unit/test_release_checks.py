@@ -70,7 +70,7 @@ def test_required_runtime_files_and_no_local_database(release):
             if key.startswith("opensolids/observations/") and key.endswith(".json")
         ]
     ) == len(release.OBS_COUNTS)
-    assert release.verify_runtime()["code_version"] == "0.5.0"
+    assert release.verify_runtime()["code_version"] == "0.5.1"
 
 
 def test_do_not_release_with_stale_inventory(release, monkeypatch):

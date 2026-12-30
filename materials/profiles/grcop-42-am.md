@@ -8,18 +8,24 @@
 
 LPBF copper-chromium-niobium. Separate cryogenic and hot conductivity studies leave a gap between them.
 
-[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
+[Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [GRCop-84 AM](grcop-84-am.md)
+
+## Use in Python
+
+Thermal conductivity at 298.15 K · **326.857 W/(m·K)** · source point · [S01 · GRCop-42 · LPBF](#s01)
 
 ```python
 import opensolids as osl
 
 metal = osl.get("GRCop-42 AM")
-print(metal.at(298.15))
-result = metal.estimate("k", 298.15)
-print(result.source)
+reading = metal.estimate("k", 298.15)
+print(reading.value, reading.units)
+print(reading.source.url)
 ```
+
+Use `metal.at(298.15)` for all available estimates in SI units. [Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)
 
 ## Estimates at 25 °C
 
@@ -96,11 +102,18 @@ Select a reference ID for temperatures, units and sources.
 
 ```python
 import opensolids as osl
-print(osl.describe("grcop-42-lpbf-ab-elastic")["properties"].keys())
-groups = osl.observations.bundled().discover(material="GRCop-42")
+
+record = "grcop-42-lpbf-ab-elastic"
+data = osl.describe(record)
+print(list(data["properties"]))
+
+tests = osl.observations.bundled()
+groups = tests.discover(
+    material="GRCop-42"
+)
 print(len(groups))
 ```
 
 [← A6061-RAM2 HIP T62](a6061-ram2-hip-t62.md) · [All materials](README.md) · [AlSi10Mg AM →](alsi10mg-am.md)
 
-[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `23ced4d1a8557dcc`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `d7e6d719a04a08d5`

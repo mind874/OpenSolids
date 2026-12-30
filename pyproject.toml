@@ -4,9 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "opensolids"
-version = "0.5.0"
-description = "Offline material properties by condition, with source-level provenance and strict temperature limits"
+version = "0.5.1"
+description = "Temperature-dependent metal properties for Python, with offline data for additive and stock alloys."
 readme = "README.pypi.md"
+keywords = [
+  "materials science", "additive manufacturing", "thermophysical properties",
+  "thermal conductivity", "heat transfer", "cryogenics", "alloys",
+]
 requires-python = ">=3.11"
 authors = [
   { name = "OpenSolids Contributors" }
@@ -31,9 +35,12 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/mind874/OpenSolids"
-Repository = "https://github.com/mind874/OpenSolids"
+Documentation = "https://github.com/mind874/OpenSolids/blob/v0.5.1/docs/profiles.md"
+"Material catalog" = "https://github.com/mind874/OpenSolids/blob/v0.5.1/materials/profiles/README.md"
+Examples = "https://github.com/mind874/OpenSolids/blob/v0.5.1/examples/README.md"
+Source = "https://github.com/mind874/OpenSolids"
 Issues = "https://github.com/mind874/OpenSolids/issues"
+Changelog = "https://github.com/mind874/OpenSolids/releases"
 
 [project.optional-dependencies]
 pdf = ["pypdf>=5"]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
+<title id="title">Inconel 718 as-deposited · thermal conductivity</title>
+<desc id="desc">10 reported inputs from 323.15 to 1173.15 K. Linear estimates between inputs. Highlighted value 13.965 W/(m·K) at 473.15 K. Adapted from Arrizubieta et al., Table A1, doi:10.3390/app15031372, CC BY 4.0.</desc>
+<rect width="960" height="318" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<rect width="287" height="318" rx="16" fill="#0c283e"/>
+<rect x="260" width="27" height="318" fill="#0c283e"/>
+<g transform="translate(42 0) skewX(-22)"><rect width="16" height="34" fill="#ff792e"/><rect x="21" width="16" height="34" fill="#ffcf65"/><rect x="42" width="16" height="34" fill="#80d8c9"/></g>
+<g fill="#fff5db">
+<text x="27" y="85" font-size="36" font-weight="750">Inconel 718</text>
+<text x="28" y="121" font-size="21" fill="#bbd7dc">LPBF · as-deposited</text>
+<path d="M28 147H257" stroke="#516574" stroke-width="2"/>
+<text x="24" y="213" font-size="64" font-weight="750" letter-spacing="-2" fill="#ff9250">13.965</text>
+<text x="28" y="252" font-size="25" font-weight="600">W/(m·K)</text>
+<text x="28" y="287" font-size="23">at 473.15 K</text></g>
+<text x="320" y="41" font-size="26" font-weight="700">Thermal conductivity</text>
+<text x="924" y="41" text-anchor="end" font-size="21">W/(m·K)</text>
+<g font-size="20" fill="#3b5868">
+<path d="M348 248H908" stroke="#c8d3d0" stroke-width="1.6"/><text x="334" y="255" text-anchor="end">10</text>
+<path d="M348 203H908" stroke="#c8d3d0" stroke-width="1.6"/><text x="334" y="210" text-anchor="end">15</text>
+<path d="M348 158H908" stroke="#c8d3d0" stroke-width="1.6"/><text x="334" y="165" text-anchor="end">20</text>
+<path d="M348 113H908" stroke="#c8d3d0" stroke-width="1.6"/><text x="334" y="120" text-anchor="end">25</text>
+<path d="M348 68H908" stroke="#c8d3d0" stroke-width="1.6"/><text x="334" y="75" text-anchor="end">30</text>
+<path d="M348.00 68V248" stroke="#d9ded9" stroke-width="1.5"/><text x="348.00" y="274" text-anchor="middle">300</text>
+<path d="M534.67 68V248" stroke="#d9ded9" stroke-width="1.5"/><text x="534.67" y="274" text-anchor="middle">600</text>
+<path d="M721.33 68V248" stroke="#d9ded9" stroke-width="1.5"/><text x="721.33" y="274" text-anchor="middle">900</text>
+<path d="M908.00 68V248" stroke="#d9ded9" stroke-width="1.5"/><text x="908.00" y="274" text-anchor="middle">1200</text>
+<text x="628" y="304" text-anchor="middle" font-weight="600">Temperature (K)</text></g>
+<path d="M455.74 248V212.31" stroke="#bf501d" stroke-width="3" stroke-dasharray="6 4"/>
+<polyline points="362.40,233.01 393.52,228.40 455.74,212.31 517.96,197.56 580.18,187.14 642.40,168.08 704.63,131.01 766.85,119.61 829.07,95.79 891.29,135.48" fill="none" stroke="#006f69" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="362.40" cy="233.01" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>323.15 K · 11.666 W/(m·K)</title></circle>
+<circle cx="393.52" cy="228.40" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>373.15 K · 12.178 W/(m·K)</title></circle>
+<circle cx="455.74" cy="212.31" r="10" fill="#ff792e" stroke="#0c283e" stroke-width="3.5"><title>473.15 K · 13.965 W/(m·K)</title></circle>
+<circle cx="517.96" cy="197.56" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>573.15 K · 15.605 W/(m·K)</title></circle>
+<circle cx="580.18" cy="187.14" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>673.15 K · 16.762 W/(m·K)</title></circle>
+<circle cx="642.40" cy="168.08" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>773.15 K · 18.88 W/(m·K)</title></circle>
+<circle cx="704.63" cy="131.01" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>873.15 K · 22.999 W/(m·K)</title></circle>
+<circle cx="766.85" cy="119.61" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>973.15 K · 24.266 W/(m·K)</title></circle>
+<circle cx="829.07" cy="95.79" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>1073.15 K · 26.912 W/(m·K)</title></circle>
+<circle cx="891.29" cy="135.48" r="6" fill="#f8f4e9" stroke="#006f69" stroke-width="3.5"><title>1173.15 K · 22.502 W/(m·K)</title></circle>
+</g></svg>
