@@ -326,6 +326,11 @@ def render():
     )
     data = data.replace("&", r"\u0026").replace("<", r"\u003c").replace(">", r"\u003e")
     for mark, source in (
+        (
+            "@@ICON@@",
+            base64.b64encode(profile_catalog.stripe_icon().encode()).decode("ascii"),
+        ),
+        ("@@WORDMARK@@", profile_catalog.artwork("wordmark")),
         ("@@CSP@@", digest),
         ("@@STYLE@@", style),
         ("@@SCRIPT@@", script),

@@ -169,7 +169,8 @@
       const cells = columns.map(key => {
         const r = matches.find(x => x.property === key);
         const caption = {reference:"Reference",observations_only:"Observed",held_only:"Held",missing:"–"}[r.status];
-        const text = `${family} · ${route} · ${title(key)} · ${r.references} reference conditions · ${r.observations} observations · ${r.held} held`;
+        const status = r.status === "missing" ? "Missing" : caption;
+        const text = `${status} · ${family} · ${route} · ${title(key)} · ${r.references} reference conditions · ${r.observations} observations · ${r.held} held`;
         return `<td><button type="button" data-cell="${data.matrix.indexOf(r)}" class="${escape(r.status)}"
           aria-label="${escape(text)}" title="${escape(text)}">${caption}</button></td>`;
       }).join("");

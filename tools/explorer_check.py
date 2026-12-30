@@ -42,6 +42,7 @@ def exercise(page, browser_log, network_log, shots):
         const details={
             family:get("family").value,route:get("route").value,property:get("property").value,
             status:btn.className,
+            label:btn.ariaLabel.startsWith(btn.textContent==="–"?"Missing":btn.textContent),
             count:flags.filter(t=>['Reference','Equation'].includes(t)).length,
             empty:!!get('otherRoutes'),
         }
@@ -50,6 +51,7 @@ def exercise(page, browser_log, network_log, shots):
     })""")
     require(len(actual) == len(data["matrix"]) == 120, "Missing coverage cell")
     for cell, expected in zip(actual, data["matrix"], strict=True):
+        require(cell["label"], f"Missing coverage label {expected}")
         require(
             all(
                 cell[k] == expected[k]

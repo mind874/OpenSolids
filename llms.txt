@@ -4,6 +4,7 @@
 
 ## Choose the lookup
 
+- [Material gallery](materials/profiles/README.md) groups profiles by process. The [property index](materials/profiles/properties.md) compares display values at 298.15 K. A dash marks a gap. Any alternate preview temperature applies only to its own source. For calculations use the API at the requested temperature.
 - [Profiles](docs/profiles.md) give preliminary estimates. `osl.get("6061 AM").at(300)` returns available properties at 300 K. `.estimate("k", 300)` retains the source, assumptions and contributing coordinates.
 - [Offline explorer](materials/explorer.html) opens with `osl.explore()`. Use `opensolids explore "6061 AM" --url-only` for a file URL without launching an app. Use JSON for full-precision inputs and results.
 - The [recipe index](materials/profiles.json) lists profile names, aliases, variants, source priority, temperature support, native units and review revisions. Use `opensolids get "6061 AM" --describe` for the installed copy. The first series in a recipe has `series_number=1`. To keep one dataset through a sweep, pass its exact `source.identifier` to `.estimate(..., source=...)` or use `--source` with `--property`. A missing match fails without substitution. See [NASA fits](docs/decisions/handbook.md) for the restricted domains of `method="handbook"`.

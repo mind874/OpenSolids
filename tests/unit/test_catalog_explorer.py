@@ -1,6 +1,7 @@
 """Exercise the shipped offline snapshot. The builder's --check separately verifies byte parity."""
 
 import base64
+import csv
 import json
 import re
 from collections import Counter
@@ -370,6 +371,27 @@ def test_profile_charts_mark_points_without_joining_isolated_tests(explorer):
     assert set(charts.glob("*.svg")) == expected
 
 
+def test_field_guide_artwork_travels_with_offline_explorer():
+    from xml.etree import ElementTree as ET
+
+    brand = MATERIALS.parent / "docs/assets/brand"
+    cover = ET.parse(brand / "opensolids.svg")
+    icon = (brand / "stripes.svg").read_bytes()
+    html = (MATERIALS / "explorer.html").read_text(encoding="utf8")
+    (encoded,) = re.findall(r'href="data:image/svg\+xml;base64,([^"]+)"', html)
+    assert base64.b64decode(encoded, validate=True) == icon
+    (header,) = re.findall(r"<header>.*?(<svg .*?</svg>).*?</header>", html, re.DOTALL)
+    for name, embedded in [
+        ("wordmark", ET.fromstring(header)),
+        ("stripes", ET.fromstring(icon)),
+    ]:
+        selector = f".//{{*}}g[@id='{name}']"
+        original = cover.find(selector)
+        copy = embedded.find(selector)
+        assert original is not None and copy is not None
+        assert [e.attrib for e in copy.iter()] == [e.attrib for e in original.iter()]
+
+
 def test_gallery_surface_links_are_local_and_distinct():
     page = (MATERIALS / "profiles/README.md").read_text(encoding="utf8")
     cards = re.findall(
@@ -390,6 +412,98 @@ def test_gallery_surface_links_are_local_and_distinct():
         assert raw.startswith(b"\xff\xd8") and raw.endswith(b"\xff\xd9")
         hashes.add(sha256(raw).digest())
     assert len(hashes) == len(cards) == 18
+
+
+def test_field_guide_connections(explorer):
+    """The home page, gallery and source table agree on each navigation target."""
+    home = (MATERIALS.parent / "README.md").read_text(encoding="utf8")
+    folder = MATERIALS / "profiles"
+    gallery = (folder / "README.md").read_text(encoding="utf8")
+    for p in explorer["gallery"]["profiles"]:
+        path = p["slug"] + ".md"
+        assert f"](materials/profiles/{path})" in home
+        assert f"]({path})" in gallery
+        body = (folder / path).read_text(encoding="utf8")
+        assert ("[Plots](#temperature-plots)" in body) == any(
+            s["points"] for s in p["series"]
+        )
+        for i, s in enumerate(p["series"], 1):
+            target = f'<a name="s{i:02d}"></a>'
+            (row,) = (line for line in body.splitlines() if target in line)
+            assert f"**S{i:02d}** · `{s['key']}`" in row
+            assert f"]({s['source']['url']})" in row
+        for ref in osl.search(family=p["family"]):
+            assert f"[{ref.id}](../material_sources.md#record-{ref.id})" in body
+
+
+def test_reference_directory_preserves_support_and_source():
+    guide = (MATERIALS / "material_sources.md").read_text(encoding="utf8")
+    with (MATERIALS / "property_coverage.csv").open(encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    links = re.findall(r'<a name="record-([^"]+)"></a>', guide)
+    assert len(links) == len(set(links))
+    assert set(links) == {r["material_id"] for r in rows}
+    for r in rows:
+        record = r["material_id"]
+        prop = f"**{r['property']}**<br>{r['unit']} | `{record}`"
+        (line,) = (line for line in guide.splitlines() if prop in line)
+        assert r["support_K"] in line
+        assert r["origin"] in line and r["yield_definition"] in line
+        assert f"[{r['source_id']}]({r['url']})" in line
+
+
+def test_property_directory_keeps_temperatures_and_basis(explorer):
+    gallery = explorer["gallery"]
+    guide = (MATERIALS / "profiles/properties.md").read_text(encoding="utf8")
+    profiles = {p["slug"]: p for p in gallery["profiles"]}
+    properties = {labels[0]: key for key, labels in gallery["units"].items()}
+    pairs = []
+    for section in guide.split("\n## ")[1:]:
+        heading, _, rows = section.partition("\n")
+        key = properties[heading]
+        unit = gallery["units"][key][2] or "dimensionless"
+        assert f"`{key}` · {unit}" in rows
+        for line in rows.splitlines():
+            if not line.startswith("| ") or "**[" not in line:
+                continue
+            _, value, detail, _ = (col.strip() for col in line.split("|"))
+            slug = re.match(r"\*\*\[.+?\]\(([\w-]+)\.md\)\*\*", detail)[1]
+            p = profiles[slug]
+            pairs.append((slug, key))
+            sample = p["samples"].get("298.15", {}).get(key)
+            if sample is None:
+                assert value == "—"
+                assert f"({slug}.md#temperature-plots)" in detail
+                t = min(
+                    (t for t, v in p["samples"].items() if key in v),
+                    key=lambda t: abs(float(t) - 298.15),
+                )
+                assert f"Preview at {float(t) - 273.15:g} °C" in detail
+                sample = p["samples"][t][key]
+            else:
+                assert float(value) == pytest.approx(sample[0], rel=5.01e-6, abs=0)
+                assert "Preview at" not in detail
+            series = p["series"][sample[1]]
+            assert ("**Proxy**" in detail) == bool(series["proxy"])
+            assert f"({slug}.md#s{sample[1] + 1:02d})" in detail
+    assert sorted(pairs) == sorted(
+        (slug, k) for slug, p in profiles.items() for k in p["properties"]
+    )
+
+
+def test_comparison_gaps_match_python(explorer):
+    gallery = explorer["gallery"]
+    grid = gallery["comparison_K"]
+    assert grid == sorted(set(grid))
+    assert gallery["default_K"] == 298.15 and 298.15 in grid
+    for p in gallery["profiles"]:
+        model = osl.get(p["name"])
+        samples = {float(t): set(row) for t, row in p["samples"].items()}
+        for t in grid:
+            assert set(model.available_properties(t)) == samples.get(t, set()), (
+                p["name"],
+                t,
+            )
 
 
 def test_every_fit_plot_matches_its_equation_and_respects_discontinuities(explorer):

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="title">
+  <title id="title">Properties</title>
+  <rect width="420" height="128" rx="13" fill="#ffcf65"/>
+  <g fill="#fff5db" stroke="#0c283e" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <circle cx="69" cy="65" r="48" fill="#0c283e"/>
+    <circle cx="65" cy="63" r="46"/>
+    <path d="M39 86a35 35 0 1 1 52 0" stroke="#ff7526" fill="none" stroke-width="7"/>
+    <path d="M30 63h7m-2-17 6 3m6-16 4 6m14-11v7m18-2-4 6m16 7-6 3m11 14h-7m-58 17 6-3m54 3-6-3" fill="none"/>
+    <path d="M58 60l29-18-17 30Z" fill="#0c283e" stroke-width="2.5"/>
+    <circle cx="65" cy="65" r="8" fill="#ff7526"/>
+    <path d="M55 90h20"/>
+    <path d="M362 79l30-30m-26 0h26v26" fill="none" stroke-width="6"/>
+  </g>
+  <text x="131" y="79" fill="#0c283e" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="bold" letter-spacing="-1.9">Properties</text>
+</svg>

@@ -1,10 +1,23 @@
+[![OpenSolids · Materials field guide](../docs/assets/brand/opensolids.svg)](../README.md)
+
 # Material inventory
 
-[Choose an alloy in the gallery](profiles/README.md) for plots and runnable examples. For interactive plots, run `opensolids explore` after installation or download the [standalone explorer](explorer.html) and open it locally. Its 0.5.0 snapshot works offline. Only an explicitly selected external citation leaves the file.
+[All materials](profiles/README.md) · [Additive](profiles/README.md#additive-manufacturing) · [Stock and machined](profiles/README.md#stock-and-machined) · [By property](profiles/properties.md) · [Exact records](material_sources.md)
 
-The gallery shows preliminary **profiles**. Start with an AM or stock material, pick a property and select a temperature. The browser previews values precomputed by Python. Expand **Compare** to see the same property and temperature across related profiles. Check the highlighted source, temperature basis and proxy notice. The [profile guide](../docs/profiles.md) explains source selection.
+The [gallery](profiles/README.md) opens plots, source tables and runnable examples directly on GitHub. To compare profiles at 25 °C, choose a property like [thermal conductivity](profiles/properties.md#thermal-conductivity) or [Young’s modulus](profiles/properties.md#youngs-modulus). Each source number links to the material, condition and temperature limits behind the estimate.
 
-**Browse data** opens the separate reference and observation catalog. Its rows retain the original conditions. **Priority matrix** counts evidence without using any profile estimates.
+For interactive plots, run `opensolids explore` after installing this checkout, or download the [standalone explorer](explorer.html) and open it locally. Its data, charts and artwork work offline. Only an explicitly selected external citation leaves the file.
+
+## Browse the field guide
+
+- Press **/** to search by name, alloy or temper. Search looks across both processes. Try `6061`, `RAM2` or `machined copper`. Enter opens a unique result.
+- Pick **All metals** and change **All properties** to a property. A temperature menu appears. Each card shows the estimate or a gap at that temperature. The comparisons use temperatures checked by Python across all profiles. An individual profile may offer more points.
+- Open a card and use the arrows to step through matching profiles. **Material library** takes you back to the filters. Bookmark the local URL to save a comparison.
+- Select a legend entry below a plot to open its inputs. Expand **Compare** for related grades and treatments. A **proxy** borrows a condition or model. Check the source and temperature basis in the [profile guide](../docs/profiles.md).
+
+**Browse data** opens the separate reference and observation catalog. Its rows retain the original conditions. **Coverage** counts evidence without using any profile estimates.
+
+## Data files
 
 | File | Meaning |
 | --- | --- |

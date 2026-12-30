@@ -6,25 +6,26 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenSolids · Material explorer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,@@ICON@@">
 <style>@@STYLE@@</style>
 </head>
 <body>
 <header>
 <div class="bar shell">
-  <div class="brand">
-    <svg width="32" height="34" viewBox="0 0 32 34" fill="none" aria-hidden="true">
-      <path d="M16 1 31 9 16 17 1 9Z" fill="#66e0cc"/>
-      <path d="M1 13 16 21 31 13V18L16 26 1 18Z" fill="#37afa9"/>
-      <path d="M1 22 16 30 31 22V26L16 34 1 26Z" fill="#fcfaf0"/>
+  <button class="brand" type="button" id="home" title="Return to the additive library">
+    <span class="sr">OpenSolids home</span>
+    <svg width="195" height="46" viewBox="-6 -32 766 178" aria-hidden="true">
+      @@WORDMARK@@
     </svg>
-    <span>OpenSolids</span><small id="version"></small>
-  </div>
+    <small id="version"></small>
+  </button>
   <nav aria-label="Catalog view">
     <button id="galleryTab" type="button" aria-pressed="true">Materials</button>
     <button id="matrixTab" type="button" aria-pressed="false">Coverage</button>
     <button id="lookupTab" type="button" aria-pressed="false">Browse data</button>
   </nav>
   <button type="button" id="showCredits">Sources &amp; terms</button>
+  <span class="stripes" aria-hidden="true"></span>
 </div>
 </header>
 <main class="shell">
@@ -33,12 +34,13 @@
   <div id="shelf">
     <div class="opening collection">
       <div>
-        <h1 id="shelfHeading" tabindex="-1">Material library</h1>
-        <p>Pick an alloy to explore properties, temperature plots and source data.</p>
+        <h1 id="shelfHeading" tabindex="-1">Materials field guide</h1>
+        <p>Choose a metal for plots and sources, or compare one property across profiles.</p>
       </div>
       <label class="profile-search"><span class="sr">Search materials and exact records</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        <input id="profileSearch" type="search" placeholder="Search all alloys and tempers" autocomplete="off">
+        <input id="profileSearch" type="search" placeholder="Search alloys and tempers" aria-keyshortcuts="/" maxlength="128" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
       </label>
     </div>
     <div class="gallery-toolbar">
@@ -47,19 +49,33 @@
         <button data-branch="stock" aria-pressed="false" type="button">Stock &amp; machined</button>
         <button data-branch="all" aria-pressed="false" type="button">All metals</button>
       </div>
+      <label class="property-filter"><span class="sr">Filter and compare by property</span>
+        <select id="shelfProperty"></select>
+      </label>
+      <label id="comparisonPicker" class="property-filter" hidden><span class="sr">Comparison temperature</span>
+        <select id="shelfTemperature"></select>
+      </label>
       <p id="cardCount" aria-live="polite"></p>
     </div>
     <p id="shelfChange" role="status"></p>
+    <p id="comparisonNote" hidden><strong id="comparisonCount" aria-live="polite"></strong> <button class="link" type="button" id="nearestComparison" hidden></button> A proxy borrows a condition or model. Open a profile to check the source.</p>
     <div id="metalCards"></div>
     <details id="moreMetals" class="panel" hidden>
       <summary></summary>
-      <p>These metals have individual tests or equations. Pick one to see the conditions, temperatures and sources.</p>
+      <p>These metals have individual tests or equations. Links show all available test temperatures for the selected property.</p>
       <div id="referenceLinks"></div>
     </details>
     <p class="surface-note">Surface illustrations are for navigation. Estimates can combine conditions. <button id="exactBrowse" type="button" class="link">Browse exact records →</button></p>
   </div>
   <article id="profileDetail" hidden aria-label="Material profile">
-    <div class="profile-trail"><button class="link" id="backShelf" type="button">← Material library</button><span id="branchName"></span></div>
+    <div class="profile-trail">
+      <button class="link" id="backShelf" type="button">← Material library</button><span id="branchName"></span>
+      <div id="profileSteps" role="group" aria-label="Browse matching materials">
+        <button type="button" id="prevProfile" class="border" aria-label="Previous material">←</button>
+        <span id="profilePosition"></span>
+        <button type="button" id="nextProfile" class="border" aria-label="Next material">→</button>
+      </div>
+    </div>
     <div class="profile-heading">
       <div class="swatch" id="chosenTexture" aria-hidden="true"></div>
       <div><div class="eyebrow">Preliminary estimates</div><h1 id="profileName" tabindex="-1"></h1><p id="profileSummary"></p></div>

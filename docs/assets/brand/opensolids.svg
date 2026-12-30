@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="250" viewBox="0 0 1080 250" role="img" aria-labelledby="title desc">
+  <title id="title">OpenSolids · Materials field guide</title>
+  <desc id="desc">Cream OpenSolids lettering on navy with orange, gold and turquoise racing stripes.</desc>
+  <!-- The offline explorer and the square icon reuse these two groups. -->
+  <defs>
+    <g id="wordmark" transform="translate(15 0) skewX(-8)" fill="#fff5db" fill-rule="evenodd">
+      <path d="M0 51C0 19 21 0 51 0S101 19 101 51 80 102 50 102 0 83 0 51ZM26 51Q26 80 50 80T75 51 51 22 26 51Z"/>
+      <path d="M105 26H128V35Q135 24 150 24C170 24 184 39 184 63S171 102 150 102Q136 102 129 93V124H105ZM129 63Q129 82 144 82T160 63 144 44 129 63Z"/>
+      <path d="M261 70H210Q212 84 226 84Q236 84 240 77H261Q255 102 225 102C201 102 186 87 186 63S202 24 225 24C248 24 265 39 261 70ZM210 55H239Q238 42 225 42T210 55Z"/>
+      <path d="M267 26H290V36Q299 24 314 24Q340 24 340 53V100H316V59Q316 45 305 45Q291 45 291 62V100H267Z"/>
+      <path d="M346 68H371Q373 82 391 82Q407 82 407 73C407 56 349 71 349 32Q349 0 390 0Q427 0 431 32H406Q404 20 389 20Q375 20 375 29C375 44 433 31 433 70Q433 102 390 102Q349 102 346 68Z"/>
+      <path d="M436 63Q436 24 476 24T516 63 476 102 436 63ZM460 63Q460 82 476 82T492 63 476 44 460 63Z"/>
+      <path d="M522 2H546V100H522ZM554 26H578V100H554Z"/>
+      <path d="M554 2H578V19H554Z" fill="#ff782c"/>
+      <path d="M663 2V100H640V91Q632 102 617 102C597 102 584 87 584 63S597 24 617 24Q632 24 639 34V2ZM639 63Q639 44 623 44T608 63 623 82 639 63Z"/>
+      <path d="M668 77H691Q692 85 705 85Q715 85 715 79C715 67 670 79 670 49Q670 24 704 24Q736 24 737 48H715Q714 41 704 41Q694 41 694 47C694 58 739 47 739 77Q739 102 704 102Q670 102 668 77Z"/>
+    </g>
+    <g id="stripes" transform="skewX(-22)">
+      <rect width="35" height="250" fill="#ff792e"/>
+      <rect x="44" width="35" height="250" fill="#ffcf65"/>
+      <rect x="88" width="35" height="250" fill="#80d8c9"/>
+    </g>
+  </defs>
+  <rect width="1080" height="250" rx="16" fill="#0c283e"/>
+  <use href="#wordmark" transform="translate(54 40) scale(1.01)"/>
+  <text x="55" y="201" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" font-size="27" font-weight="bold" letter-spacing="6" fill="#fff5db">MATERIALS FIELD GUIDE</text>
+  <use href="#stripes" x="945"/>
+</svg>

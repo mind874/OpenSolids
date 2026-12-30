@@ -6,9 +6,11 @@ import argparse
 import html
 import json
 import math
+import re
 from collections import defaultdict
 from functools import cache, lru_cache
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import numpy as np
 
@@ -61,6 +63,82 @@ GROUPS = {
     "grade-316": ("SS316", "SS316L"),
     "grcop": ("GRCop-42", "GRCop-84"),
 }
+SECTIONS = {"AM": "Additive manufacturing", "stock": "Stock and machined"}
+PROPERTY_GROUPS = {
+    "Heat and mass": ("k", "cp", "rho", "diffusivity"),
+    "Elasticity and strength": ("E", "E_dynamic", "nu", "sigma_y", "sigma_uts"),
+    "Expansion and strain": ("alpha", "alpha_mean", "alpha_model", "eps_th"),
+}
+METHODS = {
+    "ambient": "nearby room value",
+    "nominal": "nominal room value",
+    "point": "source point",
+    "linear": "linear estimate",
+    "equation": "equation",
+    "polynomial": "published fit",
+    "handbook": "handbook fit",
+}
+BRAND = ROOT / "docs/assets/brand"
+
+
+def artwork(name):
+    """Embed one group from the field guide cover without external resources."""
+    cover = ET.parse(BRAND / "opensolids.svg")
+    mark = cover.find(f"{{*}}defs/{{*}}g[@id='{name}']")
+    if mark is None:
+        raise ValueError(f"Missing OpenSolids logo element {name}")
+    # The containing SVG already declares the namespace.
+    for node in mark.iter():
+        node.tag = node.tag.removeprefix("{http://www.w3.org/2000/svg}")
+    return ET.tostring(mark, encoding="unicode").strip()
+
+
+def stripe_icon():
+    """Center the cover's three stripes on a navy square for tabs and links."""
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250" '
+        'width="256" height="256" role="img" aria-labelledby="title">\n'
+        '  <title id="title">OpenSolids racing stripes</title>\n'
+        '  <rect width="250" height="250" rx="13" fill="#0c283e"/>\n'
+        f'  <g transform="translate(114 0)">{artwork("stripes")}</g>\n</svg>\n'
+    )
+
+
+def anchor(title):
+    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+
+
+def property_link(key, *, here=False):
+    label = UNITS[key][0]
+    return f"[{label}]({'' if here else 'properties.md'}#{anchor(label)})"
+
+
+def basis_for(s, method):
+    proxy = "**Proxy** · " if s["proxy"] else ""
+    model = "model input · " if s["origin"].endswith("model") else ""
+    return proxy + model + METHODS[method]
+
+
+def source_link(data, index, *, here=False):
+    src = data["series"][index]["source"]
+    number = f"{index + 1:02d}"
+    path = "" if here else data["slug"] + ".md"
+    return f"[S{number} · {src['material']} · {src['route']}]({path}#s{number})"
+
+
+def summary(data):
+    n = len(data["properties"])
+    sources = len({s["source"]["url"] for s in data["series"]})
+    return f"{n} {'property' if n == 1 else 'properties'} · {sources} source{'s' if sources != 1 else ''}"
+
+
+def library_nav():
+    return (
+        '[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · '
+        "[Additive](README.md#additive-manufacturing) · "
+        "[Stock](README.md#stock-and-machined) · "
+        "[By property](properties.md) · [Exact records](../material_sources.md)"
+    )
 
 
 def related(entry):
@@ -195,6 +273,11 @@ def _temperatures(entry):
         for s in osl.get(name)._series
         for x in (*s.temperatures, *s.breakpoints_K)
     }
+    return sorted(knots | shared_temperatures())
+
+
+def shared_temperatures():
+    """Every profile attempts these previews, including those without a value."""
     special = {
         *ROOM,
         DEFAULT_K,
@@ -212,7 +295,7 @@ def _temperatures(entry):
         *range(300, 1600, 100),
     }
     hot = celsius(0, 24, 40, 50, *range(75, 1100, 25))
-    return sorted(knots | special | set(hot))
+    return special | set(hot)
 
 
 def kelvin_text(t):
@@ -296,6 +379,8 @@ def preview(entry):
 def interactive():
     return {
         "profiles": [preview(e) for e in ENTRIES],
+        "comparison_K": sorted(shared_temperatures()),
+        "default_K": DEFAULT_K,
         "units": UNITS,
         "process_aliases": _ROUTES,
         "reference_only": reference_only(),
@@ -331,10 +416,17 @@ def figure(data):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="name desc">',
         f'<title id="name">{esc(data["name"])} · property estimates</title>',
         '<desc id="desc">Temperature in kelvin. Each line represents a single source or fixed group. Circles mark tabulated values. Dashed traces use proxies. Nominal values without temperatures appear in the accompanying table.</desc>',
-        f'<rect width="{width}" height="{height}" rx="12" fill="#f4f7f7"/>',
-        '<g font-family="system-ui,sans-serif" fill="#123341">',
-        f'<text x="26" y="36" font-size="23" font-weight="700">{esc(data["name"])}</text>',
-        '<text x="26" y="63" fill="#486372" font-size="14">Estimate inputs by temperature · Each number identifies a source below</text>',
+        f'<rect width="{width}" height="{height}" rx="10" fill="#f5f1e8"/>',
+        '<g font-family="system-ui,sans-serif" fill="#0c283e">',
+        f'<rect width="{width}" height="72" fill="#0c283e"/>',
+        f'<text x="26" y="33" fill="#fff5db" font-size="24" font-weight="750">{esc(data["name"])}</text>',
+        '<text x="26" y="56" fill="#fff5db" font-size="15">Temperature in kelvin · See source numbers below</text>',
+        (
+            f'<g transform="translate({width - 67} 0) skewX(-22)">'
+            '<rect width="15" height="72" fill="#ff792e"/>'
+            '<rect x="19" width="15" height="72" fill="#ffcf65"/>'
+            '<rect x="38" width="15" height="72" fill="#80d8c9"/></g>'
+        ),
     ]
     for ix, key in enumerate(keys):
         x0, y0 = ix % cols * 560, (ix // cols) * 296 + 82
@@ -356,8 +448,9 @@ def figure(data):
         out.extend(
             [
                 f'<g transform="translate({x0} {y0})">',
-                '<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>',
-                f'<text x="32" y="33" font-size="17" font-weight="600">{esc(display)}</text>',
+                '<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>',
+                f'<text x="32" y="33" font-size="18" font-weight="700">{esc(display)}</text>',
+                '<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>',
             ]
         )
         for t in xt:
@@ -368,12 +461,9 @@ def figure(data):
             out.append(
                 f'<path d="M{x} {sy(t):.2f}h{w}" stroke="#dfe9e9"/><text x="77" y="{sy(t) + 4:.2f}" font-size="13" text-anchor="end" fill="#466371">{t:g}</text>'
             )
-        out.append(
-            '<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>'
-        )
         for j, s in enumerate(group):
             color = (
-                ("#a65315", "#844c91", "#8f372b")[j % 3]
+                ("#ac4514", "#814691", "#9b342b")[j % 3]
                 if s["proxy"]
                 else ("#00756c", "#315999", "#7b5592")[j % 3]
             )
@@ -399,13 +489,13 @@ def figure(data):
                     f'<text x="{sx(px):.2f}" y="{sy(py) - 14:.2f}" fill="{color}" text-anchor="middle" font-size="14" font-weight="600">{py:.6g} at {px:g} K</text>'
                 )
             lx = 37 + j * 116
-            label = f"{s['number'] + 1:02d}" + (" proxy" if s["proxy"] else "")
+            label = f"S{s['number'] + 1:02d}" + (" proxy" if s["proxy"] else "")
             out.append(
                 f'<path d="M{lx} 263h24" stroke="{color}" stroke-width="3"{dash}/><text x="{lx + 30}" y="267" font-size="13" fill="{color}" font-weight="600">{label}</text>'
             )
         out.append("</g>")
     out.append(
-        f'<text x="26" y="{height - 18}" font-size="14" fill="#466371">OpenSolids · See the table for nominal values and sources.</text></g></svg>'
+        f'<text x="26" y="{height - 18}" font-size="15" fill="#415466">OpenSolids · Preliminary estimates only</text></g></svg>'
     )
     return "\n".join(out) + "\n"
 
@@ -443,8 +533,10 @@ def evidence_lines(family):
     if refs:
         lines += [
             "",
-            "| Reference ID | Process | Condition | Properties |",
-            "| --- | --- | --- | --- |",
+            "Select a reference ID for temperatures, units and sources.",
+            "",
+            "| Reference ID and properties | Process and condition |",
+            "| --- | --- |",
         ]
         for hit in refs:
             state = hit.state or "Unspecified"
@@ -453,17 +545,18 @@ def evidence_lines(family):
             if hit.route in AM_ROUTES and not hit.state:
                 state = hit.name
             lines.append(
-                f"| `{hit.id}` | {cell(hit.route)} | {cell(state)} | {', '.join(hit.property_coverage)} |"
+                f"| [{hit.id}](../material_sources.md#record-{hit.id})<br>{', '.join(hit.property_coverage)} | "
+                f"**{cell(hit.route)}** · {cell(state)} |"
             )
     if obs:
         lines += [
             "",
-            "| Specimen source | Route | Pack | Results | Held |",
-            "| --- | --- | --- | ---: | ---: |",
+            "| Specimen source, route and pack | Results | Held |",
+            "| --- | ---: | ---: |",
         ]
         for (_, r, p, s), rows in sorted(obs.items()):
             lines.append(
-                f"| [{s}]({rows[0].source.url}) | {r} | `{p}` | {len(rows)} | {sum(row.held for row in rows)} |"
+                f"| [{s}]({rows[0].source.url}) · {r} · `{p}` | {len(rows)} | {sum(row.held for row in rows)} |"
             )
     lines += ["", "```python", "import opensolids as osl"]
     if refs:
@@ -476,12 +569,13 @@ def evidence_lines(family):
     return [*lines, "```"]
 
 
-def page(data, chart):
+def page(data, chart, neighbors):
     name = data["name"]
     slug_id = data["slug"]
-    process = (
-        "Additive manufacturing" if data["process"] == "AM" else "Stock and machined"
-    )
+    process = SECTIONS[data["process"]]
+    tile = TILES[data["surface"]]
+    previous, following = neighbors
+    jump = "[Plots](#temperature-plots) · " if chart else ""
     related_links = " · ".join(
         f"[{other}]({slug(other)}.md)" for other in data["related"]
     )
@@ -490,11 +584,17 @@ def page(data, chart):
     key = next(iter(sample))
     series = data["series"]
     top = [
-        f"[All materials](README.md) / {process} · [Python guide](../../docs/profiles.md) · [Machine index](../profiles.json)",
+        library_nav(),
         "",
         f"# {name}",
         "",
+        f'<img align="right" width="27%" src="../../docs/assets/materials/{tile}.jpg" alt="">',
+        "",
+        f"**[{process}](README.md#{anchor(process)})** · {summary(data)}",
+        "",
         data["description"],
+        "",
+        f"{jump}[Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)",
         "",
     ]
     if related_links:
@@ -505,35 +605,26 @@ def page(data, chart):
         "",
         f'metal = osl.get("{name}")',
         f"print(metal.at({kelvin_text(T)}))",
-        f'print(metal.estimate("{key}", {kelvin_text(T)}).source)',
+        f'result = metal.estimate("{key}", {kelvin_text(T)})',
+        "print(result.source)",
         "```",
         "",
         f"## Estimates at {T - 273.15:g} °C",
         "",
-        "| Property | Value | Basis | Source |",
-        "| --- | ---: | --- | --- |",
+        "| Property, basis and source | Value |",
+        "| --- | ---: |",
     ]
     for k, (value, i, method, _) in sample.items():
         s = series[i]
-        label, _, unit = UNITS[k]
-        basis = {
-            "ambient": "nearby room value",
-            "nominal": "nominal room value",
-            "point": "source point",
-            "linear": "linear estimate",
-            "equation": "equation",
-            "polynomial": "published fit",
-            "handbook": "handbook fit",
-        }[method]
-        if s["proxy"]:
-            basis = "**Proxy** · " + basis
-        src = s["source"]
+        unit = UNITS[k][2]
+        reading = f"{value:.6g} {unit}".rstrip()
         top.append(
-            f"| {label} (`{k}`) | {value:.5g} {unit} | {basis} | {i + 1:02d} · {src['material']} · {src['route']} |"
+            f"| **{property_link(k)}** `{k}`<br>{basis_for(s, method)} · {source_link(data, i, here=True)} | {reading} |"
         )
     top += [
         "",
         (
+            "Select a property to compare profiles or a source to check the condition. "
             "The rows can describe different specimens or treatments. Ambient estimates use a 20 to 30 °C window. "
             "Values are for preliminary comparison only. No design allowables are provided."
         ),
@@ -552,16 +643,21 @@ def page(data, chart):
             ),
             "",
         ]
+    else:
+        top += [
+            "This profile only has nominal room values. There are no numerical test temperatures to plot.",
+            "",
+        ]
     top += [
         "## Sources and conditions",
         "",
         (
-            f'Use an ID in the last column to keep one dataset, for example `metal.estimate("{key}", {kelvin_text(T)}, '
+            f'Use the linked source ID to keep one dataset, for example `metal.estimate("{key}", {kelvin_text(T)}, '
             f'source="{series[sample[key][1]]["source"]["identifier"]}")`. Outside its support the call raises `NoEstimateError`.'
         ),
         "",
-        "| No. | Key | Support | Material and process | Source and condition |",
-        "| ---: | --- | --- | --- | --- |",
+        "| Dataset and temperature | Material, process and source |",
+        "| --- | --- |",
     ]
     for i, s in enumerate(series):
         src = s["source"]
@@ -581,7 +677,8 @@ def page(data, chart):
             scope += f" from {s['reference_K']:g} K"
         prefix = "**Proxy** · " if s["proxy"] else ""
         top.append(
-            f"| {i + 1:02d} | `{s['key']}` | {scope} | {src['material']} · {src['route']} | {prefix}[{label}]({src['url']}) · {cell(src['condition'])} |"
+            f'| <a name="s{i + 1:02d}"></a>**S{i + 1:02d}** · `{s["key"]}`<br>{scope} | '
+            f"{prefix}{src['material']} · {src['route']} · [{label}]({src['url']})<br>{cell(src['condition'])} |"
         )
     top += ["", "### How to read the sources", ""]
     notes = defaultdict(list)
@@ -599,7 +696,7 @@ def page(data, chart):
         detail = " ".join(filter(None, (info, notes_text, s["proxy"])))
         if s["method"] == "handbook":
             detail += f" The fit returns `{s['unit']}` using coefficients `{list(s['coefficients'])}`."
-        notes[detail].append(f"{i + 1:02d}")
+        notes[detail].append(f"S{i + 1:02d}")
     top.extend(f"- **{', '.join(ids)}**  {text}" for text, ids in notes.items())
     top += [
         "",
@@ -607,57 +704,88 @@ def page(data, chart):
         "",
         *evidence_lines(data["family"]),
         "",
-        f"[Browse all materials](README.md) · [Source notices](../../NOTICE.md) · OpenSolids {osl.__version__} · `{data['revision'][:16]}`",
+        f"[← {previous['name']}]({previous['slug']}.md) · [All materials](README.md) · [{following['name']} →]({following['slug']}.md)",
+        "",
+        f"[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids {osl.__version__} · `{data['revision'][:16]}`",
     ]
     return "\n".join(top) + "\n"
 
 
-def cards(entries, prefix, asset):
+def variants(data):
+    return [p for p in interactive()["profiles"] if p["variant_of"] == data["name"]]
+
+
+def cards(entries):
+    """Keep the image strips aligned even when one grade has more treatments."""
     items = []
-    for e in entries:
-        target = f"{prefix}{slug(e.name)}.md"
-        tile = TILES[e.surface]
-        items.append(
-            f"[![Open {e.name} plots and sources]({asset}{tile}.jpg)]({target})<br>**[{e.name}]({target})**"
+    for p in entries:
+        target = p["slug"] + ".md"
+        tile = TILES[p["surface"]]
+        name = p["name"]
+        count = len({s["key"] for s in p["series"] if s["points"]})
+        charts = (
+            f"[{count}\u00a0{'plot' if count == 1 else 'plots'}]({target}#temperature-plots) · "
+            if count
+            else ""
         )
-    return [
-        "| " + " | ".join(items[:3]) + " |",
-        "| :--- | :--- | :--- |",
-        *["| " + " | ".join(items[i : i + 3]) + " |" for i in range(3, len(items), 3)],
-    ]
+        sources = len({s["source"]["url"] for s in p["series"]})
+        links = [
+            f"[{v['name'].removeprefix(name.removesuffix(' AM') + ' ')}]({v['slug']}.md)"
+            for v in variants(p)
+        ]
+        more = "<br>" + " · ".join(links) if links else ""
+        items.append(
+            (
+                f"[![Open {name} plots and sources](../../docs/assets/materials/{tile}.jpg)]({target})",
+                f"**[{name}]({target})**<br>{charts}[{sources} {'source' if sources == 1 else 'sources'}]({target}#sources-and-conditions){more}",
+            )
+        )
+    rows = []
+    for pos in range(0, len(items), 3):
+        for cells in zip(*items[pos : pos + 3], strict=True):
+            rows.append("| " + " | ".join(cells) + " |")
+    rows.insert(1, "| :---: | :---: | :---: |")
+    return rows
 
 
 def index():
     out = [
+        "[![OpenSolids · Materials field guide](../../docs/assets/brand/opensolids.svg)](../../README.md)",
+        "",
         "# Material library",
         "",
         (
-            "Open a material to see its temperature plots, original sources and Python examples. "
-            "The surface illustrations help you navigate. They do not identify tested specimens."
+            "[Additive](#additive-manufacturing) · [Stock and machined](#stock-and-machined) · "
+            "[By property](properties.md) · [More metals](#more-metals-with-exact-records) · "
+            "[Exact records](../material_sources.md)"
         ),
         "",
-        "[Quickstart](../../README.md) · [Profile conventions](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline explorer](../explorer.html)",
+        (
+            "Pick a surface to open a profile. The counts link to plots and sources. "
+            "Choose a treatment under the alloy for a single condition."
+        ),
+        "",
+        (
+            "These are preliminary estimates. **Proxy** marks a borrowed input. "
+            "The [surface illustrations](../../docs/assets/materials/README.md) are for navigation only."
+        ),
         "",
     ]
-    for category in ("AM", "stock"):
-        title = "Additive manufacturing" if category == "AM" else "Stock and machined"
+    for category, title in SECTIONS.items():
         out += [
             f"## {title}",
             "",
             *cards(
-                [e for e in ENTRIES if e.process == category and not e.variant_of],
-                "",
-                "../../docs/assets/materials/",
+                [
+                    p
+                    for p in interactive()["profiles"]
+                    if p["process"] == category and not p["variant_of"]
+                ]
             ),
             "",
+            "[↑ Material library](#material-library) · [Compare properties](properties.md) · [Explorer guide](../README.md)",
+            "",
         ]
-        variants = [e for e in ENTRIES if e.process == category and e.variant_of]
-        if variants:
-            out += [
-                "**Single-condition profiles**  "
-                + " · ".join(f"[{e.name}]({slug(e.name)}.md)" for e in variants),
-                "",
-            ]
     out += [
         "## More metals with exact records",
         "",
@@ -666,13 +794,13 @@ def index():
             "Use `osl.search` to choose a condition."
         ),
         "",
-        "| Material | Processes | Properties |",
+        "| Material | Routes | Keys |",
         "| --- | --- | --- |",
     ]
     for entry in reference_only():
         name = entry["family"]
         rows = entry["records"]
-        label = name.lower().replace(",", "").replace(" ", "-")
+        label = anchor(name)
         routes = sorted({r["process_variant"] or r["route"] for r in rows})
         props = sorted({p for r in rows for p in r["properties"]})
         out.append(
@@ -699,7 +827,75 @@ def index():
         ),
         "",
     ]
+    out += [
+        library_nav(),
+        "",
+        "[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline explorer](../explorer.html)",
+        "",
+    ]
     return "\n".join(out)
+
+
+def property_index(profiles):
+    """Compare one temperature only. Other temperatures stay discoverable as gaps."""
+    out = [
+        library_nav(),
+        "",
+        "# Browse by property",
+        "",
+        (
+            "Pick a property to compare preliminary estimates at **25 °C (298.15 K)**. "
+            "Open a profile for plots or select the source number for the exact inputs. "
+            "A dash leaves the 25 °C value blank and points to the nearest available preview."
+        ),
+        "",
+        (
+            "A **proxy** borrows a condition or model. Nearby and nominal room values use the "
+            "20 to 30 °C window. Grades and methods can differ, and equal values may share an input. "
+            "These estimates provide no design allowables."
+        ),
+        "",
+    ]
+    for group, keys in PROPERTY_GROUPS.items():
+        out += [
+            f"**{group}**  " + " · ".join(property_link(k, here=True) for k in keys),
+            "",
+        ]
+    for keys in PROPERTY_GROUPS.values():
+        for key in keys:
+            label, _, symbol = UNITS[key]
+            unit = symbol or "dimensionless"
+            out += [
+                f"## {label}",
+                "",
+                f"`{key}` · {unit} · [↑ All properties](#browse-by-property)",
+                "",
+                "| 25 °C | Profile, basis and source |",
+                "| ---: | --- |",
+            ]
+            for p in profiles:
+                if key not in p["properties"]:
+                    continue
+                row = p["samples"].get(kelvin_text(DEFAULT_K), {}).get(key)
+                name = f"[{p['name']}]({p['slug']}.md)"
+                if row:
+                    value, i, method, _ = row
+                    basis = basis_for(p["series"][i], method)
+                    out.append(
+                        f"| {value:.6g} | **{name}** · {basis} · {source_link(p, i)} |"
+                    )
+                else:
+                    nearest = min(
+                        (t for t, samples in p["samples"].items() if key in samples),
+                        key=lambda t: abs(float(t) - DEFAULT_K),
+                    )
+                    _, i, _, _ = p["samples"][nearest][key]
+                    proxy = "**Proxy** · " if p["series"][i]["proxy"] else ""
+                    out.append(
+                        f"| — | **{name}** · {proxy}Preview at {float(nearest) - 273.15:g} °C · {source_link(p, i)} · [Plots]({p['slug']}.md#temperature-plots) |"
+                    )
+            out += [""]
+    return "\n".join([*out, library_nav(), ""])
 
 
 def files():
@@ -708,13 +904,23 @@ def files():
         DEST.with_suffix(".json"),
         json.dumps(table, allow_nan=False, ensure_ascii=False, indent=2) + "\n",
     )
+    yield BRAND / "stripes.svg", stripe_icon()
     yield DEST / "README.md", index()
-    for data in interactive()["profiles"]:
+    # Follow the visible card order and keep each treatment beside its parent.
+    ordered = [
+        p
+        for parent in interactive()["profiles"]
+        if not parent["variant_of"]
+        for p in [parent, *variants(parent)]
+    ]
+    yield DEST / "properties.md", property_index(ordered)
+    for number, data in enumerate(ordered):
+        neighbors = (ordered[number - 1], ordered[(number + 1) % len(ordered)])
         slug_id = data["slug"]
         chart = figure(data)
         if chart:
             yield DEST / "plots" / f"{slug_id}.svg", chart
-        yield DEST / f"{slug_id}.md", page(data, chart)
+        yield DEST / f"{slug_id}.md", page(data, chart, neighbors)
 
 
 def main():

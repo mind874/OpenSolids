@@ -1,6 +1,6 @@
 # Find a metal and call a property
 
-[Browse the gallery](../materials/profiles/README.md) · [Try the example](../examples/14_material_profiles.py) · [Read the JSON index](../materials/profiles.json) · [Inspect exact references](../materials/material_sources.md)
+[Browse the gallery](../materials/profiles/README.md) · [Compare by property](../materials/profiles/properties.md) · [Try the example](../examples/14_material_profiles.py) · [Read the JSON index](../materials/profiles.json) · [Inspect exact references](../materials/material_sources.md)
 
 For a first comparison, use `osl.get`. Give the alloy a name, add `AM` for a printed part, then ask for a number or a whole row of properties.
 

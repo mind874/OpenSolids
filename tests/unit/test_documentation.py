@@ -19,6 +19,7 @@ GUIDES = sorted(
         "docs/**/*.md",
         "examples/README.md",
         "materials/README.md",
+        "materials/material_sources.md",
         "materials/profiles/**/*.md",
         "packages/README.md",
         "tests/fixtures/verification/README.md",
@@ -55,17 +56,19 @@ def test_documented_lookups_and_links(filename, capsys):
         io = capsys.readouterr()
         assert not io.err and json.loads(io.out), command
 
-    for target in re.findall(r"\]\(([^)\s]+)\)", markdown):
+    links = re.findall(r"\]\(([^)\s]+)\)", markdown)
+    links.extend(re.findall(r'<(?:a|img)\b[^>]*?\b(?:href|src)="([^"]+)"', markdown))
+    for target in links:
         url = urlsplit(target)
         if url.scheme or url.netloc:
             continue
         path = (page.parent / unquote(url.path)).resolve() if url.path else page
         assert path.is_relative_to(ROOT) and path.exists(), target
         if url.fragment and path.suffix == ".md":
-            headers = re.findall(
-                r"^#+ (.+)$", path.read_text(encoding="utf-8"), re.MULTILINE
-            )
+            document = path.read_text(encoding="utf-8")
+            headers = re.findall(r"^#+ (.+)$", document, re.MULTILINE)
             anchors = {
                 re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headers
             }
+            anchors.update(re.findall(r'<a name="([^"]+)"></a>', document))
             assert unquote(url.fragment) in anchors, target

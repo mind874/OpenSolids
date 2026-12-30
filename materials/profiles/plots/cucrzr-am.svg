@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1317" viewBox="0 0 1120 1317" role="img" aria-labelledby="name desc">
 <title id="name">CuCrZr AM · property estimates</title>
 <desc id="desc">Temperature in kelvin. Each line represents a single source or fixed group. Circles mark tabulated values. Dashed traces use proxies. Nominal values without temperatures appear in the accompanying table.</desc>
-<rect width="1120" height="1317" rx="12" fill="#f4f7f7"/>
-<g font-family="system-ui,sans-serif" fill="#123341">
-<text x="26" y="36" font-size="23" font-weight="700">CuCrZr AM</text>
-<text x="26" y="63" fill="#486372" font-size="14">Estimate inputs by temperature · Each number identifies a source below</text>
+<rect width="1120" height="1317" rx="10" fill="#f5f1e8"/>
+<g font-family="system-ui,sans-serif" fill="#0c283e">
+<rect width="1120" height="72" fill="#0c283e"/>
+<text x="26" y="33" fill="#fff5db" font-size="24" font-weight="750">CuCrZr AM</text>
+<text x="26" y="56" fill="#fff5db" font-size="15">Temperature in kelvin · See source numbers below</text>
+<g transform="translate(1053 0) skewX(-22)"><rect width="15" height="72" fill="#ff792e"/><rect x="19" width="15" height="72" fill="#ffcf65"/><rect x="38" width="15" height="72" fill="#80d8c9"/></g>
 <g transform="translate(0 82)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Thermal conductivity  ·  W/(m·K)</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Thermal conductivity  ·  W/(m·K)</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">0</text>
 <path d="M230.67 59v159" stroke="#edf2f3"/><text x="230.67" y="240" font-size="13" text-anchor="middle" fill="#466371">500</text>
 <path d="M373.33 59v159" stroke="#edf2f3"/><text x="373.33" y="240" font-size="13" text-anchor="middle" fill="#466371">1000</text>
@@ -18,7 +21,6 @@
 <path d="M88 122.60h428" stroke="#dfe9e9"/><text x="77" y="126.60" font-size="13" text-anchor="end" fill="#466371">300</text>
 <path d="M88 90.80h428" stroke="#dfe9e9"/><text x="77" y="94.80" font-size="13" text-anchor="end" fill="#466371">320</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">340</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
 <path d="M173.07 168.39 L194.47 147.40 L223.01 126.10 L251.54 114.01 L280.07 108.45 L308.61 86.19 L337.14 83.80 L365.67 99.86 L394.21 123.08 L422.74 151.70 L451.27 198.28" fill="none" stroke="#00756c" stroke-width="2.6"/>
 <circle cx="173.07" cy="168.39" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="194.47" cy="147.40" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
@@ -31,11 +33,12 @@
 <circle cx="394.21" cy="123.08" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="422.74" cy="151.70" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="451.27" cy="198.28" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">01</text>
+<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">S01</text>
 </g>
 <g transform="translate(560 82)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Specific heat  ·  J/(kg·K)</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Specific heat  ·  J/(kg·K)</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">250</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">500</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">750</text>
@@ -45,25 +48,25 @@
 <path d="M88 165.00h428" stroke="#dfe9e9"/><text x="77" y="169.00" font-size="13" text-anchor="end" fill="#466371">400</text>
 <path d="M88 112.00h428" stroke="#dfe9e9"/><text x="77" y="116.00" font-size="13" text-anchor="end" fill="#466371">450</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">500</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
 <path d="M140.71 186.20 L226.31 175.60 L311.91 165.00 L397.51 122.60 L483.11 59.00" fill="none" stroke="#00756c" stroke-width="2.6"/>
 <circle cx="140.71" cy="186.20" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="226.31" cy="175.60" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="311.91" cy="165.00" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="397.51" cy="122.60" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="483.11" cy="59.00" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">02</text>
-<circle cx="106.47" cy="183.02" r="4.2" fill="#844c91" stroke="white" stroke-width="1"/>
-<path d="M153 263h24" stroke="#844c91" stroke-width="3" stroke-dasharray="7 4"/><text x="183" y="267" font-size="13" fill="#844c91" font-weight="600">04 proxy</text>
-<path d="M109.40 175.60 L237.80 175.60 L366.20 165.00" fill="none" stroke="#8f372b" stroke-width="2.6" stroke-dasharray="7 4"/>
-<circle cx="109.40" cy="175.60" r="4.2" fill="#8f372b" stroke="white" stroke-width="1"/>
-<circle cx="237.80" cy="175.60" r="4.2" fill="#8f372b" stroke="white" stroke-width="1"/>
-<circle cx="366.20" cy="165.00" r="4.2" fill="#8f372b" stroke="white" stroke-width="1"/>
-<path d="M269 263h24" stroke="#8f372b" stroke-width="3" stroke-dasharray="7 4"/><text x="299" y="267" font-size="13" fill="#8f372b" font-weight="600">08 proxy</text>
+<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">S02</text>
+<circle cx="106.47" cy="183.02" r="4.2" fill="#814691" stroke="white" stroke-width="1"/>
+<path d="M153 263h24" stroke="#814691" stroke-width="3" stroke-dasharray="7 4"/><text x="183" y="267" font-size="13" fill="#814691" font-weight="600">S04 proxy</text>
+<path d="M109.40 175.60 L237.80 175.60 L366.20 165.00" fill="none" stroke="#9b342b" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="109.40" cy="175.60" r="4.2" fill="#9b342b" stroke="white" stroke-width="1"/>
+<circle cx="237.80" cy="175.60" r="4.2" fill="#9b342b" stroke="white" stroke-width="1"/>
+<circle cx="366.20" cy="165.00" r="4.2" fill="#9b342b" stroke="white" stroke-width="1"/>
+<path d="M269 263h24" stroke="#9b342b" stroke-width="3" stroke-dasharray="7 4"/><text x="299" y="267" font-size="13" fill="#9b342b" font-weight="600">S08 proxy</text>
 </g>
 <g transform="translate(0 378)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Density  ·  kg/m³</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Density  ·  kg/m³</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">200</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">400</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">600</text>
@@ -75,16 +78,16 @@
 <path d="M88 122.60h428" stroke="#dfe9e9"/><text x="77" y="126.60" font-size="13" text-anchor="end" fill="#466371">9000</text>
 <path d="M88 90.80h428" stroke="#dfe9e9"/><text x="77" y="94.80" font-size="13" text-anchor="end" fill="#466371">9250</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">9500</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
-<path d="M141.50 131.12 L302.00 131.12 L462.50 131.12" fill="none" stroke="#a65315" stroke-width="2.6" stroke-dasharray="7 4"/>
-<circle cx="141.50" cy="131.12" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="302.00" cy="131.12" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="462.50" cy="131.12" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#a65315" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#a65315" font-weight="600">09 proxy</text>
+<path d="M141.50 131.12 L302.00 131.12 L462.50 131.12" fill="none" stroke="#ac4514" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="141.50" cy="131.12" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="302.00" cy="131.12" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="462.50" cy="131.12" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S09 proxy</text>
 </g>
 <g transform="translate(560 378)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Thermal diffusivity  ·  mm²/s</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Thermal diffusivity  ·  mm²/s</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">250</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">500</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">750</text>
@@ -95,7 +98,6 @@
 <path d="M88 138.50h428" stroke="#dfe9e9"/><text x="77" y="142.50" font-size="13" text-anchor="end" fill="#466371">80</text>
 <path d="M88 98.75h428" stroke="#dfe9e9"/><text x="77" y="102.75" font-size="13" text-anchor="end" fill="#466371">90</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">100</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
 <path d="M108.61 62.97 L140.71 67.35 L226.31 90.80 L311.91 114.65 L397.51 146.45 L483.11 198.12" fill="none" stroke="#00756c" stroke-width="2.6"/>
 <circle cx="108.61" cy="62.97" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="140.71" cy="67.35" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
@@ -103,11 +105,12 @@
 <circle cx="311.91" cy="114.65" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="397.51" cy="146.45" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <circle cx="483.11" cy="198.12" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">03</text>
+<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">S03</text>
 </g>
 <g transform="translate(0 674)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Young’s modulus  ·  GPa</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Young’s modulus  ·  GPa</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">200</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">400</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">600</text>
@@ -119,17 +122,17 @@
 <path d="M88 122.60h428" stroke="#dfe9e9"/><text x="77" y="126.60" font-size="13" text-anchor="end" fill="#466371">100</text>
 <path d="M88 90.80h428" stroke="#dfe9e9"/><text x="77" y="94.80" font-size="13" text-anchor="end" fill="#466371">125</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">150</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
-<path d="M141.50 84.44 L248.50 114.97 L355.50 139.14 L462.50 193.83" fill="none" stroke="#a65315" stroke-width="2.6" stroke-dasharray="7 4"/>
-<circle cx="141.50" cy="84.44" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="248.50" cy="114.97" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="355.50" cy="139.14" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="462.50" cy="193.83" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#a65315" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#a65315" font-weight="600">11 proxy</text>
+<path d="M141.50 84.44 L248.50 114.97 L355.50 139.14 L462.50 193.83" fill="none" stroke="#ac4514" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="141.50" cy="84.44" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="248.50" cy="114.97" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="355.50" cy="139.14" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="462.50" cy="193.83" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S11 proxy</text>
 </g>
 <g transform="translate(560 674)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Poisson’s ratio</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Poisson’s ratio</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">200</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">400</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">600</text>
@@ -140,17 +143,17 @@
 <path d="M88 138.50h428" stroke="#dfe9e9"/><text x="77" y="142.50" font-size="13" text-anchor="end" fill="#466371">0.3</text>
 <path d="M88 98.75h428" stroke="#dfe9e9"/><text x="77" y="102.75" font-size="13" text-anchor="end" fill="#466371">0.31</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">0.32</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
-<path d="M141.50 138.50 L248.50 138.50 L355.50 138.50 L462.50 138.50" fill="none" stroke="#a65315" stroke-width="2.6" stroke-dasharray="7 4"/>
-<circle cx="141.50" cy="138.50" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="248.50" cy="138.50" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="355.50" cy="138.50" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="462.50" cy="138.50" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#a65315" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#a65315" font-weight="600">12 proxy</text>
+<path d="M141.50 138.50 L248.50 138.50 L355.50 138.50 L462.50 138.50" fill="none" stroke="#ac4514" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="141.50" cy="138.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="248.50" cy="138.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="355.50" cy="138.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="462.50" cy="138.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S12 proxy</text>
 </g>
 <g transform="translate(0 970)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Mean expansion  ·  ppm/K</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Mean expansion  ·  ppm/K</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">540</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">560</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">580</text>
@@ -161,14 +164,14 @@
 <path d="M88 138.50h428" stroke="#dfe9e9"/><text x="77" y="142.50" font-size="13" text-anchor="end" fill="#466371">17</text>
 <path d="M88 98.75h428" stroke="#dfe9e9"/><text x="77" y="102.75" font-size="13" text-anchor="end" fill="#466371">17.5</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">18</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
-<circle cx="265.35" cy="130.55" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<text x="265.35" y="116.55" fill="#a65315" text-anchor="middle" font-size="14" font-weight="600">17.1 at 573.15 K</text>
-<path d="M37 263h24" stroke="#a65315" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#a65315" font-weight="600">07 proxy</text>
+<circle cx="265.35" cy="130.55" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<text x="265.35" y="116.55" fill="#ac4514" text-anchor="middle" font-size="14" font-weight="600">17.1 at 573.15 K</text>
+<path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S07 proxy</text>
 </g>
 <g transform="translate(560 970)">
-<rect x="13" y="1" width="534" height="280" rx="9" fill="white" stroke="#dce6e8"/>
-<text x="32" y="33" font-size="17" font-weight="600">Expansion input  ·  ppm/K</text>
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Expansion input  ·  ppm/K</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">200</text>
 <path d="M195.00 59v159" stroke="#edf2f3"/><text x="195.00" y="240" font-size="13" text-anchor="middle" fill="#466371">400</text>
 <path d="M302.00 59v159" stroke="#edf2f3"/><text x="302.00" y="240" font-size="13" text-anchor="middle" fill="#466371">600</text>
@@ -179,11 +182,10 @@
 <path d="M88 138.50h428" stroke="#dfe9e9"/><text x="77" y="142.50" font-size="13" text-anchor="end" fill="#466371">17</text>
 <path d="M88 98.75h428" stroke="#dfe9e9"/><text x="77" y="102.75" font-size="13" text-anchor="end" fill="#466371">18</text>
 <path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">19</text>
-<text x="517" y="267" text-anchor="end" font-size="13" fill="#476573">Temperature (K)</text>
-<path d="M141.50 190.18 L302.00 102.73 L462.50 70.93" fill="none" stroke="#a65315" stroke-width="2.6" stroke-dasharray="7 4"/>
-<circle cx="141.50" cy="190.18" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="302.00" cy="102.73" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<circle cx="462.50" cy="70.93" r="4.2" fill="#a65315" stroke="white" stroke-width="1"/>
-<path d="M37 263h24" stroke="#a65315" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#a65315" font-weight="600">10 proxy</text>
+<path d="M141.50 190.18 L302.00 102.73 L462.50 70.93" fill="none" stroke="#ac4514" stroke-width="2.6" stroke-dasharray="7 4"/>
+<circle cx="141.50" cy="190.18" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="302.00" cy="102.73" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<circle cx="462.50" cy="70.93" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
+<path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S10 proxy</text>
 </g>
-<text x="26" y="1299" font-size="14" fill="#466371">OpenSolids · See the table for nominal values and sources.</text></g></svg>
+<text x="26" y="1299" font-size="15" fill="#415466">OpenSolids · Preliminary estimates only</text></g></svg>

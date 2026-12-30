@@ -1,8 +1,14 @@
-[All materials](README.md) / Additive manufacturing · [Python guide](../../docs/profiles.md) · [Machine index](../profiles.json)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # SS316L AM
 
+<img align="right" width="27%" src="../../docs/assets/materials/steel-struts.jpg" alt="">
+
+**[Additive manufacturing](README.md#additive-manufacturing)** · 8 properties · 6 sources
+
 Low-carbon stainless. DED conductivity and vertical LPBF dynamic stiffness have different histories. The static modulus estimate comes from a model.
+
+[Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations) · [Python guide](../../docs/profiles.md)
 
 **Related profiles**  [SS316](ss316.md) · [SS316L](ss316l.md)
 
@@ -11,22 +17,23 @@ import opensolids as osl
 
 metal = osl.get("SS316L AM")
 print(metal.at(298.15))
-print(metal.estimate("k", 298.15).source)
+result = metal.estimate("k", 298.15)
+print(result.source)
 ```
 
 ## Estimates at 25 °C
 
-| Property | Value | Basis | Source |
-| --- | ---: | --- | --- |
-| Thermal conductivity (`k`) | 13.3 W/(m·K) | source point | 01 · SS316L · DED |
-| Specific heat (`cp`) | 452.5 J/(kg·K) | **Proxy** · linear estimate | 07 · SS316L · simulation |
-| Density (`rho`) | 7936 kg/m³ | nearby room value | 03 · SS316L · LPBF |
-| Young’s modulus (`E`) | 191.62 GPa | **Proxy** · linear estimate | 08 · SS316L · simulation |
-| Dynamic modulus (`E_dynamic`) | 196.94 GPa | linear estimate | 02 · SS316L · LPBF |
-| Poisson’s ratio (`nu`) | 0.261  | nominal room value | 04 · SS316L · LPBF |
-| Expansion input (`alpha_model`) | 14.062 ppm/K | **Proxy** · linear estimate | 10 · SS316L · simulation |
+| Property, basis and source | Value |
+| --- | ---: |
+| **[Thermal conductivity](properties.md#thermal-conductivity)** `k`<br>source point · [S01 · SS316L · DED](#s01) | 13.3 W/(m·K) |
+| **[Specific heat](properties.md#specific-heat)** `cp`<br>**Proxy** · model input · linear estimate · [S07 · SS316L · simulation](#s07) | 452.5 J/(kg·K) |
+| **[Density](properties.md#density)** `rho`<br>nearby room value · [S03 · SS316L · LPBF](#s03) | 7936 kg/m³ |
+| **[Young’s modulus](properties.md#youngs-modulus)** `E`<br>**Proxy** · model input · linear estimate · [S08 · SS316L · simulation](#s08) | 191.625 GPa |
+| **[Dynamic modulus](properties.md#dynamic-modulus)** `E_dynamic`<br>linear estimate · [S02 · SS316L · LPBF](#s02) | 196.943 GPa |
+| **[Poisson’s ratio](properties.md#poissons-ratio)** `nu`<br>nominal room value · [S04 · SS316L · LPBF](#s04) | 0.261 |
+| **[Expansion input](properties.md#expansion-input)** `alpha_model`<br>**Proxy** · model input · linear estimate · [S10 · SS316L · simulation](#s10) | 14.0625 ppm/K |
 
-The rows can describe different specimens or treatments. Ambient estimates use a 20 to 30 °C window. Values are for preliminary comparison only. No design allowables are provided.
+Select a property to compare profiles or a source to check the condition. The rows can describe different specimens or treatments. Ambient estimates use a 20 to 30 °C window. Values are for preliminary comparison only. No design allowables are provided.
 
 ## Temperature plots
 
@@ -36,51 +43,53 @@ Each trace stays within its own dataset. Circles identify tabulated inputs, incl
 
 ## Sources and conditions
 
-Use an ID in the last column to keep one dataset, for example `metal.estimate("k", 298.15, source="curated-public-src:bhandari")`. Outside its support the call raises `NoEstimateError`.
+Use the linked source ID to keep one dataset, for example `metal.estimate("k", 298.15, source="curated-public-src:bhandari")`. Outside its support the call raises `NoEstimateError`.
 
-| No. | Key | Support | Material and process | Source and condition |
-| ---: | --- | --- | --- | --- |
-| 01 | `k` | 298.15–1273.15 K, ambient 293.15–303.15 K | SS316L · DED | [curated-public-src:bhandari](https://doi.org/10.3390/jmmp7050160) · stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench |
-| 02 | `E_dynamic` | 297.15–1073.15 K, ambient 293.15–303.15 K | SS316L · LPBF | [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
-| 03 | `rho` | 297.15 K, ambient 293.15–303.15 K | SS316L · LPBF | [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
-| 04 | `nu` | ambient 293.15–303.15 K | SS316L · LPBF | [hayward-316l](https://doi.org/10.1016/j.mtcomm.2025.114583) · 100 W, 1200 mm/s, 60 µm hatch, 25 µm layers |
-| 05 | `rho` | 297.15–1073.15 K | SS316L · LPBF | **Proxy** · [bam-316l-geometry](https://zenodo.org/records/14616480) · Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
-| 06 | `alpha_mean` | 373.15–773.15 K from 293.15 K | SS316L · stock | **Proxy** · [assda-ss316l](https://www.assda.asn.au/images/2015/Technical_Pages/Typical_Physical_Properties_Annealed_Condition.pdf#page=1) · Annealed S31603 / 1.4404 |
-| 07 | `cp` | 293.15–1073.15 K | SS316L · simulation | **Proxy** · [nain-316l](https://doi.org/10.3390/ma15124093) · SS316L model for directed energy deposition |
-| 08 | `E` | 293.15–1073.15 K | SS316L · simulation | **Proxy** · [nain-316l](https://doi.org/10.3390/ma15124093) · SS316L model for directed energy deposition |
-| 09 | `nu` | 293.15–1073.15 K | SS316L · simulation | **Proxy** · [nain-316l](https://doi.org/10.3390/ma15124093) · SS316L model for directed energy deposition |
-| 10 | `alpha_model` | 293.15–1073.15 K | SS316L · simulation | **Proxy** · [nain-316l](https://doi.org/10.3390/ma15124093) · SS316L model for directed energy deposition |
+| Dataset and temperature | Material, process and source |
+| --- | --- |
+| <a name="s01"></a>**S01** · `k`<br>298.15–1273.15 K, ambient 293.15–303.15 K | SS316L · DED · [curated-public-src:bhandari](https://doi.org/10.3390/jmmp7050160)<br>stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench |
+| <a name="s02"></a>**S02** · `E_dynamic`<br>297.15–1073.15 K, ambient 293.15–303.15 K | SS316L · LPBF · [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1)<br>Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
+| <a name="s03"></a>**S03** · `rho`<br>297.15 K, ambient 293.15–303.15 K | SS316L · LPBF · [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1)<br>Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
+| <a name="s04"></a>**S04** · `nu`<br>ambient 293.15–303.15 K | SS316L · LPBF · [hayward-316l](https://doi.org/10.1016/j.mtcomm.2025.114583)<br>100 W, 1200 mm/s, 60 µm hatch, 25 µm layers |
+| <a name="s05"></a>**S05** · `rho`<br>297.15–1073.15 K | **Proxy** · SS316L · LPBF · [bam-316l-geometry](https://zenodo.org/records/14616480)<br>Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled |
+| <a name="s06"></a>**S06** · `alpha_mean`<br>373.15–773.15 K from 293.15 K | **Proxy** · SS316L · stock · [assda-ss316l](https://www.assda.asn.au/images/2015/Technical_Pages/Typical_Physical_Properties_Annealed_Condition.pdf#page=1)<br>Annealed S31603 / 1.4404 |
+| <a name="s07"></a>**S07** · `cp`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
+| <a name="s08"></a>**S08** · `E`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
+| <a name="s09"></a>**S09** · `nu`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
+| <a name="s10"></a>**S10** · `alpha_model`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
 
 ### How to read the sources
 
-- **01**  Derived · reported product of diffusivity, mass-specific heat and density · Tables 1 and 2, section 2.1 and Eq. 1. General treatments summarized in Table 1 after Zeng et al. [33]. Laser powder DED conductivity, general heat treatment. LPBF samples at 50 °C have separate condition IDs in the reference catalog.
-- **02**  Measured · dynamic flexural · BAM reference data: Temperature-dependent Young's and shear modulus data for additively and conventionally manufactured variants of austenitic stainless steel AISI 316L. Mean dynamic flexural modulus of three vertical BAM bars. Fixed cohort through 800 °C.
-- **03**  Derived · mass and dimensions · BAM reference data: Temperature-dependent Young's and shear modulus data for additively and conventionally manufactured variants of austenitic stainless steel AISI 316L. Mean of three initial geometric densities at 24 °C.
-- **04**  Resonant ultrasound · Hayward et al., Table 3, 1200 mm/s. Approximate isotropic inversion of resonant ultrasound for two samples from one disc. Reported mean ±0.032. Assumed near room temperature, test temperature unspecified.
-- **05**  Calculated · Rehmer et al., 316_final.xlsx v1.1, St_T_30_v_1 through St_T_30_v_3, A and F. Mean of three bars. Above 24 °C the workbook corrects initial geometric density using external expansion inputs. The temperature trend is a calculated estimate. Density adjusted with external thermal expansion coefficients.
-- **06**  Typical · ASSDA, Typical physical properties, annealed condition, p. 1, row S31603 / 1.4404. Approximate interval means from 20 °C to each listed temperature. The table gives no individual heat or test method. Annealed conventional 316L. Print history and direction are unresolved.
-- **07, 08, 10**  Model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
-- **09**  Constant model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
+- **S01**  Derived · reported product of diffusivity, mass-specific heat and density · Tables 1 and 2, section 2.1 and Eq. 1. General treatments summarized in Table 1 after Zeng et al. [33]. Laser powder DED conductivity, general heat treatment. LPBF samples at 50 °C have separate condition IDs in the reference catalog.
+- **S02**  Measured · dynamic flexural · BAM reference data: Temperature-dependent Young's and shear modulus data for additively and conventionally manufactured variants of austenitic stainless steel AISI 316L. Mean dynamic flexural modulus of three vertical BAM bars. Fixed cohort through 800 °C.
+- **S03**  Derived · mass and dimensions · BAM reference data: Temperature-dependent Young's and shear modulus data for additively and conventionally manufactured variants of austenitic stainless steel AISI 316L. Mean of three initial geometric densities at 24 °C.
+- **S04**  Resonant ultrasound · Hayward et al., Table 3, 1200 mm/s. Approximate isotropic inversion of resonant ultrasound for two samples from one disc. Reported mean ±0.032. Assumed near room temperature, test temperature unspecified.
+- **S05**  Calculated · Rehmer et al., 316_final.xlsx v1.1, St_T_30_v_1 through St_T_30_v_3, A and F. Mean of three bars. Above 24 °C the workbook corrects initial geometric density using external expansion inputs. The temperature trend is a calculated estimate. Density adjusted with external thermal expansion coefficients.
+- **S06**  Typical · ASSDA, Typical physical properties, annealed condition, p. 1, row S31603 / 1.4404. Approximate interval means from 20 °C to each listed temperature. The table gives no individual heat or test method. Annealed conventional 316L. Print history and direction are unresolved.
+- **S07, S08, S10**  Model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
+- **S09**  Constant model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
 
 ## Exact records and observations
 
 These records cover the family across **all routes**. Check each condition before using it. Observations and review holds stay separate from reference calculations.
 
-| Reference ID | Process | Condition | Properties |
-| --- | --- | --- | --- |
-| `ss316l-ded-bhandari` | DED | stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench | k |
-| `ss316l-lpbf-fresh-eichler` | LPBF | fresh powder, no post-build heat treatment | k |
-| `ss316l-lpbf-horizontal-eichler` | LPBF | standard powder blend, no post-build heat treatment · horizontal | k |
-| `ss316l-lpbf-upright-eichler` | LPBF | standard powder blend, no post-build heat treatment · upright | k |
-| `ss316l-rolled-eichler` | wrought | cold rolled | k |
+Select a reference ID for temperatures, units and sources.
 
-| Specimen source | Route | Pack | Results | Held |
-| --- | --- | --- | ---: | ---: |
-| [dur-bam](https://zenodo.org/api/records/23694926/files/LCF-PBF-LB-316L_MD-TR_v1.0.xlsx/content) | LPBF | `bam-pilot` | 14 | 1 |
-| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) | LPBF | `experimental` | 324 | 42 |
-| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) | LPBF | `service` | 46 | 0 |
-| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) | wrought | `experimental` | 63 | 0 |
-| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) | wrought | `service` | 44 | 1 |
+| Reference ID and properties | Process and condition |
+| --- | --- |
+| [ss316l-ded-bhandari](../material_sources.md#record-ss316l-ded-bhandari)<br>k | **DED** · stress relief 899 °C 120 min, HIP, solution 1100 °C 120 min, quench |
+| [ss316l-lpbf-fresh-eichler](../material_sources.md#record-ss316l-lpbf-fresh-eichler)<br>k | **LPBF** · fresh powder, no post-build heat treatment |
+| [ss316l-lpbf-horizontal-eichler](../material_sources.md#record-ss316l-lpbf-horizontal-eichler)<br>k | **LPBF** · standard powder blend, no post-build heat treatment · horizontal |
+| [ss316l-lpbf-upright-eichler](../material_sources.md#record-ss316l-lpbf-upright-eichler)<br>k | **LPBF** · standard powder blend, no post-build heat treatment · upright |
+| [ss316l-rolled-eichler](../material_sources.md#record-ss316l-rolled-eichler)<br>k | **wrought** · cold rolled |
+
+| Specimen source, route and pack | Results | Held |
+| --- | ---: | ---: |
+| [dur-bam](https://zenodo.org/api/records/23694926/files/LCF-PBF-LB-316L_MD-TR_v1.0.xlsx/content) · LPBF · `bam-pilot` | 14 | 1 |
+| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · LPBF · `experimental` | 324 | 42 |
+| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · LPBF · `service` | 46 | 0 |
+| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · wrought · `experimental` | 63 | 0 |
+| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · wrought · `service` | 44 | 1 |
 
 ```python
 import opensolids as osl
@@ -89,4 +98,6 @@ groups = osl.observations.bundled().discover(material="SS316L")
 print(len(groups))
 ```
 
-[Browse all materials](README.md) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `d345f373687ca8fc`
+[← AlSi10Mg AM](alsi10mg-am.md) · [All materials](README.md) · [Inconel 625 AM →](inconel-625-am.md)
+
+[Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.0 · `d345f373687ca8fc`

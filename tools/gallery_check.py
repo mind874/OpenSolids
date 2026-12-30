@@ -86,6 +86,170 @@ def check_reference_links(page):
     return len(refs)
 
 
+def check_guide(page):
+    """Keep every shelf reading, saved filter and condition link usable offline."""
+    page.set_viewport_size({"width": 1350, "height": 880})
+    page.click("#home")
+    gallery = interactive()
+    profiles = gallery["profiles"]
+    require(
+        page.get_by_role("button", name=f"OpenSolids home v{osl.__version__}").count()
+        == 1,
+        "Home button name must include the displayed version",
+    )
+    for branch in ("AM", "stock", "all"):
+        page.click(f'[data-branch="{branch}"]')
+        shown = page.locator("[data-profile]").evaluate_all(
+            "items=>items.map(a=>a.dataset.profile)"
+        )
+        expected = [
+            p["name"] for p in profiles if branch == "all" or p["process"] == branch
+        ]
+        require(sorted(shown) == sorted(expected), f"Missing treatments in {branch}")
+    page.click('[data-branch="AM"]')
+    page.click('.treatments [data-profile="A6061-RAM2 T6"]')
+    require(
+        page.inner_text("#profileName") == "A6061-RAM2 T6"
+        and page.is_visible(".no-curve"),
+        "Wrong treatment",
+    )
+    page.go_back()
+    page.wait_for_selector(".metal-card")
+    page.click('[data-branch="all"]')
+    for key, (_, _, symbol) in gallery["units"].items():
+        page.select_option("#shelfProperty", key)
+        cards = page.locator(".metal-card").evaluate_all("""items=>items.map(card=>({
+            name:card.dataset.profile,reading:card.querySelector(".card-reading strong")?.textContent,
+            gap:!!card.querySelector(".card-reading.gap"),proxy:!!card.querySelector(".proxy")
+        }))""")
+        matches = [p for p in profiles if key in p["properties"]]
+        for p, card in zip(matches, cards, strict=True):
+            context = f"{p['name']} / {key}"
+            sample = p["samples"].get("298.15", {}).get(key)
+            require(
+                card["name"] == p["name"] and card["gap"] == (sample is None), context
+            )
+            if sample:
+                value, _, unit = card["reading"].partition(" ")
+                require(
+                    unit == symbol
+                    and math.isclose(float(value), sample[0], rel_tol=5.01e-6)
+                    and card["proxy"] == bool(p["series"][sample[1]]["proxy"]),
+                    context,
+                )
+        offered = page.locator("[data-reference]").evaluate_all(
+            "items=>items.map(b=>b.dataset.reference)"
+        )
+        require(
+            offered
+            == [
+                f["family"]
+                for f in gallery["reference_only"]
+                if any(key in r["properties"] for r in f["records"])
+            ],
+            f"Unexpected reference {key}",
+        )
+    page.select_option("#shelfProperty", "alpha_mean")
+    require(page.is_visible("#nearestComparison"), "Missing alternative temperature")
+    page.click("#nearestComparison")
+    require(
+        page.input_value("#shelfTemperature") == "373.15"
+        and "11 of 13" in page.inner_text("#comparisonCount"),
+        "Mean expansion comparison",
+    )
+    page.select_option("#shelfProperty", "k")
+    page.select_option("#shelfTemperature", "77")
+    page.click('[data-profile="CuCrZr AM"]')
+    require(
+        page.input_value("#sampleT") == "77"
+        and "No estimate" in page.inner_text("#propertyHeading")
+        and "metal.at(77)" in page.inner_text("#quickSnippet")
+        and page.is_visible("#traceCard.gap button"),
+        "Gap changed to a reading at another temperature",
+    )
+    page.click("#nextProfile")
+    require(
+        page.inner_text("#profileName") == "Inconel 718 AM"
+        and page.input_value("#sampleT") == "77",
+        "Lost comparison at a gap",
+    )
+    page.click("#prevProfile")
+    require(
+        page.inner_text("#profileName") == "CuCrZr AM"
+        and page.input_value("#sampleT") == "77",
+        "Previous profile",
+    )
+    page.click("#backShelf")
+    page.keyboard.press("/")
+    require(
+        page.locator("#profileSearch").evaluate("e=>e===document.activeElement"),
+        "Search shortcut",
+    )
+    page.fill("#profileSearch", "6061")
+    page.reload()
+    require(
+        page.input_value("#profileSearch") == "6061"
+        and page.input_value("#shelfProperty") == "k"
+        and page.input_value("#shelfTemperature") == "77",
+        "Bookmark lost comparison",
+    )
+    page.click('[data-profile="6061 AM"]')
+    require(
+        page.input_value("#sampleT") == "77"
+        and page.input_value("#smallProperty") == "k",
+        "Incorrect comparison drilldown",
+    )
+    page.click("#graphKey [data-graph-source='1']")
+    require(
+        page.locator("#source-1").evaluate(
+            "el=>el.open && el.contains(document.activeElement)"
+        ),
+        "Legend did not reveal data",
+    )
+    page.go_back()
+    page.wait_for_selector(".metal-card")
+    require(
+        page.input_value("#profileSearch") == "6061"
+        and page.input_value("#shelfTemperature") == "77",
+        "Lost search after Back",
+    )
+    page.fill("#profileSearch", "OFHC RRR 500")
+    page.press("#profileSearch", "Enter")
+    require(
+        page.input_value("#property") == "k"
+        and page.inner_text("#detail .id") == "ofhc-rrr500",
+        "Dropped property on exact search",
+    )
+    page.goto(OUTPUT.as_uri() + "#all?property=k&K=300.000000000000001")
+    page.wait_for_selector("#shelfChange")
+    require(
+        "unavailable" in page.inner_text("#shelfChange")
+        and page.input_value("#shelfTemperature") == "298.15",
+        "Silently rounded shelf temperature",
+    )
+    page.goto(OUTPUT.as_uri() + "#all?property=sigma_uts")
+    for width in (1200, 1024, 861, 801, 800, 760, 620, 521, 440, 390, 360, 320):
+        page.set_viewport_size({"width": width, "height": 820})
+        require(
+            page.evaluate("""() => {
+                const box = s => document.querySelector(s).getBoundingClientRect();
+                const mark = box('.brand #wordmark'), frame = box('.brand svg');
+                const credits = box('#showCredits'), stripes = box('.stripes');
+                return mark.width > 0 && mark.height > 0
+                    && mark.left >= frame.left && mark.top >= frame.top
+                    && mark.right <= frame.right && mark.bottom <= frame.bottom
+                    && box('#home').right < credits.left && credits.right < stripes.left
+                    && stripes.width > 0 && stripes.right <= innerWidth;
+            }"""),
+            f"Clipped wordmark or crowded navigation at {width}",
+        )
+        require(
+            page.evaluate("document.documentElement.scrollWidth<=innerWidth"),
+            f"Comparison overflow at {width}",
+        )
+    page.click("#home")
+
+
 def check_flow(page, shots):
     def capture(name):
         if shots:
@@ -438,7 +602,7 @@ def check_profiles(page):
         actual = page.evaluate(
             """name => {
           const get=id=>document.getElementById(id);
-          const card=[...get('metalCards').children].find(el=>el.dataset.profile===name);
+          const card=[...get('metalCards').querySelectorAll('.metal-card')].find(el=>el.dataset.profile===name);
           card.click();
           const results=[];
           for(const key of [...get("smallProperty").options].map(o=>o.value)){
@@ -628,7 +792,7 @@ def check_previews(page):
                 el(id).value = v;
                 el(id).dispatchEvent(new Event("change"));
               };
-              [...el("metalCards").children].find(b=>b.dataset.profile===name).click();
+              [...el("metalCards").querySelectorAll(".metal-card")].find(b=>b.dataset.profile===name).click();
               const rows = [];
               for(const key of [...el("smallProperty").options].map(o=>o.value)){
                 choose("smallProperty",key);
@@ -710,6 +874,7 @@ def main():
             if args.tiles:
                 tiles(page)
             check_flow(page, args.shots)
+            check_guide(page)
             count = check_profiles(page)
             records = check_reference_links(page)
             check_previews(page)

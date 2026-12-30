@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="title">
+  <title id="title">Additive</title>
+  <rect width="420" height="128" rx="13" fill="#ff9250"/>
+  <g fill="#fff5db" stroke="#0c283e" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <path d="M20 75l47-15 43 15v19l-46 16-44-16Z"/>
+    <path d="M64 110V91L20 75m44 16 46-16v19Z" fill="#b24519"/>
+    <path d="M20 85l44 16 46-16" fill="none" stroke-width="3"/>
+    <path d="M40 75l16-5m2 10 21-7" stroke-width="3"/>
+    <path d="M65 40v21" stroke="#fff5db" stroke-width="8"/>
+    <path d="M65 40v19M50 18h30v16l-10 9H60l-10-9Z"/>
+    <path d="M50 26h30m-35 29-7-6m12 0-3-8m36 14 8-6M78 48l5-9" fill="none" stroke-width="3"/>
+    <path d="M65 51l4 10 11 3-11 4-4 10-4-10-11-4 11-3Z" stroke-width="2.5" fill="#ffe38b"/>
+    <path d="M362 79l30-30m-26 0h26v26" fill="none" stroke-width="6"/>
+  </g>
+  <text x="131" y="79" fill="#0c283e" font-family="Arial,Helvetica,sans-serif" font-size="45" font-weight="bold" letter-spacing="-1.8">Additive</text>
+</svg>

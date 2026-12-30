@@ -9,6 +9,8 @@ from collections import defaultdict
 from pathlib import Path
 
 import opensolids as osl
+from opensolids._explorer import slug
+from opensolids._profiles import ENTRIES
 from opensolids.providers._pack_io import data_lock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,6 +164,8 @@ def inventory():
                 )
 
     text = [
+        "[OpenSolids](../README.md) / [All materials](profiles/README.md) · [By property](profiles/properties.md) · [Observation guide](../docs/observations.md)",
+        "",
         "# Reference properties by material",
         "",
         (
@@ -170,7 +174,7 @@ def inventory():
         ),
         "",
         (
-            "**Brackets denote closed intervals in kelvin.** Every other temperature column lists "
+            "**All temperatures are in kelvin.** Brackets denote closed intervals. Other values are "
             "individual setpoints. The [point file](reference_points.csv) retains the original units, "
             "locators and uncertainty types. Check the [catalog](canonical_materials.csv) for the "
             "processing history and geometry. These are reference data without a design basis."
@@ -183,20 +187,45 @@ def inventory():
         ),
         "",
     ]
+    text.extend(
+        [
+            " · ".join(
+                f"[{name}](#{name.lower().replace(',', '').replace(' ', '-')})"
+                for name in sorted(entries)
+            ),
+            "",
+        ]
+    )
     for family, rows in sorted(entries.items()):
+        profiles = [
+            f"[{e.name}](profiles/{slug(e.name)}.md)"
+            for e in ENTRIES
+            if e.family == family
+        ]
+        nav = ["[↑ All families](#reference-properties-by-material)"]
+        if profiles:
+            nav.append("Estimate profiles — " + " · ".join(profiles))
         text.extend(
             [
                 f"## {family}",
                 "",
-                "| Condition or fit | Property | Unit | Support (K) | Origin | Source |",
-                "| --- | --- | --- | --- | --- | --- |",
+                " · ".join(nav),
+                "",
+                "| Property and unit | Condition, origin, source and temperatures (K) |",
+                "| --- | --- |",
             ]
         )
+        previous = None
         for mid, key, unit, support, origin, proof, source in sorted(rows):
+            target = f'<a name="record-{mid}"></a>' if mid != previous else ""
+            previous = mid
             detail = f"{origin} ({proof})" if proof else origin
+            # Keep full precision on narrow screens. Single setpoints use
+            # the same compact monospace styling as the condition ID.
+            temperatures = f"`{support}`" if "," not in support else support
             text.append(
-                f"| `{mid}` | `{key}` | {unit} | {support} | {detail} | "
-                f"[{source.source_id}]({source.url_or_citation_id}) |"
+                f"| {target}**{key}**<br>{unit} | `{mid}` · {detail} · "
+                f"[{source.source_id}]({source.url_or_citation_id})<br>{temperatures} |"
             )
         text.append("")
     text.extend(["## Credits", ""])
