@@ -45,7 +45,7 @@ Pass the **original temperature quantity** to the API. Both 25 °C and 77 °F ma
 
 The [frozen baseline](https://github.com/mind874/OpenSolids/tree/87d49703ab3b03c216131582a5cb35f419200442) produced numbers for 197 of 298 priority requests. In 73 of those results, at least one operand was clipped. With the old strict policy the 124 in-domain requests instead raised `AssertionError` through the [legacy policy fall-through](https://github.com/mind874/OpenSolids/blob/87d49703ab3b03c216131582a5cb35f419200442/src/opensolids/policies.py#L19-L39).
 
-These outcomes were unchanged between 0.4.0 and 0.5.0 for all 330 historical requests and alias controls. Only the version fields and the NIST pack revision changed in the replay file. The 0.5.1 replay also matches all 330 outcomes. Only the current version and revision identifiers changed from 0.5.0.
+These outcomes were unchanged between 0.4.0 and 0.5.0 for all 330 historical requests and alias controls. Only the version fields and the NIST pack revision changed in the replay file. The 0.5.1 and 0.6.0 replays also match all 330 outcomes. Only the current version and revision identifiers changed from 0.5.0.
 
 | Outcome for the same spelling and temperature | Requests in 0.5 |
 | --- | ---: |

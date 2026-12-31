@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="494" viewBox="0 0 960 494" role="img" aria-labelledby="title desc">
+<title id="title">GRCop-42 conductivity across two LPBF studies</title>
+<desc id="desc">Unconnected temperature domains. The first covers 40–200 K. The second shows the mean and range of seven series over 298.15–973.15 K. The shaded range is not a confidence interval. Adapted from Cortis et al., doi:10.3390/met15060604 and Bhandari et al., doi:10.3390/jmmp7050160, CC BY 4.0.</desc>
+<rect width="960" height="494" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">GRCop-42  /  Conductivity</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">LPBF   ·   W/(m·K)</text>
+<circle cx="38.00" cy="112.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Cortis et al.</title></circle>
+<text x="56.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Cryogenic tests</text>
+<rect x="287.00" y="106.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Bhandari et al.</title></rect>
+<text x="312.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Seven-series mean</text>
+<rect x="595" y="101" width="28" height="21" rx="3" fill="#f6c6a7"/>
+<text x="636.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Series min–max</text>
+<rect x="245.40" y="142" width="82.64" height="264" fill="#f6e6b9"/>
+<path d="M77.00 406.00L919.00 406.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="413.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">240</text>
+<path d="M77.00 358.00L919.00 358.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="365.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">260</text>
+<path d="M77.00 310.00L919.00 310.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="317.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">280</text>
+<path d="M77.00 262.00L919.00 262.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="269.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">300</text>
+<path d="M77.00 214.00L919.00 214.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="221.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">320</text>
+<path d="M77.00 166.00L919.00 166.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="64.00" y="173.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">340</text>
+<path d="M110.68 406.00L110.68 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="110.68" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">40</text>
+<path d="M245.40 406.00L245.40 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="245.40" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">200</text>
+<path d="M413.80 406.00L413.80 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="413.80" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">400</text>
+<path d="M582.20 406.00L582.20 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="582.20" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">600</text>
+<path d="M750.60 406.00L750.60 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="750.60" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">800</text>
+<path d="M919.00 406.00L919.00 414.00" stroke="#0c283e" stroke-width="2"/>
+<text x="919.00" y="439.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">1000</text>
+<text x="501.00" y="473.00" text-anchor="middle" font-size="22" font-weight="670" fill="#0c283e">Temperature (K)</text>
+<polyline points="110.68,376.24 127.52,343.60 144.36,324.16 161.20,322.00 178.04,316.72 194.88,311.20 211.72,296.32 228.56,295.36 245.40,282.16" fill="none" stroke="#00736d" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="110.68" cy="376.24" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>40 K · 252.40 W/(m·K)</title></circle>
+<circle cx="127.52" cy="343.60" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>60 K · 266.00 W/(m·K)</title></circle>
+<circle cx="144.36" cy="324.16" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>80 K · 274.10 W/(m·K)</title></circle>
+<circle cx="161.20" cy="322.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>100 K · 275.00 W/(m·K)</title></circle>
+<circle cx="178.04" cy="316.72" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>120 K · 277.20 W/(m·K)</title></circle>
+<circle cx="194.88" cy="311.20" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>140 K · 279.50 W/(m·K)</title></circle>
+<circle cx="211.72" cy="296.32" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>160 K · 285.70 W/(m·K)</title></circle>
+<circle cx="228.56" cy="295.36" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>180 K · 286.10 W/(m·K)</title></circle>
+<circle cx="245.40" cy="282.16" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>200 K · 291.60 W/(m·K)</title></circle>
+<polygon points="328.04,222.88 391.19,232.00 475.39,220.72 559.59,226.72 643.79,237.28 727.99,248.80 812.19,267.04 896.39,289.60 896.39,236.80 812.19,210.64 727.99,196.48 643.79,184.24 559.59,172.96 475.39,165.52 391.19,162.16 328.04,159.76" fill="#f6c6a7" fill-opacity=".83"/>
+<polyline points="328.04,197.54 391.19,199.09 475.39,201.18 559.59,208.27 643.79,219.11 727.99,231.66 812.19,246.95 896.39,271.43" fill="none" stroke="#c54b15" stroke-width="4" stroke-linejoin="round"/>
+<rect x="322.04" y="191.54" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>298.15 K · 326.86 W/(m·K)</title></rect>
+<rect x="385.19" y="193.09" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>373.15 K · 326.21 W/(m·K)</title></rect>
+<rect x="469.39" y="195.18" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>473.15 K · 325.34 W/(m·K)</title></rect>
+<rect x="553.59" y="202.27" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>573.15 K · 322.39 W/(m·K)</title></rect>
+<rect x="637.79" y="213.11" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>673.15 K · 317.87 W/(m·K)</title></rect>
+<rect x="721.99" y="225.66" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>773.15 K · 312.64 W/(m·K)</title></rect>
+<rect x="806.19" y="240.95" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>873.15 K · 306.27 W/(m·K)</title></rect>
+<rect x="890.39" y="265.43" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>973.15 K · 296.07 W/(m·K)</title></rect>
+<path d="M253.40 337v9H320.04v-9" fill="none" stroke="#0c283e" stroke-width="2.5"/>
+<path d="M320.04 346.00L354.00 346.00" stroke="#0c283e" stroke-width="2.5"/>
+<rect x="355" y="319" width="412" height="64" fill="#f8f4e9"/>
+<text x="370.00" y="342.00" text-anchor="start" font-size="23" font-weight="740" fill="#0c283e">No estimate</text>
+<text x="370.00" y="370.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">Above 200 K and below 298.15 K</text>
+</g></svg>

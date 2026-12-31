@@ -1,10 +1,10 @@
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # Inconel 718
 
 <img align="right" width="27%" src="../../docs/assets/materials/turned-nickel.jpg" alt="">
 
-**[Stock and machined](README.md#stock-and-machined)** · 7 properties · 7 sources
+**[Conventional](README.md#conventional)** · 7 properties · 7 sources
 
 General Alloy 718. NIST fits, NASA handbook estimates and literature inputs to a process model.
 
@@ -126,4 +126,4 @@ print(len(groups))
 
 [← CuCrZr](cucrzr.md) · [All materials](README.md) · [Inconel 625 →](inconel-625.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `78930e405f693fe5`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `c05d192e2cc78948`

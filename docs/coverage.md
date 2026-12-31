@@ -30,3 +30,30 @@ A range in this table summarizes the study. Only a listed reference fit supports
 ## Priority materials
 
 The [priority matrix](../materials/priority_coverage.csv) covers 12 family and route combinations across ten properties. It excludes unspecified routes from both AM and wrought scopes. **22** combinations have reference support, **23** have observation evidence only, **3** have held evidence only and **72** have no match. One value can populate a cell. The [review queue](decisions/research_review.md) identifies six priority cells with measured leads in the local archive and 48 that need a new source.
+
+[![Distinct temperatures by family, route and property. References take priority over observations. Gaps and held-only cells are marked separately.](assets/plots/priority-evidence.svg)](../materials/priority_coverage.csv)
+
+Read across one row. The columns are conductivity, specific heat, density, diffusivity, expansion derivative, thermal strain, Young’s modulus, Poisson’s ratio, yield strength and ultimate tensile strength. A mean expansion coefficient has a different definition from the derivative and cannot fill the α column.
+
+- **Teal** counts distinct reference temperatures. Two AM IN625 conductivity series share eleven temperatures. The count is 11. All 22 reference cells here contain only discrete points.
+- **Gold** counts distinct numerical temperatures with unheld observations where there are no references. When a cell has only labels, `RT` means room temperature and `?` means an unspecified temperature. The library keeps both labels separate from numeric temperatures.
+- **H** marks evidence awaiting review. A dash means there is no matching reference or observation in this scope. A profile can still give a preliminary estimate.
+
+## Inspect the grid
+
+```python
+import opensolids as osl
+
+result = osl.coverage("316L", property_key="k", route="LPBF", temperature=500)
+cell = result["properties"]["k"]
+assert cell["status"] == "temperature_unavailable"
+assert len(cell["support"]) == 3
+assert cell["reference_grid"]["temperatures_K"] == [323.15]
+print(cell["reference_ids"])  # [] at 500 K
+```
+
+`reference_grid` covers the entire requested family, route and property, even when filtering on a temperature. Its `kind` is `none`, `single_temperature`, `discrete`, `continuous` (equations only) or `mixed` (equations and points). `continuous_fits` counts equations. Check each entry in `support` for its own interval or list of temperatures. The `reference_ids` list contains only matches for the request.
+
+Under `observations`, `unheld_temperatures_K` lists distinct numerical temperatures with at least one unheld result. `held_only_temperatures_K` lists temperatures where every observation is held. These two arrays also cover the full scope. Use `matching` and `held_matching` for the filtered counts. A matching result may describe a different specimen, treatment or orientation from the reference.
+
+[Download all 120 cells](../materials/priority_coverage.csv) · [Compare the preliminary profiles](../examples/plots.md#am-profiles-at-500-k)

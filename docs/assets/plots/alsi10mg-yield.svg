@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="586" viewBox="0 0 960 586" role="img" aria-labelledby="title desc">
+<title id="title">Stress-relieved AlSi10Mg yield strength by test temperature and polar angle</title>
+<desc id="desc">0, 45 and 90 degrees from build Z at 125, 250 and 450 °C. No interpolation. Values are means with one standard deviation, in MPa. Adapted from Lehmhus et al., Table A2, doi:10.3390/ma15207386, CC BY 4.0.</desc>
+<rect width="960" height="586" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">AlSi10Mg  /  Yield strength</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">LPBF   ·   MPa</text>
+<text x="28.00" y="118.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">Test</text>
+<text x="148.00" y="118.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">From Z</text>
+<text x="934.00" y="118.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">Mean ± SD</text>
+<path d="M263.00 133.00L263.00 525.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="263.00" y="118.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">0</text>
+<path d="M398.00 133.00L398.00 525.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="398.00" y="118.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">50</text>
+<path d="M533.00 133.00L533.00 525.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="533.00" y="118.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">100</text>
+<path d="M668.00 133.00L668.00 525.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="668.00" y="118.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">150</text>
+<path d="M25.00 133.00L935.00 133.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="28.00" y="208.00" text-anchor="start" font-size="24" font-weight="720" fill="#0c283e">125 °C</text>
+<text x="210.00" y="173.00" text-anchor="end" font-size="20" font-weight="660" fill="#00736d">0°</text>
+<path d="M263.00 166.00L681.45 166.00" stroke="#00736d" stroke-width="12"/>
+<path d="M675.51 166.00L687.39 166.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M675.51 157.00L675.51 175.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M687.39 157.00L687.39 175.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="173.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">154.98 ± 2.20</text>
+<text x="210.00" y="209.00" text-anchor="end" font-size="20" font-weight="660" fill="#345879">45°</text>
+<path d="M263.00 202.00L672.59 202.00" stroke="#345879" stroke-width="12"/>
+<path d="M661.49 202.00L683.69 202.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M661.49 193.00L661.49 211.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M683.69 193.00L683.69 211.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="209.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">151.70 ± 4.11</text>
+<text x="210.00" y="245.00" text-anchor="end" font-size="20" font-weight="660" fill="#c54b15">90°</text>
+<path d="M263.00 238.00L682.55 238.00" stroke="#c54b15" stroke-width="12"/>
+<path d="M680.01 238.00L685.09 238.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M680.01 229.00L680.01 247.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M685.09 229.00L685.09 247.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="245.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">155.39 ± 0.94</text>
+<path d="M25.00 265.00L935.00 265.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="28.00" y="340.00" text-anchor="start" font-size="24" font-weight="720" fill="#0c283e">250 °C</text>
+<text x="210.00" y="305.00" text-anchor="end" font-size="20" font-weight="660" fill="#00736d">0°</text>
+<path d="M263.00 298.00L621.96 298.00" stroke="#00736d" stroke-width="12"/>
+<path d="M612.97 298.00L630.96 298.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M612.97 289.00L612.97 307.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M630.96 289.00L630.96 307.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="305.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">132.95 ± 3.33</text>
+<text x="210.00" y="341.00" text-anchor="end" font-size="20" font-weight="660" fill="#345879">45°</text>
+<path d="M263.00 334.00L629.53 334.00" stroke="#345879" stroke-width="12"/>
+<path d="M620.72 334.00L638.33 334.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M620.72 325.00L620.72 343.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M638.33 325.00L638.33 343.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="341.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">135.75 ± 3.26</text>
+<text x="210.00" y="377.00" text-anchor="end" font-size="20" font-weight="660" fill="#c54b15">90°</text>
+<path d="M263.00 370.00L629.44 370.00" stroke="#c54b15" stroke-width="12"/>
+<path d="M604.93 370.00L653.96 370.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M604.93 361.00L604.93 379.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M653.96 361.00L653.96 379.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="377.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">135.72 ± 9.08</text>
+<path d="M25.00 397.00L935.00 397.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="28.00" y="472.00" text-anchor="start" font-size="24" font-weight="720" fill="#0c283e">450 °C</text>
+<text x="210.00" y="437.00" text-anchor="end" font-size="20" font-weight="660" fill="#00736d">0°</text>
+<path d="M263.00 430.00L350.78 430.00" stroke="#00736d" stroke-width="12"/>
+<path d="M302.58 430.00L398.97 430.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M302.58 421.00L302.58 439.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M398.97 421.00L398.97 439.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="437.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">32.51 ± 17.85</text>
+<text x="210.00" y="473.00" text-anchor="end" font-size="20" font-weight="660" fill="#345879">45°</text>
+<path d="M263.00 466.00L365.49 466.00" stroke="#345879" stroke-width="12"/>
+<path d="M316.32 466.00L414.66 466.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M316.32 457.00L316.32 475.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M414.66 457.00L414.66 475.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="473.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">37.96 ± 18.21</text>
+<text x="210.00" y="509.00" text-anchor="end" font-size="20" font-weight="660" fill="#c54b15">90°</text>
+<path d="M263.00 502.00L307.28 502.00" stroke="#c54b15" stroke-width="12"/>
+<path d="M305.17 502.00L309.39 502.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M305.17 493.00L305.17 511.00" stroke="#0c283e" stroke-width="3"/>
+<path d="M309.39 493.00L309.39 511.00" stroke="#0c283e" stroke-width="3"/>
+<text x="934.00" y="509.00" text-anchor="end" font-size="20" font-weight="620" fill="#0c283e">16.40 ± 0.78</text>
+<path d="M25.00 526.00L935.00 526.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="28.00" y="561.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">Stress relieved on plate   ·   Whiskers show one reported standard deviation.</text>
+</g></svg>

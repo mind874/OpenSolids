@@ -48,6 +48,8 @@ observations = osl.observations.bundled().find(material="SS316L")
 
 Plain numbers mean kelvin. Profiles default to 298.15 K. A value can change source as temperature changes. Use [one source for a sweep](profiles.md#stay-with-one-dataset) when you need comparable values. [How estimates work](profiles.md) covers interpolation, room assumptions and missing values.
 
+[Trace a sweep](profiles.md#trace-a-temperature-sweep) for a source at each temperature. The [plot gallery](../examples/plots.md) shows how to keep studies separate and display a gap.
+
 ## Check an exact condition
 
 Five laser powder bed fusion (LPBF) records give [CuCrZr conductivity at 25 °C](../materials/material_sources.md#cucrzr). Four come from one study. The plot shows how much the choice of heat treatment matters even within that study.
@@ -124,6 +126,8 @@ Numeric test temperatures use absolute kelvin. Pass a single Pint quantity for o
 
 ```sh
 opensolids profiles --process AM
+opensolids profiles --process conventional
+opensolids sweep "GRCop-42" k 200 250 400 --missing none
 opensolids get "6061 AM" --temperature 300 --property k
 opensolids get "RAM2" --describe
 opensolids coverage "SS316L AM" --property sigma_y --temperature 600 --temperature-unit degC
@@ -133,5 +137,7 @@ opensolids evaluate cucrzr-lpbf-dat-zheng k 25 --temperature-unit degC --purpose
 opensolids observations --ambench --specimen-id 0-X.01-1 --property sigma_uts
 opensolids observations --service --held --discover
 ```
+
+`sweep` takes the profile name, property and one or more temperatures. It preserves order. Use `--temperature-unit degC` for Celsius inputs, `--units` for output units and `--source` to pin one dataset. The default rejects a gap. With `--missing none`, a missing estimate becomes JSON `null`.
 
 Queries read installed data offline. The CLI emits JSON with escaped Unicode so redirected output preserves scientific symbols. Online source checks and local imports require separate staging paths. See the [data contribution guide](contributing_data.md).

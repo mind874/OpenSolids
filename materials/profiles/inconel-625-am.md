@@ -1,4 +1,4 @@
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # Inconel 625 AM
 
@@ -110,4 +110,4 @@ print(len(groups))
 
 [← SS316L AM](ss316l-am.md) · [All materials](README.md) · [GRCop-84 AM →](grcop-84-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `75b1ec15ca097d39`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `508b1949c99af227`

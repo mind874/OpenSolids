@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img" aria-labelledby="title desc">
+<title id="title">Inconel 625 conductivity relative to the wrought sample</title>
+<desc id="desc">Differences from the reported wrought conductivity at each of eleven test temperatures. Bars describe the tabulated conditions, not a causal effect of the process. Adapted from Bhandari et al., Table 2, doi:10.3390/jmmp7050160, CC BY 4.0.</desc>
+<rect width="960" height="532" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Inconel 625  /  Conductivity</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">Difference from wrought</text>
+<text x="25.00" y="117.00" text-anchor="start" font-size="22" font-weight="670" fill="#0c283e">Δk in W/(m·K)</text>
+<rect x="461" y="98" width="26" height="19" rx="3" fill="#00736d"/>
+<text x="498.00" y="116.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">LPBF</text>
+<rect x="614" y="98" width="26" height="19" rx="3" fill="#c54b15"/>
+<text x="650.00" y="116.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Powder DED</text>
+<path d="M81.00 407.00L935.00 407.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="414.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">-0.4</text>
+<path d="M81.00 341.00L935.00 341.00" stroke="#0c283e" stroke-width="2"/>
+<text x="68.00" y="348.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">0</text>
+<path d="M81.00 275.00L935.00 275.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="282.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">+0.4</text>
+<path d="M81.00 209.00L935.00 209.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="216.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">+0.8</text>
+<path d="M81.00 143.00L935.00 143.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="150.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">+1.2</text>
+<path d="M107.00 341.00L107.00 357.50" stroke="#00736d" stroke-width="21"/>
+<path d="M133.00 341.00L133.00 308.00" stroke="#c54b15" stroke-width="21"/>
+<text x="120.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">25</text>
+<path d="M184.00 341.00L184.00 324.50" stroke="#00736d" stroke-width="21"/>
+<path d="M210.00 341.00L210.00 258.50" stroke="#c54b15" stroke-width="21"/>
+<text x="197.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">100</text>
+<path d="M261.00 341.00L261.00 275.00" stroke="#00736d" stroke-width="21"/>
+<path d="M287.00 341.00L287.00 192.50" stroke="#c54b15" stroke-width="21"/>
+<text x="274.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">200</text>
+<path d="M338.00 341.00L338.00 324.50" stroke="#00736d" stroke-width="21"/>
+<path d="M364.00 341.00L364.00 225.50" stroke="#c54b15" stroke-width="21"/>
+<text x="351.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">300</text>
+<path d="M415.00 341.00L415.00 324.50" stroke="#00736d" stroke-width="21"/>
+<path d="M441.00 341.00L441.00 209.00" stroke="#c54b15" stroke-width="21"/>
+<text x="428.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">400</text>
+<path d="M492.00 341.00L492.00 324.50" stroke="#00736d" stroke-width="21"/>
+<path d="M518.00 341.00L518.00 242.00" stroke="#c54b15" stroke-width="21"/>
+<text x="505.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">500</text>
+<circle cx="569.00" cy="341.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Equal reported conductivities</title></circle>
+<path d="M595.00 341.00L595.00 275.00" stroke="#c54b15" stroke-width="21"/>
+<text x="582.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">600</text>
+<path d="M646.00 341.00L646.00 324.50" stroke="#00736d" stroke-width="21"/>
+<path d="M672.00 341.00L672.00 258.50" stroke="#c54b15" stroke-width="21"/>
+<text x="659.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">700</text>
+<circle cx="723.00" cy="341.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Equal reported conductivities</title></circle>
+<circle cx="749.00" cy="341.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Equal reported conductivities</title></circle>
+<text x="736.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">800</text>
+<path d="M800.00 341.00L800.00 390.50" stroke="#00736d" stroke-width="21"/>
+<path d="M826.00 341.00L826.00 308.00" stroke="#c54b15" stroke-width="21"/>
+<text x="813.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">900</text>
+<path d="M877.00 341.00L877.00 308.00" stroke="#00736d" stroke-width="21"/>
+<path d="M903.00 341.00L903.00 176.00" stroke="#c54b15" stroke-width="21"/>
+<text x="890.00" y="441.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">1000</text>
+<text x="508.00" y="476.00" text-anchor="middle" font-size="22" font-weight="680" fill="#0c283e">Test temperature (°C)</text>
+<text x="508.00" y="508.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">Equal spacing by test point   ·   Open circles mark zero difference.</text>
+</g></svg>

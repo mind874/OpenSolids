@@ -311,7 +311,7 @@ def _process(request):
         if key in {_key(w) for w in words}:
             return label
     raise ValueError(
-        f"Unknown profile process {request!r}. Use 'AM' or 'stock'. "
+        f"Unknown profile process {request!r}. Use 'AM' or 'conventional' ('stock'). "
         "Use search(route=...) to inspect specific processes."
     )
 
@@ -334,7 +334,7 @@ _LOOKUP = _index()
 
 
 def profiles(*, process: str | None = None) -> list[str]:
-    """List the supported estimate profiles, optionally restricted to AM or stock."""
+    """List the supported estimate profiles, optionally restricted to AM or conventional (stock)."""
     branch = _process(process)
     return [e.name for e in ENTRIES if branch is None or e.process == branch]
 

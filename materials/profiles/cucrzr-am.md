@@ -1,4 +1,4 @@
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # CuCrZr AM
 
@@ -110,4 +110,4 @@ print(len(groups))
 
 [← Inconel 625](inconel-625.md) · [All materials](README.md) · [Inconel 718 AM →](inconel-718-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `d663b3824c3c2272`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `f70ca3f7437d7c21`

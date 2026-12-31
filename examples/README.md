@@ -1,6 +1,6 @@
 # OpenSolids examples
 
-[OpenSolids](../README.md) · [Python guide](../docs/profiles.md) · [Material gallery](../materials/profiles/README.md) · [Choose a lookup](#choose-a-lookup) · [Recreate plots](#recreate-the-figures)
+[OpenSolids](../README.md) · [Plot gallery](plots.md) · [Python guide](../docs/profiles.md) · [Material gallery](../materials/profiles/README.md) · [Choose a lookup](#choose-a-lookup) · [Recreate plots](#recreate-the-figures)
 
 ## Build a temperature table
 
@@ -42,10 +42,22 @@ print(reading.source.url)
 
 For a different process, [choose a profile](../materials/profiles/README.md) and check each property's sources and limits. The [CuCrZr treatment comparison](../docs/lookups.md#check-an-exact-condition) shows how to select an individual test instead.
 
+## Work through a plot
+
+[![Calculated free extension of 100 mm samples of GRCop-42 and GRCop-84 at reported temperatures up to 850 °C.](../docs/assets/plots/grcop-expansion.svg)](plots.md#free-expansion)
+
+Compare two grades using [mean expansion coefficients](plots.md#free-expansion) from [Chen et al., Appendix A](https://doi.org/10.1016/j.mtcomm.2023.106665) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Run the calculation offline or open the [CSV](../docs/assets/tables/grcop-expansion.csv). The [plot gallery](plots.md) includes seven more examples with source links and Python calls.
+
+```sh
+python examples/17_free_expansion.py > extension.csv
+```
+
 ## Choose a lookup
 
 | Goal | Example |
 | --- | --- |
+| Plot a conductivity sweep with two sources and a gap | [16 · Plot a sweep](16_plot_sweep.py) |
+| Calculate free extension from the reference temperature | [17 · Free expansion](17_free_expansion.py) |
 | Export conductivity, specific heat and density for a thermal model | [15 · Temperature sweep](15_temperature_sweep.py) |
 | Find an alloy, compare typical values at one temperature and identify borrowed data | [14 · Material profiles](14_material_profiles.py) |
 | Evaluate a NIST fit and read a measured modulus with its reported spread | [01 · Quickstart](01_quickstart.py) |

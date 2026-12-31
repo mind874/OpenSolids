@@ -1,0 +1,194 @@
+"""Audit the reader-facing charts via row IDs and public lookups, independent of the renderer."""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import runpy
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree
+
+import pytest
+
+import opensolids as osl
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "docs/assets"
+
+
+def read(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def table(name):
+    rows = read(ASSETS / f"tables/{name}.csv")
+    assert {r["version"] for r in rows} == {osl.__version__}
+    return rows
+
+
+def point(uid):
+    return osl.point(uid, purpose="reference")
+
+
+def test_figures_have_captions_and_no_network_dependencies():
+    gallery = (ROOT / "examples/plots.md").read_text(encoding="utf-8")
+    assets = list((ASSETS / "plots").glob("*.svg"))
+    titles = set()
+    for path in assets:
+        assert f"(../docs/assets/plots/{path.name})" in gallery
+        svg = ElementTree.fromstring(path.read_bytes())
+        assert svg.get("role") == "img" and svg.get("aria-labelledby") == "title desc"
+        title = svg.findtext("{*}title")
+        assert title and title not in titles and svg.findtext("{*}desc")
+        titles.add(title)
+        for node in svg.iter():
+            assert node.tag.rsplit("}", 1)[-1] in {
+                "svg",
+                "title",
+                "desc",
+                "g",
+                "text",
+                "line",
+                "polygon",
+                "polyline",
+                "circle",
+                "rect",
+                "path",
+            }
+            for attr, value in node.items():
+                assert not attr.startswith("on") and not attr.endswith("href")
+                assert "url(" not in value.lower()
+    assert len(titles) == 8
+
+
+def test_grcop_points_from_two_disjoint_studies():
+    rows = table("grcop-42-gap")
+    assert [int(r["series"]) for r in rows] == [1] * 9 + [7] * 8
+    assert (float(rows[8]["T_K"]), float(rows[9]["T_K"])) == (200, 298.15)
+    for row in rows:
+        results = [point(i) for i in row["row_ids"].split("|")]
+        assert len(results) == int(row["series"])
+        assert {r.temperature_K for r in results} == {float(row["T_K"])}
+        assert {r.units for r in results} == {"W/(m*K)"}
+        values = [r.value for r in results]
+        assert min(values) == float(row["min_W_mK"])
+        assert max(values) == float(row["max_W_mK"])
+        assert math.fsum(values) / len(values) == pytest.approx(
+            float(row["k_W_mK"]), rel=1e-14
+        )
+    svg = ElementTree.fromstring((ASSETS / "plots/grcop-42-gap.svg").read_bytes())
+    cold, hot = svg.findall(".//{*}polyline")
+    left, right = [line.get("points").split() for line in (cold, hot)]
+    assert (len(left), len(right)) == (9, 8)
+    assert float(left[-1].split(",")[0]) < float(right[0].split(",")[0])
+
+
+def test_am_snapshot_keeps_gaps_and_proxies():
+    rows = table("am-500k")
+    profiles = {n for n in osl.profiles(process="AM") if not osl.get(n).variant_of}
+    keys = {"k", "cp", "rho", "diffusivity", "E"}
+    assert {(r["profile"], r["property"]) for r in rows} == {
+        (n, key) for n in profiles for key in keys
+    }
+    assert Counter(r["status"] for r in rows) == {"gap": 15, "AM": 15, "proxy": 15}
+    for row in rows:
+        metal = osl.get(row["profile"])
+        assert row["T_K"] == "500" and row["profile_revision"] == metal.revision
+        key = row["property"]
+        if row["status"] == "gap":
+            assert not any(
+                row[k]
+                for k in ("value", "method", "source_id", "row_ids", "proxy_reason")
+            )
+            assert key not in metal.available_properties(500)
+            continue
+        e = metal.estimate(key, 500, units=row["unit"])
+        assert float(row["value"]) == pytest.approx(e.value, rel=5e-14)
+        assert row["source_id"] == e.source.identifier
+        assert row["row_ids"] == "|".join(e.row_ids)
+        assert row["method"] == e.method
+        assert row["proxy_reason"] == e.proxy
+        assert row["status"] == ("proxy" if e.proxy else "AM")
+
+
+def test_strength_is_the_reported_standard_deviation_in_mpa():
+    rows = table("alsi10mg-yield")
+    assert len(rows) == 9
+    assert {(r["T_C"], r["polar_deg"]) for r in rows} == {
+        (t, angle) for t in ("125", "250", "450") for angle in ("0", "45", "90")
+    }
+    for row in rows:
+        r = point(row["row_id"])
+        assert r.material_id == f"alsi10mg-lpbf-sr-{row['polar_deg']}deg"
+        assert r.property_key == "sigma_y" and r.units == "Pa"
+        assert r.temperature_K == float(row["T_C"]) + 273.15
+        (spread,) = r.uncertainty
+        assert spread["kind"] == "standard deviation" and spread["units"] == "Pa"
+        assert r.value / 1e6 == pytest.approx(float(row["yield_MPa"]), abs=1e-12)
+        assert spread["value"] / 1e6 == pytest.approx(float(row["sd_MPa"]), abs=1e-12)
+
+
+def test_in625_differences_match_reported_route_at_each_setpoint():
+    rows = table("in625-routes")
+    assert len({r["T_K"] for r in rows}) == len(rows) == 11
+    for row in rows:
+        for key, route in [
+            ("wrought", "wrought"),
+            ("LPBF", "lpbf"),
+            ("powder_DED", "ded"),
+        ]:
+            r = point(row[key + "_row"])
+            assert r.material_id == f"in625-{route}-bhandari"
+            assert r.temperature_K == float(row["T_K"])
+            assert r.units == "W/(m*K)" and r.value == float(row[key + "_W_mK"])
+            if key != "wrought":
+                delta = r.value - float(row["wrought_W_mK"])
+                assert delta == pytest.approx(
+                    float(row[key + "_minus_wrought_W_mK"]), abs=1e-12
+                )
+
+
+def test_expansion_uses_unheld_means_at_the_original_endpoints(capsys):
+    rows = table("grcop-expansion")
+    assert len(rows) == 32
+    db = osl.observations.bundled()
+    for row in rows:
+        results = [db.get(uid) for uid in row["row_ids"].split("|")]
+        assert len(results) == {"GRCop-42 AM": 4, "GRCop-84 AM": 2}[row["profile"]]
+        assert all(r.property == "alpha_mean" and not r.held for r in results)
+        assert all(
+            r.source_id == "sx-chen" and r.reference_K == 293.15 for r in results
+        )
+        assert {r.T_K for r in results} == {float(row["T_K"])}
+        mean = math.fsum(r.value_SI for r in results) / len(results)
+        change = 100 * mean * (float(row["T_C"]) - 20)
+        assert float(row["extension_mm"]) == pytest.approx(change, rel=1e-14)
+    runpy.run_path(str(ROOT / "examples/17_free_expansion.py"), run_name="__main__")
+    assert capsys.readouterr().out == (ASSETS / "tables/grcop-expansion.csv").read_text(
+        encoding="utf-8"
+    )
+
+
+def test_series_index_preserves_discrete_and_ambient_support():
+    records = read(ROOT / "materials/profile_sources.csv")
+    index = {(r["profile"], int(r["series_number"])): r for r in records}
+    assert len(index) == len(records) == 215
+    assert {p for p, _ in index} == set(osl.profiles())
+    for name in osl.profiles():
+        data = osl.get(name).describe()
+        for i, series in enumerate(data["series"], 1):
+            row = index[name, i]
+            assert row["profile_revision"] == data["revision"]
+            assert row["source"] == series["source"]["identifier"]
+            assert row["source_route"] == series["source"]["route"]
+            assert row["support"] == series["support"]
+            assert (row["ambient_lower_K"], row["ambient_upper_K"]) == (
+                ("293.15", "303.15") if series["room"] else ("", "")
+            )
+            if row["method"] in ("point", "nominal"):
+                assert not row["lower_K"] and not row["upper_K"]
+            ids = json.loads(row["row_ids_by_temperature"] or "[]")
+            assert ids == [list(group) for group in series["row_ids"]]

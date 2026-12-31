@@ -46,7 +46,7 @@
     <div class="gallery-toolbar">
       <div id="branches" role="group" aria-label="Manufacturing process">
         <button data-branch="AM" aria-pressed="true" type="button">Additive</button>
-        <button data-branch="stock" aria-pressed="false" type="button">Stock &amp; machined</button>
+        <button data-branch="stock" aria-pressed="false" type="button">Conventional</button>
         <button data-branch="all" aria-pressed="false" type="button">All metals</button>
       </div>
       <label class="property-filter"><span class="sr">Filter and compare by property</span>
@@ -137,7 +137,7 @@
     <div class="scroll" tabindex="0" aria-label="Scrollable coverage matrix">
     <table id="matrix"><caption class="sr">Availability across twelve material and route combinations and ten properties</caption></table>
     </div>
-    <p class="note">Each cell shows the strongest available type of evidence. A single test can populate a cell. Grades, heat treatments and build directions remain separate.</p>
+    <p class="note">Counts show distinct test temperatures. Reference points (Ref) take priority over unheld observations (Obs). RT and unknown are labels. A count of two does not imply support in between.</p>
   </div>
   <div class="explainer">
     <div><h3>Which temperatures?</h3><p>Table values apply at individual setpoints. Source equations have closed intervals. Room temperature and unknown test temperatures keep their own labels.</p></div>

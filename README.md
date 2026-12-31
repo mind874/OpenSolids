@@ -2,7 +2,7 @@
 
 **OpenSolids** is a Python library for looking up metal properties by temperature. Use it offline in heat transfer, thermal stress and propulsion calculations.
 
-[Pick a metal](#pick-a-metal) · [Python guide](docs/profiles.md) · [Examples](examples/README.md) · [Data sources](materials/material_sources.md) · [PyPI](https://pypi.org/project/opensolids/)
+[Pick a metal](#pick-a-metal) · [Plots](examples/plots.md) · [Python guide](docs/profiles.md) · [Examples](examples/README.md) · [Data sources](materials/material_sources.md) · [PyPI](https://pypi.org/project/opensolids/)
 
 ## Quick start
 
@@ -31,19 +31,65 @@ Redrawn from [Arrizubieta et al., Table A1](https://doi.org/10.3390/app15031372)
 
 ## Pick a metal
 
-[![Browse additive manufacturing](docs/assets/brand/additive.svg)](materials/profiles/README.md#additive-manufacturing) | [![Browse stock and machined metals](docs/assets/brand/stock.svg)](materials/profiles/README.md#stock-and-machined) | [![Browse by property](docs/assets/brand/properties.svg)](materials/profiles/properties.md)
+[![Browse additive manufacturing](docs/assets/brand/additive.svg)](materials/profiles/README.md#additive-manufacturing) | [![Browse conventional profiles](docs/assets/brand/stock.svg)](materials/profiles/README.md#conventional) | [![Browse by property](docs/assets/brand/properties.svg)](materials/profiles/properties.md)
 :---: | :---: | :---:
 
-Open any of the **22 profiles** for a Python call, sources and temperature limits. Plots show the available data. Use `osl.profiles(process="AM")` to list the printed options in Python.
+Open any of the **22 profiles** for a Python call, sources and temperature limits. Plots show the available data. List printed or conventional profiles with `osl.profiles(process="AM")` or `osl.profiles(process="conventional")`. The [profile guide](docs/profiles.md#pick-the-level-of-detail) explains how to filter by manufacturing route.
 
 | Family | Choose a profile |
 | :--- | :--- |
-| [<img src="docs/assets/materials/copper-fins.jpg" width="144" alt="Open CuCrZr AM">](materials/profiles/cucrzr-am.md)<br>**Copper** | **AM** · [CuCrZr AM](materials/profiles/cucrzr-am.md) · [GRCop-42 AM](materials/profiles/grcop-42-am.md) · [GRCop-84 AM](materials/profiles/grcop-84-am.md)<br>**Stock** · [C10100](materials/profiles/c10100.md) · [C11000](materials/profiles/c11000.md) · [CuCrZr](materials/profiles/cucrzr.md) |
-| [<img src="docs/assets/materials/nickel-lattice.jpg" width="144" alt="Open Inconel 718 AM">](materials/profiles/inconel-718-am.md)<br>**Nickel** | **AM** · [Inconel 718 AM](materials/profiles/inconel-718-am.md) · [718 as-deposited](materials/profiles/inconel-718-as-deposited.md) · [Inconel 625 AM](materials/profiles/inconel-625-am.md)<br>**Stock** · [Inconel 718](materials/profiles/inconel-718.md) · [Inconel 625](materials/profiles/inconel-625.md) |
-| [<img src="docs/assets/materials/aluminum-waves.jpg" width="144" alt="Open 6061 AM">](materials/profiles/6061-am.md)<br>**Aluminum** | **AM** · [6061 AM](materials/profiles/6061-am.md) · [AlSi10Mg AM](materials/profiles/alsi10mg-am.md) · [A6061-RAM2](materials/profiles/a6061-ram2.md)<br>**RAM2** · [As-built](materials/profiles/a6061-ram2-as-built.md) · [T6](materials/profiles/a6061-ram2-t6.md) · [HIP T62](materials/profiles/a6061-ram2-hip-t62.md)<br>**Stock** · [6061-T6](materials/profiles/6061-t6.md) · [6061-T6511](materials/profiles/6061-t6511.md) |
-| [<img src="docs/assets/materials/steel-struts.jpg" width="144" alt="Open SS316L AM">](materials/profiles/ss316l-am.md)<br>**Stainless steel** | **AM** · [SS316L AM](materials/profiles/ss316l-am.md)<br>**Stock** · [SS316](materials/profiles/ss316.md) · [SS316L](materials/profiles/ss316l.md) |
+| [<img src="docs/assets/materials/copper-fins.jpg" width="144" alt="Open CuCrZr AM">](materials/profiles/cucrzr-am.md)<br>**Copper** | **AM** · [CuCrZr AM](materials/profiles/cucrzr-am.md) · [GRCop-42 AM](materials/profiles/grcop-42-am.md) · [GRCop-84 AM](materials/profiles/grcop-84-am.md)<br>**Conventional** · [C10100](materials/profiles/c10100.md) · [C11000](materials/profiles/c11000.md) · [CuCrZr](materials/profiles/cucrzr.md) |
+| [<img src="docs/assets/materials/nickel-lattice.jpg" width="144" alt="Open Inconel 718 AM">](materials/profiles/inconel-718-am.md)<br>**Nickel** | **AM** · [Inconel 718 AM](materials/profiles/inconel-718-am.md) · [718 as-deposited](materials/profiles/inconel-718-as-deposited.md) · [Inconel 625 AM](materials/profiles/inconel-625-am.md)<br>**Conventional** · [Inconel 718](materials/profiles/inconel-718.md) · [Inconel 625](materials/profiles/inconel-625.md) |
+| [<img src="docs/assets/materials/aluminum-waves.jpg" width="144" alt="Open 6061 AM">](materials/profiles/6061-am.md)<br>**Aluminum** | **AM** · [6061 AM](materials/profiles/6061-am.md) · [AlSi10Mg AM](materials/profiles/alsi10mg-am.md) · [A6061-RAM2](materials/profiles/a6061-ram2.md)<br>**RAM2** · [As-built](materials/profiles/a6061-ram2-as-built.md) · [T6](materials/profiles/a6061-ram2-t6.md) · [HIP T62](materials/profiles/a6061-ram2-hip-t62.md)<br>**Conventional** · [6061-T6](materials/profiles/6061-t6.md) · [6061-T6511](materials/profiles/6061-t6511.md) |
+| [<img src="docs/assets/materials/steel-struts.jpg" width="144" alt="Open SS316L AM">](materials/profiles/ss316l-am.md)<br>**Stainless steel** | **AM** · [SS316L AM](materials/profiles/ss316l-am.md)<br>**Conventional** · [SS316](materials/profiles/ss316.md) · [SS316L](materials/profiles/ss316l.md) |
 
 [Full gallery](materials/profiles/README.md) · [More metals with exact records](materials/profiles/README.md#more-metals-with-exact-records) · [Compare a property](materials/profiles/properties.md) · [Surface credits](docs/assets/materials/README.md)
+
+## Compare AM profiles at 500 K
+
+[![Nine AM profiles at 500 K with conductivity, specific heat, density, diffusivity and Young’s modulus. Asterisks flag proxies and dashes mark missing estimates.](docs/assets/plots/am-500k.svg)](examples/plots.md#am-profiles-at-500-k)
+
+Teal cells use an AM source. A gold cell with an asterisk marks a **proxy** from another condition or model. A dash means the profile has no estimate at 500 K. For example, the [RAM2 HIP + T62](materials/profiles/a6061-ram2-hip-t62.md) thermal series ends at 453.15 K.
+
+[Values and sources (CSV)](docs/assets/tables/am-500k.csv) · [All profile sources](materials/profile_sources.csv) · [More plots](examples/plots.md)
+
+## Keep gaps in a temperature sweep
+
+The two GRCop-42 studies leave a gap at 250 K. Use `sweep` for a source at each temperature and `missing="none"` to keep the gap in your results.
+
+```python
+import opensolids as osl
+
+cu = osl.get("GRCop-42")
+T = [200, 250, 400]
+rows = cu.sweep(
+    "k", T, missing="none"
+)
+for row in rows:
+    if row is None:
+        print("gap")
+    else:
+        print(round(row.value, 2))
+# 291.6
+# gap
+# 325.98
+```
+
+[![GRCop-42 conductivity in W/(m·K). The cryogenic series ends at 200 K. The seven-series mean starts at 298.15 K.](docs/assets/plots/grcop-42-gap.svg)](examples/plots.md#grcop-42-conductivity)
+
+The orange band spans the seven series at each reported temperature. Adapted from [Cortis et al.](https://doi.org/10.3390/met15060604) and [Bhandari et al.](https://doi.org/10.3390/jmmp7050160) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+[Plot it in Python](examples/16_plot_sweep.py) · [Download points (CSV)](docs/assets/tables/grcop-42-gap.csv) · [Sweep options](docs/profiles.md#trace-a-temperature-sweep)
+
+## Compare build orientations
+
+At 450 °C the 45° group has the highest mean yield strength in this AlSi10Mg study. The whiskers show how widely the results varied.
+
+[![AlSi10Mg yield strength for three build orientations at 125, 250 and 450 °C. At 450 °C, the 45° group averaged 37.96 MPa with a standard deviation of 18.21 MPa.](docs/assets/plots/alsi10mg-yield.svg)](examples/plots.md#alsi10mg-yield-strength)
+
+Mean ± one standard deviation, redrawn from [Lehmhus et al., Table A2](https://doi.org/10.3390/ma15207386) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). [Get the nine means (CSV)](docs/assets/tables/alsi10mg-yield.csv).
+
+**More worked examples** · [GRCop thermal expansion](examples/plots.md#free-expansion) · [Inconel 625 routes](examples/plots.md#inconel-625-by-process) · [CuCrZr treatments](examples/plots.md#cucrzr-heat-treatments) · [Evidence by alloy](docs/coverage.md#priority-materials)
 
 ## Trace a value
 

@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "purpose": "estimate",
   "default_K": 298.15,
   "temperature_unit": "K",
@@ -321,7 +321,11 @@
   "resolution": "By property, take the first applicable series in each tier. Direct numeric, direct ambient, proxy numeric, then proxy ambient. Ambient applies only when room is true, within ambient_window_K. For ambient use the knot closest to 298.15 K or the single nominal value.",
   "support": "Only linear series interpolate. Point series require exact setpoints. For equations use the installed fit in material_ids. For polynomial series evaluate sum(c[i]*T**i) with coefficients in ascending order and T in K. For handbook fits, use the coefficients with the expression in source.notes, or call estimate. For all three fit types the two temperatures are closed limits. No strength interpolation. An empty temperatures list denotes an assumed room value.",
   "source_selection": "Pass the exact series source.identifier as source= to a property call or estimate. The property and source must match one dataset. No fallback.",
-  "profile_names": "Use get(name) with the profile name. Stock is the default when an alias exists in both branches.",
+  "process_labels": {
+    "AM": "Additive manufacturing",
+    "stock": "Conventional"
+  },
+  "profile_names": "When a name has two matches, get(name) chooses Conventional (process token stock). The source route is separate.",
   "temperature_warning": "Changing temperature can change the source and condition. The profiles are preliminary estimates.",
   "profiles": [
     {
@@ -346,8 +350,8 @@
       ],
       "purpose": "estimate",
       "description": "Solution-treated conductivity and direct-aged heat capacity and diffusivity. Rolled CuCrZr and C18150 model inputs fill selected gaps.",
-      "revision": "d663b3824c3c22728383cdb93c8cdafa52ef30c09725a579dfe1e62b52793c06",
-      "code_version": "0.5.1",
+      "revision": "f70ca3f7437d7c21087409b37e9eea4f8282b4ce6507dbfb70ee6467e98e9a04",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -434,7 +438,7 @@
           "material_ids": [
             "cucrzr-lpbf-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -980,8 +984,8 @@
       ],
       "purpose": "estimate",
       "description": "As-deposited thermal data, a heat-treated conductivity series and vertical bar stiffness. Handbook fits and model inputs fill gaps. The thermal source changes with temperature.",
-      "revision": "450885811cc0f8f149e9eb6346af0b4f87f8b86a5eccc4dcfa9e53db4fb0bfc6",
-      "code_version": "0.5.1",
+      "revision": "a5de9f8d0964c29480459fc5f311d5a5f3aa2769c10db61aec6bb6f7ff0e89c7",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -1063,7 +1067,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1159,7 +1163,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1255,7 +1259,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1351,7 +1355,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1452,7 +1456,7 @@
           "material_ids": [
             "in718-lpbf-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1651,7 +1655,7 @@
           "material_ids": [
             "in718-lpbf-ab-pht1"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1693,7 +1697,7 @@
           "material_ids": [
             "in718-lpbf-ab-pht1"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1730,7 +1734,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
           "coefficients": [],
           "input_basis": [
@@ -1767,7 +1771,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
           "coefficients": [],
           "input_basis": [
@@ -2264,8 +2268,8 @@
       ],
       "purpose": "estimate",
       "description": "Unmodified 6061. A porous LPBF T6 study supplies nominal density. Other properties use conventional or unspecified-route 6061 estimates.",
-      "revision": "54abcd6f86532a88ca886c51b9eff3b82558c46a938a25950c49be50508dfdc4",
-      "code_version": "0.5.1",
+      "revision": "d259009ca1f5cc0d2c482df80193a514375b2e72f4e2b58dba6cc8052e5e470c",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -2331,7 +2335,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2368,7 +2372,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2405,7 +2409,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2442,7 +2446,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2838,7 +2842,7 @@
       "purpose": "estimate",
       "description": "Elementum 3D modified aluminum. HIP + T62 thermal data, T6 supplier values, as-built stiffness and a density proxy. Treatment is unresolved for the cryogenic tests.",
       "revision": "7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -3312,8 +3316,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF copper-chromium-niobium. Separate cryogenic and hot conductivity studies leave a gap between them.",
-      "revision": "d7e6d719a04a08d52e590f1080e2d4a97b1768180f4105875db6d96d273101f6",
-      "code_version": "0.5.1",
+      "revision": "1bae70b9211223176d1477e926a26be078c5db0e6ec5653b54b36fb0c813ba95",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -3439,7 +3443,7 @@
             "grcop-42-6-lpbf-bhandari",
             "grcop-42-7-lpbf-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3797,7 +3801,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-k"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3862,7 +3866,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-elastic"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3922,7 +3926,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-elastic"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3977,7 +3981,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-tensile"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4031,7 +4035,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-tensile"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4077,8 +4081,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF thermal measurements, supplier typicals and stress-relieved vertical specimens. Model inputs cover selected gaps.",
-      "revision": "e1d6261c2e1993cc0a24ac212dfc33c3e1cee97830d4b6ab593b1f627b8af797",
-      "code_version": "0.5.1",
+      "revision": "840e667bcbb531397d7e16c1891b8d4619723f607acef74f73fd02dba3b436e0",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -4530,7 +4534,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4583,7 +4587,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4637,7 +4641,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4912,8 +4916,8 @@
       ],
       "purpose": "estimate",
       "description": "Low-carbon stainless. DED conductivity and vertical LPBF dynamic stiffness have different histories. The static modulus estimate comes from a model.",
-      "revision": "337308795933a58c5a22ed5a0ead1f3d2d2cb93d8ea2fdfa56c7dd7d01a73418",
-      "code_version": "0.5.1",
+      "revision": "f4d710108edfd345bb01342fb2385b02730376ffdd3b315645aa3a3265579385",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -5000,7 +5004,7 @@
           "material_ids": [
             "ss316l-ded-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -5557,8 +5561,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF conductivity, miniature tensile tests at room temperature and a separate solution-treated strength series.",
-      "revision": "75b1ec15ca097d39e9bf33091ceaf00410f78150eefe1239e68c1f77f829d4f8",
-      "code_version": "0.5.1",
+      "revision": "508b1949c99af22725c14a19bb9638ac0474092076218c4d7b85ab986ad12ce4",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -5645,7 +5649,7 @@
           "material_ids": [
             "in625-lpbf-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -5751,7 +5755,7 @@
           "material_ids": [
             "in625-lpbf-powder-1-st"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -5799,7 +5803,7 @@
           "material_ids": [
             "in625-lpbf-powder-1-st"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -6112,8 +6116,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF conductivity, calculated heat capacity and mean expansion from cycled samples. Density and additional thermal ranges use handbook estimates.",
-      "revision": "0b8bb32c32432dc12cc4add93923a28fd196c99c50bbf6cd6b2720c86d1fd271",
-      "code_version": "0.5.1",
+      "revision": "e266292652b9c042d68e826043d2c566e879865f8e0f4e306036d0bc31112342",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -6194,7 +6198,7 @@
             "grcop-84-1-lpbf-bhandari",
             "grcop-84-2-lpbf-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -6565,7 +6569,7 @@
       "purpose": "estimate",
       "description": "Horizontal LPBF tensile bars and polished cubes. The paper reports incomplete reaction of the additives. Cube pycnometry supplies an approximate density.",
       "revision": "86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -6675,7 +6679,7 @@
       "purpose": "estimate",
       "description": "Supplier T6 typicals. Ultrasonic modulus, conductivity and the expansion input lack a numerical test temperature.",
       "revision": "a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -6827,7 +6831,7 @@
       "purpose": "estimate",
       "description": "One M290 specimen. Thermal estimates from 25 to 180 °C, with the original nine temperatures preserved.",
       "revision": "0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7046,8 +7050,8 @@
       ],
       "purpose": "estimate",
       "description": "A single LPBF study. Heat capacity, density, diffusivity and conductivity from 50 to 900 °C.",
-      "revision": "27c18d7b8b7dbef5d6f373e91c65029258d24b5a07cdfdebe151d008a0234613",
-      "code_version": "0.5.1",
+      "revision": "851e5780d1546412db3613233fecd410cd823d0d3811a312dc669a599c1d8d28",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7129,7 +7133,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7225,7 +7229,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7321,7 +7325,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7417,7 +7421,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7477,8 +7481,8 @@
       ],
       "purpose": "estimate",
       "description": "Typical 6061 starting point. NIST fits cover lower temperatures. Hot estimates use separate simulation inputs.",
-      "revision": "ee5f99ac99becb96127ff5106758a4e74940d3839b238dba3b0202319182c0e0",
-      "code_version": "0.5.1",
+      "revision": "7e40e0a2c99955f90c2fb1d19c4f170ddb64e094a8200e607653ce00c5457ada",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7510,7 +7514,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7547,7 +7551,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7584,7 +7588,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7621,7 +7625,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8014,7 +8018,7 @@
       "purpose": "estimate",
       "description": "A specific T6511 compression study supports room estimates. Thermal properties use generic 6061 data.",
       "revision": "06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -8418,7 +8422,7 @@
       "purpose": "estimate",
       "description": "Electrolytic tough pitch copper. The default for plain copper. A Cu-ETP simulation supplies hot estimates through 600 °C.",
       "revision": "ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -8935,8 +8939,8 @@
       ],
       "purpose": "estimate",
       "description": "Oxygen-free electronic copper. Annealed discs supply two conductivity points. Cold heat capacity uses an OFHC family fit. Expansion uses a reference rod.",
-      "revision": "e090374a17aa21b3a0dd017bc7417dda2f92aa0fc8254cec9c58085eefe16575",
-      "code_version": "0.5.1",
+      "revision": "feeaa027cd81f762f0fe1910dc55d3e650dfea92464b67bdbebf47d0c4ca718f",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -9154,7 +9158,7 @@
           "material_ids": [
             "c101-annealed-krishna"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -9546,7 +9550,7 @@
           "material_ids": [
             "ofhc"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "The NIST OFHC fit covers both C10100 and C10200. No temper, route or individual heat is identified.",
           "coefficients": [],
           "input_basis": [
@@ -9631,8 +9635,8 @@
       ],
       "purpose": "estimate",
       "description": "Type 316. NIST cryogenic fits, conductivity from an annealed bar, conventional elastic properties, annealed expansion and separate thermal models.",
-      "revision": "bf1d3102469f954cc5b8f85c5e966e936ac0b79602c460d81ee426785fef19bd",
-      "code_version": "0.5.1",
+      "revision": "e297b70511a1ed83cad1422d727e1551ae4893d38ba412f4e898349baca14528",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -9664,7 +9668,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -9701,7 +9705,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -9740,7 +9744,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -9779,7 +9783,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -10654,8 +10658,8 @@
       ],
       "purpose": "estimate",
       "description": "Low-carbon Type 316L. Rolled sheet data, 1.4404 product typicals and separate model inputs. Dynamic and static stiffness have different sources.",
-      "revision": "d93e0e27b294aa3241f7e7078bc5ce3ca9ef20a11804807dfe2eb58758563c5f",
-      "code_version": "0.5.1",
+      "revision": "6fa7bf065a38760d68880ef5b7bbf6a1885dd3cf664c80f7266611e0b26c0027",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -10692,7 +10696,7 @@
           "material_ids": [
             "ss316l-rolled-eichler"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -11371,7 +11375,7 @@
       "purpose": "estimate",
       "description": "PNA 372 stock. The room conductivity represents the soft condition. Hot estimates use a separate C18150 model.",
       "revision": "e2a035380690311ec0c5de7f9126518f6eabc853b65882426ee9e18a7aec0759",
-      "code_version": "0.5.1",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -11840,8 +11844,8 @@
       ],
       "purpose": "estimate",
       "description": "General Alloy 718. NIST fits, NASA handbook estimates and literature inputs to a process model.",
-      "revision": "78930e405f693fe59b846ecf356772a67a7bddca8ec264f8733e22f09c004a4d",
-      "code_version": "0.5.1",
+      "revision": "c05d192e2cc789484b632cff5eaae84c22939e26e15890e8a47ab230519b55ff",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -11873,7 +11877,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -11910,7 +11914,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824",
+          "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -12458,8 +12462,8 @@
       ],
       "purpose": "estimate",
       "description": "Wrought conductivity, solution-treated elasticity data and alloy-level simulation inputs.",
-      "revision": "6a80e703bdc1ad84dd7d063471bf5c7325a35bc2c910861c35693a0e62266be2",
-      "code_version": "0.5.1",
+      "revision": "0aab846c1242a2a1df13b2a47421cee8670721e5f6419915ddfa0d85ecee5344",
+      "code_version": "0.6.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -12546,7 +12550,7 @@
           "material_ids": [
             "in625-wrought-bhandari"
           ],
-          "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0",
+          "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf",
           "proxy": "",
           "coefficients": [],
           "input_basis": [

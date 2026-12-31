@@ -3,7 +3,7 @@
     "curated-public": {
       "files": {
         "NOTICE.md": "bb9cd49e621aa0f288b75d0c1f2d318fdd48a2ba958c06b8714faea24eb25955",
-        "manifest.json": "d4737feb2b5722270cff42481ed96d209a1ce7e5116dde8bbc32cfefa31f4220",
+        "manifest.json": "3e6219896b570ade811647f461c9f522c9cd1c67401d3ad590ae22f070f2ac86",
         "materials/15-5-h1150-ded-bhandari.json": "6c6191f0451f0d821897f6a33bdd581994368d3c7a912e713de8645e56ade9f3",
         "materials/17-4-h1150-ded-bhandari.json": "411095f18b87c48a024b81864d9126796ac4e6445b08a03fb2964125f51e60c0",
         "materials/alsi10mg-lpbf-sr-0deg.json": "16173628eff9a9eeaca3f3e84110dbdb21ffedd8e8e5ae5823b81b6e5b848c11",
@@ -87,23 +87,23 @@
         "curated-public:ss304-thermomech-alleima": "Mixed fit and product data. Unresolved grade and revision.",
         "curated-public:ss316-thermomech-alleima": "Mixed fit and product data. Unresolved grade and revision."
       },
-      "revision": "f7dcc9a42605ba9de0aaec0fad39ab9928a47ddf608c35c8f6b8e172c626feb0"
+      "revision": "61e53bf009aced0edc4c1e5634745a388939e7a05d320bf44921eaf2144be8cf"
     },
     "mil-hdbk-5": {
       "files": {
         "NOTICE.md": "aafde9899f8b4954ba0d7f85db35ed02b25e3d82b1f871a6e911588e5658dc1d",
-        "manifest.json": "8cf6eab45a02da6554b453a70fb8961eb62a519059b6bb2a255ab4f5f12ac294"
+        "manifest.json": "e5e1545ae5339722d4e3d978da906f1ab086a2f84f2d4ac9e0480c53daba831d"
       },
       "retired": {
         "mil-hdbk-5:H:al-6061-t6": "Unresolved handbook basis, product, exposure and numerical mapping.",
         "mil-hdbk-5:H:al-7075-t6": "Unresolved handbook basis, product, exposure and numerical mapping.",
         "mil-hdbk-5:H:inconel-718": "Unresolved handbook basis, product, exposure and numerical mapping."
       },
-      "revision": "9b9458da978c20015a160b37a4b17cc47082508c161b66529803c0b547e6eaa9"
+      "revision": "dd4a7f0597da565ecd16266f09932c8a9d79001156c5afdc6b035219ce6a5883"
     },
     "nist-cryo": {
       "files": {
-        "manifest.json": "79a0a11a6894b4403180e3e8179dd6febb6b897ed7f8cbf6497b881d20f8b845",
+        "manifest.json": "c8f4c280e971db87ff0dd8aae806f5183ca579ec6df01423fdb0f9dc849315e5",
         "materials/nist_304.json": "4adbf6457518ee7a415e97199d7e21dbe9e43a791c968f523ce21fc9688f71b9",
         "materials/nist_316.json": "e92a10a9b88e48a0148c1b328b7ce460ebd4ddd230ff8f8299edb3e86e9cbbac",
         "materials/nist_6061.json": "2420b7861514757d677bef8f39021e74e9f611a1338cee48be70136fa90272ca",
@@ -126,12 +126,12 @@
         "sources/nist_ofhc_rrr500.json": "65024fa0ea625594020a76a55a5fa0a690e20327cda405b94c1011a404eed5db"
       },
       "retired": {},
-      "revision": "efaf13c695598f0ecadbbbb776b87707f7e262d19f24ceaa2677ccfe8a7b6824"
+      "revision": "aad2d521aa538af776450d2271bbc373bda89ea58c43130ba90a6bb59b1edc45"
     },
     "ntrs": {
       "files": {
         "NOTICE.md": "fdfc068d5a2028a0f3fffcb3290c4dca23753eebc3c7300cddeb5612c8b56229",
-        "manifest.json": "db057d0595d4e673aa44c7dd82e5bc4fc52a148030c843159c248913f4507753",
+        "manifest.json": "018a3f2031db7ad2cb6c31fc22106988d536ab5f2858ba4c75a4477c9094aa1b",
         "materials/al-6061-t6-rod-continuous-300f-100h.json": "7a5e540e1eedae0f4076a17adb927318406ace49e73441e4248ca067d7595cce",
         "materials/al-6061-t6-rod-continuous-300f-200h.json": "b219bee7fbbb38c94dae74b0e8e3b27bfb3e46fa37ff563b559f2d2d7415562e",
         "materials/al-6061-t6-rod-continuous-400f-100h.json": "f7d8dd966537a5a9b408f8e530abae80cfbaa5ff2dc54964e5e708a79a039c95",
@@ -147,8 +147,8 @@
         "ntrs:20205003675:alsi10mg": "Unspecified test temperature and unresolved NTRS use status.",
         "ntrs:20210010991:cucrzr": "Unresolved cell mapping and NTRS use status."
       },
-      "revision": "a07854f7237664300fd746bf08d4a4683ba7f3daf0cf2950bc5aafe4e304f9ab"
+      "revision": "7e6864e21e5f3ab3abc1a081c0a5f93edf20afbbe8cdaef880a4914713309cab"
     }
   },
-  "version": "0.5.1"
+  "version": "0.6.0"
 }

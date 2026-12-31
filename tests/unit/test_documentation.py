@@ -19,7 +19,7 @@ GUIDES = sorted(
         "README*.md",
         "llms.txt",
         "docs/**/*.md",
-        "examples/README.md",
+        "examples/*.md",
         "materials/README.md",
         "materials/material_sources.md",
         "materials/profiles/**/*.md",
@@ -78,7 +78,7 @@ def test_documented_lookups_and_links(filename, capsys):
             assert scope["wall"].estimate("k", scope["T"]).source.url in markdown
     capsys.readouterr()
     for command in re.findall(
-        r"^opensolids ((?:(?:get|profiles|coverage|describe|evaluate|observations|point|search) .+|explore .*--url-only))$",
+        r"^opensolids ((?:(?:get|sweep|profiles|coverage|describe|evaluate|observations|point|search) .+|explore .*--url-only))$",
         markdown,
         re.MULTILINE,
     ):

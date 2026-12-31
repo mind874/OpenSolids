@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import json
 from collections import defaultdict
 from pathlib import Path
 
@@ -45,6 +46,62 @@ def identity(hit):
     }
 
 
+def profile_sources():
+    """One row per source use, in selection order within a priority tier."""
+    for name in osl.profiles():
+        data = osl.get(name).describe()
+        for index, series in enumerate(data["series"], start=1):
+            src = series["source"]
+            method = series["method"]
+            # A singleton can have an ambient assumption in addition to its
+            # exact coordinate. Keep the two forms of support distinct.
+            grid = series["temperatures"]
+            interval = method not in ("point", "nominal")
+            yield {
+                "profile": name,
+                "process": data["process"],
+                "property": series["key"],
+                "series_number": index,
+                "source": src["identifier"],
+                "source_material": src["material"],
+                "source_route": src["route"],
+                "condition": src["condition"],
+                "test_method": src["test_method"],
+                "origin": series["origin"],
+                "proxy_reason": series["proxy"],
+                "method": method,
+                "unit": series["output_unit"],
+                "native_unit": series["unit"],
+                "support": series["support"],
+                "lower_K": grid[0] if interval else None,
+                "upper_K": grid[-1] if interval else None,
+                "table_temperatures_K": "|".join(map(str, grid))
+                if method in ("point", "linear")
+                else "",
+                "ambient_assumption": series["room"],
+                "ambient_lower_K": data["ambient_window_K"][0]
+                if series["room"]
+                else None,
+                "ambient_upper_K": data["ambient_window_K"][1]
+                if series["room"]
+                else None,
+                "reference_K": series["reference_K"],
+                "breakpoints_K": "|".join(map(str, series["breakpoints_K"])),
+                "source_url": src["url"],
+                "locator": src["locator"],
+                "source_notes": src["notes"],
+                "material_ids": "|".join(series["material_ids"]),
+                "row_ids_by_temperature": json.dumps(
+                    series["row_ids"], separators=(",", ":")
+                )
+                if series["row_ids"]
+                else "",
+                "profile_revision": data["revision"],
+                "series_revision": series["revision"],
+                "code_version": data["code_version"],
+            }
+
+
 def priority_coverage():
     """Keep the 12 requested scopes distinct from unqualified family searches."""
     for group, families in (
@@ -70,6 +127,7 @@ def priority_coverage():
             ):
                 entry = report[prop]
                 raw = entry["observations"]
+                grid = entry["reference_grid"]
                 yield {
                     "family": family,
                     "route": group,
@@ -79,15 +137,30 @@ def priority_coverage():
                     "exact_points": sum(
                         len(item["temperatures_K"] or ()) for item in entry["support"]
                     ),
-                    "continuous_fits": sum(
-                        item["interval_K"] is not None for item in entry["support"]
-                    ),
+                    "continuous_fits": grid["continuous_fits"],
                     "observations": raw["total"],
                     "held": raw["held_total"],
                     "room_temperature": raw["room_temperature"],
                     "unknown_temperature": raw["unknown_temperature"],
                     "model_ids": "|".join(entry["reference_ids"]),
                     "observation_conditions": "|".join(raw["condition_ids"]),
+                    "reference_kind": grid["kind"],
+                    "unheld_room_temperature": raw["unheld_room_temperature"],
+                    "unheld_unknown_temperature": raw["unheld_unknown_temperature"],
+                    "distinct_reference_temperatures": len(grid["temperatures_K"]),
+                    "distinct_unheld_temperatures": len(raw["unheld_temperatures_K"]),
+                    "distinct_held_only_temperatures": len(
+                        raw["held_only_temperatures_K"]
+                    ),
+                    "reference_temperatures_K": "|".join(
+                        map(str, grid["temperatures_K"])
+                    ),
+                    "unheld_temperatures_K": "|".join(
+                        map(str, raw["unheld_temperatures_K"])
+                    ),
+                    "held_only_temperatures_K": "|".join(
+                        map(str, raw["held_only_temperatures_K"])
+                    ),
                 }
 
 
@@ -255,6 +328,7 @@ def inventory():
         for key, reason in pack["retired"].items()
     ]
     return {
+        "profile_sources.csv": to_csv(list(profile_sources())),
         "priority_coverage.csv": to_csv(list(priority_coverage())),
         "material_catalog.csv": to_csv(providers),
         "canonical_materials.csv": to_csv(canonical),
@@ -276,7 +350,10 @@ def main():
                 raise ValueError(f"Stale catalog file {path}")
         else:
             path.write_bytes(data.encode())
-        print(filename, len(data.splitlines()) - 1, "lines after header")
+        if filename.endswith(".csv"):
+            print(filename, sum(1 for _ in csv.DictReader(io.StringIO(data))), "rows")
+        else:
+            print(filename, len(data.splitlines()), "lines")
 
 
 if __name__ == "__main__":

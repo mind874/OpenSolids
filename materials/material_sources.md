@@ -2,7 +2,7 @@
 
 # Reference properties by material
 
-OpenSolids 0.5.1 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
+OpenSolids 0.6.0 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
 
 **All temperatures are in kelvin.** Brackets denote closed intervals. Other values are individual setpoints. The [point file](reference_points.csv) retains the original units, locators and uncertainty types. Check the [catalog](canonical_materials.csv) for the processing history and geometry. These are reference data without a design basis.
 

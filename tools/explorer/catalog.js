@@ -168,9 +168,14 @@
       const separate = index && route !== data.matrix.find(r => r.family === priority[index-1]).route;
       const cells = columns.map(key => {
         const r = matches.find(x => x.property === key);
-        const caption = {reference:"Reference",observations_only:"Observed",held_only:"Held",missing:"–"}[r.status];
+        const labels = [r.unheldRT && "RT", r.unheldUnknown && "unknown"].filter(Boolean).join("/");
+        const caption = {
+          reference:"Ref · "+r.referenceTemperatures,
+          observations_only:"Obs · "+(r.observationTemperatures || labels),
+          held_only:"Held", missing:"–"
+        }[r.status];
         const status = r.status === "missing" ? "Missing" : caption;
-        const text = `${status} · ${family} · ${route} · ${title(key)} · ${r.references} reference conditions · ${r.observations} observations · ${r.held} held`;
+        const text = `${status} · ${family} · ${route} · ${title(key)} · ${r.references} reference conditions at ${r.referenceTemperatures} distinct setpoints · ${r.observations} observations · ${r.held} held · ${r.observationTemperatures} distinct unheld temperatures · ${r.heldOnlyTemperatures} temperatures with only held observations · ${r.unheldRT} unheld RT · ${r.unheldUnknown} unheld unknown temperature`;
         return `<td><button type="button" data-cell="${data.matrix.indexOf(r)}" class="${escape(r.status)}"
           aria-label="${escape(text)}" title="${escape(text)}">${caption}</button></td>`;
       }).join("");

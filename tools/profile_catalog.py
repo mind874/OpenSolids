@@ -20,6 +20,11 @@ from opensolids._profiles import _ROUTES, ENTRIES, _handbook
 from opensolids._profiles._series import DEFAULT_K, ROOM, celsius
 from opensolids.units import convert_values
 
+if __package__:
+    from . import guide_plots
+else:
+    import guide_plots
+
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "materials/profiles"
 UNITS = {
@@ -63,7 +68,7 @@ GROUPS = {
     "grade-316": ("SS316", "SS316L"),
     "grcop": ("GRCop-42", "GRCop-84"),
 }
-SECTIONS = {"AM": "Additive manufacturing", "stock": "Stock and machined"}
+SECTIONS = {"AM": "Additive manufacturing", "stock": "Conventional"}
 PROPERTY_GROUPS = {
     "Heat and mass": ("k", "cp", "rho", "diffusivity"),
     "Elasticity and strength": ("E", "E_dynamic", "nu", "sigma_y", "sigma_uts"),
@@ -101,21 +106,6 @@ def stripe_icon():
         '  <title id="title">OpenSolids racing stripes</title>\n'
         '  <rect width="250" height="250" rx="13" fill="#0c283e"/>\n'
         f'  <g transform="translate(114 0)">{artwork("stripes")}</g>\n</svg>\n'
-    )
-
-
-def guide_plate(title, description, content, height):
-    """A self-contained, light-on-dark-safe illustration for GitHub and PyPI."""
-    return "\n".join(
-        [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="960" height="{height}" viewBox="0 0 960 {height}" role="img" aria-labelledby="title desc">',
-            f'<title id="title">{html.escape(title)}</title>',
-            f'<desc id="desc">{html.escape(description)}</desc>',
-            f'<rect width="960" height="{height}" rx="16" fill="#f8f4e9"/>',
-            '<g font-family="system-ui, sans-serif" fill="#0c283e">',
-            *content,
-            "</g></svg>\n",
-        ]
     )
 
 
@@ -187,7 +177,7 @@ def conductivity_plate():
             f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="{radius}" fill="{color}" stroke="{edge}" stroke-width="3.5">'
             f"<title>{x:g} K · {y:g} W/(m·K)</title></circle>"
         )
-    return guide_plate(
+    return guide_plots.plate(
         f"{name} · thermal conductivity",
         f"{len(points)} reported inputs from {points[0][0]:g} to {points[-1][0]:g} K. "
         f"Linear estimates between inputs. Highlighted value {sample.value:g} W/(m·K) at {t:g} K. "
@@ -227,7 +217,7 @@ def treatment_plate():
                 ),
             ]
         )
-    return guide_plate(
+    return guide_plots.plate(
         "CuCrZr · thermal conductivity after four treatments",
         "Values at 25 °C in W/(m·K). Each bar starts at zero. The article does not define the type of reported spread. "
         "Adapted from Zheng et al., Table 4, doi:10.3390/coatings16060705, CC BY 4.0.",
@@ -268,7 +258,7 @@ def library_nav():
     return (
         '[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · '
         "[Additive](README.md#additive-manufacturing) · "
-        "[Stock](README.md#stock-and-machined) · "
+        "[Conventional](README.md#conventional) · "
         "[By property](properties.md) · [Exact records](../material_sources.md)"
     )
 
@@ -329,7 +319,8 @@ def export():
         "For all three fit types the two temperatures are closed limits. "
         "No strength interpolation. An empty temperatures list denotes an assumed room value.",
         "source_selection": "Pass the exact series source.identifier as source= to a property call or estimate. The property and source must match one dataset. No fallback.",
-        "profile_names": "Use get(name) with the profile name. Stock is the default when an alias exists in both branches.",
+        "process_labels": SECTIONS,
+        "profile_names": "When a name has two matches, get(name) chooses Conventional (process token stock). The source route is separate.",
         "temperature_warning": "Changing temperature can change the source and condition. The profiles are preliminary estimates.",
         "profiles": [details(e) for e in ENTRIES],
     }
@@ -918,7 +909,7 @@ def index():
         "# Material library",
         "",
         (
-            "[Additive](#additive-manufacturing) · [Stock and machined](#stock-and-machined) · "
+            "[Additive](#additive-manufacturing) · [Conventional](#conventional) · "
             "[By property](properties.md) · [More metals](#more-metals-with-exact-records) · "
             "[Exact records](../material_sources.md)"
         ),
@@ -926,7 +917,7 @@ def index():
         (
             "Pick a metal to get a Python example, or choose a treatment under its name. "
             "The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · "
-            "[Python guide](../../docs/profiles.md)"
+            "[Python guide](../../docs/profiles.md) · [Worked plots](../../examples/plots.md)"
         ),
         "",
         (
@@ -936,9 +927,23 @@ def index():
         "",
     ]
     for category, title in SECTIONS.items():
+        if category == "stock":
+            # Preserve incoming links from earlier versions of the field guide.
+            out += ['<a name="stock-and-machined"></a>', ""]
         out += [
             f"## {title}",
             "",
+            *(
+                [
+                    (
+                        'Use `osl.profiles(process="conventional")`. This group includes wrought products, alloy models and records without a stated route. '
+                        "Check each source for the actual manufacturing history. [How to filter](../../docs/profiles.md#pick-the-level-of-detail)"
+                    ),
+                    "",
+                ]
+                if category == "stock"
+                else []
+            ),
             *cards(
                 [
                     p
@@ -1081,6 +1086,7 @@ def files():
     yield BRAND / "stripes.svg", stripe_icon()
     yield BRAND.parent / "plots/718-conductivity.svg", conductivity_plate()
     yield BRAND.parent / "plots/cucrzr-treatments.svg", treatment_plate()
+    yield from guide_plots.files(ROOT)
     yield DEST / "README.md", index()
     # Follow the visible card order and keep each treatment beside its parent.
     ordered = [

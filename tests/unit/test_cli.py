@@ -371,3 +371,57 @@ def test_get_source_constraint(capsys):
         assert main(command) == 2
         error = capsys.readouterr()
         assert not error.out and json.loads(error.err)
+
+
+def test_sweep_preserves_requests_and_json_gaps(capsys):
+    args = ["sweep", "GRCop-42", "k", "200", "250", "400", "200"]
+    assert main(args) == 2
+    err = capsys.readouterr()
+    assert not err.out and json.loads(err.err)["error"] == "NoEstimateError"
+    reply = run(capsys, *args, "--missing", "none")
+    assert (
+        reply["temperatures"] == [200, 250, 400, 200]
+        and reply["temperature_unit"] == "K"
+    )
+    cold, gap, hot, repeat = reply["results"]
+    assert cold == repeat and gap is None
+    assert cold["source"]["identifier"] != hot["source"]["identifier"]
+    source = cold["source"]["identifier"]
+    pinned = run(capsys, *args, "--missing", "none", "--source", source)
+    assert pinned["source"] == source
+    assert pinned["results"] == [cold, None, None, cold]
+    converted = run(
+        capsys,
+        "sweep",
+        "718 as-deposited",
+        "cp",
+        "200",
+        "--units",
+        "J/(g*K)",
+        "--temperature-unit",
+        "degC",
+    )
+    assert (
+        converted["temperatures"] == [200] and converted["temperature_unit"] == "degC"
+    )
+    (reading,) = converted["results"]
+    assert reading["temperature_K"] == 473.15
+    assert reading["value"] == pytest.approx(0.489665)
+
+
+def test_sweep_conventional_and_strict_input_contract(capsys):
+    assert run(capsys, "profiles", "--process", "conventional") == run(
+        capsys, "profiles", "--process", "stock"
+    )
+    result = run(capsys, "sweep", "6061", "k", "300", "--process", "conventional")
+    assert result["profile"] == "6061-T6"
+    for query in (
+        ["sweep", "6061", "k", "RT"],
+        ["sweep", "6061", "k", "nan"],
+        ["sweep", "6061", "k", "300.00000000000001"],
+        ["sweep", "6061", "k", "5000", "--units", "Pa", "--missing", "none"],
+    ):
+        assert main(query) == 2
+        assert json.loads(capsys.readouterr().err)["error"]
+    with pytest.raises(SystemExit):
+        main(["sweep", "718", "k", "300", "--missing", "raise", "--missing", "none"])

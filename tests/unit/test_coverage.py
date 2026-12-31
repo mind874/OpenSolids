@@ -346,3 +346,42 @@ def test_ram2_family_is_discoverable_without_assigning_a_print_route():
     with pytest.raises(osl.MaterialUnavailableError) as missing:
         osl.material("RAM2")
     assert missing.value.canonical_id == identity.id == "a6061-ram2"
+
+
+def test_distinct_setpoints_and_fits_do_not_overstate_coverage():
+    lpbf = lookup("316L", "k", route="LPBF", temperature=500)
+    assert lpbf["status"] == "temperature_unavailable"
+    assert len(lpbf["support"]) == 3 and not lpbf["reference_ids"]
+    assert lpbf["reference_grid"] == {
+        "kind": "single_temperature",
+        "temperatures_K": [323.15],
+        "continuous_fits": 0,
+    }
+    powder = lookup("IN625", "k", route="AM")
+    assert len(powder["support"]) == 2
+    assert powder["reference_grid"]["kind"] == "discrete"
+    assert len(powder["reference_grid"]["temperatures_K"]) == 11
+    assert lookup("SS316", "k")["reference_grid"]["kind"] == "continuous"
+    assert lookup("IN718", "k")["reference_grid"]["kind"] == "mixed"
+    assert lookup("IN718", "k", route="AM")["reference_grid"]["continuous_fits"] == 0
+    assert lookup("C101", "k", route="wrought")["reference_grid"]["kind"] == "none"
+
+
+def test_coverage_keeps_held_only_and_unheld_setpoints_separate():
+    for family, key in (
+        ("CuCrZr", "sigma_uts"),
+        ("GRCop-42", "alpha"),
+        ("SS316L", "E"),
+        ("C110", "sigma_y"),
+    ):
+        report = lookup(family, key)["observations"]
+        rows = osl.observations.bundled().find(material=family, property=key)
+        available = {r.T_K for r in rows if not r.held and r.T_K is not None}
+        held = {r.T_K for r in rows if r.held and r.T_K is not None}
+        assert report["temperatures_K"] == sorted(available | held)
+        assert report["held_only_temperatures_K"] == sorted(held - available)
+        assert report["unheld_temperatures_K"] == sorted(available)
+    steel = lookup("SS316L", "E", route="AM", temperature=1073.15)["observations"]
+    assert steel["held_matching"] and 1073.15 in steel["unheld_temperatures_K"]
+    assert 1073.15 not in steel["held_only_temperatures_K"]
+    assert not lookup("GRCop-42", "alpha")["observations"]["unheld_temperatures_K"]

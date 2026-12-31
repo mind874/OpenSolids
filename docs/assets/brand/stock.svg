@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="128" viewBox="0 0 420 128" role="img" aria-labelledby="title">
-  <title id="title">Stock</title>
+  <title id="title">Conventional</title>
   <rect width="420" height="128" rx="13" fill="#80d8c9"/>
   <g fill="#fff5db" stroke="#0c283e" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
     <path d="M25 61l54-24c11-5 27 11 26 26q-1 10-9 13L42 99Z"/>
@@ -13,5 +13,5 @@
     <path d="M34 13q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14Z" stroke-width="3"/>
     <path d="M362 79l30-30m-26 0h26v26" fill="none" stroke-width="6"/>
   </g>
-  <text x="143" y="80" fill="#0c283e" font-family="Arial,Helvetica,sans-serif" font-size="49" font-weight="bold" letter-spacing="-1.8">Stock</text>
+  <text x="135" y="76" fill="#0c283e" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="bold" letter-spacing="-1">Conventional</text>
 </svg>

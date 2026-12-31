@@ -84,6 +84,18 @@ def test_priority_cells_match_selected_series(explorer):
         else:
             expected = "held_only" if held else "missing"
         assert cell["status"] == expected
+        ref_temperatures = {
+            row["T_K"] for s in series if s["kind"] == "point" for row in s["rows"]
+        }
+        unheld = {
+            r["T_K"] for r in rows if r.get("T_K") is not None and not r.get("holds")
+        }
+        held_coords = {
+            r["T_K"] for r in rows if r.get("T_K") is not None and r.get("holds")
+        }
+        assert len(ref_temperatures) == cell["referenceTemperatures"]
+        assert len(unheld) == cell["observationTemperatures"]
+        assert len(held_coords - unheld) == cell["heldOnlyTemperatures"]
 
 
 def test_exact_points_variants_and_published_fit_units(explorer):

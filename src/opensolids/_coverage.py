@@ -81,6 +81,19 @@ def _support(hit, curve, matched):
     }
 
 
+def _reference_grid(support):
+    """Summarize coordinates, never bridge conditions or fill an interval."""
+    points = sorted({t for r in support for t in r["temperatures_K"] or ()})
+    fits = sum(r["interval_K"] is not None for r in support)
+    if fits:
+        kind = "mixed" if points else "continuous"
+    elif len(points) > 1:
+        kind = "discrete"
+    else:
+        kind = "single_temperature" if points else "none"
+    return {"kind": kind, "temperatures_K": points, "continuous_fits": fits}
+
+
 def coverage(
     family: str,
     *,
@@ -92,7 +105,9 @@ def coverage(
     """Return model support and separate counts of packaged observations for a family.
 
     Supply at most one test temperature. RT and unknown are literal observation
-    labels. Conditional matches are discovery results only. No property is evaluated.
+    labels. reference_grid summarizes the full requested family and route, even
+    with a temperature filter. Only matching support entries identify individual
+    conditions at that temperature. No property is evaluated.
     """
     reg = registry if registry is not None else default_registry()
     name, am_only = _scope(reg, family, route)
@@ -177,10 +192,13 @@ def coverage(
             state = "temperature_unavailable"
         else:
             state = "missing"
+        unheld_K = {r.T_K for r in total if not r.held and r.T_K is not None}
+        held_K = {r.T_K for r in total if r.held and r.T_K is not None}
         report[prop] = {
             "status": state,
             "reference_ids": matches,
             "support": refs,
+            "reference_grid": _reference_grid(refs),
             "observations": {
                 "total": len(total),
                 "held_total": sum(r.held for r in total),
@@ -188,7 +206,15 @@ def coverage(
                 "unknown_temperature": sum(
                     r.temperature_kind == "unknown" for r in total
                 ),
-                "temperatures_K": sorted({r.T_K for r in total if r.T_K is not None}),
+                "unheld_room_temperature": sum(
+                    r.temperature_kind == "RT" and not r.held for r in total
+                ),
+                "unheld_unknown_temperature": sum(
+                    r.temperature_kind == "unknown" and not r.held for r in total
+                ),
+                "temperatures_K": sorted(unheld_K | held_K),
+                "unheld_temperatures_K": sorted(unheld_K),
+                "held_only_temperatures_K": sorted(held_K - unheld_K),
                 "matching": len(matching),
                 "matching_temperatures_K": sorted(
                     {r.T_K for r in matching if r.T_K is not None}

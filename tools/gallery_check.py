@@ -329,6 +329,7 @@ def check_flow(page, shots):
         ("machined copper", "C11000"),
         ("aluminium", "A6061-RAM2"),
         ("stock AL 6061 T6511", "6061-T6511"),
+        ("conventional AL 6061 T6511", "6061-T6511"),
         ("IN 718 additively manufactured", "Inconel 718 AM"),
         ("copper", "GRCop-42 AM"),
     ):

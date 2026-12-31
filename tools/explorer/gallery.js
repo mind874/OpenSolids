@@ -4,7 +4,7 @@
   const profileNames = new Map(gallery.map(p => [p.name,p]));
   const shortNumber = n => Number(Number(n).toPrecision(6)).toString();
   const fmt = (v, k) => shortNumber(v) + (profileUnits[k][2] ? " " + profileUnits[k][2] : "");
-  const routeNames={AM:"Additive", stock:"Stock & machined", all:"All metals"};
+  const routeNames={AM:"Additive", stock:"Conventional", all:"All metals"};
   const cleanQuery = text => text.toLowerCase().replace(/[\s_\-\u2010-\u2015]+/g,"");
   let branch = "AM", metal, propertyKey, sampleK, lastCard, scrollShelf=0;
   let compareK=data.gallery.default_K;

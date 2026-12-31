@@ -2,9 +2,9 @@
 
 # Material library
 
-[Additive](#additive-manufacturing) · [Stock and machined](#stock-and-machined) · [By property](properties.md) · [More metals](#more-metals-with-exact-records) · [Exact records](../material_sources.md)
+[Additive](#additive-manufacturing) · [Conventional](#conventional) · [By property](properties.md) · [More metals](#more-metals-with-exact-records) · [Exact records](../material_sources.md)
 
-Pick a metal to get a Python example, or choose a treatment under its name. The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · [Python guide](../../docs/profiles.md)
+Pick a metal to get a Python example, or choose a treatment under its name. The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Worked plots](../../examples/plots.md)
 
 These are preliminary estimates. **Proxy** marks a borrowed input. The [surface illustrations](../../docs/assets/materials/README.md) are for navigation only.
 
@@ -20,7 +20,11 @@ These are preliminary estimates. **Proxy** marks a borrowed input. The [surface 
 
 [↑ Material library](#material-library) · [Compare properties](properties.md) · [Coverage by alloy](../../docs/coverage.md)
 
-## Stock and machined
+<a name="stock-and-machined"></a>
+
+## Conventional
+
+Use `osl.profiles(process="conventional")`. This group includes wrought products, alloy models and records without a stated route. Check each source for the actual manufacturing history. [How to filter](../../docs/profiles.md#pick-the-level-of-detail)
 
 | [![Open 6061-T6 plots and sources](../../docs/assets/materials/milled.jpg)](6061-t6.md) | [![Open 6061-T6511 plots and sources](../../docs/assets/materials/extrusion.jpg)](6061-t6511.md) | [![Open C11000 plots and sources](../../docs/assets/materials/turned-copper.jpg)](c11000.md) |
 | :---: | :---: | :---: |
@@ -65,6 +69,6 @@ for item in matches:
 
 Use [the reference index](../material_sources.md) to look up an individual condition. The [observation guide](../../docs/observations.md) covers individual specimens, uncertainty and review holds. The [priority matrix](../priority_coverage.csv) counts only the separate reference and observation records.
 
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 [Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline plots](../README.md#browse-the-field-guide)

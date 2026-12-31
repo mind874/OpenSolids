@@ -211,6 +211,11 @@ def matrix():
                 "property": r["property"],
                 "status": r["status"],
                 "references": int(r["reference_conditions"]),
+                "referenceTemperatures": int(r["distinct_reference_temperatures"]),
+                "observationTemperatures": int(r["distinct_unheld_temperatures"]),
+                "heldOnlyTemperatures": int(r["distinct_held_only_temperatures"]),
+                "unheldRT": int(r["unheld_room_temperature"]),
+                "unheldUnknown": int(r["unheld_unknown_temperature"]),
                 "observations": int(r["observations"]),
                 "held": int(r["held"]),
             }

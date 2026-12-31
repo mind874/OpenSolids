@@ -1,10 +1,10 @@
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # Inconel 625
 
 <img align="right" width="27%" src="../../docs/assets/materials/nickel-bars.jpg" alt="">
 
-**[Stock and machined](README.md#stock-and-machined)** · 6 properties · 3 sources
+**[Conventional](README.md#conventional)** · 6 properties · 3 sources
 
 Wrought conductivity, solution-treated elasticity data and alloy-level simulation inputs.
 
@@ -104,4 +104,4 @@ print(len(groups))
 
 [← Inconel 718](inconel-718.md) · [All materials](README.md) · [CuCrZr AM →](cucrzr-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `6a80e703bdc1ad84`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `0aab846c1242a2a1`

@@ -1,10 +1,10 @@
-[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Stock](README.md#stock-and-machined) · [By property](properties.md) · [Exact records](../material_sources.md)
+[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · [Additive](README.md#additive-manufacturing) · [Conventional](README.md#conventional) · [By property](properties.md) · [Exact records](../material_sources.md)
 
 # CuCrZr
 
 <img align="right" width="27%" src="../../docs/assets/materials/milled-copper.jpg" alt="">
 
-**[Stock and machined](README.md#stock-and-machined)** · 7 properties · 2 sources
+**[Conventional](README.md#conventional)** · 7 properties · 2 sources
 
 PNA 372 stock. The room conductivity represents the soft condition. Hot estimates use a separate C18150 model.
 
@@ -105,4 +105,4 @@ print(len(groups))
 
 [← SS316L](ss316l.md) · [All materials](README.md) · [Inconel 718 →](inconel-718.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.5.1 · `e2a035380690311e`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `e2a035380690311e`

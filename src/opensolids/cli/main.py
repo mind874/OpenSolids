@@ -100,13 +100,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="Return the local URL without opening a browser",
     )
     names = commands.add_parser("profiles", help="List preliminary material profiles")
-    names.add_argument("--process", help="AM or stock")
+    names.add_argument("--process", help="AM or conventional (stock is also accepted)")
     quick = commands.add_parser(
         "get",
         help="Browse a preliminary material profile or estimate at one temperature",
     )
     quick.add_argument("material")
-    quick.add_argument("--process", help="AM or stock")
+    quick.add_argument("--process", help="AM or conventional (stock is also accepted)")
     quick.add_argument("--property", dest="property_key")
     quick.add_argument("--source", help="Pin a property to one profile source ID")
     quick.add_argument(
@@ -116,6 +116,23 @@ def build_parser() -> argparse.ArgumentParser:
     quick.add_argument("--units", help="Output units for a single property")
     quick.add_argument(
         "--describe", action="store_true", help="Show every input and its support"
+    )
+    sweep = commands.add_parser(
+        "sweep", help="Trace one profile property across temperatures"
+    )
+    sweep.add_argument("material")
+    sweep.add_argument("property_key")
+    sweep.add_argument(
+        "temperature", nargs="+", help="One or more absolute temperatures"
+    )
+    sweep.add_argument("--process", help="AM or conventional (stock is also accepted)")
+    sweep.add_argument("--source", help="Use only this source ID")
+    sweep.add_argument("--units", help="Output units")
+    sweep.add_argument("--temperature-unit", choices=("K", "degC", "degF"))
+    sweep.add_argument(
+        "--missing",
+        choices=("raise", "none"),
+        help="Fail at gaps (default) or emit a null result for each gap",
     )
     availability = commands.add_parser(
         "coverage", help="Find reference support, held observations and gaps by family"
@@ -305,6 +322,27 @@ def _dispatch(args):
         return {"url": explore(args.material, open_browser=not args.url_only)}
     if args.command == "profiles":
         return profiles(process=args.process)
+    if args.command == "sweep":
+        model = get(args.material, process=args.process)
+        temperatures = _test_temperature(args)
+        traces = model.sweep(
+            args.property_key,
+            temperatures,
+            source=args.source,
+            units=args.units,
+            missing=args.missing or "raise",
+        )
+        return {
+            "purpose": "estimate",
+            "code_version": __version__,
+            "profile": model.name,
+            "profile_revision": model.revision,
+            "property": args.property_key,
+            "temperature_unit": args.temperature_unit or "K",
+            "temperatures": temperatures.magnitude.tolist(),
+            "source": args.source,
+            "results": [t.as_dict() if t is not None else None for t in traces],
+        }
     if args.command == "get":
         model = get(args.material, process=args.process)
         if args.describe:

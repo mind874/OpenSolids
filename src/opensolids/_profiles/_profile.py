@@ -12,7 +12,12 @@ from .._numeric import affected
 from .._temperature import preserve_sides
 from .._version import __version__
 from ..api import material, point
-from ..units import as_array_with_scalar_flag, convert_values, restore_scalar_if_needed
+from ..units import (
+    as_array_with_scalar_flag,
+    conversion_factor,
+    convert_values,
+    restore_scalar_if_needed,
+)
 from ..validation import DataIntegrityError
 from . import _handbook
 from ._series import DEFAULT_K, ROOM, UNITS, Series, Source
@@ -239,7 +244,7 @@ class Profile:
             ],
         }
 
-    def _select(self, key, T, source):
+    def _select(self, key, T, source, *, allow_gaps=False):
         if not isinstance(key, str) or key not in UNITS:
             raise ValueError(f"Unknown property {key!r}. See available_properties().")
         series = [s for s in self._series if s.key == key]
@@ -285,6 +290,8 @@ class Profile:
                         missing[mask] = False
                         if not missing.any():
                             return k, scalar, parts
+        if allow_gaps:
+            return k, scalar, parts
         support = " or ".join(dict.fromkeys(_support(s) for s in series))
         if source is not None:
             support += f" from {source}"
@@ -312,16 +319,58 @@ class Profile:
         s, _, ambient = parts[0]
         target = UNITS[key] if units is None else units
         result = _read(s, k, ambient, target)
-        method, basis, input_basis, inputs, ids = _basis(s, k.item(), ambient)
+        return self._trace(
+            s, self._series.index(s) + 1, k.item(), ambient, result.item(), target
+        )
+
+    def sweep(
+        self,
+        key: str,
+        temperatures,
+        *,
+        units: str | None = None,
+        source: str | None = None,
+        missing: str = "raise",
+    ) -> tuple[Estimate | None, ...]:
+        """Trace one property across an ordered, one-dimensional temperature array.
+
+        Each entry is the same trace as estimate() at that coordinate. By default
+        the whole request fails at a gap. Set missing="none" to retain a None at
+        each unsupported temperature. An unknown key, absent property, invalid
+        source, invalid temperature or incompatible unit still raises an error.
+        """
+        if not isinstance(missing, str) or missing not in ("raise", "none"):
+            raise ValueError("missing must be 'raise' or 'none'")
+        k, scalar, parts = self._select(
+            key, temperatures, source, allow_gaps=missing == "none"
+        )
+        if scalar or k.ndim != 1:
+            raise ValueError("Use a one-dimensional temperature array for a sweep")
+        target = UNITS[key] if units is None else units
+        # Check even an entirely unsupported sweep before returning gaps.
+        conversion_factor(UNITS[key], target)
+        traces: list[Estimate | None] = [None] * k.size
+        for s, mask, ambient in parts:
+            series_number = self._series.index(s) + 1
+            values = _read(s, k[mask], ambient, target)
+            for i, value in zip(np.flatnonzero(mask), values, strict=True):
+                traces[i] = self._trace(
+                    s, series_number, float(k[i]), ambient, float(value), target
+                )
+        return tuple(traces)
+
+    def _trace(self, s, series_number, temperature, ambient, value, target):
+        key = s.key
+        method, basis, input_basis, inputs, ids = _basis(s, temperature, ambient)
         return Estimate(
             self.name,
             self.process,
             self.family,
-            self._series.index(s) + 1,
+            series_number,
             key,
-            float(result.item()),
+            value,
             target,
-            k.item(),
+            temperature,
             method,
             s.origin,
             s.source,

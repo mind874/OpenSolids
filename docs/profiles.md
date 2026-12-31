@@ -18,7 +18,7 @@ Pass a list of temperatures for a NumPy array. Plain temperatures use kelvin. `m
 
 All profiles are **preliminary estimates**. One profile can describe several builds, treatments or simulations. Its properties may come from different specimens and need not satisfy a common material model. No value supplies a design allowable.
 
-[Choose a profile](#pick-the-level-of-detail) · [Units](#know-the-units) · [Gaps](#check-availability) · [One dataset](#stay-with-one-dataset) · [JSON](#use-with-scripts-and-assistants) · [Offline plots](#browse-offline)
+[Choose a profile](#pick-the-level-of-detail) · [Units](#know-the-units) · [Gaps](#check-availability) · [Sweep](#trace-a-temperature-sweep) · [One dataset](#stay-with-one-dataset) · [JSON](#use-with-scripts-and-assistants) · [Offline plots](#browse-offline)
 
 ## Pick the level of detail
 
@@ -31,9 +31,11 @@ All profiles are **preliminary estimates**. One profile can describe several bui
 | Test condition | [Select a treatment](lookups.md#check-an-exact-condition) |
 | Specimen | [Inspect a test](lookups.md#check-availability-before-calculating) |
 
-To filter by process, try `osl.profiles(process="stock")` or `osl.get("Aluminum 6061", process="AM")`. For a specific printed product and treatment, use the full profile name, such as `osl.get("A6061-RAM2 HIP T62")`.
+**Conventional** groups wrought products, supplier data, models and records with an unspecified manufacturing route. Use `osl.profiles(process="conventional")` to list them. The older `process="stock"` filter still works and the `process` field still returns `"stock"` for compatibility. A piece of stock might be bar, sheet or plate. The label alone cannot tell you how it was made.
 
-- **Choosing a branch.** If both branches have a match, an unqualified name chooses stock. `6061` starts at [6061-T6](../materials/profiles/6061-t6.md). `copper` starts at [C11000](../materials/profiles/c11000.md). `machined` and `wrought` are search terms for the stock branch. They do not establish process history. A name unique to the printed branch, such as `GRCop-42`, selects that branch.
+For a printed product, try `osl.get("Aluminum 6061", process="AM")` or name the formulation and treatment, such as `osl.get("A6061-RAM2 HIP T62")`. Use `osl.search("IN625", route="wrought")` when the manufacturing route matters. In profile searches, `machined` and `wrought` are broad aliases for Conventional.
+
+- **Choosing a branch.** If both groups have a match, an unqualified name chooses Conventional. `6061` starts at [6061-T6](../materials/profiles/6061-t6.md). `copper` starts at [C11000](../materials/profiles/c11000.md). A name unique to the printed group, such as `GRCop-42`, selects that group.
 - **Alloy identity.** [C10100](../materials/profiles/c10100.md) and C11000 refer to UNS grades. Use [316](../materials/profiles/ss316.md) and [316L](../materials/profiles/ss316l.md) separately. A bare `T6511` does not identify the alloy. Use the full [6061-T6511](../materials/profiles/6061-t6511.md) name.
 - **Cryogenic copper.** Only the C10100 profile can borrow specific heat from the [NIST OFHC fit for C10100/C10200](https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm). No profile chooses a residual resistivity ratio (RRR) from the grade. For low-temperature conductivity, look up a [specific RRR](nist.md) after identifying the material.
 - **Hot copper.** The [C11000 profile](../materials/profiles/c11000.md) keeps [CDA ETP room properties](https://alloys.copper.org/alloy/C11000) separate from [Su et al., §2.2, Table 4](https://doi.org/10.3390/met11010061). These [Cu-ETP](https://kupfer.de/wp-content/uploads/2019/11/Cu-ETP.pdf#page=10) welding inputs cover 20–600 °C. They carry a proxy label because the paper gives no verified C11000 heat or temper. The model holds density and Poisson’s ratio constant. Its yield values are excluded.
@@ -125,6 +127,29 @@ print(strain, mean.basis_K, len(mean.records()))
 This relationship uses the specified reference length and a secant mean. A local coefficient or `alpha_model` does not supply the same information.
 
 The [GRCop-42 profile](../materials/profiles/grcop-42-am.md) illustrates a fixed-group mean. The hot conductivity series averages seven numbered series at shared temperatures, with equal weights. The trace retains all contributing IDs. The number of rows gives no assurance of statistical independence. The [expansion study](expansion_observations.md) uses its own specimen group.
+
+## Trace a temperature sweep
+
+Use `metal.k(T)` for a numeric array. Use `metal.sweep("k", T)` for a tuple containing one [estimate](#read-an-estimate) per temperature. The order and duplicates in the input are preserved. Pass a one-dimensional list, NumPy array or absolute temperature quantity.
+
+```python
+import opensolids as osl
+
+cu = osl.get("GRCop-42 AM")
+T = [200, 250, 400, 200]
+rows = cu.sweep("k", T, missing="none")
+assert rows[1] is None
+assert rows[0].value == rows[3].value == 291.6
+print(rows[0].source.identifier, rows[2].source.identifier)
+print(rows[2].method, rows[2].basis_K)
+
+cold = cu.sweep("k", T, source=rows[0].source.identifier, missing="none")
+assert cold[2] is None
+```
+
+By default an unsupported temperature raises `osl.NoEstimateError` for the whole sweep. With `missing="none"`, a gap occupies its original position. The library still rejects invalid input, unavailable property keys, incompatible units and unknown sources. Specify `units=` for the output and `source=` to restrict the whole sweep to one dataset.
+
+The [plotting example](../examples/plots.md#grcop-42-conductivity) breaks the line across gaps and at changes of source. Keep the same checks when sampling a sparse grid. Two valid endpoints alone cannot establish support between them. The [source table](../materials/profile_sources.csv) lists each series and its temperature support.
 
 ## Stay with one dataset
 

@@ -2,7 +2,7 @@
 
 # Material inventory
 
-[All materials](profiles/README.md) · [Additive](profiles/README.md#additive-manufacturing) · [Stock and machined](profiles/README.md#stock-and-machined) · [By property](profiles/properties.md) · [Exact records](material_sources.md)
+[All materials](profiles/README.md) · [Additive](profiles/README.md#additive-manufacturing) · [Conventional](profiles/README.md#conventional) · [By property](profiles/properties.md) · [Plot gallery](../examples/plots.md) · [Exact records](material_sources.md)
 
 The [gallery](profiles/README.md) opens plots, source tables and runnable examples directly on GitHub. To compare profiles at 25 °C, choose a property like [thermal conductivity](profiles/properties.md#thermal-conductivity) or [Young’s modulus](profiles/properties.md#youngs-modulus). Each source number links to the material, condition and temperature limits behind the estimate.
 
@@ -10,18 +10,19 @@ For interactive plots, run `opensolids explore` after installing this checkout, 
 
 ## Browse the field guide
 
-- Press **/** to search by name, alloy or temper. Search looks across both processes. Try `6061`, `RAM2` or `machined copper`. Enter opens a unique result.
+- Press **/** to search by name, alloy or temper. Search covers both groups. Conventional includes products, alloy models and sources with no stated process. Try `6061`, `RAM2` or `machined copper`. Enter opens a unique result.
 - Pick **All metals** and change **All properties** to a property. A temperature menu appears. Each card shows the estimate or a gap at that temperature. The comparisons use temperatures checked by Python across all profiles. An individual profile may offer more points.
 - Open a card and use the arrows to step through matching profiles. **Material library** takes you back to the filters. Bookmark the local URL to save a comparison.
 - Select a legend entry below a plot to open its inputs. Expand **Compare** for related grades and treatments. A **proxy** borrows a condition or model. Check the source and temperature basis in the [profile guide](../docs/profiles.md).
 
-**Browse data** opens the separate reference and observation catalog. Its rows retain the original conditions. **Coverage** counts evidence without using any profile estimates.
+**Browse data** opens the separate reference and observation catalog. Its rows retain the original conditions. **Coverage** counts [distinct temperatures](../docs/coverage.md#priority-materials) for each property and route, excluding profile estimates.
 
 ## Data files
 
 | File | Meaning |
 | --- | --- |
 | [profiles.json](profiles.json) | The 22 profile recipes with source IDs, URLs, coordinates, units, methods, aliases and revisions. No review holds enter the estimates. |
+| [profile_sources.csv](profile_sources.csv) | 215 profile series. Each row gives one property and source, the actual route, units, method, limits, reference temperature where applicable, proxy reason and revisions. Use `profile` and `series_number` together. |
 | [priority_coverage.csv](priority_coverage.csv) | 120 cells across twelve priority material and route combinations and ten properties. Counts include all reported temperatures. |
 | [review_queue.csv](review_queue.csv) | The [next evidence checks](../docs/decisions/research_review.md) for the 72 missing and three held-only cells. Local research counts and identifiers never confer numerical support. |
 | [canonical_materials.csv](canonical_materials.csv) | The 81 active public identities, their conditions, aliases, products, orientations and routes. |
@@ -31,6 +32,10 @@ For interactive plots, run `opensolids explore` after installing this checkout, 
 | [reference_points.csv](reference_points.csv) | 460 discrete rows with stable IDs, original test coordinates, printed values, SI conversions, uncertainties where available, flags and source locators. |
 | [retired.csv](retired.csv) | Unsupported historical IDs, with reasons for withdrawal. |
 | [observation_methods.csv](../docs/assets/data/observation_methods.csv) | Counts of observations by source and method, including hold reasons and source revision. |
+
+For the [priority matrix](../docs/coverage.md#inspect-the-grid), compare `distinct_reference_temperatures` with `exact_points` to spot repeated temperatures. The `*_temperatures_K` columns contain lists separated by `|`. Held-only temperatures are separate from unheld temperatures. Room labels and unknown temperatures have their own counts. Empty lists supply no temperature interval.
+
+Use a CSV reader that supports quoted fields and embedded line breaks. Profile sources retain their original notes. Interval limits, exact table temperatures and the optional assumed ambient window have separate columns. A `point` series supports only listed temperatures plus any explicitly marked ambient assumption. A `nominal` series has only the ambient window. The Conventional group keeps the `stock` process token for compatibility. Use `source_route` and `test_method` for the source’s own description. Where available, `row_ids_by_temperature` is a JSON array with one group of input IDs per table temperature, or one group for a nominal value with no recorded temperature. Use `osl.point(id, purpose="reference")` for a reference ID or `osl.observations.bundled().get(id)` for an observation. Equations and standalone tables may have no row IDs.
 
 ## Find a result
 

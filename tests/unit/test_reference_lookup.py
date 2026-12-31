@@ -137,7 +137,7 @@ def test_every_public_lookup_works_offline(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", no_network)
     monkeypatch.setattr(socket, "getaddrinfo", no_network)
     receipt = osl.verify_installation()
-    assert receipt["materials"] == 81 and receipt["code_version"] == "0.5.1"
+    assert receipt["materials"] == 81 and receipt["code_version"] == "0.6.0"
     assert sum(v["records"] for v in receipt["observations"].values()) == 2409
     assert sum(v["discrete_points"] for v in receipt["providers"].values()) == 460
     assert sum(v["properties"] for v in receipt["providers"].values()) == 130

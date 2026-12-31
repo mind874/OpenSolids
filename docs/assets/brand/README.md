@@ -10,7 +10,7 @@ Use the [square icon](stripes.svg) for browser tabs and small navigation links. 
 
 ## Navigation
 
-| [![Additive](additive.svg)](../../../materials/profiles/README.md#additive-manufacturing) | [![Stock](stock.svg)](../../../materials/profiles/README.md#stock-and-machined) | [![Properties](properties.svg)](../../../materials/profiles/properties.md) |
+| [![Additive](additive.svg)](../../../materials/profiles/README.md#additive-manufacturing) | [![Conventional](stock.svg)](../../../materials/profiles/README.md#conventional) | [![Properties](properties.svg)](../../../materials/profiles/properties.md) |
 | --- | --- | --- |
 
 Keep the labels with the colors. The [gallery](../../../materials/profiles/README.md) uses [surface illustrations](../materials/README.md) for navigation. The plot generators draw the curves and points from the library.
@@ -22,11 +22,11 @@ Keep the labels with the colors. The [gallery](../../../materials/profiles/READM
 | Orange `#FF792E` | First stripe |
 | Light orange `#FF9250` | Additive manufacturing |
 | Gold `#FFCF65` | Second stripe and property comparisons |
-| Turquoise `#80D8C9` | Third stripe and stock materials |
+| Turquoise `#80D8C9` | Third stripe and conventional profiles |
 
 ## Worked examples
 
-The [718 temperature sweep](../../../examples/README.md#build-a-temperature-table) and [CuCrZr treatment comparison](../../lookups.md#check-an-exact-condition) use the same palette. The [catalog generator](../../../tools/profile_catalog.py) draws the two charts from library lookups. The [GitHub](../../../README.md) and [PyPI](../../../README.pypi.md) introductions use the same 718 chart.
+The [plot gallery](../../../examples/plots.md) uses the same palette on GitHub and PyPI. The [catalog generator](../../../tools/profile_catalog.py) and [plot code](../../../tools/guide_plots.py) build eight figures from library lookups and the coverage matrix. New comparisons include [CSV tables](../tables) with source rows. Keep units, symbols, series labels, source credits and a text alternative with each chart.
 
 ## Updating the artwork
 
