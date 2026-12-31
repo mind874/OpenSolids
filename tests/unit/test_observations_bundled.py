@@ -35,6 +35,7 @@ def test_every_result_retains_its_pack_and_review(catalog):
         obs.cryogenic(),
         obs.tensile(),
         obs.reversals(),
+        obs.thermomechanical(),
     ):
         rows = catalog.find(pack_id=pack.pack_id)
         groups = catalog.discover(pack_id=pack.pack_id)
@@ -51,13 +52,15 @@ def test_every_result_retains_its_pack_and_review(catalog):
             single = pack.get(row.row_id)
             combined = catalog.get(row.row_id)
             assert single.as_dict() == combined.as_dict()
+            assert combined.source is catalog.sources[row.source_id]
+            assert combined.condition is catalog.conditions[row.condition_id]
             json.dumps(combined.as_dict(), allow_nan=False)
             assert row.query["pack_id"] == row.pack_id == pack.pack_id
             assert row.revision == pack.revision != catalog.revision
         seen.update(ids)
     assert [r.row_id for r in catalog.find()] == sorted(seen)
-    assert len(seen) == len(catalog) == 2409
-    assert len(catalog.find(held=True)) == 217
+    assert len(seen) == len(catalog) == 2593
+    assert len(catalog.find(held=True)) == 233
 
 
 @pytest.mark.parametrize(
@@ -167,6 +170,7 @@ def test_duplicate_ids_do_not_merge(monkeypatch):
         "_cryogenic/cryogenic.json",
         "_tensile/tensile.json",
         "_reversals/reversals.json",
+        "_thermomechanical/thermomechanical.json",
     ],
 )
 def test_no_partial_bundled_catalog_on_changed_bytes(monkeypatch, file):

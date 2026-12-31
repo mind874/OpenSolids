@@ -27,7 +27,7 @@ _SCALES = {
     "kg/m^3": {"g/cm^3": 1000},
     "s": {"h": 3600},
     "1/s": {"1/h": Q(1, 3600), "1/s": 1},
-    "J/(kg*K)": {"J/(g*K)": 1000},
+    "J/(kg*K)": {"J/(g*K)": 1000, "J/(kg*K)": 1},
     "m^2/s": {"mm^2/s": Q(1, 10**6)},
     "J/m^3": {"MPa": 10**6},
 }
@@ -56,6 +56,7 @@ _GROUPS = {
         "eps_th",
         "fatigue_life_cycles",
         "fatigue_reversals",
+        "nu",
         "initial_loading_strain",
         "reduction_area",
         "reduction_of_area",
@@ -109,6 +110,18 @@ def check_one(row):
     require(scale is not None, f"{uid} conversion")
     if scale == _BTU:
         require("IT Btu assumed" in row.flags, f"{uid} Btu convention")
+    # A literal number can be present while the physical scale is unresolved.
+    # Scope the exception to one reviewed source cell and retain both guards.
+    withheld = (row.source_id, row.condition_id, key) == (
+        "tm-tosto",
+        "tm-fff-dsc",
+        "cp",
+    )
+    if withheld:
+        require(
+            row.held and "tm-tosto-cp" in row.holds and "unit disputed" in row.flags,
+            f"{uid} disputed heat capacity",
+        )
     for column in ("value", "uncertainty"):
         raw = Q(original[column]) if original[column] else None
         if column == "value":
@@ -118,7 +131,7 @@ def check_one(row):
         require(
             getattr(row, column) == (None if raw is None else float(raw))
             and getattr(row, column + "_SI")
-            == (None if raw is None else float(raw * scale)),
+            == (None if raw is None or withheld else float(raw * scale)),
             f"{uid} {column}",
         )
     require(
@@ -131,7 +144,12 @@ def check_one(row):
         f"{uid} temperature",
     )
     require(
-        (row.expansion_kind, row.reference_K) == _EXPANSION.get(key, ("", None)),
+        (row.expansion_kind, row.reference_K)
+        == (
+            ("axial strain", 293.15)
+            if row.source_id == "sx-chen" and key == "eps_th"
+            else _EXPANSION.get(key, ("", None))
+        ),
         f"{uid} expansion definition",
     )
     if row.source_id in ("ss-bam", "el-bam-in718"):
@@ -164,7 +182,7 @@ def check():
     db = observations.bundled()
     kinds, censored = Counter(), Counter()
     keys, pairs = set(), set()
-    uncertainties = 0
+    uncertainties = withheld = 0
     for row in db.find():
         check_one(row)
         filters = {
@@ -188,21 +206,23 @@ def check():
         keys.add(row.property)
         pairs.add((row.unit, row.unit_SI))
         uncertainties += int(row.uncertainty_SI is not None)
+        withheld += int(row.value_SI is None)
         if row.right_censored:
             censored[row.life_unit] += 1
     require(keys == set(_EXPECTED), "Review observation property inventory")
     require(
-        kinds == {"numeric": 1340, "RT": 944, "unknown": 125},
+        kinds == {"numeric": 1494, "RT": 950, "unknown": 149},
         "Review temperature inventory",
     )
     require(censored == {"cycle": 16, "reversal": 19}, "Review right-censored counts")
-    require(uncertainties == 494, "Review uncertainty inventory")
+    require(uncertainties == 522 and withheld == 1, "Review SI inventory")
     return {
         "status": "passed",
         "observations": len(db),
         "property_keys": len(keys),
         "unit_pairs": len(pairs),
         "uncertainties": uncertainties,
+        "withheld_SI": withheld,
         "temperature_labels": dict(kinds),
         "right_censored": dict(censored),
     }

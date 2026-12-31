@@ -191,6 +191,29 @@ def grcop(grade: int):
                 *_handbook.series("GRCop-84"),
             )
         ),
+        observed(
+            observations.thermomechanical,
+            tuple(f"tm-lpbf-{grade}-{i}" for i in ((6, 7, 8) if small else (1, 2))),
+            "diffusivity",
+            celsius(25, 100, 200, 300, 400, 500, 600, 700),
+            f"LPBF after HIP, blocks {'6, 7, 8' if small else '1, 2'}",
+            "Chen et al., Fig. 3. Equal mean of selected resolvable xenon-flash series. "
+            "Digitized to 0.1 mm²/s with a ±0.4 mm²/s reading allowance per marker. "
+            "The conductivity panel uses a different selection."
+            if small
+            else "Chen et al., Fig. 3b. Equal mean of both xenon-flash series. "
+            "Digitized to 0.1 mm²/s with a ±0.4 mm²/s reading allowance per marker.",
+            room=True,
+        ),
+        observed(
+            observations.thermomechanical,
+            tuple(f"sx-{grade}-{i}" for i in numbers),
+            "eps_th",
+            celsius(*range(100, 851, 50)),
+            f"Thermally cycled LPBF, labels {', '.join(map(str, numbers))}",
+            "Chen et al., Appendix A. Derived from the mean expansion coefficients for cycles 2 and 3. "
+            "Interpolate the secant then multiply by the interval from 20 °C. Prior treatment unknown.",
+        ),
     )
 
 

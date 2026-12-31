@@ -12,6 +12,8 @@ LPBF conductivity, miniature tensile tests at room temperature and a separate so
 
 **Related profiles**  [Inconel 625](inconel-625.md)
 
+**Example**  [Compare deposition routes](../../examples/plots.md#inconel-625-by-process)
+
 ## Use in Python
 
 Thermal conductivity at 298.15 K · **10.3 W/(m·K)** · source point · [S01 · IN625 · LPBF](#s01)
@@ -89,10 +91,12 @@ Select a reference ID for temperatures, units and sources.
 | [in625-lpbf-powder-2-st](../material_sources.md#record-in625-lpbf-powder-2-st)<br>sigma_uts, sigma_y | **LPBF** · stress relief 870 °C 1 h, forced air cool, solution 1120 °C 1 h, air cool · horizontal |
 | [in625-wrought-bhandari](../material_sources.md#record-in625-wrought-bhandari)<br>k | **wrought** · annealed 1010 °C 1 h, quenched |
 
-| Specimen source, route and pack | Results | Held |
-| --- | ---: | ---: |
-| [ni-nist-2588](https://data.nist.gov/od/ds/mds2-2588/ANSWERS%20Macroscale_CHAL-AMB2022-04-MaTTO.zip) · LPBF · `ambench` | 744 | 8 |
-| [ni-nist-2681](https://data.nist.gov/od/ds/mds2-2681/CHAL-AMB2022-04-MaCTO%20submission%20ANSWERS.xlsx) · LPBF · `compression` | 57 | 0 |
+| Specimen source, route and pack | Results |
+| --- | ---: |
+| [tm-adamczyk](https://doi.org/10.1016/j.measurement.2022.111955) · LP-DED · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 9 (9 held) |
+| [tm-promakhov](https://mdpi-res.com/d_attachment/metals/metals-11-01796/article_deploy/metals-11-01796.pdf) · LP-DED · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 1 (0 held) |
+| [ni-nist-2588](https://data.nist.gov/od/ds/mds2-2588/ANSWERS%20Macroscale_CHAL-AMB2022-04-MaTTO.zip) · LPBF · `ambench` | 744 (8 held) |
+| [ni-nist-2681](https://data.nist.gov/od/ds/mds2-2681/CHAL-AMB2022-04-MaCTO%20submission%20ANSWERS.xlsx) · LPBF · `compression` | 57 (0 held) |
 
 ```python
 import opensolids as osl
@@ -110,4 +114,4 @@ print(len(groups))
 
 [← SS316L AM](ss316l-am.md) · [All materials](README.md) · [GRCop-84 AM →](grcop-84-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `508b1949c99af227`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `700b465431dd13e6`

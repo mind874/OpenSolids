@@ -200,6 +200,18 @@ class Series:
             self.proxy or self.room or self.origin != "reference" or not self.row_ids
         ):
             raise DataIntegrityError("Strength cannot use proxy or ambient assumptions")
+        if self.source.test_method == "secant_to_strain" and (
+            self.key != "eps_th"
+            or self.origin not in ("observation", "observation_mean")
+            or self.reference_K is None
+            or not x
+            or x[0] <= self.reference_K
+            or self.room
+            or self.unit != "mm/mm"
+            or not self.row_ids
+            or set(self.input_basis) != {"derived"}
+        ):
+            raise DataIntegrityError("Invalid strain derived from mean expansion")
         if self.key in ("eps_th", "alpha_mean", "alpha"):
             if (
                 self.reference_K is None
@@ -250,6 +262,8 @@ class Series:
             return "nominal"
         if self.key in STRENGTH or len(self.temperatures) == 1:
             return "point"
+        if self.source.test_method == "secant_to_strain":
+            return "secant"
         return "linear"
 
     def guard(self):

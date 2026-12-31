@@ -4,13 +4,15 @@
 
 <img align="right" width="27%" src="../../docs/assets/materials/steel-struts.jpg" alt="">
 
-**[Additive manufacturing](README.md#additive-manufacturing)** · 8 properties · 6 sources
+**[Additive manufacturing](README.md#additive-manufacturing)** · 9 properties · 7 sources
 
-Low-carbon stainless. DED conductivity and vertical LPBF dynamic stiffness have different histories. The static modulus estimate comes from a model.
+Low-carbon stainless. Conductivity, LENS diffusivity and LPBF dynamic stiffness come from separate tests. The static modulus estimate comes from a model.
 
 [Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
 **Related profiles**  [SS316](ss316.md) · [SS316L](ss316l.md)
+
+**Example**  [Inspect all nine flash readings](../../examples/plots.md#316l-diffusivity)
 
 ## Use in Python
 
@@ -63,6 +65,7 @@ Use the linked source ID to keep one dataset, for example `metal.estimate("k", 2
 | <a name="s08"></a>**S08** · `E`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
 | <a name="s09"></a>**S09** · `nu`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
 | <a name="s10"></a>**S10** · `alpha_model`<br>293.15–1073.15 K | **Proxy** · SS316L · simulation · [nain-316l](https://doi.org/10.3390/ma15124093)<br>SS316L model for directed energy deposition |
+| <a name="s11"></a>**S11** · `diffusivity`<br>313.35–353.35 K | SS316L · LP-DED · [tm-adamczyk](https://doi.org/10.1016/j.measurement.2022.111955)<br>LENS 850-R, 600 W, S235 substrate |
 
 ### How to read the sources
 
@@ -74,6 +77,7 @@ Use the linked source ID to keep one dataset, for example `metal.estimate("k", 2
 - **S06**  Typical · ASSDA, Typical physical properties, annealed condition, p. 1, row S31603 / 1.4404. Approximate interval means from 20 °C to each listed temperature. The table gives no individual heat or test method. Annealed conventional 316L. Print history and direction are unresolved.
 - **S07, S08, S10**  Model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
 - **S09**  Constant model · Nain et al. (2022), Table 1 and mechanical model. Published model inputs from literature. Poisson ratio is assumed constant. Expansion convention unspecified. 316L model parameter, no matching AM test.
+- **S11**  Measured · laser flash · Adamczyk et al. (2022), Table 3, 316L column. Equal mean of three measured entries per temperature. Thickness and repeat identity unresolved. Interpolated only between these means. Excludes the pooled target and predicted blade values.
 
 ## Exact records and observations
 
@@ -89,13 +93,17 @@ Select a reference ID for temperatures, units and sources.
 | [ss316l-lpbf-upright-eichler](../material_sources.md#record-ss316l-lpbf-upright-eichler)<br>k | **LPBF** · standard powder blend, no post-build heat treatment · upright |
 | [ss316l-rolled-eichler](../material_sources.md#record-ss316l-rolled-eichler)<br>k | **wrought** · cold rolled |
 
-| Specimen source, route and pack | Results | Held |
-| --- | ---: | ---: |
-| [dur-bam](https://zenodo.org/api/records/23694926/files/LCF-PBF-LB-316L_MD-TR_v1.0.xlsx/content) · LPBF · `bam-pilot` | 14 | 1 |
-| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · LPBF · `experimental` | 324 | 42 |
-| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · LPBF · `service` | 46 | 0 |
-| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · wrought · `experimental` | 63 | 0 |
-| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · wrought · `service` | 44 | 1 |
+| Specimen source, route and pack | Results |
+| --- | ---: |
+| [tm-adamczyk](https://doi.org/10.1016/j.measurement.2022.111955) · LP-DED · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 9 (0 held) |
+| [dur-bam](https://zenodo.org/api/records/23694926/files/LCF-PBF-LB-316L_MD-TR_v1.0.xlsx/content) · LPBF · `bam-pilot` | 14 (1 held) |
+| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · LPBF · `experimental` | 324 (42 held) |
+| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · LPBF · `service` | 46 (0 held) |
+| [tm-chierici](https://link.springer.com/content/pdf/10.1007/s40964-023-00466-z.pdf) · LPBF · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 13 (0 held) |
+| [tm-tosto](https://link.springer.com/content/pdf/10.1007/s40436-026-00594-z.pdf) · MEX · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 13 (7 held) |
+| [ss-bam](https://zenodo.org/records/14616480/files/316_final.xlsx?download=1) · wrought · `experimental` | 63 (0 held) |
+| [ht-avila](https://opus4.kobv.de/opus4-bam/files/53937/1-s2.0-S0921509321014878-main.pdf) · wrought · `service` | 44 (1 held) |
+| [tm-chierici](https://link.springer.com/content/pdf/10.1007/s40964-023-00466-z.pdf) · wrought · [`thermomechanical`](../../docs/thermomechanical_observations.md) | 3 (0 held) |
 
 ```python
 import opensolids as osl
@@ -113,4 +121,4 @@ print(len(groups))
 
 [← AlSi10Mg AM](alsi10mg-am.md) · [All materials](README.md) · [Inconel 625 AM →](inconel-625-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `f4d710108edfd345`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `b874977e319f344c`

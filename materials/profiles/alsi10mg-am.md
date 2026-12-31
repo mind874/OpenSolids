@@ -10,6 +10,8 @@ LPBF thermal measurements, supplier typicals and stress-relieved vertical specim
 
 [Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
+**Example**  [Compare build orientations](../../examples/plots.md#alsi10mg-yield-strength)
+
 ## Use in Python
 
 Thermal conductivity at 298.15 K · **100 W/(m·K)** · nominal room value · [S06 · AlSi10Mg · LPBF](#s06)
@@ -95,14 +97,14 @@ Select a reference ID for temperatures, units and sources.
 | [alsi10mg-lpbf-sr-45deg](../material_sources.md#record-alsi10mg-lpbf-sr-45deg)<br>E, sigma_uts, sigma_y | **LPBF** · stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface · 45° polar from Z, azimuth 10° |
 | [alsi10mg-lpbf-sr-90deg](../material_sources.md#record-alsi10mg-lpbf-sr-90deg)<br>E, sigma_uts, sigma_y | **LPBF** · stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface · 90° polar from Z, azimuth 10° |
 
-| Specimen source, route and pack | Results | Held |
-| --- | ---: | ---: |
-| [lc-lehmhus](https://mdpi-res.com/d_attachment/materials/materials-15-07386/article_deploy/materials-15-07386.pdf) · LPBF · `experimental` | 16 | 1 |
-| [dur-al-life](https://data.mendeley.com/datasets/w4vsnk9z6w/2) · LPBF · `reversals` | 72 | 0 |
-| [as-di](https://www.confer.cz/metal/2022/download/4433-evaluation-of-high-temperature-tensile-properties-of-heat-treated-alsi10mg-alloy-produced-by-laser-based-powder-bed-fusion.pdf) · LPBF · `tensile` | 6 | 0 |
-| [lc-akwaboa](https://mdpi-res.com/d_attachment/materials/materials-16-04920/article_deploy/materials-16-04920.pdf) · LPBF · `thermal` | 105 | 16 |
-| [aa-adams](https://iopscience.iop.org/article/10.1088/1757-899X/1302/1/012006/pdf) · unknown · `cryogenic` | 20 | 0 |
-| [aa-shenton](https://iopscience.iop.org/article/10.1088/1757-899X/1301/1/012171/pdf) · unknown · `cryogenic` | 12 | 10 |
+| Specimen source, route and pack | Results |
+| --- | ---: |
+| [lc-lehmhus](https://mdpi-res.com/d_attachment/materials/materials-15-07386/article_deploy/materials-15-07386.pdf) · LPBF · `experimental` | 16 (1 held) |
+| [dur-al-life](https://data.mendeley.com/datasets/w4vsnk9z6w/2) · LPBF · `reversals` | 72 (0 held) |
+| [as-di](https://www.confer.cz/metal/2022/download/4433-evaluation-of-high-temperature-tensile-properties-of-heat-treated-alsi10mg-alloy-produced-by-laser-based-powder-bed-fusion.pdf) · LPBF · `tensile` | 6 (0 held) |
+| [lc-akwaboa](https://mdpi-res.com/d_attachment/materials/materials-16-04920/article_deploy/materials-16-04920.pdf) · LPBF · `thermal` | 105 (16 held) |
+| [aa-adams](https://iopscience.iop.org/article/10.1088/1757-899X/1302/1/012006/pdf) · unknown · `cryogenic` | 20 (0 held) |
+| [aa-shenton](https://iopscience.iop.org/article/10.1088/1757-899X/1301/1/012171/pdf) · unknown · `cryogenic` | 12 (10 held) |
 
 ```python
 import opensolids as osl
@@ -120,4 +122,4 @@ print(len(groups))
 
 [← GRCop-42 AM](grcop-42-am.md) · [All materials](README.md) · [SS316L AM →](ss316l-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `840e667bcbb53139`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0258a8cbe2534a4c`

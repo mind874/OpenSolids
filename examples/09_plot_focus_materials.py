@@ -17,6 +17,7 @@ COLUMNS = {
     "alpha": "α",
     "alpha_mean": "α avg",
     "E": "E",
+    "nu": "ν",
     "apparent_tensile_modulus": "Slope",
     "sigma_y": "Yield",
     "sigma_uts": "UTS",
@@ -63,9 +64,13 @@ OBSERVATIONS = {
     "lc-xie-thermal": "CuCrZr   ·   aged 500 °C, thermal",
     "lc-xie-hot": "CuCrZr   ·   aged 500 °C, tension",
     "lc-biffi-ht": "CuCrZr   ·   LPBF, aged, XY",
+    "tm-lpbf-42-6": "GRCop-42   ·   HIP, block 6",
+    "tm-lpbf-84-1": "GRCop-84   ·   HIP, block 1",
     "sx-42-1": "GRCop-42   ·   cycled, sample 1",
     "gc-mahtabi-s9": "GRCop-84   ·   LPBF, group S9",
     "sx-84-1": "GRCop-84   ·   cycled, sample 1",
+    "tm-lens-in625": "IN625   ·   LENS, flash",
+    "tm-dld-625": "IN625   ·   laser deposition",
     "ni-625-b3-bd": "IN625   ·   LPBF, build Z, compression",
     "ni-625-b2-xy-90": "IN625   ·   LPBF, XY scan, 90°",
     "ns-718-sonntag-z": "IN718   ·   LPBF, vertical tension",
@@ -76,6 +81,10 @@ OBSERVATIONS = {
     "ss-nasa-3a": "SS316   ·   wrought, heat 38514",
     "dur-316l-bam-z": "SS316L   ·   LPBF, Z fatigue",
     "ss-bam-st-t-30-v-1": "SS316L   ·   LPBF, bar St_T_30_v_1",
+    "tm-lens-316l": "SS316L   ·   LENS, flash",
+    "tm-316l-horizontal": "SS316L   ·   LPBF, horizontal",
+    "tm-316l-gauge-hv": "SS316L   ·   LPBF, gauge HV",
+    "tm-fff-strong": "SS316L   ·   MEX, Strong",
     "ht-lpbf-tension": "SS316L   ·   LPBF, Z tension",
     "ht-hr-tension": "SS316L   ·   rolled, axial tension",
     "ht-lpbf-creep": "SS316L   ·   LPBF, Z creep",
@@ -261,17 +270,27 @@ def inventory(db):
         "exact_K",
         "row_ids",
     ]
-    selected = [{k: row.get(k) for k in columns} for row in details]
+    # A condition can span packs (Chen mean expansion and its derived strain).
+    # Keep each populated cell with its original pack. Refuse two competing
+    # datasets for the same cell instead of silently picking a winner.
+    by_cell = {}
+    for row in details:
+        index = row["id"], row["property"]
+        prior = by_cell.get(index)
+        if prior is not None:
+            if row["status"] == "missing":
+                continue
+            if prior["status"] != "missing":
+                raise ValueError(f"Overlapping evidence for {index}")
+        by_cell[index] = row
+    selected = [{k: row.get(k) for k in columns} for row in by_cell.values()]
     table("focus_materials_coverage", summary)
     table("focus_material_plot_status", selected)
     table(
         "focus_materials_missing_data",
         [row for row in selected if row["status"] == "missing"],
     )
-    cells = {(row["id"], row["property"]): row for row in selected}
-    if len(cells) != len(selected):
-        raise ValueError("Ambiguous identifiers in selected coverage cells")
-    return cells
+    return {(row["id"], row["property"]): row for row in selected}
 
 
 GRID_START = 7.5
@@ -385,6 +404,11 @@ SOURCES = {
     "dur-borges": "Borges",
     "dur-palleda": "Palleda",
     "sx-chen": "Chen",
+    "tm-chen": "Chen",
+    "tm-adamczyk": "Adamczyk",
+    "tm-promakhov": "Promakhov",
+    "tm-chierici": "Chierici",
+    "tm-tosto": "Tosto",
     "lc-candela": "Candela",
     "lc-xie": "Xie",
     "lc-biffi": "Biffi",
@@ -413,6 +437,12 @@ METHODS = {
     "conductivity_from_diffusivity_cp_density": "Derived conductivity",
     "helium_pycnometry": "Helium pycnometry",
     "laser_flash": "Flash diffusivity",
+    "xenon_flash": "Xenon flash",
+    "archimedes": "Immersion density",
+    "hydrostatic_weighing": "Hydrostatic weighing",
+    "secant_to_strain": "Strain from mean CTE",
+    "transverse_longitudinal_elastic_strain": "Poisson’s ratio",
+    "diffusivity_density_heat_capacity": "Derived conductivity",
     "apparent_tensile_slope": "Apparent tensile slope",
     "tensile_creep": "Creep · constant force",
     "push_rod_dilatometry": "Push-rod dilatometry",

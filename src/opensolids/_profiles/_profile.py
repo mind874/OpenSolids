@@ -146,6 +146,18 @@ def _read(s: Series, kelvin: np.ndarray, ambient: bool, units: str):
         native = np.full_like(kelvin, s.values[i])
     elif s.method == "point":
         native = np.asarray(s.values)[np.searchsorted(s.temperatures, kelvin)]
+    elif s.method == "secant":
+        # Interpolate the interval-mean coefficient, then form strain for this
+        # particular interval. Direct interpolation of strain would disagree
+        # with alpha_mean(T) between the source temperatures.
+        knots = np.asarray(s.temperatures)
+        values = np.asarray(s.values)
+        secants = values / (knots - s.reference_K)
+        native = np.interp(kelvin, knots, secants, left=np.nan, right=np.nan) * (
+            kelvin - s.reference_K
+        )
+        index = np.searchsorted(knots, kelvin)
+        native = np.where(knots[index] == kelvin, values[index], native)
     else:
         # Selection has already excluded anything outside the closed source interval.
         native = np.interp(kelvin, s.temperatures, s.values, left=np.nan, right=np.nan)
@@ -172,7 +184,7 @@ def _basis(s: Series, kelvin: float, ambient: bool):
             method = "point"
         else:
             indices = (i - 1, i)
-            method = "linear"
+            method = s.method
     return (
         method,
         tuple(x[i] for i in indices),

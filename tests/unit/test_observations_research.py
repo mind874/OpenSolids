@@ -179,10 +179,10 @@ def test_current_local_view_is_a_union_with_reviewed_records(catalog, database):
     archived = {r.row_id for r in catalog.find()}
     assert {r.row_id for r in current.find()} == matched | archived
     assert (
-        len(current) == 5727
-        and len(current.find(held=True)) == 1128
-        and len(current.sources) == 113
-        and len(current.conditions) == 531
+        len(current) == 5911
+        and len(current.find(held=True)) == 1144
+        and len(current.sources) == 118
+        and len(current.conditions) == 551
     )
     assert current.revision not in (catalog.revision, bundled.revision)
     for row in current.find():
@@ -403,7 +403,7 @@ def test_priority_queue_reproduces_the_local_review(database):
         text=True,
         cwd=ROOT,
     )
-    assert "75 priority gaps and 572 local observations" in result.stdout
+    assert "68 priority gaps and 551 local observations" in result.stdout
 
 
 def test_local_review_cross_checks_original_documents(database):

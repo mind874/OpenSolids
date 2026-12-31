@@ -401,7 +401,7 @@
     if(s.proxy) return '<span class="pill proxy">Proxy</span>';
     if(row[2]==="ambient" || row[2]==="nominal") return '<span class="pill nominal">Room estimate</span>';
     if(s.origin.endsWith("model")) return '<span class="pill nominal">Model input</span>';
-    const name={point:"Source point",linear:"Interpolated",equation:"Equation",handbook:"Handbook fit",polynomial:"Fitted model"}[row[2]];
+    const name={point:"Profile input",linear:"Interpolated",secant:"From mean expansion",equation:"Equation",handbook:"Handbook fit",polynomial:"Fitted model"}[row[2]];
     return `<span class="pill">${name}</span>`;
   }
   function renderPreview() {
@@ -464,7 +464,7 @@
     if(focus>=0) order.push(focus);
     for(const i of order) {
       const s=records[i],color=colors[i];
-      if(["linear","equation","polynomial","handbook"].includes(s.method)){
+      if(["linear","secant","equation","polynomial","handbook"].includes(s.method)){
         const line=plotPath(s,X,Y);
         svg.push(`<path d="${line}" fill="none" stroke="${color}" stroke-width="${i===focus?2.7:2.1}" stroke-linejoin="round" ${s.proxy?'stroke-dasharray="6 4"':""}/>`);
       }
@@ -530,7 +530,8 @@
     const explanation={
       ambient:`Uses the value at ${a} as a room estimate within ${room}.`,
       nominal:`Assumes room conditions within ${room}. The test temperature is unspecified.`,
-      point:`Tabulated value at ${a}.`,
+      point:`Profile input at ${a}.`,
+      secant:`Mean expansion interpolated from ${a} to ${b}, then multiplied by the temperature change from the reference.`,
       linear:`Linear interpolation from ${a} to ${b}.`,
       handbook:`Handbook fit evaluated at ${a}.`,
       polynomial:`Published correlation evaluated at ${a}.`,
@@ -594,7 +595,7 @@
     const reading=s.readings[sampleK];
     if(!reading) return "No estimate at "+degrees(sampleK);
     const [value,method]=reading;
-    const basis={ambient:"nearby room value",nominal:"room estimate",linear:"interpolated",point:"tabulated",handbook:"handbook fit",polynomial:"model fit",equation:"equation"}[method];
+    const basis={ambient:"nearby room value",nominal:"room estimate",linear:"interpolated",secant:"from mean expansion",point:"profile input",handbook:"handbook fit",polynomial:"model fit",equation:"equation"}[method];
     return fmt(value,s.key)+" at "+degrees(sampleK)+" · "+basis;
   }
   function datasets(row) {

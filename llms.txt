@@ -29,10 +29,14 @@ print(point.as_dict())
 - [Observations](docs/observations.md) retain the original definition, method, individual specimen and holds. `osl.observations.bundled().get(row_id)` returns an observation. `osl.point(row_id, purpose="reference")` retrieves a discrete reference.
 - [Coverage](materials/priority_coverage.csv) counts strict evidence only. `osl.coverage` can restrict by route, property and temperature. `reference_grid` lists all distinct reference temperatures and counts fits, even with a temperature filter. Check `reference_ids` for matches and keep `unheld_temperatures_K` distinct from `held_only_temperatures_K` under `observations`. A match in one cell gives no assurance that other properties share the same condition.
 
+- [AM transport and expansion](docs/thermomechanical_observations.md) includes digitized diffusivity and derived GRCop strain. Use `estimate.records()` for the inputs. For a derived strain record, `history["parent_row_id"]` identifies the original mean coefficient. A `secant` estimate interpolates that coefficient and multiplies by the interval from `reference_K`. Never count both records as independent tests.
+- [Local report input](docs/thermomechanical_observations.md#read-local-reports) requires the PDF extra and two user-supplied files. It returns a separate research catalog. Respect holds, exact orientation, source scope and distribution limits.
+
 ## JSON examples
 
 ```sh
 opensolids profiles --process AM
+opensolids observations --thermomechanical --condition-id tm-lens-316l --unheld
 opensolids sweep "GRCop-42" k 200 250 400 --missing none
 opensolids get "6061 AM" --property k --temperature 300 --source rong-6061
 opensolids get "CuCrZr AM" --temperature 200 --temperature-unit degC --property cp

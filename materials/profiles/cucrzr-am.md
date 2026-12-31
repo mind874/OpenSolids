@@ -12,6 +12,8 @@ Solution-treated conductivity and direct-aged heat capacity and diffusivity. Rol
 
 **Related profiles**  [CuCrZr](cucrzr.md)
 
+**Example**  [Compare heat treatments](../../examples/plots.md#cucrzr-heat-treatments)
+
 ## Use in Python
 
 Thermal conductivity at 298.15 K · **271.2 W/(m·K)** · source point · [S01 · CuCrZr · LPBF](#s01)
@@ -87,12 +89,12 @@ Select a reference ID for temperatures, units and sources.
 | [cucrzr-lpbf-sat-zheng](../material_sources.md#record-cucrzr-lpbf-sat-zheng)<br>k | **LPBF** · 980 °C for 30 min, water quenched, aged 490 °C for 60 min, air cooled |
 | [cucrzr-lpbf-st-zheng](../material_sources.md#record-cucrzr-lpbf-st-zheng)<br>k | **LPBF** · 980 °C for 30 min, water quenched |
 
-| Specimen source, route and pack | Results | Held |
-| --- | ---: | ---: |
-| [lc-candela](https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf) · LPBF · `cucrzr` | 40 | 2 |
-| [lc-xie](https://www.sciencedirect.com/science/article/pii/S2238785425027139) · LPBF · `cucrzr` | 35 | 7 |
-| [lc-zheng](https://mdpi-res.com/d_attachment/coatings/coatings-16-00705/article_deploy/coatings-16-00705.pdf) · LPBF · `experimental` | 9 | 0 |
-| [lc-biffi](https://d-nb.info/1330136861/34) · LPBF · `tensile` | 6 | 2 |
+| Specimen source, route and pack | Results |
+| --- | ---: |
+| [lc-candela](https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf) · LPBF · `cucrzr` | 40 (2 held) |
+| [lc-xie](https://www.sciencedirect.com/science/article/pii/S2238785425027139) · LPBF · `cucrzr` | 35 (7 held) |
+| [lc-zheng](https://mdpi-res.com/d_attachment/coatings/coatings-16-00705/article_deploy/coatings-16-00705.pdf) · LPBF · `experimental` | 9 (0 held) |
+| [lc-biffi](https://d-nb.info/1330136861/34) · LPBF · `tensile` | 6 (2 held) |
 
 ```python
 import opensolids as osl
@@ -110,4 +112,4 @@ print(len(groups))
 
 [← Inconel 625](inconel-625.md) · [All materials](README.md) · [Inconel 718 AM →](inconel-718-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `f70ca3f7437d7c21`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0e10e6bcdf20e35b`

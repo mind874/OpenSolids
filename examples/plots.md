@@ -8,6 +8,7 @@ Select a figure for the data or the full lookup. [Open the full-size plots](../d
 | --- | --- |
 | What can I use at a given temperature? | [Nine AM profiles](#am-profiles-at-500-k) · [Evidence coverage](#temperature-coverage) |
 | Can I trace a curve back to its sources? | [GRCop-42 across a gap](#grcop-42-conductivity) · [Inconel 718 from a single study](#inconel-718-thermal-properties) |
+| How much do the individual inputs vary? | [GRCop after HIP](#grcop-diffusivity) · [316L flash readings](#316l-diffusivity) |
 | How much would an unconstrained sample grow? | [GRCop-42 and GRCop-84](#free-expansion) |
 | How do the reported tests compare? | [Inconel 625 routes](#inconel-625-by-process) · [AlSi10Mg orientations](#alsi10mg-yield-strength) · [CuCrZr treatments](#cucrzr-heat-treatments) |
 
@@ -15,7 +16,7 @@ Select a figure for the data or the full lookup. [Open the full-size plots](../d
 
 [![Thermal and elastic estimates for nine additive profiles at 500 K. Gold asterisks flag borrowed inputs. Dashes mark gaps.](../docs/assets/plots/am-500k.svg)](../docs/assets/tables/am-500k.csv)
 
-Each cell selects its own source. Teal estimates can include interpolation or an average of AM series. A gold asterisk marks a proxy. For example, [6061 AM](../materials/profiles/6061-am.md) has a conductivity estimate at 500 K, while [A6061-RAM2](../materials/profiles/a6061-ram2.md) has a gap. The library keeps those formulations separate.
+Each cell selects its own source. Teal estimates can include interpolation or an average of AM series. The ≈ symbol marks cells that depend on at least one digitized chart input. A gold asterisk marks a proxy. For example, [6061 AM](../materials/profiles/6061-am.md) has a conductivity estimate at 500 K, while [A6061-RAM2](../materials/profiles/a6061-ram2.md) has a gap. The library keeps those formulations separate.
 
 ```python
 import opensolids as osl
@@ -34,6 +35,45 @@ for name in names:
 ```
 
 [All 45 cells and sources (CSV)](../docs/assets/tables/am-500k.csv) · [Source terms](../NOTICE.md) · [Select one source](../docs/profiles.md#stay-with-one-dataset)
+
+## GRCop diffusivity
+
+[![Thermal diffusivity of three GRCop-42 and two GRCop-84 build groups after hot isostatic pressing. The mean of the selected GRCop-42 groups is higher at all eight temperatures.](../docs/assets/plots/grcop-diffusivity.svg)](../docs/assets/tables/grcop-diffusivity.csv)
+
+Each symbol is one build group read from [Chen et al., Fig. 3](https://doi.org/10.1016/j.mtcomm.2023.106665) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The lines interpolate the equal-weight means of the readable series. The chart-reading allowance is ±0.4 mm²/s per marker. Other traces overlap. The two profiles use different inputs for conductivity and expansion.
+
+```python
+import opensolids as osl
+
+for grade in ("GRCop-42 AM", "GRCop-84 AM"):
+    alloy = osl.get(grade)
+    d = alloy.estimate("diffusivity", 773.15, units="mm^2/s")
+    print(grade, round(d.value, 1), d.units, d.input_basis)
+    for r in d.records():
+        print(r.history["block_label"], r.value, r.history["machine"])
+```
+
+[40 inputs and profile means (CSV)](../docs/assets/tables/grcop-diffusivity.csv) · [Selection and calibration](../docs/thermomechanical_observations.md#copper-diffusivity) · [Export script](18_diffusivity_inputs.py)
+
+## 316L diffusivity
+
+[![Laser flash data for 316L printed with LENS. The means are 4.945, 4.956 and 5.087 square millimetres per second at 40.2, 60.2 and 80.2 degrees Celsius.](../docs/assets/plots/316l-diffusivity.svg)](../docs/assets/tables/316l-diffusivity.csv)
+
+Each strip shows three entries in the order printed in [Adamczyk et al., Table 3](https://doi.org/10.1016/j.measurement.2022.111955) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The horizontal position gives diffusivity. The offsets separate nearby values. The study does not identify the disk for each entry. OpenSolids averages within each temperature and keeps sintered filament results separate.
+
+```python
+import opensolids as osl
+from opensolids.units import UREG
+
+steel = osl.get("316L AM")
+grid = UREG.Quantity([25, 40.2, 50.2, 60.2, 80.2, 100], "degC")
+for t, point in zip(
+    grid, steel.sweep("diffusivity", grid, units="mm^2/s", missing="none")
+):
+    print(t, "gap" if point is None else (round(point.value, 3), point.method))
+```
+
+[All nine readings (CSV)](../docs/assets/tables/316l-diffusivity.csv) · [Review the conflicting IN625 column](../docs/thermomechanical_observations.md#laser-deposition) · [Run example 18 with `--steel`](18_diffusivity_inputs.py)
 
 ## GRCop-42 conductivity
 
@@ -184,7 +224,7 @@ print(wall.rho(T))
 
 ## Temperature coverage
 
-[![120 priority combinations. 22 have reference support, 23 observations only, 3 held evidence only and 72 no match.](../docs/assets/plots/priority-evidence.svg)](../materials/priority_coverage.csv)
+[![120 priority combinations. 22 have reference support, 30 observations only, 5 held evidence only and 63 no match.](../docs/assets/plots/priority-evidence.svg)](../materials/priority_coverage.csv)
 
 Counts are distinct temperatures for a property and route. Three LPBF 316L references at the same temperature contribute **one** setpoint. The two AM Inconel 625 conductivity series share **eleven** temperatures. Neither count implies a continuous curve.
 

@@ -76,7 +76,7 @@ def profile_sources():
                 "lower_K": grid[0] if interval else None,
                 "upper_K": grid[-1] if interval else None,
                 "table_temperatures_K": "|".join(map(str, grid))
-                if method in ("point", "linear")
+                if method in ("point", "linear", "secant")
                 else "",
                 "ambient_assumption": series["room"],
                 "ambient_lower_K": data["ambient_window_K"][0]

@@ -514,6 +514,42 @@ def check_flow(page, shots):
         "Incorrect clipboard data",
     )
     require("copied" in page.inner_text("#feedback").lower(), "Copy feedback")
+    page.goto(OUTPUT.as_uri() + "#material/grcop-42-am?property=eps_th&K=500&scale=K")
+    trace = page.inner_text("#traceCard")
+    require(
+        "Mean expansion interpolated" in trace
+        and "293.15 K" in trace
+        and "derived" in trace
+        and "From mean expansion" in page.inner_text("#propertyHeading")
+        and page.locator("#graph circle title").count() == 16
+        and page.locator('#graph path[stroke-linejoin="round"]')
+        .first.get_attribute("d")
+        .count("L")
+        >= 150,
+        "Thermal strain curve, endpoints or reference temperature",
+    )
+    page.click('[data-prop="diffusivity"]')
+    require(
+        "digitized" in page.inner_text("#traceCard")
+        and "±0.4" in page.inner_text("#traceCard")
+        and page.locator("#graph circle title").count() == 8,
+        "GRCop chart precision",
+    )
+    page.goto(
+        OUTPUT.as_uri() + "#material/ss316l-am?property=diffusivity&K=333.35&scale=degC"
+    )
+    require(
+        "LP-DED" in page.inner_text("#traceCard")
+        and "60.2 °C" in page.inner_text("#traceCard")
+        and "three measured entries" in page.inner_text("#traceCard")
+        and page.locator("#graph circle title").count() == 3,
+        "Incorrect 316L build or temperature",
+    )
+    page.select_option("#sampleT", "500")
+    require(
+        "No estimate" in page.inner_text("#propertyHeading"),
+        "Unsupported 316L diffusivity",
+    )
     page.goto(OUTPUT.as_uri() + "#material/6061-am?property=k&K=300&scale=K")
     page.wait_for_selector("#source-9")
     require(

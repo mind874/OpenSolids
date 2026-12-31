@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="636" viewBox="0 0 960 636" role="img" aria-labelledby="title desc">
 <title id="title">AM profile estimates and gaps at 500 K</title>
-<desc id="desc">Nine profiles and five properties. Stars mark proxies. Each other number uses an AM source, including interpolation. A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.</desc>
+<desc id="desc">Nine profiles and five properties. Stars mark proxies. Each other number uses an AM source, including interpolation. ≈ flags one or more inputs read from a chart. A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.</desc>
 <rect width="960" height="636" rx="16" fill="#f8f4e9"/>
 <g font-family="system-ui, sans-serif" fill="#0c283e">
 <path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
@@ -22,11 +22,11 @@
 <rect x="215" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
 <text x="284.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">299.8</text>
 <rect x="360" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="429.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">386.3</text>
+<text x="429.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 386</text>
 <rect x="505" y="152" width="138" height="41" rx="6" fill="#ffe1b7"/>
 <text x="574.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">8933 *</text>
 <rect x="650" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">94.16</text>
+<text x="719.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 94.2</text>
 <rect x="795" y="152" width="138" height="41" rx="6" fill="#ffe1b7"/>
 <text x="864.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">106 *</text>
 <text x="25.00" y="228.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">Inconel 718</text>
@@ -69,19 +69,19 @@
 <text x="429.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">408.7 *</text>
 <rect x="505" y="340" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="574.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<rect x="650" y="340" width="138" height="41" rx="6" fill="#eae9e1"/>
-<text x="719.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="650" y="340" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="719.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 93.4</text>
 <rect x="795" y="340" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="864.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <text x="25.00" y="416.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">AlSi10Mg</text>
 <rect x="215" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">149.6</text>
+<text x="284.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 150</text>
 <rect x="360" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="429.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">854.1</text>
+<text x="429.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 854</text>
 <rect x="505" y="387" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="574.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="650" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">64.92</text>
+<text x="719.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 64.9</text>
 <rect x="795" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
 <text x="864.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">58.46</text>
 <text x="25.00" y="463.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">SS316L</text>
@@ -113,11 +113,12 @@
 <text x="429.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">407.7 *</text>
 <rect x="505" y="528" width="138" height="41" rx="6" fill="#ffe1b7"/>
 <text x="574.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">8533 *</text>
-<rect x="650" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
-<text x="719.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="650" y="528" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="719.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 84.3</text>
 <rect x="795" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="864.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<text x="28.00" y="610.00" text-anchor="start" font-size="21" font-weight="700" fill="#00736d">AM source</text>
-<text x="258.00" y="610.00" text-anchor="start" font-size="21" font-weight="660" fill="#79370d">*  Proxy from another condition or model</text>
+<text x="28.00" y="610.00" text-anchor="start" font-size="20" font-weight="700" fill="#00736d">AM source</text>
+<text x="187.00" y="610.00" text-anchor="start" font-size="20" font-weight="660" fill="#00736d">≈  Chart input</text>
+<text x="385.00" y="610.00" text-anchor="start" font-size="20" font-weight="660" fill="#79370d">*  Other condition or model</text>
 <text x="926.00" y="610.00" text-anchor="end" font-size="21" font-weight="550" fill="#405d69">—  No estimate</text>
 </g></svg>

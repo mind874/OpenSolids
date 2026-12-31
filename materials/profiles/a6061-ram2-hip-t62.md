@@ -62,10 +62,10 @@ Use the linked source ID to keep one dataset, for example `metal.estimate("k", 2
 
 These records cover the family across **all routes**. Check each condition before using it. Observations and review holds stay separate from reference calculations.
 
-| Specimen source, route and pack | Results | Held |
-| --- | ---: | ---: |
-| [aa-adams](https://iopscience.iop.org/article/10.1088/1757-899X/1302/1/012006/pdf) · unknown · `cryogenic` | 20 | 0 |
-| [aa-shenton](https://iopscience.iop.org/article/10.1088/1757-899X/1301/1/012171/pdf) · unknown · `cryogenic` | 12 | 10 |
+| Specimen source, route and pack | Results |
+| --- | ---: |
+| [aa-adams](https://iopscience.iop.org/article/10.1088/1757-899X/1302/1/012006/pdf) · unknown · `cryogenic` | 20 (0 held) |
+| [aa-shenton](https://iopscience.iop.org/article/10.1088/1757-899X/1301/1/012171/pdf) · unknown · `cryogenic` | 12 (10 held) |
 
 ```python
 import opensolids as osl
@@ -79,4 +79,4 @@ print(len(groups))
 
 [← A6061-RAM2 T6](a6061-ram2-t6.md) · [All materials](README.md) · [GRCop-42 AM →](grcop-42-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.6.0 · `0323eaf38728ea52`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0323eaf38728ea52`

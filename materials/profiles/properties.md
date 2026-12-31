@@ -27,11 +27,11 @@ A **proxy** borrows a condition or model. Nearby and nominal room values use the
 | 188 | **[A6061-RAM2](a6061-ram2.md)** · source point · [S01 · A6061-RAM2 · LPBF](a6061-ram2.md#s01) |
 | 162 | **[A6061-RAM2 T6](a6061-ram2-t6.md)** · nominal room value · [S01 · A6061-RAM2 · LPBF](a6061-ram2-t6.md#s01) |
 | 188 | **[A6061-RAM2 HIP T62](a6061-ram2-hip-t62.md)** · source point · [S01 · A6061-RAM2 · LPBF](a6061-ram2-hip-t62.md#s01) |
-| 326.857 | **[GRCop-42 AM](grcop-42-am.md)** · source point · [S01 · GRCop-42 · LPBF](grcop-42-am.md#s01) |
+| 326.857 | **[GRCop-42 AM](grcop-42-am.md)** · mean of inputs · [S01 · GRCop-42 · LPBF](grcop-42-am.md#s01) |
 | 100 | **[AlSi10Mg AM](alsi10mg-am.md)** · nominal room value · [S06 · AlSi10Mg · LPBF](alsi10mg-am.md#s06) |
 | 13.3 | **[SS316L AM](ss316l-am.md)** · source point · [S01 · SS316L · DED](ss316l-am.md#s01) |
 | 10.3 | **[Inconel 625 AM](inconel-625-am.md)** · source point · [S01 · IN625 · LPBF](inconel-625-am.md#s01) |
-| 299.95 | **[GRCop-84 AM](grcop-84-am.md)** · source point · [S01 · GRCop-84 · LPBF](grcop-84-am.md#s01) |
+| 299.95 | **[GRCop-84 AM](grcop-84-am.md)** · mean of inputs · [S01 · GRCop-84 · LPBF](grcop-84-am.md#s01) |
 | 155.066 | **[6061-T6](6061-t6.md)** · equation · [S01 · Al6061-T6 · unspecified](6061-t6.md#s01) |
 | 163.023 | **[6061-T6511](6061-t6511.md)** · **Proxy** · model input · linear estimate · [S03 · 6061 · conventional](6061-t6511.md#s03) |
 | 391.146 | **[C11000](c11000.md)** · nearby room value · [S01 · C11000 · wrought](c11000.md#s01) |
@@ -107,7 +107,10 @@ A **proxy** borrows a condition or model. Nearby and nominal room values use the
 | — | **[Inconel 718 as-deposited](inconel-718-as-deposited.md)** · Preview at 50 °C · [S04 · IN718 · LPBF](inconel-718-as-deposited.md#s04) · [Plots](inconel-718-as-deposited.md#temperature-plots) |
 | 66.2 | **[A6061-RAM2](a6061-ram2.md)** · source point · [S03 · A6061-RAM2 · LPBF](a6061-ram2.md#s03) |
 | 66.2 | **[A6061-RAM2 HIP T62](a6061-ram2-hip-t62.md)** · source point · [S03 · A6061-RAM2 · LPBF](a6061-ram2-hip-t62.md#s03) |
+| 100.033 | **[GRCop-42 AM](grcop-42-am.md)** · mean of chart readings · [S10 · GRCop-42 · LPBF](grcop-42-am.md#s10) |
 | — | **[AlSi10Mg AM](alsi10mg-am.md)** · Preview at 100 °C · [S03 · AlSi10Mg · LPBF](alsi10mg-am.md#s03) · [Plots](alsi10mg-am.md#temperature-plots) |
+| — | **[SS316L AM](ss316l-am.md)** · Preview at 40.2 °C · [S11 · SS316L · LP-DED](ss316l-am.md#s11) · [Plots](ss316l-am.md#temperature-plots) |
+| 90.6 | **[GRCop-84 AM](grcop-84-am.md)** · mean of chart readings · [S07 · GRCop-84 · LPBF](grcop-84-am.md#s07) |
 
 ## Young’s modulus
 
@@ -250,7 +253,9 @@ A **proxy** borrows a condition or model. Nearby and nominal room values use the
 | 62.4175 | **[Inconel 718 AM](inconel-718-am.md)** · **Proxy** · equation · [S11 · IN718 · unspecified](inconel-718-am.md#s11) |
 | 116.236 | **[6061 AM](6061-am.md)** · **Proxy** · equation · [S05 · Al6061-T6 · unspecified](6061-am.md#s05) |
 | — | **[A6061-RAM2](a6061-ram2.md)** · **Proxy** · Preview at -196.15 °C · [S10 · Al6061-modified · unknown](a6061-ram2.md#s10) · [Plots](a6061-ram2.md#temperature-plots) |
+| — | **[GRCop-42 AM](grcop-42-am.md)** · Preview at 100 °C · [S11 · GRCop-42 · LPBF](grcop-42-am.md#s11) · [Plots](grcop-42-am.md#temperature-plots) |
 | — | **[AlSi10Mg AM](alsi10mg-am.md)** · **Proxy** · Preview at -196.15 °C · [S05 · AlSi10Mg · unknown](alsi10mg-am.md#s05) · [Plots](alsi10mg-am.md#temperature-plots) |
+| — | **[GRCop-84 AM](grcop-84-am.md)** · Preview at 100 °C · [S08 · GRCop-84 · LPBF](grcop-84-am.md#s08) · [Plots](grcop-84-am.md#temperature-plots) |
 | 116.236 | **[6061-T6](6061-t6.md)** · equation · [S04 · Al6061-T6 · unspecified](6061-t6.md#s04) |
 | 86.0786 | **[C10100](c10100.md)** · **Proxy** · linear estimate · [S07 · SRM 736 · wrought](c10100.md#s07) |
 | 80.0375 | **[SS316](ss316.md)** · equation · [S04 · SS316 · unspecified](ss316.md#s04) |

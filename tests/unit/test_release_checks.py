@@ -70,7 +70,7 @@ def test_required_runtime_files_and_no_local_database(release):
             if key.startswith("opensolids/observations/") and key.endswith(".json")
         ]
     ) == len(release.OBS_COUNTS)
-    assert release.verify_runtime()["code_version"] == "0.6.0"
+    assert release.verify_runtime()["code_version"] == "0.7.0"
 
 
 def test_do_not_release_with_stale_inventory(release, monkeypatch):
@@ -162,11 +162,12 @@ def test_observation_conversion_and_lookup_inventory():
     result = load_tool("observation_gate").check()
     assert result == {
         "status": "passed",
-        "observations": 2409,
-        "property_keys": 45,
-        "unit_pairs": 16,
-        "uncertainties": 494,
-        "temperature_labels": {"numeric": 1340, "RT": 944, "unknown": 125},
+        "observations": 2593,
+        "property_keys": 46,
+        "unit_pairs": 17,
+        "uncertainties": 522,
+        "withheld_SI": 1,
+        "temperature_labels": {"numeric": 1494, "RT": 950, "unknown": 149},
         "right_censored": {"cycle": 16, "reversal": 19},
     }
 
@@ -179,6 +180,14 @@ def test_observation_gate_detects_semantic_and_one_ulp_drift():
     row = next(
         r for r in db.find(method="dynamic_flexural") if r.uncertainty_SI is not None
     )
+    disputed = db.get(condition_id="tm-fff-dsc", property="cp")
+    for replacement in (
+        {"value_SI": disputed.value},
+        {"uncertainty_SI": disputed.uncertainty},
+        {"holds": {}},
+    ):
+        with pytest.raises(ValueError):
+            gate.check_one(replace(disputed, **replacement))
     reversal = db.find(life_unit="reversal", right_censored=True)[0]
     secant = db.find(property="alpha_mean")[0]
     imperial = db.find(flag="IT Btu assumed")[0]
@@ -215,14 +224,14 @@ def test_review_queue_is_disjoint_from_released_coverage():
         if r["status"] in ("held_only", "missing")
     }
     entries = queue.read_csv("review_queue.csv")
-    assert len(entries) == len(needed) == 75
+    assert len(entries) == len(needed) == 68
     assert {key(r) for r in entries} == set(needed)
     assert Counter(r["next_check"] for r in entries) == {
-        "review_source": 6,
+        "review_source": 5,
         "review_basis": 8,
         "verify_temperature": 3,
         "resolve_hold": 10,
-        "find_evidence": 48,
+        "find_evidence": 42,
     }
     for row in entries:
         target = needed[key(row)]
@@ -241,9 +250,9 @@ def test_review_queue_is_disjoint_from_released_coverage():
         )
         assert bool(row["archive_hold_ids"]) == bool(int(row["archive_holds"]))
         assert bool(row["archive_sources"]) == bool(int(row["archive_rows"]))
-    assert sum(int(r["archive_rows"]) for r in entries) == 572
-    assert sum(int(r["archive_holds"]) for r in entries) == 252
-    assert sum(int(r["of_which_measured"]) for r in entries) == 282
+    assert sum(int(r["archive_rows"]) for r in entries) == 551
+    assert sum(int(r["archive_holds"]) for r in entries) == 251
+    assert sum(int(r["of_which_measured"]) for r in entries) == 265
 
 
 def test_profile_controls_cover_all_sources_and_input_conversions(
@@ -255,15 +264,15 @@ def test_profile_controls_cover_all_sources_and_input_conversions(
         "status": "passed",
         "profiles": 22,
         "am_profiles": 13,
-        "series_uses": 215,
-        "distinct_input_rows": 456,
-        "lookup_probes": 5619,
-        "expected_refusals": 1071,
-        "replayed_knots": 315,
+        "series_uses": 220,
+        "distinct_input_rows": 601,
+        "lookup_probes": 5880,
+        "expected_refusals": 1127,
+        "replayed_knots": 366,
         "standalone_source_ids": 36,
         "standalone_controls": 102,
         "standalone_values": 465,
-        "checked_table_values_including_reuse": 978,
+        "checked_table_values_including_reuse": 1029,
         "linked_equations": 11,
         "handbook_fits": 8,
         "handbook_checks": 9562,

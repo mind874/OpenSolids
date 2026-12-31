@@ -1,16 +1,18 @@
 # Where additional measurements would help
 
-The [review queue](../../materials/review_queue.csv) covers 75 cells in the [priority matrix](../../materials/priority_coverage.csv). The distributed edition has 72 without matching evidence and three with only held results. A cell is one material family, manufacturing route and property. Exact temperatures, processing details and specimen alignment still matter within a cell.
+The [review queue](../../materials/review_queue.csv) covers 68 cells in the [priority matrix](../../materials/priority_coverage.csv). The distributed edition has 63 without matching evidence and five with only held results. A cell is one material family, manufacturing route and property. Exact temperatures, processing details and specimen alignment still matter within a cell.
 
-## Start with six source checks
+## Start with five source checks
 
 | Material and route | Properties | Evidence to inspect before distribution |
 | --- | --- | --- |
 | AM IN625 | Heat capacity and diffusivity | Two [Graham and King results](https://www.osti.gov/servlets/purl/2396429#page=4) at 100 °C. Confirm the IN-P3 label using the [companion paper, Table 2](https://www.osti.gov/servlets/purl/2396436). The introductory label conflicts with the results. Preserve the stated treatment and the pooling assumption. |
-| AM SS316L | Heat capacity and diffusivity | Four DSC results and 17 diffusivity results with numerical temperatures and no hold. [Tables I–III](https://www.osti.gov/servlets/purl/2396429#page=3) cover several machines. Table II reports directional diffusivity for SS-P2. It supplies no directional heat capacity. The pooled diffusivity discrepancy stays on hold. |
+| AM SS316L | Heat capacity | Four DSC results at 100 °C have no hold. The [LENS flash tests](../thermomechanical_observations.md#laser-deposition) already supply diffusivity for a different process. [Tables I–III](https://www.osti.gov/servlets/purl/2396429#page=3) cover several machines. Table II reports directional diffusivity for SS-P2. It supplies no directional heat capacity. The pooled diffusivity discrepancy stays on hold. |
 | Wrought SS316 | Yield and ultimate tensile strength | One Type 316 heat in [ORNL-5384, Tables 5–8](https://www.osti.gov/servlets/purl/5212341#page=33). There are 129 yield and 130 ultimate results outside the local holds. Keep the products, gauges and anneals separate. All 132 tests come from the same heat. |
 
-This is a source review list. Confirm redistribution terms and the original test records for each source. The project has no verified open redistribution license for these extracts. The installed numerical and observation catalogs exclude them.
+This is a source review list. Confirm redistribution terms and the original test records for each source. The project has no verified open redistribution license for these extracts. The installed numerical and observation catalogs exclude them. With the two original reports, the optional [Graham and King reader](../thermomechanical_observations.md#read-local-reports) reproduces the pre-irradiation measurements separately.
+
+One additional lead, outside the archive counts, is the [Kozlovsky et al. study of selectively melted 316L](https://journals.rcsi.science/0869-8635/article/view/507180) ([DOI](https://doi.org/10.63430/TIA202605016)). The abstract mentions calorimetry, flash testing and two print orientations. Inspect the full tables, sample-specific temperature limits, uncertainty definitions and reuse terms before importing any values.
 
 ## Read the queue
 
@@ -18,13 +20,13 @@ Each row has one suggested next check. The categories follow this order so that 
 
 | Next check | Cells | Meaning |
 | --- | ---: | --- |
-| `review_source` | 6 | A local record carries a measured label, a numerical test temperature, an SI value and no active hold. Review the sources above. |
+| `review_source` | 5 | A local record carries a measured label, a numerical test temperature, an SI value and no active hold. Review the sources above. |
 | `review_basis` | 8 | A numerical record is available only on a different basis, such as a typical or reported value. Distinguish [C10100](https://alloys.copper.org/alloy/C10100) from [C11000](https://alloys.copper.org/alloy/C11000). Check the underlying references in [NIST Monograph 177, Tables 7.2 and 7.8](https://doi.org/10.6028/NIST.MONO.177) before attributing heat capacity to a particular stock. |
 | `verify_temperature` | 3 | Recover a test temperature for the C101 modulus or 6061-T6511 yield measurements. For CuCrZr density, the [Xie paper, §2.3](https://www.sciencedirect.com/science/article/pii/S2238785425027139) gives an approximate input to the conductivity calculation. Seek the coupon, method details and temperature before using it independently. |
 | `resolve_hold` | 10 | Only disputed results match. Inspect the hold IDs and the specific measurements involved. For GRCop expansion, keep [mean expansion and local slopes](../expansion_observations.md) separate. |
-| `find_evidence` | 48 | Neither the distributed catalogs nor the checked local collection contains a matching record. Other laboratories may have data. |
+| `find_evidence` | 42 | Neither the distributed catalogs nor the checked local collection contains a matching record. Other laboratories may have data. |
 
-The counts cover **572 additional local records** from 19 source IDs. Of these, 252 are held, 310 have a numerical temperature and SI value without a hold, and 10 have an unknown temperature without a hold. Of the 310, 282 carry the measured label. No row in this queue has been approved for evaluation. The counts cannot establish statistical independence. One paper can have several source IDs.
+The counts cover **551 additional local records** from 19 source IDs. Of these, 251 are held, 293 have a numerical temperature and SI value without a hold, and seven have an unknown temperature without a hold. Of the 293, 265 carry the measured label. No row in this queue has been approved for evaluation. The counts cannot establish statistical independence. One paper can have several source IDs.
 
 The [generator](../../tools/priority_review.py) uses only reconciled local rows and removes stable IDs already in either released catalog. The same family, route and property must all match. A route-unspecified NIST fit cannot fill a wrought gap. A certifying heat treatment cannot supply a test temperature. Rows available under a different property definition are excluded. The archive's AM 6061 sources include [additive friction stir deposition](https://vtechworks.lib.vt.edu/bitstream/handle/10919/111285/Wells_MC_T_2022.pdf?isAllowed=y&sequence=1#page=111) and [material extrusion](https://doi.org/10.3390/jmmp9120396). These deposits cannot satisfy the wrought 6061 scopes. The archive columns describe only the additional records. The separate `installed_holds` column counts held results in the distributed catalog.
 

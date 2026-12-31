@@ -61,7 +61,7 @@ def test_figures_have_captions_and_no_network_dependencies():
             for attr, value in node.items():
                 assert not attr.startswith("on") and not attr.endswith("href")
                 assert "url(" not in value.lower()
-    assert len(titles) == 8
+    assert len(titles) == 10
 
 
 def test_grcop_points_from_two_disjoint_studies():
@@ -93,7 +93,7 @@ def test_am_snapshot_keeps_gaps_and_proxies():
     assert {(r["profile"], r["property"]) for r in rows} == {
         (n, key) for n in profiles for key in keys
     }
-    assert Counter(r["status"] for r in rows) == {"gap": 15, "AM": 15, "proxy": 15}
+    assert Counter(r["status"] for r in rows) == {"gap": 13, "AM": 17, "proxy": 15}
     for row in rows:
         metal = osl.get(row["profile"])
         assert row["T_K"] == "500" and row["profile_revision"] == metal.revision
@@ -110,6 +110,7 @@ def test_am_snapshot_keeps_gaps_and_proxies():
         assert row["source_id"] == e.source.identifier
         assert row["row_ids"] == "|".join(e.row_ids)
         assert row["method"] == e.method
+        assert row["input_basis"] == "|".join(e.input_basis)
         assert row["proxy_reason"] == e.proxy
         assert row["status"] == ("proxy" if e.proxy else "AM")
 
@@ -175,7 +176,7 @@ def test_expansion_uses_unheld_means_at_the_original_endpoints(capsys):
 def test_series_index_preserves_discrete_and_ambient_support():
     records = read(ROOT / "materials/profile_sources.csv")
     index = {(r["profile"], int(r["series_number"])): r for r in records}
-    assert len(index) == len(records) == 215
+    assert len(index) == len(records) == 220
     assert {p for p, _ in index} == set(osl.profiles())
     for name in osl.profiles():
         data = osl.get(name).describe()
@@ -192,3 +193,52 @@ def test_series_index_preserves_discrete_and_ambient_support():
                 assert not row["lower_K"] and not row["upper_K"]
             ids = json.loads(row["row_ids_by_temperature"] or "[]")
             assert ids == [list(group) for group in series["row_ids"]]
+
+
+@pytest.mark.parametrize(
+    ("name", "count", "options"),
+    [("grcop-diffusivity", 40, []), ("316l-diffusivity", 9, ["--steel"])],
+)
+def test_diffusivity_plots_match_individual_measurements_and_script(
+    name, count, options, monkeypatch, capsys
+):
+    import sys
+    from collections import defaultdict
+
+    records = table(name)
+    assert len(records) == len({r["row_id"] for r in records}) == count
+    db = osl.observations.bundled()
+    inputs = defaultdict(list)
+    for r in records:
+        reading = db.get(r["row_id"])
+        assert not reading.held and reading.property == "diffusivity"
+        assert reading.condition_id == r["condition_id"] and reading.unit == "mm^2/s"
+        assert "https://doi.org/" + reading.source.doi == r["source"]
+        assert r["input_mm2_s"] == reading.original["value"]
+        assert r["basis"] == reading.basis and reading.T_K == float(r["T_K"])
+        assert r["locator"] == reading.locator
+        if options:
+            assert (
+                r["chart_allowance_mm2_s"] == ""
+                and int(r["table_row"]) == reading.history["table_data_row"]
+            )
+        else:
+            assert r["chart_allowance_mm2_s"] == "0.4" and not r["table_row"]
+        inputs[r["profile"], reading.T_K].append(r)
+    for (profile, T), group in inputs.items():
+        trace = osl.get(profile).estimate("diffusivity", T, units="mm^2/s")
+        assert set(trace.row_ids) == {r["row_id"] for r in group}
+        assert {float(r["profile_mean_mm2_s"]) for r in group} == {trace.value}
+        assert trace.value == pytest.approx(
+            math.fsum(float(r["input_mm2_s"]) for r in group) / len(group), rel=1e-14
+        )
+    script = str(ROOT / "examples/18_diffusivity_inputs.py")
+    monkeypatch.setattr(sys, "argv", [script, *options])
+    runpy.run_path(script, run_name="__main__")
+    assert capsys.readouterr().out == (ASSETS / f"tables/{name}.csv").read_text(
+        encoding="utf-8"
+    )
+    svg = ElementTree.fromstring((ASSETS / f"plots/{name}.svg").read_bytes())
+    markers = svg.findall(".//{*}circle/{*}title") + svg.findall(".//{*}rect/{*}title")
+    assert len([m for m in markers if "mm²/s" in m.text]) == count
+    assert len(svg.findall(".//{*}polyline")) == (0 if options else 2)

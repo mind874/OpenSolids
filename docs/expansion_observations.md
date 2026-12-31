@@ -47,6 +47,8 @@ Each accepted sample has 16 endpoints from 100 through 850 °C. Sample IDs refer
 - **Sample exclusions.** GRCop-42 samples 2 and 6 repeat all tabular values from 50 °C onward in both tables and share a plot in C. Appendix E repeats a plot for samples 2 and 3. We excluded 2, 3 and 6 pending clarification. Sample 8 lacks a column in both tables.
 - **Endpoint exclusions.** The two 25 °C rows repeat after column realignment. We omitted 25 °C and the neighboring 50 °C row. The authors discuss push-rod creep above 900 °C. We also omitted the 900 °C boundary. These choices do not demonstrate absence of creep in retained observations.
 
+The separate [thermomechanical pack](thermomechanical_observations.md#free-thermal-strain) reconstructs 96 dimensionless strains from these same 96 unheld coefficients. Each strain records its parent ID. Count the pair once when grouping tests.
+
 ## Audit and credit
 
 `history["table"]` identifies the source appendix, specimen column counting from 1 after the temperature column, and the text origin within the embedded EMF. `history["verification_plot"]` identifies the comparison panel and pixel calibration. `support` records separate SHA-256 digests for the DOCX, EMF and PNG.

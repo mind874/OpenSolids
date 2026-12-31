@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="546" viewBox="0 0 960 546" role="img" aria-labelledby="title desc">
+<title id="title">Laser flash measurements of LENS 316L at three temperatures</title>
+<desc id="desc">Each strip contains the three Table 3 readings in printed order and their arithmetic mean. Vertical offsets distinguish entries with similar values. Adapted from Adamczyk et al., Table 3, doi:10.1016/j.measurement.2022.111955, CC BY 4.0.</desc>
+<rect width="960" height="546" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Three readings per temperature</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">316L  /  LENS</text>
+<text x="32.00" y="122.00" text-anchor="start" font-size="21" font-weight="720" fill="#0c283e">Test</text>
+<circle cx="210.00" cy="114.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Individual reading</title></circle>
+<text x="228.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Table entry</text>
+<path d="M459.00 101.00L459.00 127.00" stroke="#c54b15" stroke-width="5"/>
+<text x="478.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Profile mean</text>
+<text x="921.00" y="122.00" text-anchor="end" font-size="21" font-weight="720" fill="#0c283e">Mean</text>
+<rect x="22" y="148" width="916" height="92" rx="8" fill="#e8ede6"/>
+<text x="34.00" y="202.00" text-anchor="start" font-size="22" font-weight="680" fill="#0c283e">40.2 °C</text>
+<rect x="22" y="253" width="916" height="92" rx="8" fill="#f0ebde"/>
+<text x="34.00" y="307.00" text-anchor="start" font-size="22" font-weight="680" fill="#0c283e">60.2 °C</text>
+<rect x="22" y="358" width="916" height="92" rx="8" fill="#e8ede6"/>
+<text x="34.00" y="412.00" text-anchor="start" font-size="22" font-weight="680" fill="#0c283e">80.2 °C</text>
+<path d="M160.00 149.00L160.00 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="160.00" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">4.80</text>
+<path d="M247.50 149.00L247.50 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="247.50" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">4.85</text>
+<path d="M335.00 149.00L335.00 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="335.00" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">4.90</text>
+<path d="M422.50 149.00L422.50 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="422.50" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">4.95</text>
+<path d="M510.00 149.00L510.00 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="510.00" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">5.00</text>
+<path d="M597.50 149.00L597.50 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="597.50" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">5.05</text>
+<path d="M685.00 149.00L685.00 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="685.00" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">5.10</text>
+<path d="M772.50 149.00L772.50 450.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="772.50" y="480.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">5.15</text>
+<path d="M413.17 159.00L413.17 229.00" stroke="#c54b15" stroke-width="5"/>
+<text x="921.00" y="202.00" text-anchor="end" font-size="24" font-weight="720" fill="#c54b15">4.945</text>
+<circle cx="289.50" cy="172.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 1 · 4.874 mm²/s</title></circle>
+<circle cx="662.25" cy="194.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 2 · 5.087 mm²/s</title></circle>
+<circle cx="287.75" cy="216.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 3 · 4.873 mm²/s</title></circle>
+<path d="M433.58 264.00L433.58 334.00" stroke="#c54b15" stroke-width="5"/>
+<text x="921.00" y="307.00" text-anchor="end" font-size="24" font-weight="720" fill="#c54b15">4.956</text>
+<circle cx="504.75" cy="277.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 4 · 4.997 mm²/s</title></circle>
+<circle cx="546.75" cy="299.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 5 · 5.021 mm²/s</title></circle>
+<circle cx="249.25" cy="321.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 6 · 4.851 mm²/s</title></circle>
+<path d="M662.25 369.00L662.25 439.00" stroke="#c54b15" stroke-width="5"/>
+<text x="921.00" y="412.00" text-anchor="end" font-size="24" font-weight="720" fill="#c54b15">5.087</text>
+<circle cx="616.75" cy="382.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 7 · 5.061 mm²/s</title></circle>
+<circle cx="683.25" cy="404.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 8 · 5.099 mm²/s</title></circle>
+<circle cx="686.75" cy="426.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Table 3, row 9 · 5.101 mm²/s</title></circle>
+<text x="466.00" y="520.00" text-anchor="middle" font-size="22" font-weight="680" fill="#0c283e">Thermal diffusivity (mm²/s)</text>
+</g></svg>

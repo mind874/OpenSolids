@@ -215,6 +215,11 @@ def exercise(page, browser_log, network_log, shots):
                 button.startswith("≥ ") == (row.get("event_observed") is False),
                 f"Censoring label {uid}",
             )
+            if "tm-tosto-cp" in row.get("holds", {}):
+                require(
+                    warning and "Withheld" in record and "0.54" in button,
+                    "Disputed heat capacity must retain the printed value and suppress SI",
+                )
             loading = row.get("loading", {})
             if "stress_MPa" in loading:
                 require(loading["stress_MPa"] + " MPa initial" in reading, uid)
@@ -263,7 +268,7 @@ def exercise(page, browser_log, network_log, shots):
                     )
             checked += 1
             held += warning
-    require(checked == 2869 and held == 217, "Unexpected explorer inventory")
+    require(checked == 3053 and held == 233, "Unexpected explorer inventory")
     page.fill("#term", "in718-lpbf-as-deposited")
     page.select_option("#property", "k")
     page.locator("#testGraph [data-test]").nth(4).click()

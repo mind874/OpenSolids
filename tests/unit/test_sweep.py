@@ -76,8 +76,9 @@ def test_explicit_missing_policy_does_not_hide_other_errors():
         copper.sweep("k", [250], units="Pa", missing="none")
     with pytest.raises(osl.NoEstimateError, match="source"):
         copper.sweep("k", [250], source="bogus", missing="none")
+    assert copper.sweep("diffusivity", [250], missing="none") == (None,)
     with pytest.raises(osl.NoEstimateError, match="no diffusivity"):
-        copper.sweep("diffusivity", [250], missing="none")
+        osl.get("IN625 AM").sweep("diffusivity", [250], missing="none")
     with pytest.raises(ValueError, match="Unknown property"):
         copper.sweep("bogus", [250], missing="none")
     with pytest.raises(ValueError, match="missing"):

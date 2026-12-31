@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1317" viewBox="0 0 1120 1317" role="img" aria-labelledby="name desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1613" viewBox="0 0 1120 1613" role="img" aria-labelledby="name desc">
 <title id="name">SS316L AM · property estimates</title>
 <desc id="desc">Temperature in kelvin. Each line represents a single source or fixed group. Circles mark tabulated values. Dashed traces use proxies. Nominal values without temperatures appear in the accompanying table.</desc>
-<rect width="1120" height="1317" rx="10" fill="#f5f1e8"/>
+<rect width="1120" height="1613" rx="10" fill="#f5f1e8"/>
 <g font-family="system-ui,sans-serif" fill="#0c283e">
 <rect width="1120" height="72" fill="#0c283e"/>
 <text x="26" y="33" fill="#fff5db" font-size="24" font-weight="750">SS316L AM</text>
@@ -91,6 +91,25 @@
 </g>
 <g transform="translate(560 378)">
 <rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
+<text x="32" y="33" font-size="18" font-weight="700">Thermal diffusivity  ·  mm²/s</text>
+<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
+<path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">300</text>
+<path d="M230.67 59v159" stroke="#edf2f3"/><text x="230.67" y="240" font-size="13" text-anchor="middle" fill="#466371">320</text>
+<path d="M373.33 59v159" stroke="#edf2f3"/><text x="373.33" y="240" font-size="13" text-anchor="middle" fill="#466371">340</text>
+<path d="M516.00 59v159" stroke="#edf2f3"/><text x="516.00" y="240" font-size="13" text-anchor="middle" fill="#466371">360</text>
+<path d="M88 218.00h428" stroke="#dfe9e9"/><text x="77" y="222.00" font-size="13" text-anchor="end" fill="#466371">4.9</text>
+<path d="M88 178.25h428" stroke="#dfe9e9"/><text x="77" y="182.25" font-size="13" text-anchor="end" fill="#466371">4.95</text>
+<path d="M88 138.50h428" stroke="#dfe9e9"/><text x="77" y="142.50" font-size="13" text-anchor="end" fill="#466371">5</text>
+<path d="M88 98.75h428" stroke="#dfe9e9"/><text x="77" y="102.75" font-size="13" text-anchor="end" fill="#466371">5.05</text>
+<path d="M88 59.00h428" stroke="#dfe9e9"/><text x="77" y="63.00" font-size="13" text-anchor="end" fill="#466371">5.1</text>
+<path d="M183.23 182.49 L325.90 173.22 L468.56 69.34" fill="none" stroke="#00756c" stroke-width="2.6"/>
+<circle cx="183.23" cy="182.49" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
+<circle cx="325.90" cy="173.22" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
+<circle cx="468.56" cy="69.34" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
+<path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">S11</text>
+</g>
+<g transform="translate(0 674)">
+<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
 <text x="32" y="33" font-size="18" font-weight="700">Young’s modulus  ·  GPa</text>
 <text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
 <path d="M88.00 59v159" stroke="#edf2f3"/><text x="88.00" y="240" font-size="13" text-anchor="middle" fill="#466371">250</text>
@@ -115,7 +134,7 @@
 <circle cx="440.31" cy="202.10" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
 <path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S08 proxy</text>
 </g>
-<g transform="translate(0 674)">
+<g transform="translate(560 674)">
 <rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
 <text x="32" y="33" font-size="18" font-weight="700">Dynamic modulus  ·  GPa</text>
 <text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
@@ -141,7 +160,7 @@
 <circle cx="440.31" cy="188.19" r="4.2" fill="#00756c" stroke="white" stroke-width="1"/>
 <path d="M37 263h24" stroke="#00756c" stroke-width="3"/><text x="67" y="267" font-size="13" fill="#00756c" font-weight="600">S02</text>
 </g>
-<g transform="translate(560 674)">
+<g transform="translate(0 970)">
 <rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
 <text x="32" y="33" font-size="18" font-weight="700">Poisson’s ratio</text>
 <text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
@@ -160,7 +179,7 @@
 <circle cx="440.31" cy="138.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
 <path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S09 proxy</text>
 </g>
-<g transform="translate(0 970)">
+<g transform="translate(560 970)">
 <rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
 <text x="32" y="33" font-size="18" font-weight="700">Mean expansion  ·  ppm/K</text>
 <text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
@@ -177,7 +196,7 @@
 <circle cx="496.85" cy="59.00" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
 <path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S06 proxy</text>
 </g>
-<g transform="translate(560 970)">
+<g transform="translate(0 1266)">
 <rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>
 <text x="32" y="33" font-size="18" font-weight="700">Expansion input  ·  ppm/K</text>
 <text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>
@@ -202,4 +221,4 @@
 <circle cx="440.31" cy="85.50" r="4.2" fill="#ac4514" stroke="white" stroke-width="1"/>
 <path d="M37 263h24" stroke="#ac4514" stroke-width="3" stroke-dasharray="7 4"/><text x="67" y="267" font-size="13" fill="#ac4514" font-weight="600">S10 proxy</text>
 </g>
-<text x="26" y="1299" font-size="15" fill="#415466">OpenSolids · Preliminary estimates only</text></g></svg>
+<text x="26" y="1595" font-size="15" fill="#415466">OpenSolids · Preliminary estimates only</text></g></svg>

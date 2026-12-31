@@ -79,6 +79,7 @@ METHODS = {
     "nominal": "nominal room value",
     "point": "source point",
     "linear": "linear estimate",
+    "secant": "strain from interpolated mean expansion",
     "equation": "equation",
     "polynomial": "published fit",
     "handbook": "handbook fit",
@@ -238,6 +239,15 @@ def property_link(key, *, here=False):
 def basis_for(s, method):
     proxy = "**Proxy** · " if s["proxy"] else ""
     model = "model input · " if s["origin"].endswith("model") else ""
+    if method == "point":
+        if s["method"] == "secant":
+            return proxy + "strain from mean expansion"
+        if s["origin"] in ("observation_mean", "reference_mean"):
+            return proxy + (
+                "mean of chart readings"
+                if "digitized" in s["input_basis"]
+                else "mean of inputs"
+            )
     return proxy + model + METHODS[method]
 
 
@@ -312,7 +322,9 @@ def export():
         "Direct numeric, direct ambient, proxy numeric, then proxy ambient. "
         "Ambient applies only when room is true, within ambient_window_K. "
         "For ambient use the knot closest to 298.15 K or the single nominal value.",
-        "support": "Only linear series interpolate. Point series require exact setpoints. "
+        "support": "Point series require exact setpoints. Linear series interpolate values. "
+        "For secant series, interpolate value/(T-reference_K) linearly, then multiply by "
+        "the requested interval T-reference_K. Stay within the closed setpoint range. "
         "For equations use the installed fit in material_ids. For polynomial series evaluate "
         "sum(c[i]*T**i) with coefficients in ascending order and T in K. "
         "For handbook fits, use the coefficients with the expression in source.notes, or call estimate. "
@@ -440,6 +452,17 @@ def preview(entry):
         zip(model._series, data["series"], strict=True)
     ):
         record["points"], record["breaks"] = plotted(series)
+        if series.method == "secant":
+            # Preserve the actual inputs as markers. Between them the product of
+            # the interval and the linear mean coefficient is curved.
+            lo, hi = series.temperatures[0], series.temperatures[-1]
+            grid = sorted(set(series.temperatures).union(np.linspace(lo, hi, 151)))
+            strain = model.eps_th(
+                grid, units=UNITS["eps_th"][1], source=series.source.identifier
+            )
+            record["line_points"] = [
+                [float(x), tidy(y)] for x, y in zip(grid, strain, strict=True)
+            ]
         record["number"] = i
         record["nominal"] = (
             tidy(convert_values(series.values[0], series.unit, UNITS[series.key][1]))
@@ -592,11 +615,17 @@ def figure(data):
             )
             dash = ' stroke-dasharray="7 4"' if s["proxy"] else ""
             pts = s["points"]
-            if s["method"] in ("linear", "equation", "polynomial", "handbook"):
+            if s["method"] in (
+                "linear",
+                "secant",
+                "equation",
+                "polynomial",
+                "handbook",
+            ):
                 path = " ".join(
                     ("M" if i == 0 or i in s["breaks"] else "L")
                     + f"{sx(px):.2f} {sy(py):.2f}"
-                    for i, (px, py) in enumerate(pts)
+                    for i, (px, py) in enumerate(s.get("line_points", pts))
                 )
                 out.append(
                     f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2.6"{dash}/>'
@@ -674,12 +703,17 @@ def evidence_lines(family):
     if obs:
         lines += [
             "",
-            "| Specimen source, route and pack | Results | Held |",
-            "| --- | ---: | ---: |",
+            "| Specimen source, route and pack | Results |",
+            "| --- | ---: |",
         ]
         for (_, r, p, s), rows in sorted(obs.items()):
+            pack = (
+                f"[`{p}`](../../docs/thermomechanical_observations.md)"
+                if p == "thermomechanical"
+                else f"`{p}`"
+            )
             lines.append(
-                f"| [{s}]({rows[0].source.url}) · {r} · `{p}` | {len(rows)} | {sum(row.held for row in rows)} |"
+                f"| [{s}]({rows[0].source.url}) · {r} · {pack} | {len(rows)} ({sum(row.held for row in rows)} held) |"
             )
     lines += ["", "```python", "import opensolids as osl"]
     if refs:
@@ -743,6 +777,23 @@ def page(data, chart, neighbors):
     ]
     if related_links:
         top += [f"**Related profiles**  {related_links}", ""]
+    examples = {
+        "GRCop-42 AM": ("grcop-diffusivity", "Compare five build groups"),
+        "GRCop-84 AM": ("grcop-diffusivity", "Compare five build groups"),
+        "SS316L AM": ("316l-diffusivity", "Inspect all nine flash readings"),
+        "Inconel 625 AM": ("inconel-625-by-process", "Compare deposition routes"),
+        "Inconel 625": ("inconel-625-by-process", "Compare deposition routes"),
+        "AlSi10Mg AM": ("alsi10mg-yield-strength", "Compare build orientations"),
+        "CuCrZr AM": ("cucrzr-heat-treatments", "Compare heat treatments"),
+        "Inconel 718 as-deposited": (
+            "inconel-718-thermal-properties",
+            "Plot a temperature sweep",
+        ),
+    }
+    if name in examples:
+        destination, text = examples[name]
+        top += [f"**Example**  [{text}](../../examples/plots.md#{destination})", ""]
+
     top += [
         "## Use in Python",
         "",

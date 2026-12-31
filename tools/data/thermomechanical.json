@@ -1,0 +1,502 @@
+{
+  "sources": {
+    "tm-chen": {
+      "title": "Thermophysical properties of additively manufactured (AM) GRCop-42 and GRCop-84",
+      "year": "2023",
+      "publisher": "Elsevier",
+      "authors": "Yehong Chen, Congyuan Zeng, Huan Ding, Selami Emanet, Paul R. Gradl, David L. Ellis and Shengmin Guo",
+      "doi": "10.1016/j.mtcomm.2023.106665",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2352492823013569-gr3_lrg.jpg",
+      "sha256": "a396de8903bae2f773325d46218ee672a24451731c8dfc81923869b1fa28dc0c",
+      "sha256_basis": "Publisher Fig. 3 JPEG (2994 × 906 pixels). The data use only the two diffusivity panels.",
+      "version": "Materials Today Communications 36, 106665, §§2.1, 2.3–2.4 and 3.2, Table 1, Fig. 3a–b",
+      "changes": "Read five resolvable series from the diffusivity figure. Recorded chart precision, test history and distinct build settings."
+    },
+    "tm-adamczyk": {
+      "title": "A methodology to determine the thermal diffusivity of additively manufactured jet engine blades based on laser-induced temperature field",
+      "year": "2022",
+      "publisher": "Elsevier",
+      "authors": "Wojciech Adamczyk, Sebastian Pawlak, Tomasz Durejko, Magdalena Łazińska, Ryszard Białecki, Helcio R.B. Orlande, Agata Widuch and Marek Polański",
+      "doi": "10.1016/j.measurement.2022.111955",
+      "url": "https://doi.org/10.1016/j.measurement.2022.111955",
+      "sha256": "503a6c87619b3464094b8ef63cde74ea6969bbb752e749b0bd3a10619aaf6d53",
+      "sha256_basis": "Normalized transcription of the 64 decimal fields in Table 3, in row order, separated by single spaces. No article file digest.",
+      "version": "Measurement 203, 111955, §2, Tables 1 and 3, Fig. 13",
+      "changes": "Selected the 316L and IN625 columns of the commercial flash tests. Kept individual entries and checked the pooled statistics against the labeled targets in Fig. 13."
+    },
+    "tm-tosto": {
+      "title": "Correlation between ultimate tensile strength and thermal conductivity of 316L metal parts obtained through fused filament fabrication",
+      "year": "2026",
+      "publisher": "Springer Nature",
+      "authors": "C. Tosto, L. Saitta, R. Barbagallo, G. Mirone, I. Blanco and G. Cicala",
+      "doi": "10.1007/s40436-026-00594-z",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40436-026-00594-z.pdf",
+      "sha256": "7d7342a25bf873254a9996dbaccf1a7757c835f09c5677b788415e8977ed56fc",
+      "sha256_basis": "Publisher PDF of the full article.",
+      "version": "Advances in Manufacturing 14, 973–990, §§2.1–2.2, pp. 977–980, Tables 1, 4 and 5",
+      "changes": "Transcribed three filament settings, sintered results and reported spreads. Flagged unit and tensile summary conflicts."
+    },
+    "tm-chierici": {
+      "title": "Hybrid manufacturing of steel construction parts via arc welding of LPBF-produced and hot-rolled stainless steels",
+      "year": "2024",
+      "publisher": "Springer Nature",
+      "authors": "Martina Chierici, Ali Gökhan Demir, Alper Kanyilmaz, Filippo Berto, Carlo Andrea Castiglioni and Barbara Previtali",
+      "doi": "10.1007/s40964-023-00466-z",
+      "url": "https://link.springer.com/content/pdf/10.1007/s40964-023-00466-z.pdf",
+      "sha256": "ec7155ce0204914f652942f8fe67b3d9debfe923c776e9ce7fe365d6b1409200",
+      "sha256_basis": "Publisher PDF of the full article.",
+      "version": "Progress in Additive Manufacturing 9, 471–492, §§2.1–2.5, Table 1 and Figs. 5 and 10",
+      "changes": "Read the unwelded base metal bars and standard errors from Fig. 10. Kept gauge configurations and hot-rolled controls separate."
+    },
+    "tm-promakhov": {
+      "title": "The Strength of Inconel 625, Manufactured by the Method of Direct Laser Deposition under Sub-Microsecond Load Duration",
+      "year": "2021",
+      "publisher": "MDPI",
+      "authors": "Vladimir Promakhov, Nikita Schulz, Alexander Vorozhtsov, Andrey Savinykh, Gennady Garkushin, Sergey Razorenov and Olga Klimova-Korsmik",
+      "doi": "10.3390/met11111796",
+      "url": "https://mdpi-res.com/d_attachment/metals/metals-11-01796/article_deploy/metals-11-01796.pdf",
+      "sha256": "eed53ac7abd9dab5fd9add97bf9e4d8ac8be2b66c4937bfdb78ffc61964dd0d4",
+      "sha256_basis": "Publisher PDF of the full article.",
+      "version": "Metals 11, 1796, §2, Table 1 and p. 3",
+      "changes": "Selected the initial density from hydrostatic weighing. Excluded shock data and distinguished the feedstock from the deposit."
+    }
+  },
+  "chen": {
+    "temperatures_C": [
+      25,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "axes_px": {
+      "a": [
+        177,
+        1446,
+        91.5,
+        727
+      ],
+      "b": [
+        1685.5,
+        2951,
+        90,
+        722
+      ]
+    },
+    "panels": {
+      "a": {
+        "42-6": [
+          229.1,
+          261.0,
+          293.4,
+          325.3,
+          351.2,
+          377.3,
+          411.6,
+          450.4
+        ],
+        "42-7": [
+          173.8,
+          202.5,
+          232.0,
+          261.4,
+          288.9,
+          314.9,
+          344.2,
+          388.3
+        ],
+        "42-8": [
+          187.8,
+          218.9,
+          251.4,
+          281.1,
+          310.2,
+          338.1,
+          368.9,
+          411.3
+        ]
+      },
+      "b": {
+        "84-1": [
+          267.0,
+          300.9,
+          330.3,
+          356.3,
+          381.9,
+          404.7,
+          435.6,
+          477.5
+        ],
+        "84-2": [
+          322.0,
+          352.8,
+          378.9,
+          401.5,
+          425.8,
+          448.3,
+          476.1,
+          514.8
+        ]
+      }
+    },
+    "legend_xy_px": {
+      "42-6": [
+        573,
+        587
+      ],
+      "42-7": [
+        253,
+        653
+      ],
+      "42-8": [
+        573,
+        653
+      ],
+      "84-1": [
+        2645,
+        193
+      ],
+      "84-2": [
+        2645,
+        325
+      ]
+    },
+    "builds": {
+      "42-6": [
+        "D",
+        "EOS M290",
+        40,
+        "carbon fiber brush",
+        null,
+        null
+      ],
+      "42-7": [
+        "E",
+        "EOS M400-4",
+        60,
+        "steel",
+        83.3,
+        "stripes"
+      ],
+      "42-8": [
+        "F",
+        "EOS M290",
+        45,
+        "carbide",
+        90.3,
+        null
+      ],
+      "84-1": [
+        "G",
+        "Concept M2",
+        30,
+        "rubber",
+        100.0,
+        "checkered"
+      ],
+      "84-2": [
+        "H",
+        "EOS M290",
+        40,
+        "steel",
+        107.1,
+        "stripes"
+      ]
+    }
+  },
+  "adamczyk": {
+    "figure13_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0263224122011514-gr13_lrg.jpg",
+    "figure13_sha256": "715bd0456411df7412b9db4588520c97d7f122b9f588fd392d366ec8186d5749",
+    "columns": [
+      "temperature_degC",
+      "IN625",
+      "316L"
+    ],
+    "table3": [
+      [
+        "40.2",
+        "3.894",
+        "4.874"
+      ],
+      [
+        "40.2",
+        "3.869",
+        "5.087"
+      ],
+      [
+        "40.2",
+        "3.659",
+        "4.873"
+      ],
+      [
+        "60.2",
+        "3.867",
+        "4.997"
+      ],
+      [
+        "60.2",
+        "3.879",
+        "5.021"
+      ],
+      [
+        "60.2",
+        "3.896",
+        "4.851"
+      ],
+      [
+        "80.2",
+        "3.967",
+        "5.061"
+      ],
+      [
+        "80.2",
+        "3.926",
+        "5.099"
+      ],
+      [
+        "80.2",
+        "3.937",
+        "5.101"
+      ]
+    ],
+    "pooled_mean": [
+      "3.871",
+      "4.996"
+    ],
+    "pooled_sd": [
+      "0.088",
+      "0.103"
+    ]
+  },
+  "chierici": {
+    "E": {
+      "unit": "GPa",
+      "maximum": 200,
+      "ticks_y": [
+        75.07,
+        110.03,
+        145.4,
+        180.36,
+        215.72
+      ],
+      "top_y": [
+        80.36,
+        78.44,
+        78.44,
+        84.45
+      ],
+      "caps_y": [
+        [
+          78.84,
+          81.81
+        ],
+        [
+          71.3,
+          85.25
+        ],
+        [
+          76.19,
+          81.08
+        ],
+        [
+          83.33,
+          85.58
+        ]
+      ]
+    },
+    "sigma_y": {
+      "unit": "MPa",
+      "maximum": 700,
+      "ticks_y": [
+        63.04,
+        84.85,
+        106.66,
+        128.48,
+        150.29,
+        172.1,
+        193.91,
+        215.72
+      ],
+      "top_y": [
+        151.81,
+        117.57,
+        119.42,
+        126.62
+      ],
+      "caps_y": [
+        [
+          151.41,
+          152.2
+        ],
+        [
+          117.17,
+          117.97
+        ],
+        [
+          118.69,
+          120.21
+        ],
+        [
+          125.1,
+          128.08
+        ]
+      ]
+    },
+    "sigma_uts": {
+      "unit": "MPa",
+      "maximum": 700,
+      "ticks_y": [
+        62.64,
+        84.85,
+        106.66,
+        128.48,
+        150.29,
+        172.1,
+        193.91,
+        215.72
+      ],
+      "top_y": [
+        81.48,
+        86.37,
+        88.95,
+        91.26
+      ],
+      "caps_y": [
+        [
+          81.08,
+          81.81
+        ],
+        [
+          85.97,
+          86.7
+        ],
+        [
+          87.83,
+          89.74
+        ],
+        [
+          90.14,
+          91.99
+        ]
+      ]
+    },
+    "nu": {
+      "unit": "1",
+      "maximum": 0.36,
+      "ticks_y": [
+        258.13,
+        280.01,
+        298.52,
+        316.96,
+        335.07,
+        353.58,
+        372.08,
+        390.19
+      ],
+      "top_y": [
+        281.86,
+        274.33,
+        282.65,
+        272.48
+      ],
+      "caps_y": [
+        [
+          280.41,
+          282.98
+        ],
+        [
+          272.48,
+          275.85
+        ],
+        [
+          278.09,
+          287.15
+        ],
+        [
+          269.43,
+          275.12
+        ]
+      ]
+    }
+  },
+  "tosto": {
+    "Fast": {
+      "layer_mm": 0.2,
+      "walls": 2,
+      "print_C": 240,
+      "flow_percent": [
+        95,
+        95,
+        95
+      ],
+      "speed_mm_s": 30,
+      "rho": "7.14",
+      "diffusivity": "2.49",
+      "k": [
+        "9.61",
+        "0.09"
+      ],
+      "uts": [
+        "525.19",
+        "0.94"
+      ],
+      "uts_prose": [
+        "525.19",
+        "0.54"
+      ]
+    },
+    "Strong": {
+      "layer_mm": 0.15,
+      "walls": 2,
+      "print_C": 245,
+      "flow_percent": [
+        100,
+        105,
+        100
+      ],
+      "speed_mm_s": 25,
+      "rho": "7.35",
+      "diffusivity": "2.84",
+      "k": [
+        "11.27",
+        "0.11"
+      ],
+      "uts": [
+        "535.45",
+        "3.33"
+      ],
+      "uts_prose": [
+        "535.45",
+        "1.92"
+      ]
+    },
+    "Quality": {
+      "layer_mm": 0.1,
+      "walls": 3,
+      "print_C": 240,
+      "flow_percent": [
+        100,
+        105,
+        100
+      ],
+      "speed_mm_s": 25,
+      "rho": "7.61",
+      "diffusivity": "3.15",
+      "k": [
+        "12.94",
+        "0.12"
+      ],
+      "uts": [
+        "554.42",
+        "2.09"
+      ],
+      "uts_prose": [
+        "554.44",
+        "1.23"
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="561" viewBox="0 0 960 561" role="img" aria-labelledby="title desc">
+<title id="title">Thermal diffusivity of five LPBF copper build groups after HIP</title>
+<desc id="desc">Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Lines interpolate each grade’s equal-weight means from 25 to 700 °C. Marker reading allowance ±0.4 mm²/s. Adapted from Chen et al., Fig. 3, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.</desc>
+<rect width="960" height="561" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Thermal diffusivity</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">GRCop  /  LPBF + HIP</text>
+<text x="32.00" y="122.00" text-anchor="start" font-size="22" font-weight="720" fill="#0c283e">mm²/s</text>
+<circle cx="279.00" cy="115.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42 build group</title></circle>
+<rect x="295.00" y="109.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84 build group</title></rect>
+<text x="322.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Digitized build groups</text>
+<path d="M679.00 115.00L720.00 115.00" stroke="#0c283e" stroke-width="4"/>
+<text x="736.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Profile mean</text>
+<path d="M76.00 428.25L752.00 428.25" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="58.00" y="435.25" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">70</text>
+<path d="M76.00 344.75L752.00 344.75" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="58.00" y="351.75" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">80</text>
+<path d="M76.00 261.25L752.00 261.25" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="58.00" y="268.25" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">90</text>
+<path d="M76.00 177.75L752.00 177.75" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="58.00" y="184.75" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">100</text>
+<path d="M76.00 470.00L752.00 470.00" stroke="#0c283e" stroke-width="2"/>
+<path d="M79.00 470.00L79.00 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="79.00" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">25</text>
+<path d="M152.12 470.00L152.12 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="152.12" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">100</text>
+<path d="M249.62 470.00L249.62 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="249.62" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">200</text>
+<path d="M347.12 470.00L347.12 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="347.12" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">300</text>
+<path d="M444.62 470.00L444.62 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="444.62" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">400</text>
+<path d="M542.12 470.00L542.12 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="542.12" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">500</text>
+<path d="M639.62 470.00L639.62 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="639.62" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">600</text>
+<path d="M737.12 470.00L737.12 478.00" stroke="#0c283e" stroke-width="2"/>
+<text x="737.12" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">700</text>
+<text x="409.00" y="536.00" text-anchor="middle" font-size="22" font-weight="680" fill="#0c283e">Test temperature (°C)</text>
+<polyline points="79.00,177.47 152.12,201.41 249.62,226.46 347.12,250.12 444.62,271.55 542.12,292.98 639.62,317.75 737.12,350.60" fill="none" stroke="#00736d" stroke-width="3.7" stroke-linejoin="round"/>
+<circle cx="79.00" cy="202.80" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 25 °C · 97.0 mm²/s</title></circle>
+<circle cx="79.00" cy="159.38" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 25 °C · 102.2 mm²/s</title></circle>
+<circle cx="79.00" cy="170.23" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 25 °C · 100.9 mm²/s</title></circle>
+<circle cx="152.12" cy="227.85" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 100 °C · 94.0 mm²/s</title></circle>
+<circle cx="152.12" cy="181.93" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 100 °C · 99.5 mm²/s</title></circle>
+<circle cx="152.12" cy="194.45" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 100 °C · 98.0 mm²/s</title></circle>
+<circle cx="249.62" cy="253.73" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 200 °C · 90.9 mm²/s</title></circle>
+<circle cx="249.62" cy="205.31" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 200 °C · 96.7 mm²/s</title></circle>
+<circle cx="249.62" cy="220.33" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 200 °C · 94.9 mm²/s</title></circle>
+<circle cx="347.12" cy="278.78" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 300 °C · 87.9 mm²/s</title></circle>
+<circle cx="347.12" cy="227.85" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 300 °C · 94.0 mm²/s</title></circle>
+<circle cx="347.12" cy="243.72" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 300 °C · 92.1 mm²/s</title></circle>
+<circle cx="444.62" cy="298.83" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 400 °C · 85.5 mm²/s</title></circle>
+<circle cx="444.62" cy="249.56" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 400 °C · 91.4 mm²/s</title></circle>
+<circle cx="444.62" cy="266.26" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 400 °C · 89.4 mm²/s</title></circle>
+<circle cx="542.12" cy="319.70" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 500 °C · 83.0 mm²/s</title></circle>
+<circle cx="542.12" cy="270.43" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 500 °C · 88.9 mm²/s</title></circle>
+<circle cx="542.12" cy="288.80" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 500 °C · 86.7 mm²/s</title></circle>
+<circle cx="639.62" cy="346.42" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 600 °C · 79.8 mm²/s</title></circle>
+<circle cx="639.62" cy="293.82" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 600 °C · 86.1 mm²/s</title></circle>
+<circle cx="639.62" cy="313.02" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 600 °C · 83.8 mm²/s</title></circle>
+<circle cx="737.12" cy="377.32" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 700 °C · 76.1 mm²/s</title></circle>
+<circle cx="737.12" cy="328.05" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 700 °C · 82.0 mm²/s</title></circle>
+<circle cx="737.12" cy="346.42" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 700 °C · 79.8 mm²/s</title></circle>
+<path d="M748.12 350.60L773.00 350.60" stroke="#00736d" stroke-width="3.5"/>
+<text x="786.00" y="349.60" text-anchor="start" font-size="23" font-weight="730" fill="#00736d">GRCop-42</text>
+<text x="786.00" y="374.60" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">3 groups</text>
+<polyline points="79.00,256.24 152.12,281.71 249.62,303.83 347.12,323.46 444.62,343.08 542.12,361.03 639.62,384.41 737.12,416.14" fill="none" stroke="#c54b15" stroke-width="3.7" stroke-linejoin="round"/>
+<rect x="73.00" y="228.53" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 25 °C · 93.2 mm²/s</title></rect>
+<rect x="73.00" y="271.95" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 25 °C · 88.0 mm²/s</title></rect>
+<rect x="146.12" y="255.25" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 100 °C · 90.0 mm²/s</title></rect>
+<rect x="146.12" y="296.17" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 100 °C · 85.1 mm²/s</title></rect>
+<rect x="243.62" y="278.63" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 200 °C · 87.2 mm²/s</title></rect>
+<rect x="243.62" y="317.04" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 200 °C · 82.6 mm²/s</title></rect>
+<rect x="341.12" y="299.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 300 °C · 84.7 mm²/s</title></rect>
+<rect x="341.12" y="335.41" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 300 °C · 80.4 mm²/s</title></rect>
+<rect x="438.62" y="319.55" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 400 °C · 82.3 mm²/s</title></rect>
+<rect x="438.62" y="354.62" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 400 °C · 78.1 mm²/s</title></rect>
+<rect x="536.12" y="337.92" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 500 °C · 80.1 mm²/s</title></rect>
+<rect x="536.12" y="372.15" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 500 °C · 76.0 mm²/s</title></rect>
+<rect x="633.62" y="362.13" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 600 °C · 77.2 mm²/s</title></rect>
+<rect x="633.62" y="394.70" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 600 °C · 73.3 mm²/s</title></rect>
+<rect x="731.12" y="395.53" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 700 °C · 73.2 mm²/s</title></rect>
+<rect x="731.12" y="424.75" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 700 °C · 69.7 mm²/s</title></rect>
+<path d="M748.12 416.14L773.00 416.14" stroke="#c54b15" stroke-width="3.5"/>
+<text x="786.00" y="415.14" text-anchor="start" font-size="23" font-weight="730" fill="#c54b15">GRCop-84</text>
+<text x="786.00" y="440.14" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">2 groups</text>
+</g></svg>

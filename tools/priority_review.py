@@ -248,6 +248,59 @@ def check_raw(db, folder):
     print("Verified the Cortis, Sandia and SS-P2 review controls.")
 
 
+def check_graham_king(db, thermal, companion):
+    """Compare an independent PDF extraction to the archived row identities."""
+    local = observations.graham_king(thermal, companion)
+    expected = {
+        r.row_id
+        for sid in ("ss-mines-th", "ni-mines-thermal")
+        for r in db.find(source_id=sid)
+        if r.property in {"cp", "diffusivity"}
+        and "-mines-p" in r.condition_id
+        and r.basis == "measured"
+    }
+    require(
+        {r.row_id for r in local.find()} == expected and len(expected) == 30,
+        "Check the set of directly reported thermal rows",
+    )
+    for r in local.find():
+        prior = db.get(r.row_id)
+        fields = (
+            "source_id",
+            "condition_id",
+            "property",
+            "T_K",
+            "value_SI",
+            "unit_SI",
+            "uncertainty_SI",
+            "n",
+            "basis",
+        )
+        require(
+            all(getattr(r, k) == getattr(prior, k) for k in fields)
+            and all(
+                r.original[k] == prior.original[k]
+                for k in (
+                    "temperature",
+                    "temperature_unit",
+                    "value",
+                    "unit",
+                    "uncertainty",
+                )
+            )
+            and r.holds.keys() == prior.holds.keys()
+            and r.condition.material == prior.condition.material
+            and r.condition.route == prior.condition.route
+            and r.condition.orientation in prior.condition.orientation
+            and all(
+                "95% confidence interval half-width" in s
+                for s in (r.uncertainty_kind, prior.uncertainty_kind)
+            ),
+            f"Disagreement between local reports and archive at {r.row_id}",
+        )
+    print("Reproduced 30 Graham and King records with both review holds intact.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -259,10 +312,19 @@ def main():
     parser.add_argument(
         "--raw", type=Path, help="Also check the four archived PDF editions"
     )
+    parser.add_argument(
+        "--graham-king",
+        type=Path,
+        nargs=2,
+        metavar=("THERMAL", "COMPANION"),
+        help="Compare two local OSTI reports to the archived transcription (requires pypdf)",
+    )
     args = parser.parse_args()
     db = observations.reviewed_research(args.database)
     if args.raw is not None:
         check_raw(db, args.raw)
+    if args.graham_king:
+        check_graham_king(db, *args.graham_king)
     body = render(db)
     if args.write:
         OUTPUT.write_bytes(body)

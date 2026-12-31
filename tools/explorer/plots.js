@@ -11,7 +11,7 @@
     return Array.from({length:last-first+1},(_,i)=>Number(((first+i)*step).toPrecision(10)));
   }
   function plotPath(series,X,Y) {
-    return series.points.map(([t,v],i)=>
+    return (series.line_points||series.points).map(([t,v],i)=>
         (!i||series.breaks.includes(i)?"M":"L")+X(t).toFixed(2)+" "+Y(v).toFixed(2)).join(" ");
   }
   function plotGrid(host,points,scale,scaled,label,compact=false) {

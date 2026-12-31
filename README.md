@@ -47,11 +47,31 @@ Open any of the **22 profiles** for a Python call, sources and temperature limit
 
 ## Compare AM profiles at 500 K
 
-[![Nine AM profiles at 500 K with conductivity, specific heat, density, diffusivity and Young’s modulus. Asterisks flag proxies and dashes mark missing estimates.](docs/assets/plots/am-500k.svg)](examples/plots.md#am-profiles-at-500-k)
+[![Nine AM profiles at 500 K with conductivity, specific heat, density, diffusivity and Young’s modulus. Approximation signs mark chart inputs, asterisks flag proxies and dashes mark gaps.](docs/assets/plots/am-500k.svg)](examples/plots.md#am-profiles-at-500-k)
 
-Teal cells use an AM source. A gold cell with an asterisk marks a **proxy** from another condition or model. A dash means the profile has no estimate at 500 K. For example, the [RAM2 HIP + T62](materials/profiles/a6061-ram2-hip-t62.md) thermal series ends at 453.15 K.
+Teal cells use an AM source. The ≈ symbol marks inputs read from a plot. A gold cell with an asterisk marks a **proxy** from another condition or model. A dash means the profile has no estimate at 500 K. For example, the [RAM2 HIP + T62](materials/profiles/a6061-ram2-hip-t62.md) thermal series ends at 453.15 K.
 
 [Values and sources (CSV)](docs/assets/tables/am-500k.csv) · [All profile sources](materials/profile_sources.csv) · [More plots](examples/plots.md)
+
+## See the inputs behind an estimate
+
+At **500 °C**, the GRCop-42 profile gives **86.2 mm²/s** for thermal diffusivity. The three build groups span **83.0 to 88.9 mm²/s**. Use `records()` to inspect their processing history.
+
+```python
+import opensolids as osl
+
+copper = osl.get("GRCop-42 AM")
+point = copper.estimate("diffusivity", 773.15, units="mm^2/s")
+print(round(point.value, 1))  # 86.2
+for row in point.records():
+    print(row.condition_id, row.value, row.basis)
+```
+
+[![GRCop-42 and GRCop-84 thermal diffusivity after hot isostatic pressing. Markers show five build groups from 25 to 700 °C. Lines show the two profile means.](docs/assets/plots/grcop-diffusivity.svg)](examples/plots.md#grcop-diffusivity)
+
+Digitized from [Chen et al., Fig. 3](https://doi.org/10.1016/j.mtcomm.2023.106665) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Each marker has a chart-reading allowance of ±0.4 mm²/s. The spread between groups describes these builds only.
+
+[Download the 40 inputs (CSV)](docs/assets/tables/grcop-diffusivity.csv) · [Inspect 316L measurements](examples/plots.md#316l-diffusivity) · [Calculate free expansion](examples/plots.md#free-expansion)
 
 ## Keep gaps in a temperature sweep
 

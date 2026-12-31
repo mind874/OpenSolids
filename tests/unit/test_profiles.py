@@ -865,7 +865,7 @@ def test_source_constraint_works_for_every_series_and_property():
                 y = getattr(m, s.key)([at], source=selector)
             assert y[0] == pytest.approx(result.value, rel=5e-14, abs=0)
             seen += 1
-    assert seen == 215
+    assert seen == 220
 
 
 @pytest.mark.parametrize(

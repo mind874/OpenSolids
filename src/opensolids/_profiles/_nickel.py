@@ -1,5 +1,7 @@
 """IN718, IN625 and stainless recipes. Keep dynamic stiffness and model inputs distinct."""
 
+import math
+
 from .. import observations
 from ..units import UREG, as_array_with_scalar_flag
 from ..validation import DataIntegrityError
@@ -7,6 +9,7 @@ from . import _handbook
 from ._series import (
     Series,
     Source,
+    _pack,
     celsius,
     nominal,
     observed,
@@ -539,6 +542,60 @@ def stock_316l():
     )
 
 
+def _lens_diffusivity():
+    """Keep all three table readings at each temperature without inventing a disk ID."""
+    db = _pack(observations.thermomechanical)
+    native = (40.2, 60.2, 80.2)
+    temperatures = celsius(*native)
+    groups = []
+    for i, t in enumerate(temperatures):
+        rows = sorted(
+            db.find(condition_id="tm-lens-316l", property="diffusivity", temperature=t),
+            key=lambda row: row.history["table_data_row"],
+        )
+        if [r.history["table_data_row"] for r in rows] != list(
+            range(i * 3 + 1, i * 3 + 4)
+        ) or any(
+            r.held
+            or r.value_SI is None
+            or r.unit != "mm^2/s"
+            or r.basis != "measured"
+            or r.source_id != "tm-adamczyk"
+            or r.condition.material != "SS316L"
+            or r.condition.route != "LP-DED"
+            or r.method != "laser_flash"
+            or r.T_K != t
+            or r.original["temperature_unit"] != "degC"
+            or r.original["temperature"] != str(native[i])
+            for r in rows
+        ):
+            raise DataIntegrityError("Check the 316L laser flash table entries")
+        groups.append(rows)
+    source = db.sources["tm-adamczyk"]
+    return Series(
+        Source(
+            source.source_id,
+            "SS316L",
+            "LP-DED",
+            "LENS 850-R, 600 W, S235 substrate",
+            source.url,
+            "Adamczyk et al. (2022), Table 3, 316L column",
+            "Equal mean of three measured entries per temperature. Thickness and repeat identity unresolved. "
+            "Interpolated only between these means. Excludes the pooled target and predicted blade values.",
+            "laser_flash",
+        ),
+        "diffusivity",
+        "mm^2/s",
+        temperatures,
+        tuple(math.fsum(r.value for r in rows) / 3 for rows in groups),
+        "observation_mean",
+        row_ids=tuple(tuple(r.row_id for r in rows) for rows in groups),
+        revision=db.revision,
+        input_basis=("measured",) * 3,
+        original_temperatures=tuple((x, "degC") for x in native),
+    )
+
+
 def printed_316l():
     bars = tuple(f"ss-bam-st-t-30-v-{i}" for i in (1, 2, 3))
     t = celsius(24, 100, 200, 300, 400, 500, 600, 700, 800)
@@ -598,6 +655,7 @@ def printed_316l():
             "316L model parameter, no matching AM test.",
             *(s for s in _model_316l() if s.key != "k"),
         ),
+        _lens_diffusivity(),
     )
 
 

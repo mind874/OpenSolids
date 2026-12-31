@@ -54,7 +54,7 @@ SCALE = {
         "Btu_it/(lb*delta_degF)": IT_BTU * INVERSE_F / LB,
     },
     "m^2/s": {"m^2/s": 1, "mm^2/s": Q("1e-6")},
-    "1": {"1": 1, "ppm": Q("1e-6")},
+    "1": {"1": 1, "ppm": Q("1e-6"), "mm/mm": 1},
     "1/K": {"1/K": 1, "ppm/K": Q("1e-6"), "ppm/delta_degF": Q("1e-6") * INVERSE_F},
 }
 SI = {
@@ -272,6 +272,12 @@ def _decision(candidates, t):
     j = next(j for j, x in enumerate(xs) if x > t)
     left, right = xs[j - 1], xs[j]
     weight = (Q(t) - Q(left)) / (Q(right) - Q(left))
+    if s["method"] == "secant":
+        start = Q(s["reference_K"])
+        lower = Q(str(values[j - 1])) / (Q(left) - start)
+        upper = Q(str(values[j])) / (Q(right) - start)
+        expected = ((1 - weight) * lower + weight * upper) * (Q(t) - start)
+        return i, "secant", (left, right), float(expected * factor)
     expected = (1 - weight) * Q(str(values[j - 1])) + weight * Q(str(values[j]))
     return i, "linear", (left, right), float(expected * factor)
 

@@ -195,7 +195,7 @@ def _catalog(pack, digest, name, *, tables=None):
         specimen = detail.get("specimen_id") or loading.get("specimen_id")
         if sid in (_ALLOY, "ss-bam"):
             specimen = loc.split("!", 1)[0]
-        deps = {sid}
+        deps = {sid, *detail.get("dependencies", ())}
         for key in ("protocol_source_id", "status_source_id"):
             if key in loading:
                 deps.add(loading[key])
@@ -239,7 +239,11 @@ def _catalog(pack, digest, name, *, tables=None):
             holds=freeze(held),
             review_status="hold"
             if held
-            else ("research_only" if name == "local-research" else "observation_only"),
+            else (
+                "research_only"
+                if name in ("local-research", "local-graham-king")
+                else "observation_only"
+            ),
             event_observed=None if event is None else bool(event),
             life_unit=loaded.get("life_unit"),
             loading=loading,

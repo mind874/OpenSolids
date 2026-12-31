@@ -9,6 +9,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from functools import lru_cache, partial
 
+from ..canonical_catalog import AM_ROUTES
 from ..registry import AmbiguousMaterialError, MaterialUnavailableError
 from ..validation import DataIntegrityError
 from . import _aluminum as al
@@ -107,7 +108,7 @@ ENTRIES = (
         "GRCop-42",
         "AM",
         4,
-        "LPBF copper-chromium-niobium. Separate cryogenic and hot conductivity studies leave a gap between them.",
+        "LPBF copper-chromium-niobium. The profile combines conductivity, xenon-flash diffusivity and free strain from different specimen groups. Conductivity has a gap between 200 and 298.15 K.",
         partial(cu.grcop, 42),
         ("GRCop-42", "GRCop 42"),
     ),
@@ -126,7 +127,7 @@ ENTRIES = (
         "SS316L",
         "AM",
         6,
-        "Low-carbon stainless. DED conductivity and vertical LPBF dynamic stiffness have different histories. "
+        "Low-carbon stainless. Conductivity, LENS diffusivity and LPBF dynamic stiffness come from separate tests. "
         "The static modulus estimate comes from a model.",
         ni.printed_316l,
         _LOW,
@@ -145,7 +146,7 @@ ENTRIES = (
         "GRCop-84",
         "AM",
         12,
-        "LPBF conductivity, calculated heat capacity and mean expansion from cycled samples. "
+        "LPBF conductivity and diffusivity, calculated heat capacity and free strain from cycled samples. "
         "Density and additional thermal ranges use handbook estimates.",
         partial(cu.grcop, 84),
         ("GRCop-84",),
@@ -346,11 +347,11 @@ def _build(entry: Entry) -> Profile:
     for s in series:
         if (
             entry.process == "AM"
-            and s.source.route not in ("LPBF", "DED", "WAAM")
+            and (s.source.route not in AM_ROUTES or s.source.route == "AM")
             and not s.proxy
         ):
             raise DataIntegrityError(f"Unmarked non-AM source for {entry.name}")
-        if entry.process == "stock" and s.source.route in ("LPBF", "DED", "WAAM"):
+        if entry.process == "stock" and s.source.route in AM_ROUTES:
             raise DataIntegrityError(f"Printed input in {entry.name}")
         grade = s.source.material
         same_grade = {

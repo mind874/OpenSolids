@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import csv
 import io
+import math
+import runpy
 from collections import Counter
 from html import escape
 
@@ -59,12 +61,12 @@ def line(x, y, x2, y2, color=RULE, width=1.5):
     return f'<path d="M{x:.2f} {y:.2f}L{x2:.2f} {y2:.2f}" stroke="{color}" stroke-width="{width}"/>'
 
 
-def marker(x, y, color, title, square=False):
+def marker(x, y, color, title, square=False, *, compact=False):
     if square:
         tag = f'rect x="{x - 6:.2f}" y="{y - 6:.2f}" width="12" height="12"'
     else:
-        tag = f'circle cx="{x:.2f}" cy="{y:.2f}" r="6"'
-    return f'<{tag} fill="{PAPER}" stroke="{color}" stroke-width="3.5"><title>{escape(title)}</title></{tag.split()[0]}>'
+        tag = f'circle cx="{x:.2f}" cy="{y:.2f}" r="{4 if compact else 6}"'
+    return f'<{tag} fill="{PAPER}" stroke="{color}" stroke-width="{2.5 if compact else 3.5}"><title>{escape(title)}</title></{tag.split()[0]}>'
 
 
 def table(rows):
@@ -420,7 +422,9 @@ def snapshot():
                     raise ValueError(f"Review AM status for {metal.name} {key}")
                 status, display, background, ink = (
                     "AM",
-                    f"{trace.value:.4g}",
+                    f"≈ {trace.value:.3g}"
+                    if "digitized" in trace.input_basis
+                    else f"{trace.value:.4g}",
                     "#c6e8df",
                     "#0b554f",
                 )
@@ -438,6 +442,7 @@ def snapshot():
                     "unit": unit,
                     "method": trace.method if trace else "",
                     "origin": trace.origin if trace else "",
+                    "input_basis": "|".join(trace.input_basis) if trace else "",
                     "series_number": trace.series_number if trace else None,
                     "source_id": trace.source.identifier if trace else "",
                     "source_material": trace.source.material if trace else "",
@@ -450,12 +455,13 @@ def snapshot():
                 }
             )
     fig += [
-        label(28, 610, "AM source", 21, color=TEAL, weight=700),
+        label(28, 610, "AM source", 20, color=TEAL, weight=700),
+        label(187, 610, "≈  Chart input", 20, color=TEAL, weight=660),
         label(
-            258,
+            385,
             610,
-            "*  Proxy from another condition or model",
-            21,
+            "*  Other condition or model",
+            20,
             color="#79370d",
             weight=660,
         ),
@@ -464,7 +470,7 @@ def snapshot():
     return plate(
         "AM profile estimates and gaps at 500 K",
         "Nine profiles and five properties. Stars mark proxies. Each other number uses an AM source, including interpolation. "
-        "A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.",
+        "≈ flags one or more inputs read from a chart. A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.",
         fig,
         636,
     ), table(rows)
@@ -619,7 +625,8 @@ def expansion():
         series = metal.sweep("alpha_mean", [c + 273.15 for c in grid], source="sx-chen")
         path = []
         dots = []
-        for c, r in zip(grid, series, strict=True):
+        strains = metal.eps_th([c + 273.15 for c in grid], source="sx-chen")
+        for c, r, strain in zip(grid, series, strains, strict=True):
             if (
                 r.units != "1/K"
                 or r.reference_K != 293.15
@@ -628,6 +635,8 @@ def expansion():
             ):
                 raise ValueError("Recheck mean expansion convention")
             extension = 100 * (r.value * (r.temperature_K - r.reference_K))
+            if not math.isclose(100 * strain, extension, rel_tol=1e-14):
+                raise ValueError("Reported mean expansion and derived strain disagree")
             if not 0 < extension < 1.65:
                 raise ValueError("Review extension scale")
             path.append(f"{x(c):.2f},{y(extension):.2f}")
@@ -681,8 +690,154 @@ def expansion():
     ), table(rows)
 
 
+def copper_diffusivity(rows):
+    """Five visible series and their means, with no reconstructed hidden markers."""
+    fig = header("Thermal diffusivity", "GRCop  /  LPBF + HIP")
+    fig += [
+        label(32, 122, "mm²/s", 22, weight=720),
+        marker(279, 115, TEAL, "GRCop-42 build group"),
+        marker(301, 115, RUST, "GRCop-84 build group", True),
+        label(322, 122, "Digitized build groups", 21, color=MUTED),
+        line(679, 115, 720, 115, INK, 4),
+        label(736, 122, "Profile mean", 21, color=MUTED),
+    ]
+
+    def x(c):
+        return 79 + (c - 25) * 0.975
+
+    def y(value):
+        return 470 - (value - 65) * 8.35
+
+    for v in (70, 80, 90, 100):
+        fig += [line(76, y(v), 752, y(v)), label(58, y(v) + 7, v, 20, "end", MUTED)]
+    fig.append(line(76, 470, 752, 470, INK, 2))
+    grid = sorted({r["T_C"] for r in rows})
+    if grid != [25, 100, 200, 300, 400, 500, 600, 700]:
+        raise ValueError("Recheck GRCop flash test temperatures")
+    for c in grid:
+        fig += [
+            line(x(c), 470, x(c), 478, INK, 2),
+            label(x(c), 501, c, 19, "middle", MUTED),
+        ]
+    fig += [label(409, 536, "Test temperature (°C)", 22, "middle", weight=680)]
+    for grade, color, count in ((42, TEAL, 3), (84, RUST, 2)):
+        profile = f"GRCop-{grade} AM"
+        points = []
+        symbols = []
+        for c in grid:
+            block = [r for r in rows if r["profile"] == profile and r["T_C"] == c]
+            if len(block) != count or any(
+                r["basis"] != "digitized" or r["chart_allowance_mm2_s"] != 0.4
+                for r in block
+            ):
+                raise ValueError(
+                    "Recheck selected GRCop build groups and reading allowance"
+                )
+            (average,) = {r["profile_mean_mm2_s"] for r in block}
+            points.append(f"{x(c):.2f},{y(average):.2f}")
+            for r in block:
+                reading = float(r["input_mm2_s"])
+                if not 65 < reading < 104:
+                    raise ValueError("GRCop reading outside chart")
+                name = r["condition_id"].removeprefix("tm-lpbf-")
+                symbols.append(
+                    marker(
+                        x(c),
+                        y(reading),
+                        color,
+                        f"GRCop-{name} · {c} °C · {reading:.1f} mm²/s",
+                        grade == 84,
+                        compact=grade == 42,
+                    )
+                )
+        mid = y(average)
+        fig += [
+            f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="3.7" stroke-linejoin="round"/>',
+            *symbols,
+            line(x(700) + 11, mid, 773, mid, color, 3.5),
+            label(786, mid - 1, f"GRCop-{grade}", 23, color=color, weight=730),
+            label(786, mid + 24, f"{count} groups", 18, color=MUTED),
+        ]
+    return plate(
+        "Thermal diffusivity of five LPBF copper build groups after HIP",
+        "Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Lines interpolate each grade’s equal-weight means from 25 to 700 °C. "
+        "Marker reading allowance ±0.4 mm²/s. Adapted from Chen et al., Fig. 3, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.",
+        fig,
+        561,
+    )
+
+
+def steel_diffusivity(rows):
+    """Stack the table entries vertically so near-coincident readings remain visible."""
+    fig = header("Three readings per temperature", "316L  /  LENS")
+    fig += [
+        label(32, 122, "Test", 21, weight=720),
+        marker(210, 114, TEAL, "Individual reading"),
+        label(228, 122, "Table entry", 21, color=MUTED),
+        line(459, 101, 459, 127, RUST, 5),
+        label(478, 122, "Profile mean", 21, color=MUTED),
+        label(921, 122, "Mean", 21, "end", weight=720),
+    ]
+
+    def x(d):
+        return 160 + (d - 4.8) * 1750
+
+    grid = sorted({row["T_C"] for row in rows})
+    if grid != [40.2, 60.2, 80.2] or len(rows) != 9:
+        raise ValueError("Review 316L source coordinates")
+    for i, c in enumerate(grid):
+        y = 194 + 105 * i
+        fig += [
+            f'<rect x="22" y="{y - 46}" width="916" height="92" rx="8" fill="#{("e8ede6" if i % 2 == 0 else "f0ebde")}"/>',
+            label(34, y + 8, f"{c:.1f} °C", 22, weight=680),
+        ]
+    for d in (4.80, 4.85, 4.90, 4.95, 5.00, 5.05, 5.10, 5.15):
+        fig += [
+            line(x(d), 149, x(d), 450),
+            label(x(d), 480, f"{d:.2f}", 19, "middle", MUTED),
+        ]
+    for i, c in enumerate(grid):
+        y = 194 + 105 * i
+        block = [r for r in rows if r["T_C"] == c]
+        if [r["table_row"] for r in block] != list(range(3 * i + 1, 3 * i + 4)):
+            raise ValueError("Check the individual 316L entries")
+        (avg,) = {r["profile_mean_mm2_s"] for r in block}
+        fig += [
+            line(x(avg), y - 35, x(avg), y + 35, RUST, 5),
+            label(921, y + 8, f"{avg:.3f}", 24, "end", RUST, 720),
+        ]
+        for offset, r in zip((-22, 0, 22), block, strict=True):
+            d = float(r["input_mm2_s"])
+            if r["basis"] != "measured" or not 4.8 < d < 5.15:
+                raise ValueError("Check the 316L flash readings")
+            fig.append(
+                marker(
+                    x(d),
+                    y + offset,
+                    TEAL,
+                    f"Table 3, row {r['table_row']} · {d:.3f} mm²/s",
+                )
+            )
+    fig.append(label(466, 520, "Thermal diffusivity (mm²/s)", 22, "middle", weight=680))
+    return plate(
+        "Laser flash measurements of LENS 316L at three temperatures",
+        "Each strip contains the three Table 3 readings in printed order and their arithmetic mean. Vertical offsets distinguish entries with similar values. "
+        "Adapted from Adamczyk et al., Table 3, doi:10.1016/j.measurement.2022.111955, CC BY 4.0.",
+        fig,
+        546,
+    )
+
+
 def files(root):
     assets = root / "docs/assets"
+    routine = runpy.run_path(str(root / "examples/18_diffusivity_inputs.py"))["inputs"]
+    for name, draw, steel in (
+        ("grcop-diffusivity", copper_diffusivity, False),
+        ("316l-diffusivity", steel_diffusivity, True),
+    ):
+        rows = list(routine(steel))
+        yield assets / "plots" / f"{name}.svg", draw(rows)
+        yield assets / "tables" / f"{name}.csv", table(rows)
     for name, generate in (
         ("grcop-42-gap", grcop),
         ("alsi10mg-yield", strength),

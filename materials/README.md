@@ -22,9 +22,9 @@ For interactive plots, run `opensolids explore` after installing this checkout, 
 | File | Meaning |
 | --- | --- |
 | [profiles.json](profiles.json) | The 22 profile recipes with source IDs, URLs, coordinates, units, methods, aliases and revisions. No review holds enter the estimates. |
-| [profile_sources.csv](profile_sources.csv) | 215 profile series. Each row gives one property and source, the actual route, units, method, limits, reference temperature where applicable, proxy reason and revisions. Use `profile` and `series_number` together. |
+| [profile_sources.csv](profile_sources.csv) | 220 profile series. Each row gives one property and source, the actual route, units, method, limits, reference temperature where applicable, proxy reason and revisions. Use `profile` and `series_number` together. |
 | [priority_coverage.csv](priority_coverage.csv) | 120 cells across twelve priority material and route combinations and ten properties. Counts include all reported temperatures. |
-| [review_queue.csv](review_queue.csv) | The [next evidence checks](../docs/decisions/research_review.md) for the 72 missing and three held-only cells. Local research counts and identifiers never confer numerical support. |
+| [review_queue.csv](review_queue.csv) | The [next evidence checks](../docs/decisions/research_review.md) for the 63 missing and five held-only cells. Local research counts and identifiers never confer numerical support. |
 | [canonical_materials.csv](canonical_materials.csv) | The 81 active public identities, their conditions, aliases, products, orientations and routes. |
 | [material_catalog.csv](material_catalog.csv) | The same numerical identities with provider-qualified IDs. Do not count them twice. |
 | [material_sources.md](material_sources.md) | Human-readable support, units, source links and credits by family. |

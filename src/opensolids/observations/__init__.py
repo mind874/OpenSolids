@@ -9,6 +9,7 @@ from ._creep import creep
 from ._cryogenic import cryogenic
 from ._cucrzr import cucrzr
 from ._expansion import expansion
+from ._graham import graham_king
 from ._load import experimental, open_research, pilot
 from ._query import (
     AmbiguousObservation,
@@ -25,6 +26,7 @@ from ._storage import IntegrityError, ObservationError
 from ._supplement import supplement
 from ._tensile import tensile
 from ._thermal import thermal
+from ._thermomechanical import thermomechanical
 
 __all__ = [
     "AmbiguousObservation",
@@ -46,6 +48,7 @@ __all__ = [
     "cucrzr",
     "expansion",
     "experimental",
+    "graham_king",
     "open_research",
     "pilot",
     "reports",
@@ -56,6 +59,7 @@ __all__ = [
     "supplement",
     "tensile",
     "thermal",
+    "thermomechanical",
 ]
 
 
@@ -68,6 +72,7 @@ def reviewed_research(path: str | Path) -> Catalog:
 
 def bundled() -> Catalog:
     """Search all bundled experiments. Matches keep their original pack and revision."""
+    from dataclasses import replace
     from hashlib import sha256
     from types import MappingProxyType
 
@@ -88,6 +93,7 @@ def bundled() -> Catalog:
         cryogenic(),
         reversals(),
         tensile(),
+        thermomechanical(),
     )
     digest = sha256("".join(p.revision for p in packs).encode()).hexdigest()
 
@@ -97,14 +103,23 @@ def bundled() -> Catalog:
             for key, record in getattr(pack, attr).items():
                 if key in merged and (attr == "_rows" or merged[key] != record):
                     raise IntegrityError(f"Duplicate {attr} identifier {key}")
-                merged[key] = record
+                if attr == "_rows":
+                    # The same specimen can occur in several disjoint packs.
+                    # Intern matching metadata without changing the row revision.
+                    source = sources[record.source_id]
+                    condition = conditions[record.condition_id]
+                    if record.source is not source or record.condition is not condition:
+                        record = replace(record, source=source, condition=condition)
+                merged.setdefault(key, record)
         return MappingProxyType(dict(sorted(merged.items())))
 
+    sources = combine("sources")
+    conditions = combine("conditions")
     return Catalog(
         "bundled",
         digest,
-        combine("sources"),
-        combine("conditions"),
+        sources,
+        conditions,
         tuple(link for pack in packs for link in pack.source_links),
         combine("_rows"),
     )

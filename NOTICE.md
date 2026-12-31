@@ -304,6 +304,38 @@ Daniel Casem and Timothy Walter, DEVCOM Army Research Laboratory. [Mechanical Re
 
 [Distribution Statement A. Approved for public release, unlimited distribution](https://arl.devcom.army.mil/arlreport/arl-tr-10325/). Grouped individual Table 3 indentation pressures and digitized Figure 3 markers. Added SI values and review notes. The three ETP copper pressures extend the ledger.
 
+### tm-adamczyk
+
+Wojciech Adamczyk, Sebastian Pawlak, Tomasz Durejko, Magdalena Łazińska, Ryszard Białecki, Helcio R.B. Orlande, Agata Widuch and Marek Polański. [A methodology to determine the thermal diffusivity of additively manufactured jet engine blades based on laser-induced temperature field](https://doi.org/10.1016/j.measurement.2022.111955). Measurement 203, 111955, §2, Tables 1 and 3, Fig. 13.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected the 316L and IN625 columns of the commercial flash tests. Kept individual entries and checked the pooled statistics against the labeled targets in Fig. 13.
+
+### tm-chen
+
+Yehong Chen, Congyuan Zeng, Huan Ding, Selami Emanet, Paul R. Gradl, David L. Ellis and Shengmin Guo. [Thermophysical properties of additively manufactured (AM) GRCop-42 and GRCop-84](https://doi.org/10.1016/j.mtcomm.2023.106665). Materials Today Communications 36, 106665, §§2.1, 2.3–2.4 and 3.2, Table 1, Fig. 3a–b.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Read five resolvable series from the diffusivity figure. Recorded chart precision, test history and distinct build settings.
+
+### tm-chierici
+
+Martina Chierici, Ali Gökhan Demir, Alper Kanyilmaz, Filippo Berto, Carlo Andrea Castiglioni and Barbara Previtali. [Hybrid manufacturing of steel construction parts via arc welding of LPBF-produced and hot-rolled stainless steels](https://doi.org/10.1007/s40964-023-00466-z). Progress in Additive Manufacturing 9, 471–492, §§2.1–2.5, Table 1 and Figs. 5 and 10.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Read the unwelded base metal bars and standard errors from Fig. 10. Kept gauge configurations and hot-rolled controls separate.
+
+### tm-promakhov
+
+Vladimir Promakhov, Nikita Schulz, Alexander Vorozhtsov, Andrey Savinykh, Gennady Garkushin, Sergey Razorenov and Olga Klimova-Korsmik. [The Strength of Inconel 625, Manufactured by the Method of Direct Laser Deposition under Sub-Microsecond Load Duration](https://doi.org/10.3390/met11111796). Metals 11, 1796, §2, Table 1 and p. 3.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected the initial density from hydrostatic weighing. Excluded shock data and distinguished the feedstock from the deposit.
+
+### tm-tosto
+
+C. Tosto, L. Saitta, R. Barbagallo, G. Mirone, I. Blanco and G. Cicala. [Correlation between ultimate tensile strength and thermal conductivity of 316L metal parts obtained through fused filament fabrication](https://doi.org/10.1007/s40436-026-00594-z). Advances in Manufacturing 14, 973–990, §§2.1–2.2, pp. 977–980, Tables 1, 4 and 5.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Transcribed three filament settings, sintered results and reported spreads. Flagged unit and tensile summary conflicts.
+
+For sx-chen, OpenSolids also reconstructed free strain from the selected Appendix A secants and the 20 °C reference. Each derived endpoint links to its original coefficient. For tm-chen and tm-adamczyk, the preliminary profiles average selected chart series or same-temperature measurements and linearly interpolate within their ranges.
+
 No MIL-HDBK-5 numerical data are distributed. Source access or public hosting alone does not establish permission to redistribute another work.
 
 ## Preliminary material profiles

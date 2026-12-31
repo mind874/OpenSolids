@@ -115,16 +115,24 @@ The room window is an OpenSolids convenience assumption. A nominal value has no 
 
 An individual table can interpolate between adjacent points within that series. A single point and a strength table support only their stated coordinates unless a non-strength point explicitly allows the room assumption. An analytical fit uses its own domain. There is no extrapolation across gaps or interpolation from the last point of one source to the first of another. A source change can still produce a jump. Plots show each input separately, including overlapping alternatives.
 
-For a mean expansion coefficient, check the temperature at which the interval begins. The [Chen measurements](expansion_observations.md) define this mean as thermal strain divided by the change from 20 °C. At a reported endpoint you can recover the corresponding estimate of strain.
+For a mean expansion coefficient, check the temperature at which the interval begins. The [Chen measurements](expansion_observations.md) define this mean as thermal strain divided by the change from 20 °C. For both GRCop grades, use `eps_th(T)` for estimated free strain from 20 °C to endpoints between 100 and 850 °C. The `secant` method interpolates the mean expansion coefficient between adjacent endpoints and multiplies by the temperature interval. Interpolating the strain values themselves would give a different result.
 
 ```python
 mean = osl.get("GRCop-42").estimate("alpha_mean", 773.15)
 assert mean.units == "1/K" and mean.reference_K == 293.15
 strain = mean.value * (mean.temperature_K - mean.reference_K)
 print(strain, mean.basis_K, len(mean.records()))
+
+cu = osl.get("GRCop-42 AM")
+print(cu.eps_th(773.15))  # 0.0083412, derived from expansion data
+estimate = cu.estimate("eps_th", 800)
+assert estimate.method == "secant" and estimate.reference_K == 293.15
+print(estimate.records()[0].history["parent_row_id"])
 ```
 
 This relationship uses the specified reference length and a secant mean. A local coefficient or `alpha_model` does not supply the same information.
+
+The [diffusivity example](../examples/plots.md#grcop-diffusivity) shows how to inspect the three GRCop-42 and two GRCop-84 build groups. Those HIP groups differ from the cycled specimens above. For [316L AM](../examples/plots.md#316l-diffusivity), diffusivity uses only the three numerical setpoints for LENS coupons. Its interpolation range is 313.35–353.35 K. Ambient filament measurements remain available as observations. See [test conditions and holds](thermomechanical_observations.md).
 
 The [GRCop-42 profile](../materials/profiles/grcop-42-am.md) illustrates a fixed-group mean. The hot conductivity series averages seven numbered series at shared temperatures, with equal weights. The trace retains all contributing IDs. The number of rows gives no assurance of statistical independence. The [expansion study](expansion_observations.md) uses its own specimen group.
 

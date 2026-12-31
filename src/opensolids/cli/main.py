@@ -217,6 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("reversals", "LPBF AlSi10Mg fatigue and runouts in reversals"),
         ("creep", "LPBF and EB-PBF IN718 creep tests"),
         ("expansion", "LPBF GRCop expansion coefficients"),
+        ("thermomechanical", "Thermal transport, free expansion and tensile results"),
         ("cucrzr", "Candela and Xie CuCrZr tensile and thermal tests"),
     ):
         pack.add_argument(
@@ -233,6 +234,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--reviewed-database",
         type=Path,
         help="Combine current reviews with a matching local archive",
+    )
+    pack.add_argument(
+        "--graham-king",
+        type=Path,
+        nargs=2,
+        metavar=("THERMAL_PDF", "COMPANION_PDF"),
+        help="Read local pre-irradiation tests from OSTI 2396429 and 2396436, in that order",
     )
     task = obs.add_mutually_exclusive_group()
     task.add_argument("--discover", action="store_true")
@@ -436,6 +444,8 @@ def _dispatch(args):
             db = observations.open_research(args.database)
         elif args.reviewed_database is not None:
             db = observations.reviewed_research(args.reviewed_database)
+        elif args.graham_king is not None:
+            db = observations.graham_king(*args.graham_king)
         elif args.pilot:
             db = observations.pilot()
         elif args.study is not None:

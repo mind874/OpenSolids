@@ -44,7 +44,7 @@ def test_sources_and_payload_identity(explorer):
             link = urlsplit(url)
             assert link.scheme == "https" and link.hostname
     ids = [r["row_id"] for s in explorer["series"] for r in s.get("rows", [])]
-    assert len(ids) == len(set(ids)) == 460 + 2409
+    assert len(ids) == len(set(ids)) == 460 + 2593
 
 
 def test_priority_cells_match_selected_series(explorer):
@@ -56,9 +56,9 @@ def test_priority_cells_match_selected_series(explorer):
     )
     assert Counter(c["status"] for c in cells) == {
         "reference": 22,
-        "observations_only": 23,
-        "held_only": 3,
-        "missing": 72,
+        "observations_only": 30,
+        "held_only": 5,
+        "missing": 63,
     }
     for cell in cells:
         routes = explorer["am_routes"] if cell["route"] == "AM" else [cell["route"]]
@@ -150,7 +150,9 @@ def test_observation_labels_and_holds_survive_export(explorer):
                 row["temperature"] == obs.temperature_kind
                 and "temperature_unit" not in row
             )
-        assert (row["value_SI"], row["unit_SI"]) == (obs.value_SI, obs.unit_SI)
+        assert (row.get("value_SI"), row["unit_SI"]) == (obs.value_SI, obs.unit_SI)
+        if obs.value_SI is None:
+            assert "tm-tosto-cp" in row["holds"] and "uncertainty_SI" not in row
         assert row.get("holds", {}) == obs.holds
     fatigue = rows["f2bd19ae58cf6cff76a31db6"]
     assert fatigue["life_unit"] == "cycle" and "bam-interruption" in fatigue["holds"]
@@ -345,12 +347,27 @@ def test_profile_charts_mark_points_without_joining_isolated_tests(explorer):
             temperatures = [t for t, _ in points]
             assert temperatures == sorted(set(temperatures))
             assert (temperatures[0], temperatures[-1]) == (table[0], table[-1])
-            if s["method"] in ("linear", "point"):
+            if s["method"] in ("linear", "point", "secant"):
                 assert temperatures == table
                 assert [v for _, v in points] == pytest.approx(
                     convert_values(s["values"], s["unit"], target), rel=5.1e-9, abs=0
                 )
                 count += len(table)
+            if s["method"] == "secant":
+                # The displayed curve follows the interpolated CTE, with
+                # separate symbols only at the original 16 endpoints.
+                series = s["line_points"]
+                coords = [point[0] for point in series]
+                assert set(table) < set(coords) and coords == sorted(set(coords))
+                profile = osl.get(p["name"])
+                expected_strain = profile.eps_th(
+                    coords, units=target, source=s["source"]["identifier"]
+                )
+                assert [point[1] for point in series] == pytest.approx(
+                    expected_strain, rel=5.1e-9
+                )
+            else:
+                assert "line_points" not in s
             if s["method"] != "point":
                 lines += 1
             if s["key"] in ("sigma_y", "sigma_uts"):
@@ -677,4 +694,4 @@ def test_source_previews_match_individual_lookups(explorer):
                 assert method == trace.method and trace.series_number == s["number"] + 1
                 total += 1
                 others += rows[key][1] != s["number"]
-    assert (total, others) == (7765, 1180)
+    assert (total, others) == (7992, 1183)

@@ -156,6 +156,12 @@ def build():
             f"[{author['license'].rstrip('.')}]({author['license_url']}). {author['changes']}"
         )
     blocks.append(
+        "For sx-chen, OpenSolids also reconstructed free strain from the selected Appendix A "
+        "secants and the 20 °C reference. Each derived endpoint links to its original coefficient. "
+        "For tm-chen and tm-adamczyk, the preliminary profiles average selected chart series "
+        "or same-temperature measurements and linearly interpolate within their ranges."
+    )
+    blocks.append(
         "No MIL-HDBK-5 numerical data are distributed. Source access or public hosting alone does not establish permission to redistribute another work."
     )
     blocks.extend(profile_notices())
