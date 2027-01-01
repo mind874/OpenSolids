@@ -828,8 +828,558 @@ def steel_diffusivity(rows):
     )
 
 
+def _thermal_path(rows, source, x, y, color):
+    pts = " ".join(
+        f"{x(float(v['T_K'])):.2f},{y(float(v['k_W_mK'])):.2f}"
+        for v in rows
+        if v["source"] == source
+    )
+    return f'<polyline fill="none" stroke="{color}" stroke-linejoin="round" stroke-width="4.5" points="{pts}"/>'
+
+
+def printed_cold(rows):
+    title = "CuCrZr after the build"
+    desc = (
+        "Thermal conductivity at four temperatures and tensile strength at 77 K "
+        "for four heat treatments of laser powder bed fused CuCr1Zr. "
+        "The highest 77 K conductivity follows solution treatment and aging. "
+        "Direct aging gives the highest yield strength in this study."
+    )
+    g = header(title, "LPBF   /   20–90 K")
+    g.extend(
+        [
+            label(35, 122, "Conductivity", 24, weight=740),
+            label(435, 122, "W/(m·K)", 19, "end", MUTED),
+            label(498, 122, "Strength at 77 K", 24, weight=740),
+            label(918, 122, "MPa", 19, "end", MUTED),
+            line(466, 100, 466, 501),
+        ]
+    )
+
+    def x(t):
+        return 84 + (t - 20) * 4.85
+
+    def y(k):
+        return 451 - k * 0.57
+
+    def stress(v):
+        return 514 + v * 0.61
+
+    for k in range(0, 501, 100):
+        g.extend(
+            [line(84, y(k), x(90), y(k)), label(68, y(k) + 6, k, 17, "end", MUTED)]
+        )
+    for t in (20, 40, 77, 90):
+        if t == 77:
+            g.append(
+                f'<path d="M{x(t)} 148V451" stroke="{MUTED}" stroke-width="1.7" stroke-dasharray="5 5"/>'
+            )
+        g.extend(
+            [
+                line(x(t), 451, x(t), 458, MUTED),
+                label(x(t), 482, f"{t} K", 17, "middle", INK if t == 77 else MUTED),
+            ]
+        )
+    g.extend(
+        [
+            marker(509, 153, INK, "Mean yield strength", compact=True),
+            label(525, 159, "Yield", 17, color=MUTED),
+            marker(601, 153, INK, "Mean ultimate strength", square=True),
+            label(617, 159, "Ultimate", 17, color=MUTED),
+            label(919, 159, "3 tests per group", 17, "end", MUTED),
+        ]
+    )
+    for i, (code, name, color) in enumerate(
+        (
+            ("SA+A", "Solution treated + aged", TEAL),
+            ("SA", "Solution annealed", "#695098"),
+            ("DA", "Direct aged", RUST),
+            ("AB", "As built", INK),
+        )
+    ):
+        group = [r for r in rows if r["treatment"] == code]
+        values = [(r["T_K"], float(r["value"])) for r in group if r["property"] == "k"]
+        strengths = {
+            r["property"]: float(r["value"]) for r in group if r["property"] != "k"
+        }
+        points = " ".join(f"{x(t):.2f},{y(k):.2f}" for t, k in values)
+        dash = ' stroke-dasharray="8 6"' if i % 2 else ""
+        g.append(
+            f'<polyline points="{points}" fill="none" stroke="{color}" stroke-linejoin="round" stroke-width="3.5"{dash}/>'
+        )
+        for t, k in values:
+            g.append(
+                f'<circle cx="{x(t):.2f}" cy="{y(k):.2f}" r="3.2" fill="{PAPER}" stroke="{color}" stroke-width="2.25"><title>{escape(name)}, {t} K, {k:g} W/(m·K)</title></circle>'
+            )
+        baseline = 229 + 79 * i
+        g.extend(
+            [
+                f'<path d="M500 {baseline - 35}h28" stroke="{color}" stroke-width="4"{dash}/>',
+                label(540, baseline - 29, name, 19, color=color, weight=740),
+                line(stress(0), baseline, stress(strengths["sigma_y"]) - 56, baseline),
+                line(
+                    stress(strengths["sigma_uts"]) + 56, baseline, stress(600), baseline
+                )
+                if strengths["sigma_uts"] < 500
+                else "",
+                line(
+                    stress(strengths["sigma_y"]),
+                    baseline,
+                    stress(strengths["sigma_uts"]),
+                    baseline,
+                    color,
+                    3,
+                ),
+            ]
+        )
+        for ultimate, key in enumerate(("sigma_y", "sigma_uts")):
+            v = strengths[key]
+            kind = "ultimate" if ultimate else "yield"
+            g.extend(
+                [
+                    marker(
+                        stress(v),
+                        baseline,
+                        color,
+                        f"{name}, 77 K, {kind} {v:g} MPa",
+                        square=bool(ultimate),
+                    ),
+                    label(
+                        stress(v) + (14 if ultimate else -14),
+                        baseline + 6,
+                        f"{v:g}",
+                        18,
+                        "start" if ultimate else "end",
+                        color,
+                        700,
+                    ),
+                ]
+            )
+    g.extend(
+        [
+            line(32, 513, 928, 513),
+            label(
+                36,
+                545,
+                "Kim et al. (2024)   ·   CuCr1Zr powder   ·   Separate thermal blocks and tensile bars",
+                18,
+                color=MUTED,
+            ),
+            label(
+                36,
+                573,
+                "Lines connect the reported temperatures. The CSV includes the reported tensile errors.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(title, desc, g, 598)
+
+
+def copper_cold(rows):
+    """Use separate paths for all conditions. Temperature is logarithmic."""
+    purple = "#70508e"
+    title = "CuCrZr at low temperatures"
+    desc = (
+        "Three CuCrZr sheet conditions have different conductivity at 77 K. "
+        "Independent plate readings are shown only at their digitized temperatures."
+    )
+    sheet = (
+        ("vonka-h", "Hardened", TEAL),
+        ("vonka-x", "As received", INK),
+        ("vonka-a", "Annealed", RUST),
+    )
+    g = header(title, "THERMAL CONDUCTIVITY")
+    g.extend(
+        [
+            label(36, 119, "W/(m·K)", 19, weight=700),
+            label(714, 119, "Temperature in K  /  log scale", 18, "end", MUTED),
+            '<rect x="740" y="102" width="192" height="360" rx="12" fill="#e9e9db"/>',
+            label(836, 137, "Sheet at 77 K", 21, "middle", weight=740),
+        ]
+    )
+
+    def x(t):
+        return 76 + 630 * math.log(t / 4) / math.log(300 / 4)
+
+    def y(k):
+        return 423 - 266 * k / 320
+
+    for k in range(0, 321, 80):
+        g.extend((line(76, y(k), 706, y(k)), label(62, y(k) + 6, k, 17, "end", MUTED)))
+    for t in (5, 10, 20, 40, 77, 150, 300):
+        if t == 77:
+            g.append(
+                f'<path d="M{x(t):.2f} 148V423" stroke="{MUTED}" stroke-width="2" stroke-dasharray="4 6"/>'
+            )
+        else:
+            g.append(line(x(t), 423, x(t), 430, MUTED))
+        g.append(
+            label(
+                x(t),
+                451,
+                t,
+                18,
+                "middle",
+                INK if t == 77 else MUTED,
+                750 if t == 77 else 550,
+            )
+        )
+    for i, (source, condition, color) in enumerate(sheet):
+        v = next(r for r in rows if r["source"] == source and r["T_K"] == "77")
+        k = float(v["k_W_mK"])
+        g.extend(
+            [
+                _thermal_path(rows, source, x, y, color),
+                marker(
+                    x(77),
+                    y(k),
+                    color,
+                    f"{condition} at 77 K, approximately {k:g} W/(m·K)",
+                    i == 1,
+                ),
+                line(758, 158 + 95 * i, 914, 158 + 95 * i),
+                label(836, 187 + 95 * i, condition, 18, "middle", color),
+                label(836, 228 + 95 * i, f"≈ {k:g}", 34, "middle", color, 750),
+            ]
+        )
+    for v in rows:
+        if v["source"] == "lt-umezawa":
+            t, k = float(v["T_K"]), float(v["k_W_mK"])
+            g.append(
+                f'<circle cx="{x(t):.2f}" cy="{y(k):.2f}" r="3.4" fill="{purple}"><title>20% cold rolled, ≈{t:g} K, ≈{k:g} W/(m·K)</title></circle>'
+            )
+    g.extend(
+        [
+            line(30, 482, 930, 482),
+            f'<circle cx="46" cy="514" r="6" fill="{purple}"/>',
+            label(65, 521, "Plate, 20% cold rolled", 19, color=purple, weight=700),
+            label(309, 521, "Markers span about 4.47–55.2 K.", 19),
+            label(
+                36,
+                558,
+                "Lines are estimates from three sheet traces. All four conditions are conventional.",
+                19,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(title, desc, g, 585)
+
+
+def nickel_cold(rows):
+    title = "Inconel 718 conductivity"
+    desc = (
+        "NIST equation from 6 to 275 K and NBS age-hardened tabulation from 7 to 280 K. "
+        "The signed percentage difference is evaluated at the overlapping NBS temperatures."
+    )
+    nist = "nist-cryo-src:inconel-718"
+    ns = {int(r["T_K"]): float(r["k_W_mK"]) for r in rows if r["source"] == nist}
+    hs = {int(r["T_K"]): float(r["k_W_mK"]) for r in rows if r["source"] == "lt-hust"}
+    g = header(title, "TWO SOURCES")
+
+    def x(t):
+        return 98 + 804 * t / 280
+
+    def y(k):
+        return 364 - 19 * k
+
+    def delta(p):
+        return 479 - 2.45 * p
+
+    g.extend(
+        (
+            label(35, 117, "W/(m·K)", 18, weight=720),
+            line(268, 110, 302, 110, TEAL, 4),
+            label(315, 117, "NIST fit  ·  6–275 K", 18, color=TEAL),
+            marker(564, 110, RUST, "Hust et al., Table 8", compact=True),
+            label(580, 117, "Age hardened  ·  7–280 K", 18, color=RUST),
+        )
+    )
+    for k in (0, 3, 6, 9, 12):
+        g.extend([line(98, y(k), 902, y(k)), label(84, y(k) + 6, k, 17, "end", MUTED)])
+    for t in (0, 50, 100, 150, 200, 250, 280):
+        g.extend(
+            (
+                line(x(t), 364, x(t), 371, MUTED),
+                label(x(t), 392, t, 17, "middle", MUTED),
+            )
+        )
+    g.append(_thermal_path(rows, nist, x, y, TEAL))
+    for t, k in hs.items():
+        g.append(marker(x(t), y(k), RUST, f"{t} K, {k:g} W/(m·K)", compact=True))
+    g.extend(
+        [
+            label(
+                36, 430, "Age-hardened table relative to the NIST fit", 20, weight=720
+            ),
+            label(908, 430, "Temperature in K", 18, "end", MUTED),
+        ]
+    )
+    for value in (10, 0, -20, -40):
+        g.extend(
+            (
+                line(98, delta(value), 902, delta(value), MUTED if not value else RULE),
+                label(84, delta(value) + 6, f"{value}%", 16, "end", MUTED),
+            )
+        )
+    for t in sorted(hs.keys() & ns.keys()):
+        d = 100 * (hs[t] / ns[t] - 1)
+        g.extend(
+            [
+                line(x(t), delta(0), x(t), delta(d), RUST, 2),
+                f'<circle cx="{x(t):.2f}" cy="{delta(d):.2f}" r="3.3" fill="{RUST}"><title>{t} K, {d:+.2f}%</title></circle>',
+            ]
+        )
+    for t in (0, 50, 100, 150, 200, 250, 280):
+        g.append(label(x(t), 603, t, 17, "middle", MUTED))
+    g.extend(
+        [
+            line(32, 625, 928, 625),
+            label(
+                36,
+                660,
+                "The difference compares two sources. It does not measure experimental uncertainty.",
+                19,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(title, desc, g, 686)
+
+
+def tensile_cold(rows):
+    title = "Cold tensile tests"
+    desc = (
+        "Proof or yield strength and ultimate tensile strength for eight groups, each at its own temperature. "
+        "Source definitions and treatments differ. No interpolation."
+    )
+    g = header(title, "STRENGTH   /   MPa")
+    groups = {}
+    for r in rows:
+        key = r["condition_id"], r["T_K"]
+        prop = r["property"]
+        val = float(r["profile_MPa"])
+        if groups.setdefault(key, {}).setdefault(prop, val) != val:
+            raise ValueError("Unexpected tensile group")
+    titles = {
+        "lt-cucrzr-cr20": "20% cold rolled",
+        "lt-cucrzr-21017": "Formed conductor",
+        "lt-in718-forged-transverse": "Forged · transverse",
+        "lt-in718-hot-forged": "Hot forged · Ono",
+        "lt-in718-ams5663-20k": "AMS 5663 · Ono",
+        "lt-in718-lp-ded": "Laser powder DED",
+    }
+
+    def x(v):
+        return 355 + 368 * v / 2000
+
+    g.extend(
+        [
+            label(36, 118, "Condition", 18, weight=700),
+            label(305, 118, "K", 18, "end", weight=700),
+            marker(770, 111, TEAL, "Yield or proof stress", compact=True),
+            label(832, 118, "Yield", 18, "end", TEAL, 730),
+            marker(868, 111, RUST, "Ultimate tensile strength", True, compact=True),
+            label(922, 118, "UTS", 18, "end", RUST, 730),
+        ]
+    )
+    for v in (0, 500, 1000, 1500, 2000):
+        g.extend(
+            (
+                label(x(v), 118, v, 15, "middle", MUTED),
+                line(x(v), 156, x(v), 313),
+                line(x(v), 355, x(v), 604),
+            )
+        )
+    for name, y0 in (("CuCrZr", 136), ("Inconel 718", 327)):
+        g.extend(
+            (
+                f'<rect x="26" y="{y0}" width="908" height="37" rx="6" fill="#e1e9e0"/>',
+                label(40, y0 + 26, name, 20, weight=760),
+            )
+        )
+    for i, ((cid, t), pair) in enumerate(groups.items()):
+        y = 197 + i * 48 + (48 if i >= 3 else 0)
+        approx = "≈ " if cid in ("lt-cucrzr-cr20", "lt-in718-lp-ded") else ""
+        g.extend(
+            [
+                label(36, y + 7, titles[cid], 19),
+                label(305, y + 7, t, 19, "end"),
+                line(32, y + 24, 928, y + 24),
+            ]
+        )
+        for p, color, right in (("sigma_y", TEAL, 832), ("sigma_uts", RUST, 922)):
+            v = pair[p]
+            g.extend(
+                [
+                    marker(
+                        x(v),
+                        y
+                        + (
+                            (-5 if p == "sigma_y" else 5)
+                            if pair["sigma_uts"] - pair["sigma_y"] < 75
+                            else 0
+                        ),
+                        color,
+                        f"{t} K · {v:g} MPa",
+                        p == "sigma_uts",
+                        compact=True,
+                    ),
+                    label(right, y + 7, f"{approx}{v:g}", 19, "end", color, 700),
+                ]
+            )
+    g.extend(
+        [
+            label(
+                36,
+                649,
+                "≈  Chart reading. Only the transverse forging uses means calculated from individual tests.",
+                18,
+                color=MUTED,
+            ),
+            label(
+                36,
+                679,
+                "The plate and forgings use 0.2% proof stress. The 20 K values are reported averages.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(title, desc, g, 705)
+
+
+def printed_nickel(rows):
+    title = "Inconel 718 in the cold"
+    desc = (
+        "Thermal properties of solution-treated and aged laser powder bed fused Inconel 718. "
+        "OpenSolids digitization of Weiss, Bagrets and Schulz, IOP Conf. Ser. Mater. Sci. Eng. "
+        "1302 (2024) 012005, Figs. 7b, 10a and 9a, doi:10.1088/1757-899X/1302/1/012005, "
+        "CC BY 4.0. Lines join chart readings within a single condition. The strain zero is at 290 K."
+    )
+
+    def x(t):
+        return 96 + t * 2
+
+    g = header(title, "LPBF   /   Solution treated + aged")
+    g.extend(
+        [
+            label(32, 116, "One build  ·  Three tests", 21, weight=740),
+            label(924, 116, "At 77 K", 21, "end", MUTED, 740),
+            line(723, 139, 723, 616),
+        ]
+    )
+    metal = osl.get("IN718 LPBF aged")
+    for i, (key, name, color, lo, hi, ticks, unit) in enumerate(
+        (
+            ("k", "Thermal conductivity", TEAL, 0, 9, (0, 4, 8), "W/(m·K)"),
+            ("cp", "Specific heat", RUST, 0, 450, (0, 200, 400), "J/(kg·K)"),
+            (
+                "eps_th",
+                "Free strain from 290 K",
+                "#674893",
+                -2400,
+                300,
+                (-2400, -1200, 0),
+                "µm/m",
+            ),
+        )
+    ):
+        base = 272 + 171 * i
+        group = [r for r in rows if r["property"] == key]
+        series = [(float(r["T_K"]), float(r["value"])) for r in group]
+        sample = metal.estimate(key, 77, units=group[0]["unit"], source="lt-weiss")
+        if (
+            sample.proxy
+            or not lo <= sample.value <= hi
+            or any(not (lo <= v <= hi and 0 < t <= 300) for t, v in series)
+        ):
+            raise ValueError("Printed 718 data outside plot")
+
+        def y(v, base=base, lo=lo, hi=hi):
+            return base - 105 * (v - lo) / (hi - lo)
+
+        g.append(label(96, base - 121, name, 20, color=color, weight=700))
+        for t in range(0, 301, 50):
+            g.append(line(x(t), base - 105, x(t), base, "#d9dfd6", 1))
+        for v in ticks:
+            g.extend(
+                [
+                    line(x(0), y(v), x(300), y(v)),
+                    label(80, y(v) + 6, str(v).replace("-", "−"), 17, "end", MUTED),
+                ]
+            )
+        g.append(
+            f'<path d="M{x(77)} {base - 111}v116" stroke="{INK}" stroke-width="1.75" stroke-dasharray="4 5"/>'
+        )
+        points = " ".join(f"{x(t):.2f},{y(v):.2f}" for t, v in series)
+        g.append(
+            f'<polyline points="{points}" fill="none" stroke="{color}" stroke-linejoin="round" stroke-width="3"/>'
+        )
+        for t, v in series:
+            g.append(
+                f'<circle cx="{x(t):.2f}" cy="{y(v):.2f}" r="3.35" fill="{color}"><title>{t:g} K · {v:g} {unit}</title></circle>'
+            )
+        value = (
+            f"{sample.value:.3g}"
+            if key != "eps_th"
+            else f"{sample.value:,.0f}".replace("-", "−")
+        )
+        g.extend(
+            [
+                marker(x(77), y(sample.value), color, f"At 77 K · {value} {unit}"),
+                label(924, base - 65, "≈ " + value, 32, "end", color, 750),
+                label(924, base - 39, unit, 19, "end", INK, 670),
+                label(
+                    924,
+                    base - 12,
+                    "Chart reading" if i == 2 else "Interpolated",
+                    17,
+                    "end",
+                    MUTED,
+                ),
+            ]
+        )
+    for t in range(0, 301, 50):
+        g.append(label(x(t), 646, t, 18, "middle", MUTED))
+    g.extend(
+        [
+            label(396, 676, "Temperature (K)", 19, "middle", INK, 670),
+            line(30, 694, 930, 694),
+            label(
+                30,
+                722,
+                "OpenSolids  ·  Digitized from Weiss, Bagrets & Schulz (2024)  ·  CC BY 4.0",
+                18,
+                color=MUTED,
+            ),
+            label(
+                30,
+                749,
+                "In-plane conductivity and strain. The heat-capacity test has no assigned direction.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(title, desc, g, 774)
+
+
 def files(root):
     assets = root / "docs/assets"
+    cold = runpy.run_path(str(root / "examples/19_cryogenic_properties.py"))
+    for name, draw, inputs in (
+        ("cucrzr-lpbf-cold", printed_cold, cold["printed"]()),
+        ("cucrzr-cryogenic", copper_cold, cold["conductivity"]()),
+        ("in718-cryogenic", nickel_cold, cold["conductivity"](True)),
+        ("in718-lpbf-cold", printed_nickel, cold["slm"]()),
+        ("tension-cryogenic", tensile_cold, cold["tension"]()),
+    ):
+        rows = list(inputs)
+        yield assets / "plots" / f"{name}.svg", draw(rows)
+        yield assets / "tables" / f"{name}.csv", table(rows)
     routine = runpy.run_path(str(root / "examples/18_diffusivity_inputs.py"))["inputs"]
     for name, draw, steel in (
         ("grcop-diffusivity", copper_diffusivity, False),

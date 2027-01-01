@@ -114,7 +114,13 @@ def test_waam_and_powder_ded_cannot_substitute_for_each_other():
     strength = lookup("IN718 AM", "sigma_y", route="WAAM", temperature=923.15)
     assert set(strength["reference_ids"]) == variants["WAAM"]
     assert {m["process_variant"] for m in strength["support"]} == {"WAAM"}
-    assert lookup("IN718", "sigma_y", route="LP-DED")["status"] == "missing"
+    powder = lookup("IN718", "sigma_y", route="LP-DED")
+    assert powder["status"] == "observations_only" and not powder["reference_ids"]
+    assert powder["observations"]["unheld_temperatures_K"] == [78.15, 298.15]
+    assert (
+        lookup("IN718", "sigma_y", route="LP-DED", temperature=923.15)["status"]
+        == "temperature_unavailable"
+    )
     assert lookup("SS316L", "k", route="WAAM")["status"] == "missing"
     assert lookup("SS316L", "k", route="LP-DED")["reference_ids"] == [
         "ss316l-ded-bhandari"

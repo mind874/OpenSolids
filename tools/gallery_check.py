@@ -86,6 +86,22 @@ def check_reference_links(page):
     return len(refs)
 
 
+def matches_reading(text, value, symbol, identifier):
+    """Enforce the approximation sign and rounding precision of a plotted source."""
+    chart = identifier == "lt-weiss" and value != 0
+    if text.startswith("≈ ") != chart:
+        return False
+    number, _, unit = text.removeprefix("≈ ").partition(" ")
+    if unit != symbol:
+        return False
+    if chart:
+        step = 10 ** (math.floor(math.log10(abs(value))) - 2)
+        return abs(float(number) - value) <= 0.5001 * step and float(number) == float(
+            f"{float(number):.3g}"
+        )
+    return math.isclose(float(number), value, rel_tol=5.01e-6)
+
+
 def check_guide(page):
     """Keep every shelf reading, saved filter and condition link usable offline."""
     page.set_viewport_size({"width": 1350, "height": 880})
@@ -130,11 +146,15 @@ def check_guide(page):
                 card["name"] == p["name"] and card["gap"] == (sample is None), context
             )
             if sample:
-                value, _, unit = card["reading"].partition(" ")
+                selected = p["series"][sample[1]]
                 require(
-                    unit == symbol
-                    and math.isclose(float(value), sample[0], rel_tol=5.01e-6)
-                    and card["proxy"] == bool(p["series"][sample[1]]["proxy"]),
+                    matches_reading(
+                        card["reading"],
+                        sample[0],
+                        symbol,
+                        selected["source"]["identifier"],
+                    )
+                    and card["proxy"] == bool(selected["proxy"]),
                     context,
                 )
         offered = page.locator("[data-reference]").evaluate_all(
@@ -162,16 +182,36 @@ def check_guide(page):
     page.click('[data-profile="CuCrZr AM"]')
     require(
         page.input_value("#sampleT") == "77"
+        and "258.3" in page.inner_text("#propertyHeading")
+        and "Proxy" not in page.inner_text("#propertyHeading")
+        and "derived" in page.inner_text("#traceCard")
+        and "CuCr1Zr, direct aged" in page.inner_text("#traceCard")
+        and 'estimate("k", 77,' in page.inner_text("#quickSnippet"),
+        "Missing printed conductivity at 77 K",
+    )
+    page.select_option("#sampleT", "5")
+    require(
+        "27.6" in page.inner_text("#propertyHeading")
+        and "Proxy" in page.inner_text("#propertyHeading")
+        and "chart estimate" in page.inner_text("#traceCard")
+        and "CuCrZr-X" in page.inner_text("#traceCard"),
+        "Missing cryogenic sheet proxy at 5 K",
+    )
+    page.select_option("#sampleT", "77")
+    page.click('[data-prop="cp"]')
+    require(
+        page.input_value("#sampleT") == "77"
         and "No estimate" in page.inner_text("#propertyHeading")
         and "metal.at(77)" in page.inner_text("#quickSnippet")
         and page.is_visible("#traceCard.gap button"),
         "Gap changed to a reading at another temperature",
     )
+    page.click('[data-prop="k"]')
     page.click("#nextProfile")
     require(
         page.inner_text("#profileName") == "Inconel 718 AM"
         and page.input_value("#sampleT") == "77",
-        "Lost comparison at a gap",
+        "Lost cryogenic comparison",
     )
     page.click("#prevProfile")
     require(
@@ -446,11 +486,25 @@ def check_flow(page, shots):
     )
     page.click("#backShelf")
     page.click('[data-branch="AM"]')
+    page.click('.treatments [data-profile="Inconel 718 LPBF aged"]')
+    require(
+        page.input_value("#sampleT") == "77"
+        and "6.04" in page.inner_text("#propertyHeading")
+        and "digitized" in page.inner_text("#traceCard")
+        and "Proxy" not in page.inner_text("#traceCard"),
+        "Printed 718 chart input at 77 K",
+    )
+    page.select_option("#profileScale", "K")
+    page.click('[data-prop="eps_th"]')
+    require("290 K" in page.inner_text("#traceCard"), "Missing strain reference")
+    page.select_option("#profileScale", "degC")
+    page.click("#backShelf")
     page.click('[data-profile="Inconel 718 AM"]')
     page.click('[data-prop="eps_th"]')
     require(
-        "N107718" in page.inner_text("#traceCard")
-        and "N07718" in page.inner_text("#traceCard"),
+        "Weiss" in page.inner_text("#traceCard")
+        and "N107718" in page.locator("#datasets").text_content()
+        and "N07718" in page.locator("#datasets").text_content(),
         "Missing 718 designation clarification",
     )
     page.click('[data-prop="k"]')
@@ -483,11 +537,42 @@ def check_flow(page, shots):
     source.locator("[data-inspect]").click()
     require(selected in page.inner_text("#snippet"), "Grouped record inspection")
     page.go_back()
+    # Cryogenic samples keep their method and exact test temperature in both views.
+    page.goto(
+        OUTPUT.as_uri() + "#material/inconel-718?property=nu_dynamic&K=77&scale=K"
+    )
+    page.wait_for_selector("#datasets details[open] select")
+    source = page.locator("#datasets details[open]")
+    require(
+        "0.2969" in page.inner_text("#propertyHeading")
+        and "digitized fit" in page.inner_text("#traceCard")
+        and "dynamic ultrasonic" in page.inner_text("#traceCard"),
+        "Missing dynamic 718 provenance",
+    )
+    uid = source.locator("select").input_value()
+    source.locator("[data-inspect]").click()
+    require(uid in page.inner_text("#snippet"), "Ultrasonic Poisson ratio record")
+    page.goto(
+        OUTPUT.as_uri() + "#material/inconel-718-am?property=sigma_y&K=77&scale=K"
+    )
+    require(
+        page.input_value("#sampleT") == "77"
+        and "No estimate" in page.inner_text("#propertyHeading"),
+        "A nearby tensile test was treated as an exact match",
+    )
+    page.select_option("#sampleT", "78.15")
+    require(
+        "LP-DED" in page.inner_text("#traceCard")
+        and "Chart reading" in page.inner_text("#propertyHeading")
+        and "78.15" in page.inner_text("#quickSnippet"),
+        "Missing LP-DED test or chart warning",
+    )
     # Alternative sources need their own exact row or pair of bracketing rows.
     page.goto(OUTPUT.as_uri() + "#material/inconel-718-am?K=373.15&scale=degC")
-    page.wait_for_selector("#source-4")
-    page.click("#source-4 summary")
-    alternate = page.locator("#source-4")
+    alternate = page.locator("#datasets details").filter(
+        has_text="curated-public-src:bhandari"
+    )
+    alternate.locator("summary").click()
     basis = "68d35925e26256f1ad393d1c"
     require(
         alternate.locator("select").input_value() == basis,
@@ -497,7 +582,7 @@ def check_flow(page, shots):
     require(basis in page.inner_text("#snippet"), "Alternative inspection temperature")
     page.go_back()
     page.select_option("#sampleT", "400")
-    page.click("#source-4 summary")
+    alternate.locator("summary").click()
     require(
         alternate.locator("option").evaluate_all(
             "options => options.slice(0,2).map(o => o.value)"
@@ -775,11 +860,8 @@ def check_preview(metal, profile, gallery, row):
             "print(result)\nprint(result.source)"
         )
         require(same_example(snippet, expression), f"Python call {context}")
-        number, _, displayed = shown.partition(" ")
-        # The gallery formats readings to six significant digits.
         require(
-            displayed == symbol
-            and math.isclose(float(number), trace.value, rel_tol=5.01e-6),
+            matches_reading(shown, trace.value, symbol, trace.source.identifier),
             f"Displayed value or unit {context}",
         )
         return trace

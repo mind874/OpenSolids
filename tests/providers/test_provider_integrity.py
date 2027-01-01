@@ -205,7 +205,7 @@ def test_provider_id_cannot_replace_or_forge_locked_content(tmp_path):
         reg.register(pack)
     with pytest.raises(ValueError):
         osl.ProviderRegistry({"other": pack})
-    fake = ProviderSnapshot.create("nist-cryo", "0.7.0", {}, {})
+    fake = ProviderSnapshot.create("nist-cryo", "0.8.0", {}, {})
     with pytest.raises(osl.DataIntegrityError):
         reg.register(fake)
     assert reg.material("lab:bar").k(300) == 75.0

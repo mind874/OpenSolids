@@ -226,6 +226,72 @@ Zihong Zheng, Qi Yan, Cuiling Zhao, Daxiang Deng, Yuchao Bai and Fujun Peng. [St
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected RT tensile data from the text accompanying Figures 9 and 11. Reorganized records and added SI conversions.
 
+### lt-ahmad
+
+Nabeel Ahmad, Reza Ghiaasiaan, Paul R. Gradl, Shuai Shao and Nima Shamsaei. [Revealing deformation mechanisms in additively manufactured Alloy 718: Cryogenic to elevated temperatures](https://doi.org/10.1016/j.msea.2022.143528). Materials Science and Engineering A 849 (2022), 143528, Fig. 5b.
+
+[Selected numerical facts. Rights in the original work retained](https://doi.org/10.1016/j.msea.2022.143528). OpenSolids, 2027-01-01. Independent approximate readings of two temperature groups only. Added reading limits and SI conversions. No reproduction of the publication, artwork or complete series. No rights in the original work granted.
+
+### lt-han
+
+Ke Han, Vince Toplosky, Rongmei Niu and Yan Xin. [Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles](https://doi.org/10.3390/ma18112648). Materials 18 (2025), 2648, §2 and Table 1.
+
+[© 2025 the authors. CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenSolids, 2027-01-01. Selected CuCrZr_21017 only. Kept electrical and mechanical results separate, converted to SI and recorded sample and testing limits.
+
+### lt-hust
+
+J. G. Hust, D. H. Weitzel and R. L. Powell. [Thermal Conductivity, Electrical Resistivity, and Thermopower of Aerospace Alloys from 4 to 300 K](https://doi.org/10.6028/jres.075A.025). Journal of Research of the National Bureau of Standards 75A (1971), Tables 1, 4 and 8, pp. 269–277.
+
+[NIST terms for non-SRD data](https://www.nist.gov/open/license). OpenSolids, 2027-01-01. Selected the age-hardened Inconel 718 fit table. Checked printed coefficients, preserved disagreements and converted to SI. Republished courtesy of NIST.
+
+### lt-kim
+
+Jangdon Kim, Jaehwan Lee and Seokho Kim. [Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures](https://doi.org/10.9714/psac.2024.26.2.024). Progress in Superconductivity and Cryogenics 26(2), pp. 24–30. Both Tables 4 (pp. 26 and 27) and Table 5 (p. 28).
+
+[Selected numerical facts. The Korean Society of Superconductivity and Cryogenics retains rights in the original work. No CC license](https://copyright.oak.go.kr/search/copyInfo.do?jourCopySeq=1860). OpenSolids, 2027-01-01. Selected 77 K strengths and conductivity data for the cold comparison and direct-aging profile. Distinguished different test geometries and converted to SI. The source article, tables, images and text are excluded.
+
+### lt-niu
+
+Rongmei Niu, Vince Toplosky and Ke Han. [Cryogenic Temperature Properties and Secondary Phase Characterization of CuCrZr Composites](https://doi.org/10.1109/TASC.2022.3152992). IEEE Transactions on Applied Superconductivity, accepted manuscript MT27-681, §II and Table I, p. 2.
+
+[IEEE accepted manuscript. Selected numerical facts only. No open license asserted. The article remains subject to IEEE terms](https://doi.org/10.1109/TASC.2022.3152992). OpenSolids, 2027-01-01. Recorded 77 K modulus and strengths for the two CuCrZr wire sections. Converted the values and their unspecified errors to SI. No Al60 data, article text or figures reproduced.
+
+### lt-ono
+
+Yoshinori Ono, Tetsumi Yuri, Hideshi Sumiyoshi, Etsuo Takeuchi, Saburo Matsuoka and Toshio Ogata. [High-Cycle Fatigue Properties at Cryogenic Temperatures in INCONEL 718 Nickel-based Superalloy](https://doi.org/10.2320/matertrans.45.342). Materials Transactions 45(2), 342–345, §2 and Table 2.
+
+[© 2004 The Japan Institute of Metals and Materials. Selected numerical facts only. No open license asserted](https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_article). OpenSolids, 2027-01-01. Recorded selected reported proof and ultimate stresses, separated the forging treatment from other studies and converted MPa to Pa. No fatigue data or figures reproduced.
+
+### lt-ono-2006
+
+Yoshinori Ono, Toshio Ogata, Saburo Matsuoka and Koichi Okita. [High-Cycle Fatigue Properties at Cryogenic Temperatures of Materials for H-IIA Launch Vehicle Engines](https://doi.org/10.14822/kjsass.54.632_259). Aeronautical and Space Sciences Japan 54(632), 259–265, §§2–4.1 and Table 1 (Japanese).
+
+[© 2006 The Japan Society for Aeronautical and Space Sciences. Selected numerical facts only. No open license asserted](https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_article/-char/ja). OpenSolids, 2027-01-01. Selected the 20 K Inconel 718 tensile averages only, converted MPa and percentages to SI and excluded the temperatures shared with Ono et al. (2004). No fatigue data or figures reproduced.
+
+### lt-tobler
+
+R. L. Tobler. [Low Temperature Effects on the Fracture Behavior of Inconel 718](https://doi.org/10.6028/NBS.IR.76-839). NBSIR 76-839 (1976), pp. 89–92, 98–99, Tables 1 and 2.
+
+[NIST terms for non-SRD data](https://www.nist.gov/open/license). OpenSolids, 2027-01-01. Selected individual tensile and compact-tension tests. Kept a missing yield cell blank, checked secondary units and applied individual geometry holds. Converted reported units to SI. Republished courtesy of NIST.
+
+### lt-umezawa
+
+Osamu Umezawa. [Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature](https://doi.org/10.1088/1757-899X/102/1/012006). IOP Conference Series: Materials Science and Engineering 102 (2015), 012006, §§2.1–3.2 and Figs. 4a, 5, 6a and 7.
+
+[© 2015 O. Umezawa. CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). OpenSolids, 2027-01-01. Selected Cu–Cr–Zr only, separated final rolling reductions, digitized tensile and thermal markers, recorded reading limits and converted to SI. Excluded the thermal markers outside the test interval.
+
+### lt-weiss
+
+Klaus-Peter Weiss, Nadezda Bagrets and Camelia Schulz. [Cryogenic thermo-physical properties of additive manufactured materials](https://doi.org/10.1088/1757-899X/1302/1/012005). IOP Conference Series: Materials Science and Engineering 1302 (2024) 012005, §§2–4 and Figs. 7b, 8b, 9a and 10a.
+
+[© 2024 the authors. CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenSolids, 2027-01-01. Digitized selected SLM Inconel 718 markers and traces. Kept x and z separate, retained the 290 K strain reference, converted to SI and supplied independent chart-reading allowances. No bulk comparison or derived expansion coefficient included.
+
+### lt-weston
+
+W. F. Weston and H. M. Ledbetter. [Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy](https://doi.org/10.6028/NBS.IR.75-810). NBSIR 75-810 (1975), pp. 185–195, Table 1 and Figs. 1–5.
+
+[NIST terms for non-SRD data](https://www.nist.gov/open/license). OpenSolids, 2027-01-01. Digitized the solid 718 curves on a new temperature grid. Checked elastic relationships and converted to SI. Excluded X-750. Republished courtesy of NIST.
+
 ### ni-718-surface
 
 Sheida Sarafan, Priti Wanjara, Roger Pelletier, Sila Ece Atabay, Javad Gholipour, Josh Soost, Robert Amos and Prakash Patnaik. [Elevated-Temperature Tensile Behavior and Properties of Inconel 718 Fabricated by In-Envelope Additive–Subtractive Hybrid Manufacturing and Post-Process Precipitation Hardening](https://doi.org/10.3390/jmmp8060297). Journal of Manufacturing and Materials Processing 8 (2024) 297, PDF v3.
@@ -340,7 +406,7 @@ No MIL-HDBK-5 numerical data are distributed. Source access or public hosting al
 
 ## Preliminary material profiles
 
-OpenSolids selected numerical facts, converted units, preserved source conditions and added explicit temperature assumptions, fixed-group means, linear interpolations and proxy rules on 2026-12-30. One value was read from Fig. 4 of Rosito et al. for the RAM2 density approximation. The original material descriptions, artwork and test reports are excluded. The reference and observation notices above also apply when a profile uses these records.
+OpenSolids selected numerical facts, converted units, preserved source conditions and added explicit temperature assumptions, fixed-group means, linear interpolations and proxy rules on 2026-12-30. One value was read from Fig. 4 of Rosito et al. for the RAM2 density approximation. On 2027-01-01 OpenSolids computed separate CuCrZr sheet estimates from Fig. 3.4 in J. Voňka, Materials and their application in low temperature parts of STM microscope (Brno, 2011). The new grids use the measured markers, excluding predictions based on resistance ratios. The original material descriptions, artwork and test reports are excluded. The reference and observation notices above also apply when a profile uses these records.
 
 ### Open sources and adaptations
 
@@ -388,4 +454,7 @@ These publications and manufacturer documents remain subject to their own terms.
 - [Outokumpu, Supra range, p. 8, Table 7, row 316L/4404 (S31603)](https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf#page=8).
 - [Special Metals, INCONEL alloy 625, pp. 2–3, Tables 2–4](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf#page=2).
 - [Velo3D GRCop-42 Copper, p. 2, density](https://velo3d.com/wp-content/uploads/2024/04/Velo3D-GRCop-42-Material-Datasheet.pdf#page=2).
+- [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-A](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29).
+- [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-H](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29).
+- [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-X](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29).
 - [Washington State University, HuLC 2025, Appendix B, p. 21, Table 1 reproducing Elementum 3D Table 11.1](https://hulc.nianet.org/wp-content/uploads/2025-HuLC-Washington-State-University-Technical-Paper.pdf#page=21).

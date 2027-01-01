@@ -241,7 +241,13 @@ def _catalog(pack, digest, name, *, tables=None):
             if held
             else (
                 "research_only"
-                if name in ("local-research", "local-graham-king")
+                if name
+                in (
+                    "local-research",
+                    "local-graham-king",
+                    "local-pereira",
+                    "local-oliveira",
+                )
                 else "observation_only"
             ),
             event_observed=None if event is None else bool(event),

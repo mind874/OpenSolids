@@ -44,7 +44,7 @@ def test_sources_and_payload_identity(explorer):
             link = urlsplit(url)
             assert link.scheme == "https" and link.hostname
     ids = [r["row_id"] for s in explorer["series"] for r in s.get("rows", [])]
-    assert len(ids) == len(set(ids)) == 460 + 2593
+    assert len(ids) == len(set(ids)) == 460 + 3161
 
 
 def test_priority_cells_match_selected_series(explorer):
@@ -56,9 +56,9 @@ def test_priority_cells_match_selected_series(explorer):
     )
     assert Counter(c["status"] for c in cells) == {
         "reference": 22,
-        "observations_only": 30,
+        "observations_only": 31,
         "held_only": 5,
-        "missing": 63,
+        "missing": 62,
     }
     for cell in cells:
         routes = explorer["am_routes"] if cell["route"] == "AM" else [cell["route"]]
@@ -510,7 +510,13 @@ def test_property_directory_keeps_temperatures_and_basis(explorer):
                 assert f"Preview at {float(t) - 273.15:g} °C" in detail
                 sample = p["samples"][t][key]
             else:
-                assert float(value) == pytest.approx(sample[0], rel=5.01e-6, abs=0)
+                if p["series"][sample[1]]["source"]["identifier"] == "lt-weiss":
+                    assert key == "eps_th" and value == "≈ 97.8"
+                    assert (
+                        sample[0] == pytest.approx(97.8) and "290 K reference" in detail
+                    )
+                else:
+                    assert float(value) == pytest.approx(sample[0], rel=5.01e-6, abs=0)
                 assert "Preview at" not in detail
             series = p["series"][sample[1]]
             assert ("**Proxy**" in detail) == bool(series["proxy"])
@@ -694,4 +700,4 @@ def test_source_previews_match_individual_lookups(explorer):
                 assert method == trace.method and trace.series_number == s["number"] + 1
                 total += 1
                 others += rows[key][1] != s["number"]
-    assert (total, others) == (7992, 1183)
+    assert (total, others) == (11001, 2176)

@@ -217,6 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
         ("reversals", "LPBF AlSi10Mg fatigue and runouts in reversals"),
         ("creep", "LPBF and EB-PBF IN718 creep tests"),
         ("expansion", "LPBF GRCop expansion coefficients"),
+        ("low-temperature", "CuCrZr, IN718 and 316L cryogenic and companion results"),
         ("thermomechanical", "Thermal transport, free expansion and tensile results"),
         ("cucrzr", "Candela and Xie CuCrZr tensile and thermal tests"),
     ):
@@ -224,7 +225,7 @@ def build_parser() -> argparse.ArgumentParser:
             "--" + option,
             action="store_const",
             dest="study",
-            const=option,
+            const=option.replace("-", "_"),
             help=description,
         )
     pack.add_argument(
@@ -241,6 +242,18 @@ def build_parser() -> argparse.ArgumentParser:
         nargs=2,
         metavar=("THERMAL_PDF", "COMPANION_PDF"),
         help="Read local pre-irradiation tests from OSTI 2396429 and 2396436, in that order",
+    )
+    pack.add_argument(
+        "--oliveira",
+        type=Path,
+        metavar="THESIS_PDF",
+        help="Read true CuCrZr stress and strain from a local UFSCar 15656 PDF",
+    )
+    pack.add_argument(
+        "--pereira",
+        type=Path,
+        metavar="THESIS_PDF",
+        help="Read IN718 tension from a local UEPG 5943 PDF",
     )
     task = obs.add_mutually_exclusive_group()
     task.add_argument("--discover", action="store_true")
@@ -446,6 +459,10 @@ def _dispatch(args):
             db = observations.reviewed_research(args.reviewed_database)
         elif args.graham_king is not None:
             db = observations.graham_king(*args.graham_king)
+        elif args.oliveira is not None:
+            db = observations.oliveira(args.oliveira)
+        elif args.pereira is not None:
+            db = observations.pereira(args.pereira)
         elif args.pilot:
             db = observations.pilot()
         elif args.study is not None:

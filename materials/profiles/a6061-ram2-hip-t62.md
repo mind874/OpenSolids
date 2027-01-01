@@ -79,4 +79,4 @@ print(len(groups))
 
 [← A6061-RAM2 T6](a6061-ram2-t6.md) · [All materials](README.md) · [GRCop-42 AM →](grcop-42-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0323eaf38728ea52`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `0323eaf38728ea52`

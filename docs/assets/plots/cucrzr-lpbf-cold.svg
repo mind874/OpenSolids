@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="598" viewBox="0 0 960 598" role="img" aria-labelledby="title desc">
+<title id="title">CuCrZr after the build</title>
+<desc id="desc">Thermal conductivity at four temperatures and tensile strength at 77 K for four heat treatments of laser powder bed fused CuCr1Zr. The highest 77 K conductivity follows solution treatment and aging. Direct aging gives the highest yield strength in this study.</desc>
+<rect width="960" height="598" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">CuCrZr after the build</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">LPBF   /   20–90 K</text>
+<text x="35.00" y="122.00" text-anchor="start" font-size="24" font-weight="740" fill="#0c283e">Conductivity</text>
+<text x="435.00" y="122.00" text-anchor="end" font-size="19" font-weight="550" fill="#405d69">W/(m·K)</text>
+<text x="498.00" y="122.00" text-anchor="start" font-size="24" font-weight="740" fill="#0c283e">Strength at 77 K</text>
+<text x="918.00" y="122.00" text-anchor="end" font-size="19" font-weight="550" fill="#405d69">MPa</text>
+<path d="M466.00 100.00L466.00 501.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M84.00 451.00L423.50 451.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="457.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M84.00 394.00L423.50 394.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="400.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">100</text>
+<path d="M84.00 337.00L423.50 337.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="343.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">200</text>
+<path d="M84.00 280.00L423.50 280.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="286.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">300</text>
+<path d="M84.00 223.00L423.50 223.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="229.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">400</text>
+<path d="M84.00 166.00L423.50 166.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="68.00" y="172.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">500</text>
+<path d="M84.00 451.00L84.00 458.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="84.00" y="482.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">20 K</text>
+<path d="M181.00 451.00L181.00 458.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="181.00" y="482.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">40 K</text>
+<path d="M360.45 148V451" stroke="#405d69" stroke-width="1.7" stroke-dasharray="5 5"/>
+<path d="M360.45 451.00L360.45 458.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="360.45" y="482.00" text-anchor="middle" font-size="17" font-weight="550" fill="#0c283e">77 K</text>
+<path d="M423.50 451.00L423.50 458.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="423.50" y="482.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">90 K</text>
+<circle cx="509.00" cy="153.00" r="4" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.5"><title>Mean yield strength</title></circle>
+<text x="525.00" y="159.00" text-anchor="start" font-size="17" font-weight="550" fill="#405d69">Yield</text>
+<rect x="595.00" y="147.00" width="12" height="12" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Mean ultimate strength</title></rect>
+<text x="617.00" y="159.00" text-anchor="start" font-size="17" font-weight="550" fill="#405d69">Ultimate</text>
+<text x="919.00" y="159.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">3 tests per group</text>
+<polyline points="84.00,261.70 181.00,174.95 360.45,214.79 423.50,219.12" fill="none" stroke="#00736d" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="84.00" cy="261.70" r="3.2" fill="#f8f4e9" stroke="#00736d" stroke-width="2.25"><title>Solution treated + aged, 20 K, 332.1 W/(m·K)</title></circle>
+<circle cx="181.00" cy="174.95" r="3.2" fill="#f8f4e9" stroke="#00736d" stroke-width="2.25"><title>Solution treated + aged, 40 K, 484.3 W/(m·K)</title></circle>
+<circle cx="360.45" cy="214.79" r="3.2" fill="#f8f4e9" stroke="#00736d" stroke-width="2.25"><title>Solution treated + aged, 77 K, 414.4 W/(m·K)</title></circle>
+<circle cx="423.50" cy="219.12" r="3.2" fill="#f8f4e9" stroke="#00736d" stroke-width="2.25"><title>Solution treated + aged, 90 K, 406.8 W/(m·K)</title></circle>
+<path d="M500 194h28" stroke="#00736d" stroke-width="4"/>
+<text x="540.00" y="200.00" text-anchor="start" font-size="19" font-weight="740" fill="#00736d">Solution treated + aged</text>
+<path d="M514.00 229.00L527.54 229.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M759.71 229.00L880.00 229.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M583.54 229.00L703.71 229.00" stroke="#00736d" stroke-width="3"/>
+<circle cx="583.54" cy="229.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Solution treated + aged, 77 K, yield 114 MPa</title></circle>
+<text x="569.54" y="235.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">114</text>
+<rect x="697.71" y="223.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Solution treated + aged, 77 K, ultimate 311 MPa</title></rect>
+<text x="717.71" y="235.00" text-anchor="start" font-size="18" font-weight="700" fill="#00736d">311</text>
+<polyline points="84.00,279.03 181.00,192.16 360.45,222.03 423.50,225.45" fill="none" stroke="#695098" stroke-linejoin="round" stroke-width="3.5" stroke-dasharray="8 6"/>
+<circle cx="84.00" cy="279.03" r="3.2" fill="#f8f4e9" stroke="#695098" stroke-width="2.25"><title>Solution annealed, 20 K, 301.7 W/(m·K)</title></circle>
+<circle cx="181.00" cy="192.16" r="3.2" fill="#f8f4e9" stroke="#695098" stroke-width="2.25"><title>Solution annealed, 40 K, 454.1 W/(m·K)</title></circle>
+<circle cx="360.45" cy="222.03" r="3.2" fill="#f8f4e9" stroke="#695098" stroke-width="2.25"><title>Solution annealed, 77 K, 401.7 W/(m·K)</title></circle>
+<circle cx="423.50" cy="225.45" r="3.2" fill="#f8f4e9" stroke="#695098" stroke-width="2.25"><title>Solution annealed, 90 K, 395.7 W/(m·K)</title></circle>
+<path d="M500 273h28" stroke="#695098" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="540.00" y="279.00" text-anchor="start" font-size="19" font-weight="740" fill="#695098">Solution annealed</text>
+<path d="M514.00 308.00L519.00 308.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M759.10 308.00L880.00 308.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M575.00 308.00L703.10 308.00" stroke="#695098" stroke-width="3"/>
+<circle cx="575.00" cy="308.00" r="6" fill="#f8f4e9" stroke="#695098" stroke-width="3.5"><title>Solution annealed, 77 K, yield 100 MPa</title></circle>
+<text x="561.00" y="314.00" text-anchor="end" font-size="18" font-weight="700" fill="#695098">100</text>
+<rect x="697.10" y="302.00" width="12" height="12" fill="#f8f4e9" stroke="#695098" stroke-width="3.5"><title>Solution annealed, 77 K, ultimate 310 MPa</title></rect>
+<text x="717.10" y="314.00" text-anchor="start" font-size="18" font-weight="700" fill="#695098">310</text>
+<polyline points="84.00,379.86 181.00,324.12 360.45,303.77 423.50,300.46" fill="none" stroke="#c54b15" stroke-linejoin="round" stroke-width="3.5"/>
+<circle cx="84.00" cy="379.86" r="3.2" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.25"><title>Direct aged, 20 K, 124.8 W/(m·K)</title></circle>
+<circle cx="181.00" cy="324.12" r="3.2" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.25"><title>Direct aged, 40 K, 222.6 W/(m·K)</title></circle>
+<circle cx="360.45" cy="303.77" r="3.2" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.25"><title>Direct aged, 77 K, 258.3 W/(m·K)</title></circle>
+<circle cx="423.50" cy="300.46" r="3.2" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.25"><title>Direct aged, 90 K, 264.1 W/(m·K)</title></circle>
+<path d="M500 352h28" stroke="#c54b15" stroke-width="4"/>
+<text x="540.00" y="358.00" text-anchor="start" font-size="19" font-weight="740" fill="#c54b15">Direct aged</text>
+<path d="M514.00 387.00L709.32 387.00" stroke="#c9d1ca" stroke-width="1.5"/>
+
+<path d="M765.32 387.00L874.51 387.00" stroke="#c54b15" stroke-width="3"/>
+<circle cx="765.32" cy="387.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Direct aged, 77 K, yield 412 MPa</title></circle>
+<text x="751.32" y="393.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">412</text>
+<rect x="868.51" y="381.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Direct aged, 77 K, ultimate 591 MPa</title></rect>
+<text x="888.51" y="393.00" text-anchor="start" font-size="18" font-weight="700" fill="#c54b15">591</text>
+<polyline points="84.00,439.20 181.00,429.28 360.45,420.62 423.50,417.83" fill="none" stroke="#0c283e" stroke-linejoin="round" stroke-width="3.5" stroke-dasharray="8 6"/>
+<circle cx="84.00" cy="439.20" r="3.2" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.25"><title>As built, 20 K, 20.7 W/(m·K)</title></circle>
+<circle cx="181.00" cy="429.28" r="3.2" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.25"><title>As built, 40 K, 38.1 W/(m·K)</title></circle>
+<circle cx="360.45" cy="420.62" r="3.2" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.25"><title>As built, 77 K, 53.3 W/(m·K)</title></circle>
+<circle cx="423.50" cy="417.83" r="3.2" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.25"><title>As built, 90 K, 58.2 W/(m·K)</title></circle>
+<path d="M500 431h28" stroke="#0c283e" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="540.00" y="437.00" text-anchor="start" font-size="19" font-weight="740" fill="#0c283e">As built</text>
+<path d="M514.00 466.00L569.02 466.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M776.18 466.00L880.00 466.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M625.02 466.00L720.18 466.00" stroke="#0c283e" stroke-width="3"/>
+<circle cx="625.02" cy="466.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>As built, 77 K, yield 182 MPa</title></circle>
+<text x="611.02" y="472.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">182</text>
+<rect x="714.18" y="460.00" width="12" height="12" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>As built, 77 K, ultimate 338 MPa</title></rect>
+<text x="734.18" y="472.00" text-anchor="start" font-size="18" font-weight="700" fill="#0c283e">338</text>
+<path d="M32.00 513.00L928.00 513.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="36.00" y="545.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Kim et al. (2024)   ·   CuCr1Zr powder   ·   Separate thermal blocks and tensile bars</text>
+<text x="36.00" y="573.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Lines connect the reported temperatures. The CSV includes the reported tensile errors.</text>
+</g></svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="705" viewBox="0 0 960 705" role="img" aria-labelledby="title desc">
+<title id="title">Cold tensile tests</title>
+<desc id="desc">Proof or yield strength and ultimate tensile strength for eight groups, each at its own temperature. Source definitions and treatments differ. No interpolation.</desc>
+<rect width="960" height="705" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Cold tensile tests</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">STRENGTH   /   MPa</text>
+<text x="36.00" y="118.00" text-anchor="start" font-size="18" font-weight="700" fill="#0c283e">Condition</text>
+<text x="305.00" y="118.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">K</text>
+<circle cx="770.00" cy="111.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>Yield or proof stress</title></circle>
+<text x="832.00" y="118.00" text-anchor="end" font-size="18" font-weight="730" fill="#00736d">Yield</text>
+<rect x="862.00" y="105.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>Ultimate tensile strength</title></rect>
+<text x="922.00" y="118.00" text-anchor="end" font-size="18" font-weight="730" fill="#c54b15">UTS</text>
+<text x="355.00" y="118.00" text-anchor="middle" font-size="15" font-weight="550" fill="#405d69">0</text>
+<path d="M355.00 156.00L355.00 313.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M355.00 355.00L355.00 604.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="447.00" y="118.00" text-anchor="middle" font-size="15" font-weight="550" fill="#405d69">500</text>
+<path d="M447.00 156.00L447.00 313.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M447.00 355.00L447.00 604.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="539.00" y="118.00" text-anchor="middle" font-size="15" font-weight="550" fill="#405d69">1000</text>
+<path d="M539.00 156.00L539.00 313.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M539.00 355.00L539.00 604.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="631.00" y="118.00" text-anchor="middle" font-size="15" font-weight="550" fill="#405d69">1500</text>
+<path d="M631.00 156.00L631.00 313.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M631.00 355.00L631.00 604.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="723.00" y="118.00" text-anchor="middle" font-size="15" font-weight="550" fill="#405d69">2000</text>
+<path d="M723.00 156.00L723.00 313.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<path d="M723.00 355.00L723.00 604.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="26" y="136" width="908" height="37" rx="6" fill="#e1e9e0"/>
+<text x="40.00" y="162.00" text-anchor="start" font-size="20" font-weight="760" fill="#0c283e">CuCrZr</text>
+<rect x="26" y="327" width="908" height="37" rx="6" fill="#e1e9e0"/>
+<text x="40.00" y="353.00" text-anchor="start" font-size="20" font-weight="760" fill="#0c283e">Inconel 718</text>
+<text x="36.00" y="204.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">20% cold rolled</text>
+<text x="305.00" y="204.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">4</text>
+<path d="M32.00 221.00L928.00 221.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="476.44" cy="192.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · 660 MPa</title></circle>
+<text x="832.00" y="204.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">≈ 660</text>
+<rect x="480.56" y="196.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>4 K · 715 MPa</title></rect>
+<text x="922.00" y="204.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">≈ 715</text>
+<text x="36.00" y="252.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">20% cold rolled</text>
+<text x="305.00" y="252.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">77</text>
+<path d="M32.00 269.00L928.00 269.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="459.88" cy="240.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>77 K · 570 MPa</title></circle>
+<text x="832.00" y="252.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">≈ 570</text>
+<rect x="460.32" y="244.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · 605 MPa</title></rect>
+<text x="922.00" y="252.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">≈ 605</text>
+<text x="36.00" y="300.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Formed conductor</text>
+<text x="305.00" y="300.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">77</text>
+<path d="M32.00 317.00L928.00 317.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="475.52" cy="288.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>77 K · 655 MPa</title></circle>
+<text x="832.00" y="300.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">655</text>
+<rect x="479.27" y="292.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · 708 MPa</title></rect>
+<text x="922.00" y="300.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">708</text>
+<text x="36.00" y="396.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Forged · transverse</text>
+<text x="305.00" y="396.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">4</text>
+<path d="M32.00 413.00L928.00 413.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="614.07" cy="389.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · 1408 MPa</title></circle>
+<text x="832.00" y="396.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">1408</text>
+<rect x="683.14" y="383.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>4 K · 1816 MPa</title></rect>
+<text x="922.00" y="396.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">1816</text>
+<text x="36.00" y="444.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">AMS 5663 · Ono</text>
+<text x="305.00" y="444.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">20</text>
+<path d="M32.00 461.00L928.00 461.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="618.49" cy="437.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · 1432 MPa</title></circle>
+<text x="832.00" y="444.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">1432</text>
+<rect x="683.88" y="431.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>20 K · 1820 MPa</title></rect>
+<text x="922.00" y="444.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">1820</text>
+<text x="36.00" y="492.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Forged · transverse</text>
+<text x="305.00" y="492.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">76</text>
+<path d="M32.00 509.00L928.00 509.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="602.02" cy="485.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>76 K · 1342.5 MPa</title></circle>
+<text x="832.00" y="492.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">1342.5</text>
+<rect x="652.42" y="479.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>76 K · 1649 MPa</title></rect>
+<text x="922.00" y="492.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">1649</text>
+<text x="36.00" y="540.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Hot forged · Ono</text>
+<text x="305.00" y="540.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">77</text>
+<path d="M32.00 557.00L928.00 557.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="599.17" cy="533.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>77 K · 1327 MPa</title></circle>
+<text x="832.00" y="540.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">1327</text>
+<rect x="650.76" y="527.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · 1640 MPa</title></rect>
+<text x="922.00" y="540.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">1640</text>
+<text x="36.00" y="588.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Laser powder DED</text>
+<text x="305.00" y="588.00" text-anchor="end" font-size="19" font-weight="550" fill="#0c283e">78.15</text>
+<path d="M32.00 605.00L928.00 605.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="588.68" cy="581.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>78.15 K · 1270 MPa</title></circle>
+<text x="832.00" y="588.00" text-anchor="end" font-size="19" font-weight="700" fill="#00736d">≈ 1270</text>
+<rect x="654.44" y="575.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>78.15 K · 1660 MPa</title></rect>
+<text x="922.00" y="588.00" text-anchor="end" font-size="19" font-weight="700" fill="#c54b15">≈ 1660</text>
+<text x="36.00" y="649.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">≈  Chart reading. Only the transverse forging uses means calculated from individual tests.</text>
+<text x="36.00" y="679.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">The plate and forgings use 0.2% proof stress. The 20 K values are reported averages.</text>
+</g></svg>

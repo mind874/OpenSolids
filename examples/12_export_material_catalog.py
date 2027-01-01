@@ -6,6 +6,7 @@ import argparse
 import csv
 import io
 import json
+import runpy
 from collections import defaultdict
 from pathlib import Path
 
@@ -327,7 +328,9 @@ def inventory():
         for pack in data_lock()["packs"].values()
         for key, reason in pack["retired"].items()
     ]
+    cold = runpy.run_path(str(ROOT / "examples/20_export_low_temperature.py"))
     return {
+        "low_temperature.csv": to_csv(list(cold["rows"]())),
         "profile_sources.csv": to_csv(list(profile_sources())),
         "priority_coverage.csv": to_csv(list(priority_coverage())),
         "material_catalog.csv": to_csv(providers),

@@ -100,7 +100,7 @@ def test_fit_and_point_arrays_permute_without_hidden_state():
 
 def test_unified_observation_catalog_preserves_origin_and_prohibits_evaluation():
     db = osl.observations.bundled()
-    assert len(db) == 2593 and len(db.find(held=True)) == 233
+    assert len(db) == 3161 and len(db.find(held=True)) == 276
     assert len({o.row_id for o in db.find()}) == len(db)
     assert {o.pack_id for o in db.discover()} == {
         "bam-pilot",
@@ -120,6 +120,7 @@ def test_unified_observation_catalog_preserves_origin_and_prohibits_evaluation()
         "tensile",
         "reversals",
         "thermomechanical",
+        "low-temperature",
     }
     assert len(db.find(material="C110")) == 14
     assert not db.find(material="C101")
@@ -138,8 +139,8 @@ def test_every_public_lookup_works_offline(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", no_network)
     monkeypatch.setattr(socket, "getaddrinfo", no_network)
     receipt = osl.verify_installation()
-    assert receipt["materials"] == 81 and receipt["code_version"] == "0.7.0"
-    assert sum(v["records"] for v in receipt["observations"].values()) == 2593
+    assert receipt["materials"] == 81 and receipt["code_version"] == "0.8.0"
+    assert sum(v["records"] for v in receipt["observations"].values()) == 3161
     assert sum(v["discrete_points"] for v in receipt["providers"].values()) == 460
     assert sum(v["properties"] for v in receipt["providers"].values()) == 130
     assert osl.evaluate("ss316", "k", 77, purpose="reference").value > 0

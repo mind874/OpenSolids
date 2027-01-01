@@ -10,7 +10,7 @@ A single LPBF study. Heat capacity, density, diffusivity and conductivity from 5
 
 [Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
-**Related profiles**  [Inconel 718 AM](inconel-718-am.md) · [Inconel 718](inconel-718.md)
+**Related profiles**  [Inconel 718 AM](inconel-718-am.md) · [Inconel 718 LPBF aged](inconel-718-lpbf-aged.md) · [Inconel 718](inconel-718.md)
 
 **Example**  [Plot a temperature sweep](../../examples/plots.md#inconel-718-thermal-properties)
 
@@ -89,12 +89,19 @@ Select a reference ID for temperatures, units and sources.
 | Specimen source, route and pack | Results |
 | --- | ---: |
 | [dur-palleda](https://mdpi-res.com/d_attachment/metals/metals-12-00446/article_deploy/metals-12-00446.pdf) · EB-PBF · `creep` | 15 (1 held) |
+| [lt-ahmad](https://ars.els-cdn.com/content/image/1-s2.0-S0921509322009157-gr5_lrg.jpg) · LP-DED · [`low-temperature`](../../docs/low_temperature.md) | 6 (0 held) |
 | [el-bam-in718](https://zenodo.org/records/14617176/files/IN718_final.xlsx?download=1) · LPBF · `bam-pilot` | 132 (0 held) |
 | [nl-kafka-log](https://data.nist.gov/od/ds/ark:/88434/mds2-3044/fatigue_data/RBF_Results_30um.xlsx) · LPBF · `bending` | 54 (1 held) |
 | [dur-borges](https://mdpi-res.com/d_attachment/metals/metals-16-00641/article_deploy/metals-16-00641.pdf) · LPBF · `creep` | 21 (6 held) |
 | [ni-718-surface](https://mdpi-res.com/d_attachment/jmmp/jmmp-08-00297/article_deploy/jmmp-08-00297-v3.pdf?version=1735096982) · LPBF · `experimental` | 12 (0 held) |
+| [lt-weiss](https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7) · LPBF · [`low-temperature`](../../docs/low_temperature.md) | 125 (0 held) |
 | [ns-718-sonntag](https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adem.202302122) · LPBF · `tensile` | 20 (0 held) |
+| [lt-hust](https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5) · conventional · [`low-temperature`](../../docs/low_temperature.md) | 156 (39 held) |
+| [lt-ono](https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2) · forged · [`low-temperature`](../../docs/low_temperature.md) | 6 (0 held) |
+| [lt-ono-2006](https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2) · forged · [`low-temperature`](../../docs/low_temperature.md) | 4 (0 held) |
+| [lt-tobler](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-839.pdf#page=108) · forged · [`low-temperature`](../../docs/low_temperature.md) | 38 (4 held) |
 | [el-bam-in718](https://zenodo.org/records/14617176/files/IN718_final.xlsx?download=1) · wrought · `bam-pilot` | 88 (0 held) |
+| [lt-weston](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193) · wrought · [`low-temperature`](../../docs/low_temperature.md) | 110 (0 held) |
 
 ```python
 import opensolids as osl
@@ -110,6 +117,6 @@ groups = tests.discover(
 print(len(groups))
 ```
 
-[← Inconel 718 AM](inconel-718-am.md) · [All materials](README.md) · [6061 AM →](6061-am.md)
+[← Inconel 718 AM](inconel-718-am.md) · [All materials](README.md) · [Inconel 718 LPBF aged →](inconel-718-lpbf-aged.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `64350c8ec5ecf171`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `be16687f9661fa34`

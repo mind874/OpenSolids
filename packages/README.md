@@ -29,7 +29,7 @@ python -m pip check
 python -m opensolids verify
 ```
 
-The four legacy project names here now build metadata-only wheels for local compatibility. The release workflow publishes only the root project. If a downstream dependency still requires an old name, supply the matching local compatibility wheel alongside the root wheel. Each requires `opensolids==0.7.0`. Only the root wheel supplies importable files. For development, use an editable install of the root only.
+The four legacy project names here now build metadata-only wheels for local compatibility. The release workflow publishes only the root project. If a downstream dependency still requires an old name, supply the matching local compatibility wheel alongside the root wheel. Each requires `opensolids==0.8.0`. Only the root wheel supplies importable files. For development, use an editable install of the root only.
 
 ## Check the compatibility packages
 

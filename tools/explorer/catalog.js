@@ -12,10 +12,14 @@
     vickers_hardness:"Vickers hardness", shear_modulus:"Shear modulus", creep_reduction_area:"Creep reduction of area",
     creep_rupture_time:"Time to rupture", creep_strain:"Creep strain", minimum_creep_rate:"Minimum creep rate",
     creep_elongation:"Creep elongation", primary_creep_time:"Primary creep duration", steady_creep_rate:"Steady creep rate",
-    reduction_area:"Reduction of area · IN718", strain_hardening_exponent:"Strain-hardening exponent",
+    reduction_area:"Reduction of area · Sonntag et al.", strain_hardening_exponent:"Strain-hardening exponent",
     elongation:"Elongation", fatigue_life_cycles:"Fatigue test · cycles", initial_loading_strain:"Initial loading strain",
     fatigue_reversals:"Fatigue test · reversals", compressive_yield:"Compressive yield · 0.2% offset",
-    modulus_of_toughness:"Modulus of toughness", reduction_of_area:"Reduction of area · 316L",
+    modulus_of_toughness:"Modulus of toughness", reduction_of_area:"Reduction of area",
+    bulk_modulus:"Bulk modulus", longitudinal_modulus:"Longitudinal modulus",
+    fracture_toughness:"Fracture toughness", electrical_conductivity:"Electrical conductivity",
+    electrical_resistivity:"Electrical resistivity", lorenz_number:"Lorenz number",
+    thermopower:"Thermopower",
     sigma_y_true:"True stress at yield", sigma_uts_true:"True stress at UTS", strain_at_uts_true:"True strain at UTS",
     stress_true_005:"True stress at 0.05 strain", stress_true_010:"True stress at 0.10 strain",
     stress_true_020:"True stress at 0.20 strain"
@@ -24,6 +28,8 @@
     alpha:"Expansion", eps_th:"Thermal strain", E:"Modulus", nu:"Poisson’s ratio",
     sigma_y:"Yield", sigma_uts:"UTS" };
   const units = {degC:"°C", degF:"°F", "W/(m*K)":"W/(m·K)", "J/(kg*K)":"J/(kg·K)",
+    "MPa*m^0.5":"MPa·√m", "Pa*m^0.5":"Pa·√m", "microohm*m":"µΩ·m", "ohm*m":"Ω·m",
+    "1e-8 V^2/K^2":"10⁻⁸ V²/K²", "V^2/K^2":"V²/K²", "microvolt/K":"µV/K",
     "mm^2/s":"mm²/s", "m^2/s":"m²/s", "kg/m^3":"kg/m³", "g/cm^3":"g/cm³", "1":"(dimensionless)"};
   const resultUnit = (u,r) => {
     if (u === "1" && r.life_unit === "cycle") return "cycles";
@@ -35,6 +41,9 @@
     return names[p] || p.replaceAll("_"," ");
   };
   const seriesTitle = g => {
+    if (g.method === "dynamic_ultrasonic") return title(g.property)+" · ultrasonic";
+    if (g.method === "tensile_unload_reload") return "Young’s modulus · unload and reload";
+    if (g.method === "compact_tension") return "Fracture toughness · compact tension";
     if (g.property === "E" && g.method === "tensile_elastic_slope") return "Elastic slope in tension";
     if (g.property === "E" && g.method === "dynamic_flexural") return "Dynamic modulus in bending";
     if (g.property === "shear_modulus" && g.method === "dynamic_torsional") return "Dynamic shear modulus";

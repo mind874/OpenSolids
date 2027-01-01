@@ -125,4 +125,4 @@ print(len(groups))
 
 [← A6061-RAM2 HIP T62](a6061-ram2-hip-t62.md) · [All materials](README.md) · [AlSi10Mg AM →](alsi10mg-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0a5333695beb61f5`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `edde1aa58aabf819`

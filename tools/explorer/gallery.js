@@ -2,8 +2,12 @@
   const gallery = data.gallery.profiles;
   const profileUnits = data.gallery.units;
   const profileNames = new Map(gallery.map(p => [p.name,p]));
-  const shortNumber = n => Number(Number(n).toPrecision(6)).toString();
-  const fmt = (v, k) => shortNumber(v) + (profileUnits[k][2] ? " " + profileUnits[k][2] : "");
+  // Keep the stored values for calculation. Additional interpolation digits
+  // would imply more precision than the CryoMaK chart coordinates support.
+  const shortNumber = (n,s) => s?.source.identifier==="lt-weiss"&&n!==0
+    ? "≈ "+Number(Number(n).toPrecision(3))
+    : Number(Number(n).toPrecision(6)).toString();
+  const fmt = (v, k, s) => shortNumber(v,s) + (profileUnits[k][2] ? " " + profileUnits[k][2] : "");
   const routeNames={AM:"Additive", stock:"Conventional", all:"All metals"};
   const cleanQuery = text => text.toLowerCase().replace(/[\s_\-\u2010-\u2015]+/g,"");
   let branch = "AM", metal, propertyKey, sampleK, lastCard, scrollShelf=0;
@@ -255,7 +259,7 @@
   function shelfReading(p,key) {
     const row=p.samples[compareK]?.[key];
     if(!row) return '<span class="card-reading gap">No estimate at '+comparisonLabel(compareK)+'</span>';
-    return `<span class="card-reading"><strong>${fmt(row[0],key)}</strong>${labelFor(row,p)}</span>`;
+    return `<span class="card-reading"><strong>${fmt(row[0],key,p.series[row[1]])}</strong>${labelFor(row,p)}</span>`;
   }
   function card(p,key) {
     const sources=uniq(p.series.map(s=>s.source.url)).length;
@@ -400,6 +404,12 @@
     const s=profile.series[row[1]];
     if(s.proxy) return '<span class="pill proxy">Proxy</span>';
     if(row[2]==="ambient" || row[2]==="nominal") return '<span class="pill nominal">Room estimate</span>';
+    if(s.origin==="chart_estimate") return '<span class="pill nominal">Chart estimate</span>';
+    if(s.input_basis.includes("digitized_fit")) return '<span class="pill nominal">Digitized fit</span>';
+    if(s.source.identifier==="lt-weiss"&&s.key==="eps_th"&&row[2]==="point"&&row[3][0]===s.reference_K) return '<span class="pill">Reference zero</span>';
+    if(row[2]==="linear" && s.input_basis.includes("digitized")) return '<span class="pill nominal">Chart interpolation</span>';
+    if(row[2]==="point" && s.input_basis.includes("digitized")) return '<span class="pill nominal">Chart reading</span>';
+    if(s.origin==="observation_mean" && row[2]==="point") return '<span class="pill">Mean of inputs</span>';
     if(s.origin.endsWith("model")) return '<span class="pill nominal">Model input</span>';
     const name={point:"Profile input",linear:"Interpolated",secant:"From mean expansion",equation:"Equation",handbook:"Handbook fit",polynomial:"Fitted model"}[row[2]];
     return `<span class="pill">${name}</span>`;
@@ -416,14 +426,14 @@
       const r=sample[k];
       return `<button type="button" aria-pressed="${key===k}" data-prop="${k}">
         <span class="property-reading"><span class="prop-title">${profileUnits[k][0]}</span><span class="notation">${k}</span></span>
-        <span class="property-reading small"><span>${r?fmt(r[0],k):"—"}</span>${labelFor(r)}</span></button>`;
+        <span class="property-reading small"><span>${r?fmt(r[0],k,metal.series[r[1]]):"—"}</span>${labelFor(r)}</span></button>`;
     }).join("");
     el("propertyChoices").querySelectorAll("button").forEach(b=>b.onclick=()=>{
       selectProperty(b.dataset.prop);
       el("propertyChoices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     });
     el("propertyHeading").innerHTML=`<div><h2>${name}</h2><p>${escape(key)}${symbol?" · "+symbol:""}</p></div>
-        <div><div class="big-value">${row?shortNumber(row[0])+" <span>"+symbol+"</span>":"No estimate"}</div>
+        <div><div class="big-value">${row?shortNumber(row[0],metal.series[row[1]])+" <span>"+symbol+"</span>":"No estimate"}</div>
         <div class="profile-subtitle">${degrees(sampleK)} ${labelFor(row)}</div></div>`;
     drawGraph();trace(row);compareProfiles();datasets(row);
     const line=row?`result = metal.estimate("${key}", ${sampleK}, units="${u}")\nprint(result)\nprint(result.source)`:`print(metal.at(${sampleK}))`;
@@ -469,7 +479,7 @@
         svg.push(`<path d="${line}" fill="none" stroke="${color}" stroke-width="${i===focus?2.7:2.1}" stroke-linejoin="round" ${s.proxy?'stroke-dasharray="6 4"':""}/>`);
       }
       if(!["equation","polynomial","handbook"].includes(s.method)) for(const [t,v] of s.points) {
-        svg.push(`<circle cx="${X(t)}" cy="${Y(v)}" r="3.6" fill="white" stroke="${color}" stroke-width="2"><title>${sourceLabel(s)} · ${degrees(t)} · ${fmt(v,propertyKey)}</title></circle>`);
+        svg.push(`<circle cx="${X(t)}" cy="${Y(v)}" r="3.6" fill="white" stroke="${color}" stroke-width="2"><title>${sourceLabel(s)} · ${degrees(t)} · ${fmt(v,propertyKey,s)}</title></circle>`);
       }
     }
     // An assumed room temperature is not a measurement coordinate.
@@ -496,7 +506,7 @@
       plot.style.cursor=t===null?"default":"pointer";
       if(t===null) { tip.textContent="";return; }
       const r=metal.samples[t][propertyKey];
-      tip.textContent="Preview "+sourceLabel(metal.series[r[1]])+" · "+degrees(t)+" · "+fmt(r[0],propertyKey);
+      tip.textContent="Preview "+sourceLabel(metal.series[r[1]])+" · "+degrees(t)+" · "+fmt(r[0],propertyKey,metal.series[r[1]]);
       tip.style.left=Math.max(0,Math.min(X(t)-tip.offsetWidth/2,width-tip.offsetWidth))+"px";
     };
     plot.onpointerleave=()=>{tip.textContent="";};
@@ -547,7 +557,7 @@
       <button class="link" type="button">View source and inputs ↓</button>`;
     card.querySelector("button").onclick=()=>revealDataset(index);
   }
-  const originLabels={handbook:"Handbook fit",model:"Model input",constant_model:"Constant in model",typical:"Typical value",study:"Study",
+  const originLabels={chart_estimate:"Chart estimate",handbook:"Handbook fit",model:"Model input",constant_model:"Constant in model",typical:"Typical value",study:"Study",
     secondary:"Secondary table",digitized:"Chart reading",compression:"Compression test",resonant_ultrasound:"Resonant ultrasound",
     tabulated_fit:"Tabulated fit",calculated:"Calculated",study_mean:"Study mean",reference:"Reference",reference_mean:"Mean of reference series",equation:"Equation",
     observation:"Observation",observation_mean:"Mean of observations"};
@@ -569,7 +579,7 @@
         `<button class="link" type="button" data-compare="${escape(p.name)}">${escape(p.name)} →</button>`;
       return `<div class="comparison-row">
         <div><strong>${profile}</strong><span>${escape(caption)}</span></div>
-        <div class="comparison-value">${row?fmt(row[0],propertyKey):"—"} ${labelFor(row,p)}</div>
+        <div class="comparison-value">${row?fmt(row[0],propertyKey,p.series[row[1]]):"—"} ${labelFor(row,p)}</div>
       </div>`;
     }).join("")+'<p class="note">These profiles can differ in composition, treatment and test method. Matching numbers may share a source.</p>';
     rows.querySelectorAll("[data-compare]").forEach(b=>b.onclick=()=>
@@ -596,7 +606,7 @@
     if(!reading) return "No estimate at "+degrees(sampleK);
     const [value,method]=reading;
     const basis={ambient:"nearby room value",nominal:"room estimate",linear:"interpolated",secant:"from mean expansion",point:"profile input",handbook:"handbook fit",polynomial:"model fit",equation:"equation"}[method];
-    return fmt(value,s.key)+" at "+degrees(sampleK)+" · "+basis;
+    return fmt(value,s.key,s)+" at "+degrees(sampleK)+" · "+basis;
   }
   function datasets(row) {
     const groups=activeSeries(), section=el("datasets");
@@ -655,7 +665,7 @@
       button.onclick=()=>{
         const id=button.previousElementSibling.value;
         const series=metal.series[Number(button.dataset.inspect)];
-        const scope={term:id,property:propertyKey==="E_dynamic"?"E":propertyKey};
+        const scope={term:id,property:propertyKey==="E_dynamic"?"E":propertyKey==="nu_dynamic"?"nu":propertyKey};
         if(series.method==="equation") {
           scope.kind="fit";
           scope.fit=id;

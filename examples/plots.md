@@ -6,6 +6,7 @@ Select a figure for the data or the full lookup. [Open the full-size plots](../d
 
 | Question | Figure |
 | --- | --- |
+| What changes in the cold? | [Printed CuCrZr](#printed-cucrzr) · [Sheet and plate](#cucrzr-in-the-cold) · [Printed 718](#printed-inconel-718) · [718 conductivity](#inconel-718-at-low-temperatures) · [Tensile tests](#cold-tensile-tests) |
 | What can I use at a given temperature? | [Nine AM profiles](#am-profiles-at-500-k) · [Evidence coverage](#temperature-coverage) |
 | Can I trace a curve back to its sources? | [GRCop-42 across a gap](#grcop-42-conductivity) · [Inconel 718 from a single study](#inconel-718-thermal-properties) |
 | How much do the individual inputs vary? | [GRCop after HIP](#grcop-diffusivity) · [316L flash readings](#316l-diffusivity) |
@@ -35,6 +36,94 @@ for name in names:
 ```
 
 [All 45 cells and sources (CSV)](../docs/assets/tables/am-500k.csv) · [Source terms](../NOTICE.md) · [Select one source](../docs/profiles.md#stay-with-one-dataset)
+
+## Printed CuCrZr
+
+[![Laser powder bed fused CuCr1Zr after four treatments. Conductivity between 20 and 90 K and mean tensile strengths at 77 K.](../docs/assets/plots/cucrzr-lpbf-cold.svg)](../docs/assets/tables/cucrzr-lpbf-cold.csv)
+
+At 77 K the direct-aged material has a reported conductivity of **258.3 W/(m·K)** and a mean yield strength of **412 MPa**. The study used separate thermal blocks and tensile bars. Compare the treatments within this study before applying those values to another build.
+
+```python
+import opensolids as osl
+
+for condition in ("as-built", "direct aged", "solution annealed", "solution + aged"):
+    alloy = osl.get("CuCrZr " + condition)
+    k = alloy.estimate("k", 77)
+    strength = alloy.estimate("sigma_y", 77, units="MPa")
+    print(alloy.name, k.value, strength.value, k.records()[0].locator)
+```
+
+Download the [inputs and reported tensile errors (CSV)](../docs/assets/tables/cucrzr-lpbf-cold.csv) or run `python examples/19_cryogenic_properties.py --printed`. The [source notes](../docs/low_temperature.md#printed-cucrzr) explain the temperature limits. See [Kim et al. (2024), pp. 26–28](https://doi.org/10.9714/psac.2024.26.2.024).
+
+## CuCrZr in the cold
+
+[![Three measured sheet traces resampled on a new grid. A separate plate study supplies 41 points below 56 K.](../docs/assets/plots/cucrzr-cryogenic.svg)](../docs/assets/tables/cucrzr-cryogenic.csv)
+
+The horizontal axis is logarithmic. At 77 K the as-received, hardened and annealed sheet estimates differ by almost a factor of four. The purple markers come from a different composition and cold reduction. Each sheet curve has its own source ID.
+
+```python
+import opensolids as osl
+
+metal = osl.get("CuCrZr")
+for source in ("vonka-x", "vonka-h", "vonka-a", "lt-umezawa"):
+    values = metal.sweep("k", [5, 20, 77], source=source, missing="none")
+    print(source, [point.value if point else None for point in values])
+```
+
+[Sheet and plate inputs (CSV)](../docs/assets/tables/cucrzr-cryogenic.csv) · [Source selection and limits](../docs/low_temperature.md#cucrzr-conductivity) · [Export in Python](19_cryogenic_properties.py)
+
+## Printed Inconel 718
+
+[![Conductivity, specific heat and free strain for aged SLM Inconel 718. The highlighted values share a 77 K coordinate.](../docs/assets/plots/in718-lpbf-cold.svg)](../docs/assets/tables/in718-lpbf-cold.csv)
+
+At 77 K the estimates are about 6.04 W/(m·K), 178 J/(kg·K) and −2,150 µm/m. The x direction is in the build plane. The specific heat comes from a separate cube. The plot ends each trace at its own support limit. The gap above 181 K in conductivity reflects the limit of the selected chart readings.
+
+```python
+import opensolids as osl
+
+aged = osl.get("IN718 LPBF aged")
+for T in (4, 20, 77, 200):
+    print(T, aged.at(T))
+assert aged.estimate("eps_th", 77).reference_K == 290
+```
+
+OpenSolids digitization of [Weiss, Bagrets and Schulz (2024), Figs. 7b, 9a and 10a](https://doi.org/10.1088/1757-899X/1302/1/012005), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [conditions and reading limits](../docs/low_temperature.md#printed-inconel-718). [Download all 75 inputs (CSV)](../docs/assets/tables/in718-lpbf-cold.csv) or use `python examples/19_cryogenic_properties.py --slm`.
+
+## Inconel 718 at low temperatures
+
+[![Inconel 718 thermal conductivity with the relative difference between the age-hardened table and NIST equation.](../docs/assets/plots/in718-cryogenic.svg)](../docs/assets/tables/in718-cryogenic.csv)
+
+The line samples the NIST equation every kelvin. The circles show the 39 published values for an age-hardened specimen. The lower panel uses the 38 overlapping table temperatures. The largest relative differences occur at the cold end. Use `--nickel` with the [export script](19_cryogenic_properties.py) to reproduce the CSV.
+
+```python
+import opensolids as osl
+
+alloy = osl.get("IN718")
+for T in (20, 77):
+    nist = alloy.estimate("k", T, source="nist-cryo-src:inconel-718")
+    aged = alloy.estimate("k", T, source="lt-hust")
+    print(T, nist.value, aged.value, aged.basis_K)
+```
+
+[Conductivity values (CSV)](../docs/assets/tables/in718-cryogenic.csv) · [How to interpret the difference](../docs/low_temperature.md#inconel-718-transport)
+
+## Cold tensile tests
+
+[![CuCrZr and Inconel 718 yield and ultimate strengths with separate rows for distinct conditions and temperatures.](../docs/assets/plots/tension-cryogenic.svg)](../docs/assets/tables/tension-cryogenic.csv)
+
+Each pair belongs to one test group at the temperature shown. The CSV gives each input row with the group result alongside it. The transverse forging uses arithmetic means of the reported tests. The 20 K row shows [published means for an AMS 5663 forging](https://doi.org/10.14822/kjsass.54.632_259). The same paper repeats the 77 K stress pair from the 2004 study, so we count it once. The approximate sign marks values read from a chart. Use `--tension` with the [export script](19_cryogenic_properties.py).
+
+```python
+import opensolids as osl
+
+for name, T in (("IN718", 76), ("IN718", 77), ("IN718 AM", 78.15)):
+    result = osl.get(name).estimate("sigma_y", T, units="MPa")
+    print(result.source.condition, result.value, result.input_basis)
+    for test in result.records():
+        print(test.row_id, test.original, test.locator)
+```
+
+[Tensile inputs (CSV)](../docs/assets/tables/tension-cryogenic.csv) · [Test methods and limitations](../docs/low_temperature.md#tensile-and-elastic-properties)
 
 ## GRCop diffusivity
 
@@ -224,7 +313,7 @@ print(wall.rho(T))
 
 ## Temperature coverage
 
-[![120 priority combinations. 22 have reference support, 30 observations only, 5 held evidence only and 63 no match.](../docs/assets/plots/priority-evidence.svg)](../materials/priority_coverage.csv)
+[![120 priority combinations. 22 have reference support, 31 observations only, 5 held evidence only and 62 no match.](../docs/assets/plots/priority-evidence.svg)](../materials/priority_coverage.csv)
 
 Counts are distinct temperatures for a property and route. Three LPBF 316L references at the same temperature contribute **one** setpoint. The two AM Inconel 625 conductivity series share **eleven** temperatures. Neither count implies a continuous curve.
 

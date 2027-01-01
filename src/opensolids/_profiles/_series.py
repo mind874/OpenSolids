@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 
 from .. import observations
 from ..api import material
+from ..observations._low_temperature import LOW_TEMPERATURE_SHA256
 from ..units import CANONICAL_UNITS, UREG, as_array_with_scalar_flag, conversion_factor
 from ..validation import DataIntegrityError
 
@@ -23,7 +24,13 @@ from ..validation import DataIntegrityError
 ROOM = (293.15, 303.15)
 DEFAULT_K = 298.15
 UNITS = MappingProxyType(
-    {**CANONICAL_UNITS, "alpha_mean": "1/K", "alpha_model": "1/K", "E_dynamic": "Pa"}
+    {
+        **CANONICAL_UNITS,
+        "alpha_mean": "1/K",
+        "alpha_model": "1/K",
+        "E_dynamic": "Pa",
+        "nu_dynamic": "1",
+    }
 )
 STRENGTH = frozenset(("sigma_y", "sigma_uts"))
 # Installation verification uses its own registry, even after a local withdrawal.
@@ -183,12 +190,22 @@ class Series:
             isinstance(v, str) and v.strip() for v in self.input_basis
         ):
             raise DataIntegrityError("Invalid input basis")
+        counts = tuple(map(len, self.row_ids))
+        # One of the three 295 K specimens lacks a yield value. Its UTS
+        # is valid, so only that specific series can change group size.
+        variable_replicates = (
+            self.key == "sigma_uts"
+            and self.source.identifier == "lt-tobler"
+            and self.temperatures == (4, 76, 295)
+            and self.origin == "observation_mean"
+            and counts == (2, 2, 3)
+        )
         ids = [uid for group in self.row_ids for uid in group]
         if (
             len(ids) != len(set(ids))
             or any(not re.fullmatch("[a-f0-9]{24}", uid) for uid in ids)
             or len(set(self.material_ids)) != len(self.material_ids)
-            or len({len(group) for group in self.row_ids}) > 1
+            or (len(set(counts)) > 1 and not variable_replicates)
         ):
             raise DataIntegrityError("Invalid or overlapping profile inputs")
         if self.row_ids and (
@@ -197,7 +214,37 @@ class Series:
         ):
             raise DataIntegrityError("Missing or duplicate profile evidence")
         if self.key in STRENGTH and (
-            self.proxy or self.room or self.origin != "reference" or not self.row_ids
+            self.proxy
+            or self.room
+            or not self.row_ids
+            or not (
+                self.origin == "reference"
+                and self.material_ids
+                or self.revision == LOW_TEMPERATURE_SHA256
+                and not self.material_ids
+                and self.source.test_method == "uniaxial_tensile"
+                and (
+                    self.origin == "observation"
+                    and self.source.identifier
+                    in (
+                        "lt-han",
+                        "lt-ahmad",
+                        "lt-umezawa",
+                        "lt-kim",
+                        "lt-ono",
+                        "lt-ono-2006",
+                    )
+                    and set(counts) == {1}
+                    or self.origin == "observation_mean"
+                    and self.source.identifier == "lt-tobler"
+                    and self.temperatures == (4, 76, 295)
+                    and (
+                        variable_replicates
+                        or self.key == "sigma_y"
+                        and counts == (2, 2, 2)
+                    )
+                )
+            )
         ):
             raise DataIntegrityError("Strength cannot use proxy or ambient assumptions")
         if self.source.test_method == "secant_to_strain" and (
@@ -232,8 +279,12 @@ class Series:
                 isinstance(y, bool)
                 or not math.isfinite(y)
                 or not math.isfinite(y * factor)
-                or (self.key == "nu" and not -1 < y * factor < 0.5)
-                or (self.key not in ("nu", "alpha", "alpha_mean", "eps_th") and y <= 0)
+                or (self.key in ("nu", "nu_dynamic") and not -1 < y * factor < 0.5)
+                or (
+                    self.key
+                    not in ("nu", "nu_dynamic", "alpha", "alpha_mean", "eps_th")
+                    and y <= 0
+                )
             ):
                 raise DataIntegrityError(f"Invalid profile value for {self.key}")
         if not self.revision:
@@ -260,7 +311,11 @@ class Series:
             return "equation"
         if not self.temperatures:
             return "nominal"
-        if self.key in STRENGTH or len(self.temperatures) == 1:
+        if (
+            self.key in STRENGTH
+            or len(self.temperatures) == 1
+            or self.source.test_method == "tensile_unload_reload"
+        ):
             return "point"
         if self.source.test_method == "secant_to_strain":
             return "secant"
@@ -459,11 +514,12 @@ def observed(
     """Pin condition AND test temperatures. Unavailable or held knots invalidate the selection."""
     catalog = _pack(loader)
     properties = []
+    observed_key = {"E_dynamic": "E", "nu_dynamic": "nu"}.get(key, key)
     for cid in ids:
         rows = [
             catalog.get(
                 condition_id=cid,
-                property="E" if key == "E_dynamic" else key,
+                property=observed_key,
                 temperature=t,
             )
             for t in (("RT",) if rt else temperatures)
@@ -483,15 +539,21 @@ def observed(
             for r in rows
         ):
             raise DataIntegrityError(f"Mixed profile methods for {cid}")
-        if (key == "E_dynamic" and first.method != "dynamic_flexural") or (
-            key == "E" and first.method == "dynamic_flexural"
+        dynamic_methods = {"dynamic_flexural", "dynamic_ultrasonic"}
+        if (
+            key in ("E_dynamic", "nu_dynamic")
+            and first.method not in dynamic_methods
+            or key == "nu_dynamic"
+            and first.method != "dynamic_ultrasonic"
+            or key in ("E", "nu")
+            and first.method in dynamic_methods
         ):
             raise DataIntegrityError(f"Invalid dynamic modulus source {cid}")
         if rt and (temperatures or not room or first.temperature_kind != "RT"):
             raise DataIntegrityError(f"Invalid ambient profile input {cid}")
         if any(
             row.condition_id != cid
-            or row.property != ("E" if key == "E_dynamic" else key)
+            or row.property != observed_key
             or (not rt and row.T_K != temperatures[i])
             for i, row in enumerate(rows)
         ):

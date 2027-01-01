@@ -165,6 +165,16 @@ def exercise(page, browser_log, network_log, shots):
         "eps_th",
         "sigma_y",
         "sigma_uts",
+        "electrical_resistivity",
+        "electrical_conductivity",
+        "lorenz_number",
+        "thermopower",
+        "fracture_toughness",
+        "bulk_modulus",
+        "longitudinal_modulus",
+        "elongation",
+        "reduction_area",
+        "reduction_of_area",
     }
     for series, item in zip(data["series"], result, strict=True):
         mid, href, rows, code, plotted, branches = item
@@ -268,7 +278,7 @@ def exercise(page, browser_log, network_log, shots):
                     )
             checked += 1
             held += warning
-    require(checked == 3053 and held == 233, "Unexpected explorer inventory")
+    require(checked == 460 + 3161 and held == 276, "Unexpected explorer inventory")
     page.fill("#term", "in718-lpbf-as-deposited")
     page.select_option("#property", "k")
     page.locator("#testGraph [data-test]").nth(4).click()

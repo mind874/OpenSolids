@@ -108,4 +108,4 @@ print(len(groups))
 
 [← Inconel 718](inconel-718.md) · [All materials](README.md) · [CuCrZr AM →](cucrzr-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `2ac7f5ed56f70b59`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `51d275e042d9328b`

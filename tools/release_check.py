@@ -38,6 +38,7 @@ OBS_COUNTS = {
     "cryogenic": (64, 20),
     "tensile": (92, 2),
     "thermomechanical": (184, 16),
+    "low-temperature": (568, 43),
     "reversals": (72, 0),
     "creep": (36, 7),
     "expansion": (192, 96),
@@ -105,6 +106,7 @@ def expected_files():
                     "observations/_steel/steel.json",
                     "observations/_thermal/thermal.json",
                     "observations/_thermomechanical/thermomechanical.json",
+                    "observations/_low_temperature/low_temperature.json",
                     "observations/_service/service.json",
                     "observations/_supplement/supplement.json",
                     "observations/_bending/bending.json",
@@ -324,7 +326,7 @@ def verify_runtime():
     require(
         obs == OBS_COUNTS
         and (receipt["observation_conditions"], receipt["observation_sources"])
-        == (177, 39),
+        == (204, 50),
         f"Review observation inventory {obs}",
     )
     for item in (

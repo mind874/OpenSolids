@@ -1,0 +1,1973 @@
+{
+  "sources": {
+    "lt-han": {
+      "title": "Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles",
+      "authors": "Ke Han, Vince Toplosky, Rongmei Niu and Yan Xin",
+      "doi": "10.3390/ma18112648",
+      "year": "2025",
+      "publisher": "MDPI",
+      "version": "Materials 18 (2025), 2648, §2 and Table 1",
+      "accessed": "2027-01-01",
+      "url": "https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6",
+      "sha256": "09aeabc778eda857b0f435d867f69a0981dce5c7fc40d75f1744bb4880e9ba09",
+      "sha256_basis": "Original source PDF.",
+      "filename": "cuMDPI.pdf",
+      "rights": "© 2025 the authors. CC BY 4.0",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "OpenSolids, 2027-01-01. Selected CuCrZr_21017 only. Kept electrical and mechanical results separate, converted to SI and recorded sample and testing limits."
+    },
+    "lt-hust": {
+      "title": "Thermal Conductivity, Electrical Resistivity, and Thermopower of Aerospace Alloys from 4 to 300 K",
+      "authors": "J. G. Hust, D. H. Weitzel and R. L. Powell",
+      "doi": "10.6028/jres.075A.025",
+      "year": "1971",
+      "publisher": "National Bureau of Standards",
+      "version": "Journal of Research of the National Bureau of Standards 75A (1971), Tables 1, 4 and 8, pp. 269–277",
+      "accessed": "2027-01-01",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5",
+      "sha256": "71badecb1a705fdcd117edd629cb689ad81f7d9672102db4b7d45636bdfca36a",
+      "sha256_basis": "Original source PDF.",
+      "filename": "NBS718.pdf",
+      "rights": "NIST terms for non-SRD data",
+      "rights_url": "https://www.nist.gov/open/license",
+      "changes": "OpenSolids, 2027-01-01. Selected the age-hardened Inconel 718 fit table. Checked printed coefficients, preserved disagreements and converted to SI. Republished courtesy of NIST."
+    },
+    "lt-tobler": {
+      "title": "Low Temperature Effects on the Fracture Behavior of Inconel 718",
+      "authors": "R. L. Tobler",
+      "doi": "10.6028/NBS.IR.76-839",
+      "year": "1976",
+      "publisher": "National Bureau of Standards",
+      "version": "NBSIR 76-839 (1976), pp. 89–92, 98–99, Tables 1 and 2",
+      "accessed": "2027-01-01",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-839.pdf#page=108",
+      "sha256": "19da52e6f8380b4fa723c8e71d7fe8cd0d61910626083d3508044666e9e58813",
+      "sha256_basis": "Original source PDF.",
+      "filename": "718stud.pdf",
+      "rights": "NIST terms for non-SRD data",
+      "rights_url": "https://www.nist.gov/open/license",
+      "changes": "OpenSolids, 2027-01-01. Selected individual tensile and compact-tension tests. Kept a missing yield cell blank, checked secondary units and applied individual geometry holds. Converted reported units to SI. Republished courtesy of NIST."
+    },
+    "lt-weston": {
+      "title": "Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy",
+      "authors": "W. F. Weston and H. M. Ledbetter",
+      "doi": "10.6028/NBS.IR.75-810",
+      "year": "1975",
+      "publisher": "National Bureau of Standards",
+      "version": "NBSIR 75-810 (1975), pp. 185–195, Table 1 and Figs. 1–5",
+      "accessed": "2027-01-01",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193",
+      "sha256": "d70e3a59362d03c439bab5417b9a33fd25c38163952ed919e868e6840a6c918e",
+      "sha256_basis": "Original source PDF.",
+      "filename": "75-810.pdf",
+      "rights": "NIST terms for non-SRD data",
+      "rights_url": "https://www.nist.gov/open/license",
+      "changes": "OpenSolids, 2027-01-01. Digitized the solid 718 curves on a new temperature grid. Checked elastic relationships and converted to SI. Excluded X-750. Republished courtesy of NIST."
+    },
+    "lt-ahmad": {
+      "title": "Revealing deformation mechanisms in additively manufactured Alloy 718: Cryogenic to elevated temperatures",
+      "authors": "Nabeel Ahmad, Reza Ghiaasiaan, Paul R. Gradl, Shuai Shao and Nima Shamsaei",
+      "doi": "10.1016/j.msea.2022.143528",
+      "year": "2022",
+      "publisher": "Elsevier",
+      "version": "Materials Science and Engineering A 849 (2022), 143528, Fig. 5b",
+      "accessed": "2027-01-01",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0921509322009157-gr5_lrg.jpg",
+      "sha256": "c7d1048f0a94ad96eb749478675ce4a334405a066b398f2d982b4092a3b2aa3e",
+      "sha256_basis": "Publisher Fig. 5 JPEG, 1718 × 2541 px, panel b only.",
+      "filename": "dedfig5.jpg",
+      "rights": "Selected numerical facts. Rights in the original work retained",
+      "rights_url": "https://doi.org/10.1016/j.msea.2022.143528",
+      "changes": "OpenSolids, 2027-01-01. Independent approximate readings of two temperature groups only. Added reading limits and SI conversions. No reproduction of the publication, artwork or complete series. No rights in the original work granted."
+    },
+    "lt-umezawa": {
+      "title": "Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature",
+      "authors": "Osamu Umezawa",
+      "doi": "10.1088/1757-899X/102/1/012006",
+      "year": "2015",
+      "publisher": "IOP Publishing",
+      "version": "IOP Conference Series: Materials Science and Engineering 102 (2015), 012006, §§2.1–3.2 and Figs. 4a, 5, 6a and 7",
+      "accessed": "2027-01-01",
+      "url": "https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf",
+      "sha256": "aee22a333d580a7d88ef51113e2328a11ca148c3c7e158132519e2f3194f4c25",
+      "sha256_basis": "Whitespace-normalized UTF-8 body pages joined by LF, then 8-bit grayscale pixels of Figs. 4a, 5, 6a and 7 in row order. Omits the personalized cover.",
+      "filename": "umeiop.pdf",
+      "rights": "© 2015 O. Umezawa. CC BY 3.0",
+      "rights_url": "https://creativecommons.org/licenses/by/3.0/",
+      "changes": "OpenSolids, 2027-01-01. Selected Cu–Cr–Zr only, separated final rolling reductions, digitized tensile and thermal markers, recorded reading limits and converted to SI. Excluded the thermal markers outside the test interval."
+    },
+    "lt-kim": {
+      "title": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+      "authors": "Jangdon Kim, Jaehwan Lee and Seokho Kim",
+      "doi": "10.9714/psac.2024.26.2.024",
+      "year": "2024",
+      "publisher": "The Korean Society of Superconductivity and Cryogenics",
+      "version": "Progress in Superconductivity and Cryogenics 26(2), pp. 24–30. Both Tables 4 (pp. 26 and 27) and Table 5 (p. 28)",
+      "accessed": "2027-01-01",
+      "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+      "sha256": "0d63c8d1929133c5a661535b36174e4abeddf8799508eb120a235aeb30e6f2cd",
+      "sha256_basis": "Original KoreaScience PDF.",
+      "filename": "kimp.pdf",
+      "rights": "Selected numerical facts. The Korean Society of Superconductivity and Cryogenics retains rights in the original work. No CC license",
+      "rights_url": "https://copyright.oak.go.kr/search/copyInfo.do?jourCopySeq=1860",
+      "changes": "OpenSolids, 2027-01-01. Selected 77 K strengths and conductivity data for the cold comparison and direct-aging profile. Distinguished different test geometries and converted to SI. The source article, tables, images and text are excluded."
+    },
+    "lt-ono": {
+      "title": "High-Cycle Fatigue Properties at Cryogenic Temperatures in INCONEL 718 Nickel-based Superalloy",
+      "authors": "Yoshinori Ono, Tetsumi Yuri, Hideshi Sumiyoshi, Etsuo Takeuchi, Saburo Matsuoka and Toshio Ogata",
+      "doi": "10.2320/matertrans.45.342",
+      "year": "2004",
+      "publisher": "The Japan Institute of Metals and Materials",
+      "version": "Materials Transactions 45(2), 342–345, §2 and Table 2",
+      "accessed": "2027-01-01",
+      "url": "https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2",
+      "sha256": "d4d93aa697016fe213ae41b5625a1da5639de67c58711114bbd31a04e1510089",
+      "sha256_basis": "Original source PDF.",
+      "filename": "JSME.pdf",
+      "rights": "© 2004 The Japan Institute of Metals and Materials. Selected numerical facts only. No open license asserted.",
+      "rights_url": "https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_article",
+      "changes": "OpenSolids, 2027-01-01. Recorded selected reported proof and ultimate stresses, separated the forging treatment from other studies and converted MPa to Pa. No fatigue data or figures reproduced."
+    },
+    "lt-niu": {
+      "title": "Cryogenic Temperature Properties and Secondary Phase Characterization of CuCrZr Composites",
+      "authors": "Rongmei Niu, Vince Toplosky and Ke Han",
+      "doi": "10.1109/TASC.2022.3152992",
+      "year": "2022",
+      "publisher": "IEEE",
+      "version": "IEEE Transactions on Applied Superconductivity, accepted manuscript MT27-681, §II and Table I, p. 2",
+      "accessed": "2027-01-01",
+      "url": "https://public.magnet.fsu.edu/AToth/NSF%20publication%20access/2022/02%20Newly%20Entered%20Pubs%20February%202022/2022%20cited/2022_Cryogenic%20Temperature%20Properties.pdf#page=2",
+      "sha256": "9dfcfdbbe5b3256a6da13c3e951ffb5233cc209ff7b66c626e866b52a6f21d97",
+      "sha256_basis": "Original source PDF.",
+      "filename": "mag.pdf",
+      "rights": "IEEE accepted manuscript. Selected numerical facts only. No open license asserted. The article remains subject to IEEE terms.",
+      "rights_url": "https://doi.org/10.1109/TASC.2022.3152992",
+      "changes": "OpenSolids, 2027-01-01. Recorded 77 K modulus and strengths for the two CuCrZr wire sections. Converted the values and their unspecified errors to SI. No Al60 data, article text or figures reproduced."
+    },
+    "lt-weiss": {
+      "title": "Cryogenic thermo-physical properties of additive manufactured materials",
+      "authors": "Klaus-Peter Weiss, Nadezda Bagrets and Camelia Schulz",
+      "doi": "10.1088/1757-899X/1302/1/012005",
+      "year": "2024",
+      "publisher": "IOP Publishing",
+      "version": "IOP Conference Series: Materials Science and Engineering 1302 (2024) 012005, §§2–4 and Figs. 7b, 8b, 9a and 10a",
+      "accessed": "2027-01-01",
+      "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+      "sha256": "52f34858a55dbc972a7e5913c6e6aa40f2212f14aaac386519b5684014607418",
+      "sha256_basis": "Original KITopen PDF.",
+      "filename": "weiss.pdf",
+      "rights": "© 2024 the authors. CC BY 4.0",
+      "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "OpenSolids, 2027-01-01. Digitized selected SLM Inconel 718 markers and traces. Kept x and z separate, retained the 290 K strain reference, converted to SI and supplied independent chart-reading allowances. No bulk comparison or derived expansion coefficient included."
+    },
+    "lt-ono-2006": {
+      "title": "High-Cycle Fatigue Properties at Cryogenic Temperatures of Materials for H-IIA Launch Vehicle Engines",
+      "authors": "Yoshinori Ono, Toshio Ogata, Saburo Matsuoka and Koichi Okita",
+      "doi": "10.14822/kjsass.54.632_259",
+      "year": "2006",
+      "publisher": "The Japan Society for Aeronautical and Space Sciences",
+      "version": "Aeronautical and Space Sciences Japan 54(632), 259–265, §§2–4.1 and Table 1 (Japanese)",
+      "accessed": "2027-01-01",
+      "url": "https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2",
+      "sha256": "38b800b7ee1d8f087f7a78760b66e7eae35db5037830b4230f2f7a9ebf4901ad",
+      "sha256_basis": "Original source PDF.",
+      "filename": "jfn718.pdf",
+      "rights": "© 2006 The Japan Society for Aeronautical and Space Sciences. Selected numerical facts only. No open license asserted.",
+      "rights_url": "https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_article/-char/ja",
+      "changes": "OpenSolids, 2027-01-01. Selected the 20 K Inconel 718 tensile averages only, converted MPa and percentages to SI and excluded the temperatures shared with Ono et al. (2004). No fatigue data or figures reproduced."
+    }
+  },
+  "checks": {
+    "han": {
+      "filename": "cuMDPI.xml",
+      "url": "https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.xml",
+      "sha256": "9961c3401029cf8afc46eadd4aedde30cbce8ee55bddc105859eef4b216b1a41"
+    },
+    "tobler": {
+      "filename": "718study2.pdf",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-94dd1e53af2dd739367aa88036c310d2/pdf/GOVPUB-C13-94dd1e53af2dd739367aa88036c310d2.pdf",
+      "sha256": "455152fe9dce88877856fa1ec031c54db253ec85cc8517158260277bf07f1c33"
+    },
+    "vonka": {
+      "filename": "vut.pdf",
+      "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707",
+      "sha256": "f068d22f4a645834a997115bd6787dedb6f28770a47835b011df953aab2e0e7c"
+    },
+    "icmc": {
+      "filename": "ume2015.pdf",
+      "url": "https://indico.cern.ch/event/344330/contributions/806887/attachments/677962/931458/presen.pdf",
+      "sha256": "e985e5b9d09621ca2531abf14417ffbfc338a88ea0f5fb0412e2a68fa95ba59c"
+    }
+  },
+  "han": {
+    "columns": [
+      "K",
+      "GPa",
+      "MPa_yield",
+      "MPa_uts",
+      "reduction_area_pct",
+      "EC_pct_IACS"
+    ],
+    "rows": [
+      [
+        "295",
+        "117",
+        "563",
+        "586",
+        "54",
+        "84.2"
+      ],
+      [
+        "77",
+        "134",
+        "655",
+        "708",
+        "53",
+        "309.5"
+      ]
+    ]
+  },
+  "tobler": {
+    "columns": [
+      "K",
+      "GPa_yield",
+      "GPa_uts",
+      "elongation_pct",
+      "reduction_area_pct"
+    ],
+    "rows": [
+      [
+        "295",
+        "1.165",
+        "1.391",
+        "16.1",
+        "19.5"
+      ],
+      [
+        "295",
+        "",
+        "1.396",
+        "14.3",
+        "18.4"
+      ],
+      [
+        "295",
+        "1.178",
+        "1.425",
+        "15.8",
+        "16.8"
+      ],
+      [
+        "76",
+        "1.326",
+        "1.649",
+        "20.2",
+        "20.6"
+      ],
+      [
+        "76",
+        "1.359",
+        "1.649",
+        "20.9",
+        "18.9"
+      ],
+      [
+        "4",
+        "1.371",
+        "1.802",
+        "21.7",
+        "24.0"
+      ],
+      [
+        "4",
+        "1.445",
+        "1.830",
+        "19.5",
+        "16.3"
+      ]
+    ]
+  },
+  "hust": {
+    "columns": [
+      "K",
+      "W_per_m_K",
+      "microohm_m",
+      "Lorenz_x1e8",
+      "microvolt_per_K"
+    ],
+    "rows": [
+      [
+        "7",
+        "0.670",
+        "1.080",
+        "10.3",
+        "0.12"
+      ],
+      [
+        "8",
+        ".801",
+        "1.079",
+        "10.8",
+        ".12"
+      ],
+      [
+        "9",
+        ".938",
+        "1.079",
+        "11.2",
+        ".13"
+      ],
+      [
+        "10",
+        "1.08",
+        "1.079",
+        "11.6",
+        ".14"
+      ],
+      [
+        "12",
+        "1.36",
+        "1.078",
+        "12.2",
+        ".20"
+      ],
+      [
+        "14",
+        "1.63",
+        "1.078",
+        "12.6",
+        ".26"
+      ],
+      [
+        "16",
+        "1.90",
+        "1.077",
+        "12.8",
+        ".30"
+      ],
+      [
+        "18",
+        "2.16",
+        "1.077",
+        "12.9",
+        ".32"
+      ],
+      [
+        "20",
+        "2.40",
+        "1.077",
+        "12.9",
+        ".32"
+      ],
+      [
+        "25",
+        "2.97",
+        "1.076",
+        "12.8",
+        ".28"
+      ],
+      [
+        "30",
+        "3.48",
+        "1.076",
+        "12.5",
+        ".24"
+      ],
+      [
+        "35",
+        "3.94",
+        "1.076",
+        "12.1",
+        ".21"
+      ],
+      [
+        "40",
+        "4.35",
+        "1.076",
+        "11.7",
+        ".19"
+      ],
+      [
+        "45",
+        "4.72",
+        "1.077",
+        "11.3",
+        ".19"
+      ],
+      [
+        "50",
+        "5.05",
+        "1.078",
+        "10.9",
+        ".18"
+      ],
+      [
+        "55",
+        "5.35",
+        "1.079",
+        "10.5",
+        ".19"
+      ],
+      [
+        "60",
+        "5.62",
+        "1.080",
+        "10.1",
+        ".21"
+      ],
+      [
+        "65",
+        "5.86",
+        "1.081",
+        "9.75",
+        ".23"
+      ],
+      [
+        "70",
+        "6.09",
+        "1.082",
+        "9.41",
+        ".26"
+      ],
+      [
+        "75",
+        "6.29",
+        "1.083",
+        "9.08",
+        ".29"
+      ],
+      [
+        "80",
+        "6.47",
+        "1.085",
+        "8.77",
+        ".32"
+      ],
+      [
+        "85",
+        "6.64",
+        "1.086",
+        "8.49",
+        ".35"
+      ],
+      [
+        "90",
+        "6.80",
+        "1.087",
+        "8.22",
+        ".38"
+      ],
+      [
+        "95",
+        "6.95",
+        "1.089",
+        "7.96",
+        ".42"
+      ],
+      [
+        "100",
+        "7.09",
+        "1.090",
+        "7.73",
+        ".45"
+      ],
+      [
+        "110",
+        "7.34",
+        "1.093",
+        "7.30",
+        ".52"
+      ],
+      [
+        "120",
+        "7.58",
+        "1.096",
+        "6.93",
+        ".60"
+      ],
+      [
+        "130",
+        "7.81",
+        "1.100",
+        "6.60",
+        ".67"
+      ],
+      [
+        "140",
+        "8.02",
+        "1.103",
+        "6.32",
+        ".74"
+      ],
+      [
+        "150",
+        "8.24",
+        "1.106",
+        "6.07",
+        ".81"
+      ],
+      [
+        "160",
+        "8.45",
+        "1.109",
+        "5.86",
+        ".88"
+      ],
+      [
+        "170",
+        "8.66",
+        "1.112",
+        "5.67",
+        ".95"
+      ],
+      [
+        "180",
+        "8.88",
+        "1.115",
+        "5.50",
+        "1.02"
+      ],
+      [
+        "190",
+        "9.09",
+        "1.118",
+        "5.35",
+        "1.08"
+      ],
+      [
+        "200",
+        "9.30",
+        "1.121",
+        "5.22",
+        "1.15"
+      ],
+      [
+        "220",
+        "9.73",
+        "1.127",
+        "4.98",
+        "1.27"
+      ],
+      [
+        "240",
+        "10.1",
+        "1.133",
+        "4.79",
+        "1.39"
+      ],
+      [
+        "260",
+        "10.5",
+        "1.139",
+        "4.61",
+        "1.51"
+      ],
+      [
+        "280",
+        "10.9",
+        "1.144",
+        "4.44",
+        "1.62"
+      ]
+    ]
+  },
+  "weston": {
+    "columns": [
+      "K",
+      "C_L_GPa",
+      "G_GPa",
+      "E_GPa",
+      "B_GPa",
+      "nu"
+    ],
+    "rows": [
+      [
+        "4",
+        "280.8",
+        "81.5",
+        "211.1",
+        "172.0",
+        "0.2953"
+      ],
+      [
+        "10",
+        "280.8",
+        "81.5",
+        "211.1",
+        "172.0",
+        "0.2953"
+      ],
+      [
+        "20",
+        "280.8",
+        "81.5",
+        "211.1",
+        "172.0",
+        "0.2954"
+      ],
+      [
+        "30",
+        "280.8",
+        "81.5",
+        "211.1",
+        "172.0",
+        "0.2955"
+      ],
+      [
+        "40",
+        "280.7",
+        "81.4",
+        "210.9",
+        "172.1",
+        "0.2957"
+      ],
+      [
+        "50",
+        "280.5",
+        "81.3",
+        "210.8",
+        "172.2",
+        "0.2959"
+      ],
+      [
+        "60",
+        "280.4",
+        "81.2",
+        "210.5",
+        "172.3",
+        "0.2963"
+      ],
+      [
+        "70",
+        "280.2",
+        "81.0",
+        "210.2",
+        "172.3",
+        "0.2966"
+      ],
+      [
+        "77",
+        "280.0",
+        "80.9",
+        "210.0",
+        "172.4",
+        "0.2969"
+      ],
+      [
+        "90",
+        "279.8",
+        "80.7",
+        "209.5",
+        "172.4",
+        "0.2974"
+      ],
+      [
+        "100",
+        "279.5",
+        "80.5",
+        "209.1",
+        "172.4",
+        "0.2978"
+      ],
+      [
+        "110",
+        "279.3",
+        "80.3",
+        "208.6",
+        "172.3",
+        "0.2981"
+      ],
+      [
+        "120",
+        "278.9",
+        "80.1",
+        "208.2",
+        "172.3",
+        "0.2985"
+      ],
+      [
+        "130",
+        "278.6",
+        "79.9",
+        "207.7",
+        "172.2",
+        "0.2988"
+      ],
+      [
+        "150",
+        "277.9",
+        "79.6",
+        "206.8",
+        "172.0",
+        "0.2995"
+      ],
+      [
+        "175",
+        "277.0",
+        "79.1",
+        "205.6",
+        "171.6",
+        "0.3003"
+      ],
+      [
+        "200",
+        "276.0",
+        "78.5",
+        "204.3",
+        "171.2",
+        "0.3010"
+      ],
+      [
+        "225",
+        "274.9",
+        "78.0",
+        "203.0",
+        "170.8",
+        "0.3018"
+      ],
+      [
+        "250",
+        "273.5",
+        "77.4",
+        "201.7",
+        "170.3",
+        "0.3025"
+      ],
+      [
+        "275",
+        "272.1",
+        "76.8",
+        "200.4",
+        "169.9",
+        "0.3032"
+      ],
+      [
+        "290",
+        "271.3",
+        "76.6",
+        "199.6",
+        "169.6",
+        "0.3036"
+      ],
+      [
+        "295",
+        "271.1",
+        "76.5",
+        "199.3",
+        "169.5",
+        "0.3038"
+      ]
+    ]
+  },
+  "ahmad": {
+    "columns": [
+      "degC",
+      "MPa_yield",
+      "MPa_uts",
+      "elongation_pct"
+    ],
+    "rows": [
+      [
+        "-195",
+        "1270",
+        "1660",
+        "21"
+      ],
+      [
+        "25",
+        "1080",
+        "1280",
+        "23"
+      ]
+    ]
+  },
+  "umezawa": {
+    "rrr": {
+      "20": "5.08",
+      "40": "4.68",
+      "60": "4.45"
+    },
+    "tensile": {
+      "columns": [
+        "reduction_pct",
+        "K",
+        "MPa_proof",
+        "MPa_uts",
+        "elongation_pct",
+        "reduction_area_pct"
+      ],
+      "rows": [
+        [
+          "20",
+          "4",
+          "660",
+          "715",
+          "32",
+          "61"
+        ],
+        [
+          "20",
+          "77",
+          "570",
+          "605",
+          "23",
+          "77"
+        ],
+        [
+          "20",
+          "293",
+          "490",
+          "500",
+          "12",
+          "77"
+        ],
+        [
+          "40",
+          "4",
+          "685",
+          "740",
+          "25",
+          "40"
+        ],
+        [
+          "40",
+          "77",
+          "580",
+          "625",
+          "23",
+          "68"
+        ],
+        [
+          "40",
+          "293",
+          "505",
+          "515",
+          "10",
+          "51"
+        ],
+        [
+          "60",
+          "4",
+          "675",
+          "725",
+          "32",
+          "43"
+        ],
+        [
+          "60",
+          "77",
+          "585",
+          "635",
+          "22",
+          "72"
+        ],
+        [
+          "60",
+          "293",
+          "510",
+          "530",
+          "11",
+          "49"
+        ]
+      ]
+    },
+    "marker_y_px": [
+      [
+        74,
+        50,
+        359,
+        284
+      ],
+      [
+        112,
+        98,
+        381,
+        244
+      ],
+      [
+        147,
+        143,
+        410,
+        243
+      ],
+      [
+        64,
+        40,
+        377,
+        338
+      ],
+      [
+        108,
+        88,
+        383,
+        267
+      ],
+      [
+        140,
+        135,
+        415,
+        310
+      ],
+      [
+        68,
+        45,
+        359,
+        332
+      ],
+      [
+        105,
+        85,
+        384,
+        257
+      ],
+      [
+        137,
+        129,
+        413,
+        316
+      ]
+    ],
+    "thermal": {
+      "columns": [
+        "x_px",
+        "y_px",
+        "K",
+        "W_per_m_K"
+      ],
+      "rows": [
+        [
+          "142",
+          "270",
+          "4.47",
+          "23.6"
+        ],
+        [
+          "144",
+          "265",
+          "4.66",
+          "26.4"
+        ],
+        [
+          "146",
+          "262",
+          "4.85",
+          "28.2"
+        ],
+        [
+          "149",
+          "258",
+          "5.15",
+          "30.9"
+        ],
+        [
+          "151",
+          "255",
+          "5.37",
+          "33"
+        ],
+        [
+          "155",
+          "252",
+          "5.82",
+          "35.3"
+        ],
+        [
+          "158",
+          "249",
+          "6.19",
+          "37.8"
+        ],
+        [
+          "160",
+          "247",
+          "6.44",
+          "39.5"
+        ],
+        [
+          "162",
+          "245",
+          "6.71",
+          "41.3"
+        ],
+        [
+          "164",
+          "243",
+          "6.99",
+          "43.2"
+        ],
+        [
+          "166",
+          "241",
+          "7.27",
+          "45.2"
+        ],
+        [
+          "168",
+          "240",
+          "7.58",
+          "46.2"
+        ],
+        [
+          "172",
+          "235",
+          "8.22",
+          "51.7"
+        ],
+        [
+          "174",
+          "233",
+          "8.55",
+          "54.1"
+        ],
+        [
+          "176",
+          "231",
+          "8.91",
+          "56.6"
+        ],
+        [
+          "179",
+          "229",
+          "9.47",
+          "59.2"
+        ],
+        [
+          "181",
+          "227",
+          "9.86",
+          "61.9"
+        ],
+        [
+          "184",
+          "224",
+          "10.5",
+          "66.2"
+        ],
+        [
+          "186",
+          "221",
+          "10.9",
+          "70.9"
+        ],
+        [
+          "189",
+          "218",
+          "11.6",
+          "75.8"
+        ],
+        [
+          "192",
+          "215",
+          "12.3",
+          "81.1"
+        ],
+        [
+          "196",
+          "212",
+          "13.4",
+          "86.7"
+        ],
+        [
+          "199",
+          "209",
+          "14.2",
+          "92.8"
+        ],
+        [
+          "203",
+          "205",
+          "15.4",
+          "102"
+        ],
+        [
+          "207",
+          "202",
+          "16.7",
+          "109"
+        ],
+        [
+          "210",
+          "199",
+          "17.7",
+          "116"
+        ],
+        [
+          "213",
+          "196",
+          "18.9",
+          "124"
+        ],
+        [
+          "216",
+          "193",
+          "20",
+          "133"
+        ],
+        [
+          "219",
+          "190",
+          "21.3",
+          "142"
+        ],
+        [
+          "223",
+          "187",
+          "23.1",
+          "152"
+        ],
+        [
+          "226",
+          "184",
+          "24.5",
+          "163"
+        ],
+        [
+          "230",
+          "180",
+          "26.6",
+          "178"
+        ],
+        [
+          "233",
+          "178",
+          "28.3",
+          "186"
+        ],
+        [
+          "236",
+          "175",
+          "30.1",
+          "199"
+        ],
+        [
+          "240",
+          "172",
+          "32.6",
+          "213"
+        ],
+        [
+          "244",
+          "168",
+          "35.4",
+          "233"
+        ],
+        [
+          "248",
+          "165",
+          "38.3",
+          "249"
+        ],
+        [
+          "253",
+          "164",
+          "42.4",
+          "255"
+        ],
+        [
+          "256",
+          "163",
+          "45.1",
+          "261"
+        ],
+        [
+          "262",
+          "160",
+          "50.9",
+          "279"
+        ],
+        [
+          "266",
+          "158",
+          "55.2",
+          "292"
+        ]
+      ]
+    }
+  },
+  "kim": {
+    "k": {
+      "columns": [
+        "treatment",
+        "K",
+        "W_per_m_K"
+      ],
+      "rows": [
+        [
+          "DA",
+          "8",
+          "51.7"
+        ],
+        [
+          "DA",
+          "20",
+          "124.8"
+        ],
+        [
+          "DA",
+          "40",
+          "222.6"
+        ],
+        [
+          "DA",
+          "77",
+          "258.3"
+        ],
+        [
+          "DA",
+          "90",
+          "264.1"
+        ],
+        [
+          "DA",
+          "111",
+          "264.9"
+        ],
+        [
+          "DA",
+          "200",
+          "309.1"
+        ],
+        [
+          "DA",
+          "293",
+          "347.8"
+        ],
+        [
+          "AB",
+          "20",
+          "20.7"
+        ],
+        [
+          "AB",
+          "40",
+          "38.1"
+        ],
+        [
+          "AB",
+          "77",
+          "53.3"
+        ],
+        [
+          "AB",
+          "90",
+          "58.2"
+        ],
+        [
+          "SA",
+          "20",
+          "301.7"
+        ],
+        [
+          "SA",
+          "40",
+          "454.1"
+        ],
+        [
+          "SA",
+          "77",
+          "401.7"
+        ],
+        [
+          "SA",
+          "90",
+          "395.7"
+        ],
+        [
+          "SA+A",
+          "20",
+          "332.1"
+        ],
+        [
+          "SA+A",
+          "40",
+          "484.3"
+        ],
+        [
+          "SA+A",
+          "77",
+          "414.4"
+        ],
+        [
+          "SA+A",
+          "90",
+          "406.8"
+        ]
+      ]
+    },
+    "strength": {
+      "columns": [
+        "material",
+        "treatment",
+        "K",
+        "YS_MPa",
+        "YS_error",
+        "UTS_MPa",
+        "UTS_error"
+      ],
+      "rows": [
+        [
+          "CuCr1Zr",
+          "DA",
+          "77",
+          "412",
+          "15",
+          "591",
+          "5"
+        ],
+        [
+          "CuCr1Zr",
+          "AB",
+          "77",
+          "182",
+          "5",
+          "338",
+          "2"
+        ],
+        [
+          "CuCr1Zr",
+          "SA",
+          "77",
+          "100",
+          "10",
+          "310",
+          "6"
+        ],
+        [
+          "CuCr1Zr",
+          "SA+A",
+          "77",
+          "114",
+          "2",
+          "311",
+          "7"
+        ],
+        [
+          "316L",
+          "AB",
+          "77",
+          "753",
+          "20",
+          "1103",
+          "45"
+        ]
+      ]
+    }
+  },
+  "fracture": {
+    "columns": [
+      "K",
+      "specimen",
+      "a_W",
+      "Kf",
+      "edge_a",
+      "Pm_PQ",
+      "KIc"
+    ],
+    "rows": [
+      [
+        "295",
+        "3",
+        "0.461",
+        "30",
+        "0.92",
+        "1.02",
+        "104"
+      ],
+      [
+        "295",
+        "4",
+        "0.499",
+        "37.5",
+        "0.95",
+        "1.01",
+        "91.5"
+      ],
+      [
+        "295",
+        "9",
+        "0.575",
+        "54",
+        "0.93",
+        "1.01",
+        "93.5"
+      ],
+      [
+        "195",
+        "2",
+        "0.565",
+        "51",
+        "0.93",
+        "1.08",
+        "100"
+      ],
+      [
+        "195",
+        "5",
+        "0.465",
+        "38",
+        "0.95",
+        "1.06",
+        "112"
+      ],
+      [
+        "76",
+        "1",
+        "0.536",
+        "43.5",
+        "0.95",
+        "1.02",
+        "110"
+      ],
+      [
+        "76",
+        "14",
+        "0.561",
+        "55",
+        "0.92",
+        "1.03",
+        "96.5"
+      ],
+      [
+        "76",
+        "16",
+        "0.480",
+        "45",
+        "0.92",
+        "1.03",
+        "103"
+      ],
+      [
+        "4",
+        "8",
+        "0.555",
+        "55",
+        "0.93",
+        "1.05",
+        "104"
+      ],
+      [
+        "4",
+        "13",
+        "0.512",
+        "48",
+        "0.95",
+        "1.09",
+        "119"
+      ],
+      [
+        "4",
+        "15",
+        "0.470",
+        "50",
+        "0.92",
+        "1.05",
+        "114"
+      ]
+    ]
+  },
+  "ono": {
+    "columns": [
+      "K",
+      "MPa_proof",
+      "MPa_uts"
+    ],
+    "rows": [
+      [
+        "4",
+        "1414",
+        "1822"
+      ],
+      [
+        "77",
+        "1327",
+        "1640"
+      ],
+      [
+        "293",
+        "1174",
+        "1369"
+      ]
+    ]
+  },
+  "niu": {
+    "columns": [
+      "code",
+      "K",
+      "GPa",
+      "GPa_error",
+      "MPa_yield",
+      "MPa_yield_error",
+      "MPa_uts",
+      "MPa_uts_error"
+    ],
+    "rows": [
+      [
+        "CCZL",
+        "77",
+        "131",
+        "2",
+        "711",
+        "4",
+        "744",
+        "7.8"
+      ],
+      [
+        "CCZS",
+        "77",
+        "140",
+        "2",
+        "642",
+        "16",
+        "750",
+        "12"
+      ]
+    ]
+  },
+  "weiss": {
+    "k": [
+      [
+        "2.61",
+        "0.154"
+      ],
+      [
+        "2.87",
+        "0.166"
+      ],
+      [
+        "3.23",
+        "0.198"
+      ],
+      [
+        "3.38",
+        "0.213"
+      ],
+      [
+        "4.36",
+        "0.295"
+      ],
+      [
+        "5.11",
+        "0.366"
+      ],
+      [
+        "6.18",
+        "0.487"
+      ],
+      [
+        "8.2",
+        "0.719"
+      ],
+      [
+        "10.3",
+        "0.972"
+      ],
+      [
+        "15.2",
+        "1.56"
+      ],
+      [
+        "20.1",
+        "2.14"
+      ],
+      [
+        "25.1",
+        "2.67"
+      ],
+      [
+        "30.1",
+        "3.2"
+      ],
+      [
+        "40.1",
+        "4.11"
+      ],
+      [
+        "50.3",
+        "4.82"
+      ],
+      [
+        "60.4",
+        "5.37"
+      ],
+      [
+        "77.5",
+        "6.06"
+      ],
+      [
+        "90.7",
+        "6.5"
+      ],
+      [
+        "121",
+        "7.25"
+      ],
+      [
+        "141",
+        "7.63"
+      ],
+      [
+        "161",
+        "8.02"
+      ],
+      [
+        "181",
+        "8.41"
+      ]
+    ],
+    "electrical": [
+      [
+        "4",
+        "1080000",
+        "1070000"
+      ],
+      [
+        "6",
+        "1082000",
+        "1071000"
+      ],
+      [
+        "8",
+        "1083000",
+        "1072000"
+      ],
+      [
+        "10",
+        "1083000",
+        "1072000"
+      ],
+      [
+        "15",
+        "1085000",
+        "1074000"
+      ],
+      [
+        "20",
+        "1084000",
+        "1072000"
+      ],
+      [
+        "30",
+        "1087000",
+        "1073000"
+      ],
+      [
+        "40",
+        "1084000",
+        "1070000"
+      ],
+      [
+        "60",
+        "1078000",
+        "1063000"
+      ],
+      [
+        "77",
+        "1070000",
+        "1058000"
+      ],
+      [
+        "90",
+        "1065000",
+        "1053000"
+      ],
+      [
+        "110",
+        "1056000",
+        "1044000"
+      ],
+      [
+        "130",
+        "1047000",
+        "1035000"
+      ],
+      [
+        "150",
+        "1038000",
+        "1025000"
+      ],
+      [
+        "175",
+        "1029000",
+        "1017000"
+      ],
+      [
+        "200",
+        "1018000",
+        "1008000"
+      ],
+      [
+        "225",
+        "1010000",
+        "998000"
+      ],
+      [
+        "250",
+        "1001000",
+        "989000"
+      ],
+      [
+        "275",
+        "993000",
+        "981000"
+      ],
+      [
+        "295",
+        "987000",
+        "974000"
+      ]
+    ],
+    "strain": [
+      [
+        "4",
+        "-2320",
+        "-2260"
+      ],
+      [
+        "10",
+        "-2320",
+        "-2260"
+      ],
+      [
+        "20",
+        "-2320",
+        "-2260"
+      ],
+      [
+        "40",
+        "-2290",
+        "-2240"
+      ],
+      [
+        "60",
+        "-2230",
+        "-2180"
+      ],
+      [
+        "77",
+        "-2150",
+        "-2110"
+      ],
+      [
+        "90",
+        "-2080",
+        "-2030"
+      ],
+      [
+        "110",
+        "-1930"
+      ],
+      [
+        "130",
+        "-1760"
+      ],
+      [
+        "150",
+        "-1570"
+      ],
+      [
+        "170",
+        "-1360"
+      ],
+      [
+        "190",
+        "-1150"
+      ],
+      [
+        "210",
+        "-930"
+      ],
+      [
+        "230",
+        "-700"
+      ],
+      [
+        "250",
+        "-470"
+      ],
+      [
+        "270",
+        "-240"
+      ],
+      [
+        "280",
+        "-120"
+      ],
+      [
+        "290",
+        "0"
+      ],
+      [
+        "300",
+        "120"
+      ]
+    ],
+    "cp": [
+      [
+        "3.55",
+        "0.00123"
+      ],
+      [
+        "4.15",
+        "0.00142"
+      ],
+      [
+        "4.86",
+        "0.00163"
+      ],
+      [
+        "5.49",
+        "0.00183"
+      ],
+      [
+        "6.42",
+        "0.00213"
+      ],
+      [
+        "7.21",
+        "0.0024"
+      ],
+      [
+        "8.11",
+        "0.00269"
+      ],
+      [
+        "9.14",
+        "0.00305"
+      ],
+      [
+        "10.3",
+        "0.00348"
+      ],
+      [
+        "11.6",
+        "0.00399"
+      ],
+      [
+        "13.1",
+        "0.00462"
+      ],
+      [
+        "14.7",
+        "0.00537"
+      ],
+      [
+        "16.5",
+        "0.00646"
+      ],
+      [
+        "18.6",
+        "0.00786"
+      ],
+      [
+        "20.9",
+        "0.00977"
+      ],
+      [
+        "23.6",
+        "0.0126"
+      ],
+      [
+        "26.6",
+        "0.0166"
+      ],
+      [
+        "29.9",
+        "0.0223"
+      ],
+      [
+        "33.8",
+        "0.0304"
+      ],
+      [
+        "38.1",
+        "0.0411"
+      ],
+      [
+        "42.9",
+        "0.056"
+      ],
+      [
+        "48.3",
+        "0.074"
+      ],
+      [
+        "54.4",
+        "0.0962"
+      ],
+      [
+        "60.9",
+        "0.121"
+      ],
+      [
+        "68.3",
+        "0.147"
+      ],
+      [
+        "76.6",
+        "0.177"
+      ],
+      [
+        "85.7",
+        "0.207"
+      ],
+      [
+        "95.9",
+        "0.236"
+      ],
+      [
+        "108",
+        "0.266"
+      ],
+      [
+        "121",
+        "0.295"
+      ],
+      [
+        "135",
+        "0.321"
+      ],
+      [
+        "152",
+        "0.344"
+      ],
+      [
+        "170",
+        "0.363"
+      ],
+      [
+        "191",
+        "0.382"
+      ],
+      [
+        "214",
+        "0.4"
+      ],
+      [
+        "239",
+        "0.412"
+      ],
+      [
+        "270",
+        "0.422"
+      ]
+    ]
+  },
+  "ono_2006": {
+    "columns": [
+      "K",
+      "MPa_proof",
+      "MPa_uts",
+      "elongation_pct",
+      "reduction_area_pct"
+    ],
+    "rows": [
+      [
+        "20",
+        "1432",
+        "1820",
+        "16",
+        "15"
+      ]
+    ]
+  }
+}

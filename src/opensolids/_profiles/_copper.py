@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from .. import observations
-from . import _handbook
+from . import _cryo, _handbook
 from ._series import Source, celsius, nominal, observed, panel, proxy, reference, table
 
 _AURUBIS = Source(
@@ -97,8 +97,14 @@ def _rolled_cucrzr():
 def stock_cucrzr():
     return (
         *_rolled_cucrzr(),
+        *_cryo.copper_conductivity(),
+        *_cryo.copper_mechanical(),
         *proxy("C18150 model input with unspecified product form.", *_liner_inputs()),
     )
+
+
+def lpbf_cucrzr(code):
+    return _cryo.printed_copper(code)
 
 
 def cucrzr():
@@ -121,6 +127,11 @@ def cucrzr():
             room=True,
             note="C18150, general solution treatment, calculated conductivity. "
             "Other aging schedules have separate reference points.",
+        ),
+        *lpbf_cucrzr("da"),
+        *proxy(
+            "Conventional rolled CuCrZr. No matching printed microstructure or process.",
+            *_cryo.copper_conductivity(),
         ),
         aged("cp", (100, 300, 500, 700, 900)),
         aged("diffusivity", (25, 100, 300, 500, 700, 900)),

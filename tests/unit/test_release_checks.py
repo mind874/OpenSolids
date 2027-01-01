@@ -70,7 +70,7 @@ def test_required_runtime_files_and_no_local_database(release):
             if key.startswith("opensolids/observations/") and key.endswith(".json")
         ]
     ) == len(release.OBS_COUNTS)
-    assert release.verify_runtime()["code_version"] == "0.7.0"
+    assert release.verify_runtime()["code_version"] == "0.8.0"
 
 
 def test_do_not_release_with_stale_inventory(release, monkeypatch):
@@ -162,12 +162,12 @@ def test_observation_conversion_and_lookup_inventory():
     result = load_tool("observation_gate").check()
     assert result == {
         "status": "passed",
-        "observations": 2593,
-        "property_keys": 46,
-        "unit_pairs": 17,
-        "uncertainties": 522,
+        "observations": 3161,
+        "property_keys": 53,
+        "unit_pairs": 24,
+        "uncertainties": 540,
         "withheld_SI": 1,
-        "temperature_labels": {"numeric": 1494, "RT": 950, "unknown": 149},
+        "temperature_labels": {"numeric": 2062, "RT": 950, "unknown": 149},
         "right_censored": {"cycle": 16, "reversal": 19},
     }
 
@@ -224,14 +224,14 @@ def test_review_queue_is_disjoint_from_released_coverage():
         if r["status"] in ("held_only", "missing")
     }
     entries = queue.read_csv("review_queue.csv")
-    assert len(entries) == len(needed) == 68
+    assert len(entries) == len(needed) == 67
     assert {key(r) for r in entries} == set(needed)
     assert Counter(r["next_check"] for r in entries) == {
         "review_source": 5,
         "review_basis": 8,
         "verify_temperature": 3,
         "resolve_hold": 10,
-        "find_evidence": 42,
+        "find_evidence": 41,
     }
     for row in entries:
         target = needed[key(row)]
@@ -262,17 +262,17 @@ def test_profile_controls_cover_all_sources_and_input_conversions(
     result = gate.check()
     assert result == {
         "status": "passed",
-        "profiles": 22,
-        "am_profiles": 13,
-        "series_uses": 220,
-        "distinct_input_rows": 601,
-        "lookup_probes": 5880,
-        "expected_refusals": 1127,
-        "replayed_knots": 366,
-        "standalone_source_ids": 36,
-        "standalone_controls": 102,
-        "standalone_values": 465,
-        "checked_table_values_including_reuse": 1029,
+        "profiles": 27,
+        "am_profiles": 18,
+        "series_uses": 270,
+        "distinct_input_rows": 867,
+        "lookup_probes": 8278,
+        "expected_refusals": 1578,
+        "replayed_knots": 834,
+        "standalone_source_ids": 39,
+        "standalone_controls": 105,
+        "standalone_values": 559,
+        "checked_table_values_including_reuse": 1685,
         "linked_equations": 11,
         "handbook_fits": 8,
         "handbook_checks": 9562,

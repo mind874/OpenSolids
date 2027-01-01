@@ -5,7 +5,7 @@ import math
 from .. import observations
 from ..units import UREG, as_array_with_scalar_flag
 from ..validation import DataIntegrityError
-from . import _handbook
+from . import _cryo, _handbook
 from ._series import (
     Series,
     Source,
@@ -96,6 +96,11 @@ def stock_718():
     return (
         reference("in718-nist", "k"),
         reference("in718-nist", "eps_th"),
+        _cryo.nickel_thermal(),
+        *_cryo.nickel_dynamic(),
+        *_cryo.wrought_strength(),
+        *_cryo.hot_forging_strength(),
+        *_cryo.forging_20k_strength(),
         *_handbook.series("IN718"),
         table(
             _FAI,
@@ -161,9 +166,14 @@ def as_deposited_718():
     )
 
 
+def aged_718():
+    return _cryo.printed_nickel()
+
+
 def printed_718():
     return (
         *as_deposited_718(),
+        *aged_718(),
         reference(
             "in718-lpbf-bhandari",
             "k",
@@ -190,12 +200,19 @@ def printed_718():
             room=True,
         ),
         *(reference("in718-lpbf-ab-pht1", key) for key in ("sigma_y", "sigma_uts")),
+        *_cryo.deposited_strength(),
         *proxy(
-            "Handbook fit, unspecified route or simulation input. No matching printed test.",
+            "Conventional test, handbook fit or model. No matching printed test.",
             *(
                 s
                 for s in stock_718()
-                if s.key != "k" or s.equation or s.method == "handbook"
+                if s.key not in ("sigma_y", "sigma_uts")
+                and (
+                    s.key != "k"
+                    or s.equation
+                    or s.method == "handbook"
+                    or s.source.identifier == "lt-hust"
+                )
             ),
         ),
     )
@@ -625,6 +642,7 @@ def printed_316l():
             "Mean of three initial geometric densities at 24 °C.",
             room=True,
         ),
+        *_cryo.printed_steel_strength(),
         nominal(_HAYWARD, "nu", "1", 0.261, origin="resonant_ultrasound"),
         *proxy(
             "Density adjusted with external thermal expansion coefficients.",

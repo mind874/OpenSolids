@@ -4,13 +4,15 @@
 
 <img align="right" width="27%" src="../../docs/assets/materials/milled-copper.jpg" alt="">
 
-**[Conventional](README.md#conventional)** · 7 properties · 2 sources
+**[Conventional](README.md#conventional)** · 9 properties · 5 sources
 
-PNA 372 stock. The room conductivity represents the soft condition. Hot estimates use a separate C18150 model.
+Cold sheet conductivity, conductor tests, soft PNA 372 typicals and a separate hot C18150 model.
 
 [Python](#use-in-python) · [Plots](#temperature-plots) · [Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)
 
-**Related profiles**  [CuCrZr AM](cucrzr-am.md)
+**Related profiles**  [CuCrZr AM](cucrzr-am.md) · [CuCrZr as-built](cucrzr-as-built.md) · [CuCrZr direct aged](cucrzr-direct-aged.md) · [CuCrZr solution annealed](cucrzr-solution-annealed.md) · [CuCrZr solution + aged](cucrzr-solution-aged.md)
+
+**Example**  [Compare conventional treatments](../../examples/plots.md#cucrzr-in-the-cold)
 
 ## Use in Python
 
@@ -55,18 +57,34 @@ Use the linked source ID to keep one dataset, for example `metal.estimate("k", 2
 | <a name="s03"></a>**S03** · `rho`<br>ambient 293.15–303.15 K | CuCrZr · stock · [aurubis-c18150](https://www.aurubis.com/dam/jcr%3Ad6d50d64-69d6-4742-821d-8fb8b48c9044/PNA%20372_CuCrZr_C18150-En.pdf#page=1)<br>PNA 372 / C18150, rolled stock |
 | <a name="s04"></a>**S04** · `E`<br>ambient 293.15–303.15 K | CuCrZr · stock · [aurubis-c18150](https://www.aurubis.com/dam/jcr%3Ad6d50d64-69d6-4742-821d-8fb8b48c9044/PNA%20372_CuCrZr_C18150-En.pdf#page=1)<br>PNA 372 / C18150, rolled stock |
 | <a name="s05"></a>**S05** · `alpha_mean`<br>573.15 K from 293.15 K | CuCrZr · stock · [aurubis-c18150](https://www.aurubis.com/dam/jcr%3Ad6d50d64-69d6-4742-821d-8fb8b48c9044/PNA%20372_CuCrZr_C18150-En.pdf#page=1)<br>PNA 372 / C18150, rolled stock |
-| <a name="s06"></a>**S06** · `k`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
-| <a name="s07"></a>**S07** · `cp`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
-| <a name="s08"></a>**S08** · `rho`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
-| <a name="s09"></a>**S09** · `alpha_model`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
-| <a name="s10"></a>**S10** · `E`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
-| <a name="s11"></a>**S11** · `nu`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s06"></a>**S06** · `k`<br>5–293.15 K | CuCrZr · wrought · [vonka-x](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29)<br>CuCrZr-X, as received from supplier |
+| <a name="s07"></a>**S07** · `k`<br>6–285 K | CuCrZr · wrought · [vonka-h](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29)<br>CuCrZr-H, solution annealed at 980 °C for 1.5 h, water quenched, then hardened at 480 °C for 5 h and slowly air cooled |
+| <a name="s08"></a>**S08** · `k`<br>6–293.15 K | CuCrZr · wrought · [vonka-a](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29)<br>CuCrZr-A, solution annealed at 980 °C for 1.5 h, water quenched |
+| <a name="s09"></a>**S09** · `k`<br>4.47–55.2 K | CuCrZr · wrought · [lt-umezawa](https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf)<br>Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20% |
+| <a name="s10"></a>**S10** · `E`<br>77 K, 295 K | CuCrZr · wrought · [lt-han](https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6)<br>CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor |
+| <a name="s11"></a>**S11** · `sigma_y`<br>77 K, 295 K | CuCrZr · wrought · [lt-han](https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6)<br>CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor |
+| <a name="s12"></a>**S12** · `sigma_uts`<br>77 K, 295 K | CuCrZr · wrought · [lt-han](https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6)<br>CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor |
+| <a name="s13"></a>**S13** · `sigma_y`<br>4 K, 77 K, 293 K | CuCrZr · wrought · [lt-umezawa](https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf)<br>Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%, along rolling direction |
+| <a name="s14"></a>**S14** · `sigma_uts`<br>4 K, 77 K, 293 K | CuCrZr · wrought · [lt-umezawa](https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf)<br>Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%, along rolling direction |
+| <a name="s15"></a>**S15** · `k`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s16"></a>**S16** · `cp`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s17"></a>**S17** · `rho`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s18"></a>**S18** · `alpha_model`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s19"></a>**S19** · `E`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
+| <a name="s20"></a>**S20** · `nu`<br>300–900 K | **Proxy** · CuCrZr · simulation · [ferraiuolo-c18150](https://doi.org/10.3390/met13030470)<br>Precipitation-hardened C18150 liner model |
 
 ### How to read the sources
 
 - **S01, S02, S03, S04, S05**  Typical · Aurubis, PNA 372, EN 2026 01, p. 1, physical properties. Specific heat listed at 20 °C. No numerical temperature for modulus, density or conductivity. Conductivity applies to soft material. Expansion is an interval mean.
-- **S06, S07, S09, S10**  Model · Ferraiuolo et al. (2023), introduction and Tables 3–4, after Ref. 5. Literature model parameters. No verified manufacturing route, aging cycle, test method or uncertainty. The thermal expansion definition and reference temperature are unspecified. C18150 model input with unspecified product form.
-- **S08, S11**  Constant model · Ferraiuolo et al. (2023), introduction and Tables 3–4, after Ref. 5. Literature model parameters. No verified manufacturing route, aging cycle, test method or uncertainty. The thermal expansion definition and reference temperature are unspecified. C18150 model input with unspecified product form.
+- **S06**  Chart estimate · resampled conductivity chart · J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-X. OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.
+- **S07**  Chart estimate · resampled conductivity chart · J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-H. OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.
+- **S08**  Chart estimate · resampled conductivity chart · J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-A. OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.
+- **S09**  Digitized · steady state · Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature. Umezawa, Fig. 7. Steady-state heat flow. Both temperature and conductivity are approximate chart readings. Use only the stated measurement interval.
+- **S10**  Measured · tensile unload reload · Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles. Han et al., Table 1. Batch results at 77 K and approximately 295 K. No yield offset assigned.
+- **S11, S12**  Measured · uniaxial tensile · Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles. Han et al., Table 1. Batch results at 77 K and approximately 295 K. No yield offset assigned.
+- **S13, S14**  Digitized · uniaxial tensile · Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature. Umezawa, Fig. 4a. Yield at 0.2% offset. Approximate readings within ±10 MPa on the chart. Other reductions are separate observations.
+- **S15, S16, S18, S19**  Model · Ferraiuolo et al. (2023), introduction and Tables 3–4, after Ref. 5. Literature model parameters. No verified manufacturing route, aging cycle, test method or uncertainty. The thermal expansion definition and reference temperature are unspecified. C18150 model input with unspecified product form.
+- **S17, S20**  Constant model · Ferraiuolo et al. (2023), introduction and Tables 3–4, after Ref. 5. Literature model parameters. No verified manufacturing route, aging cycle, test method or uncertainty. The thermal expansion definition and reference temperature are unspecified. C18150 model input with unspecified product form.
 
 ## Exact records and observations
 
@@ -87,7 +105,11 @@ Select a reference ID for temperatures, units and sources.
 | [lc-candela](https://iris.unibs.it/retrieve/149bf76b-83ae-4733-8186-9f53bac9a858/2024-Candela%20INFN-Heat%20treatments%20of%20CuCrZr%20alloy.pdf) · LPBF · `cucrzr` | 40 (2 held) |
 | [lc-xie](https://www.sciencedirect.com/science/article/pii/S2238785425027139) · LPBF · `cucrzr` | 35 (7 held) |
 | [lc-zheng](https://mdpi-res.com/d_attachment/coatings/coatings-16-00705/article_deploy/coatings-16-00705.pdf) · LPBF · `experimental` | 9 (0 held) |
+| [lt-kim](https://koreascience.or.kr/article/JAKO202423274140713.pdf) · LPBF · [`low-temperature`](../../docs/low_temperature.md) | 28 (0 held) |
 | [lc-biffi](https://d-nb.info/1330136861/34) · LPBF · `tensile` | 6 (2 held) |
+| [lt-han](https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6) · wrought · [`low-temperature`](../../docs/low_temperature.md) | 10 (0 held) |
+| [lt-niu](https://public.magnet.fsu.edu/AToth/NSF%20publication%20access/2022/02%20Newly%20Entered%20Pubs%20February%202022/2022%20cited/2022_Cryogenic%20Temperature%20Properties.pdf#page=2) · wrought · [`low-temperature`](../../docs/low_temperature.md) | 6 (0 held) |
+| [lt-umezawa](https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf) · wrought · [`low-temperature`](../../docs/low_temperature.md) | 77 (0 held) |
 
 ```python
 import opensolids as osl
@@ -105,4 +127,4 @@ print(len(groups))
 
 [← SS316L](ss316l.md) · [All materials](README.md) · [Inconel 718 →](inconel-718.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `e2a035380690311e`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `79872c3f9567b27e`

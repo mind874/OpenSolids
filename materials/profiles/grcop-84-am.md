@@ -106,4 +106,4 @@ print(len(groups))
 
 [← Inconel 625 AM](inconel-625-am.md) · [All materials](README.md) · [6061-T6 →](6061-t6.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `c0f70e9059f31861`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `83eb06959c32fd7b`

@@ -1,6 +1,5 @@
 family,route,property,installed_status,installed_holds,next_check,archive_rows,archive_holds,unheld_numeric_SI,of_which_measured,unheld_numeric_no_SI,unheld_RT,unheld_unknown,archive_sources,archive_conditions,archive_hold_ids
 IN718,AM,alpha,missing,0,resolve_hold,20,20,0,0,0,0,0,ni-cte,ni-718-cte-ded|ni-718-cte-lpbf,ni-expansion
-IN718,AM,eps_th,missing,0,find_evidence,0,0,0,0,0,0,0,,,
 IN718,AM,nu,missing,0,find_evidence,0,0,0,0,0,0,0,,,
 IN625,AM,cp,missing,0,review_source,1,0,1,1,0,0,0,ni-mines-thermal,ni-625-mines-p3,
 IN625,AM,diffusivity,held_only,9,review_source,1,0,1,1,0,0,0,ni-mines-thermal,ni-625-mines-p3,

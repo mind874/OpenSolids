@@ -34,16 +34,54 @@ Redrawn from [Arrizubieta et al., Table A1](https://doi.org/10.3390/app15031372)
 [![Browse additive manufacturing](docs/assets/brand/additive.svg)](materials/profiles/README.md#additive-manufacturing) | [![Browse conventional profiles](docs/assets/brand/stock.svg)](materials/profiles/README.md#conventional) | [![Browse by property](docs/assets/brand/properties.svg)](materials/profiles/properties.md)
 :---: | :---: | :---:
 
-Open any of the **22 profiles** for a Python call, sources and temperature limits. Plots show the available data. List printed or conventional profiles with `osl.profiles(process="AM")` or `osl.profiles(process="conventional")`. The [profile guide](docs/profiles.md#pick-the-level-of-detail) explains how to filter by manufacturing route.
+Open any of the **27 profiles** for a Python call, sources and temperature limits. Plots show the available data. List printed or conventional profiles with `osl.profiles(process="AM")` or `osl.profiles(process="conventional")`. The [profile guide](docs/profiles.md#pick-the-level-of-detail) explains how to filter by manufacturing route.
 
 | Family | Choose a profile |
 | :--- | :--- |
-| [<img src="docs/assets/materials/copper-fins.jpg" width="144" alt="Open CuCrZr AM">](materials/profiles/cucrzr-am.md)<br>**Copper** | **AM** · [CuCrZr AM](materials/profiles/cucrzr-am.md) · [GRCop-42 AM](materials/profiles/grcop-42-am.md) · [GRCop-84 AM](materials/profiles/grcop-84-am.md)<br>**Conventional** · [C10100](materials/profiles/c10100.md) · [C11000](materials/profiles/c11000.md) · [CuCrZr](materials/profiles/cucrzr.md) |
-| [<img src="docs/assets/materials/nickel-lattice.jpg" width="144" alt="Open Inconel 718 AM">](materials/profiles/inconel-718-am.md)<br>**Nickel** | **AM** · [Inconel 718 AM](materials/profiles/inconel-718-am.md) · [718 as-deposited](materials/profiles/inconel-718-as-deposited.md) · [Inconel 625 AM](materials/profiles/inconel-625-am.md)<br>**Conventional** · [Inconel 718](materials/profiles/inconel-718.md) · [Inconel 625](materials/profiles/inconel-625.md) |
+| [<img src="docs/assets/materials/copper-fins.jpg" width="144" alt="Open CuCrZr AM">](materials/profiles/cucrzr-am.md)<br>**Copper** | **AM** · [CuCrZr AM](materials/profiles/cucrzr-am.md) · [GRCop-42 AM](materials/profiles/grcop-42-am.md) · [GRCop-84 AM](materials/profiles/grcop-84-am.md)<br>**CuCrZr LPBF** · [As-built](materials/profiles/cucrzr-as-built.md) · [Direct aged](materials/profiles/cucrzr-direct-aged.md) · [Solution annealed](materials/profiles/cucrzr-solution-annealed.md) · [Solution + aged](materials/profiles/cucrzr-solution-aged.md)<br>**Conventional** · [C10100](materials/profiles/c10100.md) · [C11000](materials/profiles/c11000.md) · [CuCrZr](materials/profiles/cucrzr.md) |
+| [<img src="docs/assets/materials/nickel-lattice.jpg" width="144" alt="Open Inconel 718 AM">](materials/profiles/inconel-718-am.md)<br>**Nickel** | **AM** · [Inconel 718 AM](materials/profiles/inconel-718-am.md) · [718 LPBF aged](materials/profiles/inconel-718-lpbf-aged.md) · [718 as-deposited](materials/profiles/inconel-718-as-deposited.md) · [Inconel 625 AM](materials/profiles/inconel-625-am.md)<br>**Conventional** · [Inconel 718](materials/profiles/inconel-718.md) · [Inconel 625](materials/profiles/inconel-625.md) |
 | [<img src="docs/assets/materials/aluminum-waves.jpg" width="144" alt="Open 6061 AM">](materials/profiles/6061-am.md)<br>**Aluminum** | **AM** · [6061 AM](materials/profiles/6061-am.md) · [AlSi10Mg AM](materials/profiles/alsi10mg-am.md) · [A6061-RAM2](materials/profiles/a6061-ram2.md)<br>**RAM2** · [As-built](materials/profiles/a6061-ram2-as-built.md) · [T6](materials/profiles/a6061-ram2-t6.md) · [HIP T62](materials/profiles/a6061-ram2-hip-t62.md)<br>**Conventional** · [6061-T6](materials/profiles/6061-t6.md) · [6061-T6511](materials/profiles/6061-t6511.md) |
 | [<img src="docs/assets/materials/steel-struts.jpg" width="144" alt="Open SS316L AM">](materials/profiles/ss316l-am.md)<br>**Stainless steel** | **AM** · [SS316L AM](materials/profiles/ss316l-am.md)<br>**Conventional** · [SS316](materials/profiles/ss316.md) · [SS316L](materials/profiles/ss316l.md) |
 
 [Full gallery](materials/profiles/README.md) · [More metals with exact records](materials/profiles/README.md#more-metals-with-exact-records) · [Compare a property](materials/profiles/properties.md) · [Surface credits](docs/assets/materials/README.md)
+
+## Compare cryogenic properties
+
+Which printed CuCrZr treatment conducts heat best at **77 K**? In [Kim et al. (2024)](https://doi.org/10.9714/psac.2024.26.2.024), solution treatment followed by aging gave the highest conductivity. Direct aging gave the highest yield strength.
+
+```python
+import opensolids as osl
+
+for name in ("CuCrZr direct aged", "CuCrZr solution + aged"):
+    part = osl.get(name)
+    print(name, part.k(77), part.sigma_y(77, units="MPa"))
+# CuCrZr direct aged 258.3 412.0
+# CuCrZr solution + aged 414.4 114.0
+```
+
+[![Four LPBF CuCrZr treatments from 20 to 90 K. Conductivity appears alongside the 77 K tensile results.](docs/assets/plots/cucrzr-lpbf-cold.svg)](docs/low_temperature.md#printed-cucrzr)
+
+The four profiles keep each treatment separate. `CuCrZr AM` uses direct-aged data for conductivity from 8 to 293 K. At 5 K it flags a conventional sheet estimate as a proxy. Check the [cryogenic guide](docs/low_temperature.md) for test methods and limits.
+
+[Plot data (CSV)](docs/assets/tables/cucrzr-lpbf-cold.csv) · [Conventional CuCrZr](examples/plots.md#cucrzr-in-the-cold) · [718 conductivity](examples/plots.md#inconel-718-at-low-temperatures) · [Cold tensile tests](examples/plots.md#cold-tensile-tests)
+
+### Printed Inconel 718
+
+Use [IN718 LPBF aged](materials/profiles/inconel-718-lpbf-aged.md) to keep one heat treatment. At **77 K** this build gives about **6.04 W/(m·K)** and **178 J/(kg·K)**. The strain is about **−2,150 µm/m** relative to 290 K. These estimates come from plots in [Weiss, Bagrets and Schulz (2024)](https://doi.org/10.1088/1757-899X/1302/1/012005), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+```python
+import opensolids as osl
+
+aged = osl.get("IN718 LPBF aged")
+for key, result in aged.at(77).items():
+    print(key, result, result.reference_K)
+```
+
+[![Conductivity, specific heat and thermal strain of printed and aged Inconel 718. The 77 K markers distinguish interpolation from a chart reading.](docs/assets/plots/in718-lpbf-cold.svg)](docs/low_temperature.md#printed-inconel-718)
+
+**Need strength at 20 K?** `osl.get("IN718").sigma_y(20, units="MPa")` returns **1,432 MPa** from an [AMS 5663 forging](https://doi.org/10.14822/kjsass.54.632_259). Printed 718 has no strength result at this temperature.
+
+[75 plot inputs](docs/assets/tables/in718-lpbf-cold.csv) · [Full cold database (CSV)](materials/low_temperature.csv) · [SQLite export](docs/low_temperature.md#csv-and-sqlite) · [Strain references and limits](docs/low_temperature.md#printed-inconel-718)
 
 ## Compare AM profiles at 500 K
 

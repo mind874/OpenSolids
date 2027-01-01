@@ -65,6 +65,9 @@ def profile_notices():
         "OpenSolids selected numerical facts, converted units, preserved source conditions and added "
         "explicit temperature assumptions, fixed-group means, linear interpolations and proxy rules on 2026-12-30. "
         "One value was read from Fig. 4 of Rosito et al. for the RAM2 density approximation. "
+        "On 2027-01-01 OpenSolids computed separate CuCrZr sheet estimates from Fig. 3.4 in "
+        "J. Voňka, Materials and their application in low temperature parts of STM microscope (Brno, 2011). "
+        "The new grids use the measured markers, excluding predictions based on resistance ratios. "
         "The original material descriptions, artwork and test reports are excluded. "
         "The reference and observation notices above also apply when a profile uses these records."
     )

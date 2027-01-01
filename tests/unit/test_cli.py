@@ -143,6 +143,7 @@ def test_observations_default_includes_every_installed_pack(capsys):
         "tensile",
         "reversals",
         "thermomechanical",
+        "low-temperature",
     }
     (result,) = run(
         capsys,
@@ -193,6 +194,7 @@ def test_observations_default_includes_every_installed_pack(capsys):
         ("cucrzr", 75),
         ("expansion", 192),
         ("thermomechanical", 184),
+        ("low-temperature", 568),
     ]:
         results = run(capsys, "observations", "--" + pack)
         assert len(results) == count and {r["pack_id"] for r in results} == {pack}

@@ -62,24 +62,46 @@ _LOW = (
     "AISI 316L",
     "UNS S31603",
 )
+
+
+def _printed_copper(code, label, aliases, treatment):
+    return Entry(
+        f"CuCrZr {label}",
+        "CuCrZr",
+        "AM",
+        0,
+        f"LPBF CuCr1Zr, {treatment}. Conductivity at "
+        + ("8–293 K" if code == "da" else "20–90 K")
+        + " and tensile strengths at 77 K. Separate specimens, no proxies.",
+        partial(cu.lpbf_cucrzr, code),
+        tuple(
+            f"{alloy}{process} {state}"
+            for alloy in ("CuCrZr", "CuCr1Zr")
+            for process in ("", " AM", " LPBF")
+            for state in (label, *aliases)
+        ),
+        "CuCrZr AM",
+    )
+
+
 ENTRIES = (
     Entry(
         "CuCrZr AM",
         "CuCrZr",
         "AM",
         0,
-        "Solution-treated conductivity and direct-aged heat capacity and diffusivity. "
-        "Rolled CuCrZr and C18150 model inputs fill selected gaps.",
+        "LPBF CuCr1Zr direct aged for 2 h at 500 °C supplies cold conductivity and 77 K strengths. "
+        "Separate studies cover room and hot inputs. Rolled sheet and plate are proxies.",
         cu.cucrzr,
-        _ZR,
+        (*_ZR, "CuCrZr LPBF", "CuCr1Zr AM", "CuCr1Zr LPBF"),
     ),
     Entry(
         "Inconel 718 AM",
         "IN718",
         "AM",
         1,
-        "As-deposited thermal data, a heat-treated conductivity series and vertical bar stiffness. "
-        "Handbook fits and model inputs fill gaps. The thermal source changes with temperature.",
+        "Cold conductivity, specific heat and free strain from aged LPBF 718. Separate builds supply "
+        "hot thermal data, stiffness and LP-DED strengths. Conventional tests and fits fill selected gaps.",
         ni.printed_718,
         _IN718,
     ),
@@ -127,7 +149,7 @@ ENTRIES = (
         "SS316L",
         "AM",
         6,
-        "Low-carbon stainless. Conductivity, LENS diffusivity and LPBF dynamic stiffness come from separate tests. "
+        "Low-carbon stainless. LPBF strengths at 77 K, conductivity, LENS diffusivity and dynamic stiffness come from separate tests. "
         "The static modulus estimate comes from a model.",
         ni.printed_316l,
         _LOW,
@@ -150,6 +172,22 @@ ENTRIES = (
         "Density and additional thermal ranges use handbook estimates.",
         partial(cu.grcop, 84),
         ("GRCop-84",),
+    ),
+    _printed_copper("ab", "as-built", ("AB",), "as built"),
+    _printed_copper(
+        "da", "direct aged", ("DA", "direct aging"), "direct aged at 500 °C for 2 h"
+    ),
+    _printed_copper(
+        "sa",
+        "solution annealed",
+        ("SA",),
+        "solution annealed at 950 °C for 30 min, furnace cooled",
+    ),
+    _printed_copper(
+        "saa",
+        "solution + aged",
+        ("SA+A", "SAA", "solution annealed and aged"),
+        "solution annealed at 950 °C for 30 min, furnace cooled and aged at 500 °C for 2 h",
     ),
     Entry(
         "A6061-RAM2 as-built",
@@ -190,6 +228,21 @@ ENTRIES = (
         "A single LPBF study. Heat capacity, density, diffusivity and conductivity from 50 to 900 °C.",
         ni.as_deposited_718,
         tuple(a + " as-deposited" for a in _IN718),
+        "Inconel 718 AM",
+    ),
+    Entry(
+        "Inconel 718 LPBF aged",
+        "IN718",
+        "AM",
+        1,
+        "One CryoMaK study. Solution treated at 980 °C and aged at 720 and 620 °C. "
+        "Digitized conductivity, specific heat and free strain relative to 290 K. No proxies.",
+        ni.aged_718,
+        tuple(
+            a + suffix
+            for a in _IN718
+            for suffix in (" LPBF aged", " SLM aged", " CryoMaK")
+        ),
         "Inconel 718 AM",
     ),
     Entry(
@@ -260,7 +313,7 @@ ENTRIES = (
         "CuCrZr",
         "stock",
         15,
-        "PNA 372 stock. The room conductivity represents the soft condition. Hot estimates use a separate C18150 model.",
+        "Cold sheet conductivity, conductor tests, soft PNA 372 typicals and a separate hot C18150 model.",
         cu.stock_cucrzr,
         _ZR,
     ),
@@ -269,7 +322,7 @@ ENTRIES = (
         "IN718",
         "stock",
         16,
-        "General Alloy 718. NIST fits, NASA handbook estimates and literature inputs to a process model.",
+        "NIST transport fits, ultrasonic rod data, tensile results from two forgings, NASA handbook and modeling inputs.",
         ni.stock_718,
         _IN718,
     ),

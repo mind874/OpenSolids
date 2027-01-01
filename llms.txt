@@ -29,13 +29,20 @@ print(point.as_dict())
 - [Observations](docs/observations.md) retain the original definition, method, individual specimen and holds. `osl.observations.bundled().get(row_id)` returns an observation. `osl.point(row_id, purpose="reference")` retrieves a discrete reference.
 - [Coverage](materials/priority_coverage.csv) counts strict evidence only. `osl.coverage` can restrict by route, property and temperature. `reference_grid` lists all distinct reference temperatures and counts fits, even with a temperature filter. Check `reference_ids` for matches and keep `unheld_temperatures_K` distinct from `held_only_temperatures_K` under `observations`. A match in one cell gives no assurance that other properties share the same condition.
 
+- [Low-temperature CSV](materials/low_temperature.csv) and [SQLite export](docs/low_temperature.md#csv-and-sqlite) preserve source precision, test conditions and holds. Use `held=0` or the `unheld` view and retain `basis`, `method`, `row_id` and `revision`.
+- The four [printed CuCrZr profiles](docs/low_temperature.md#printed-cucrzr) are `CuCrZr as-built`, `CuCrZr direct aged`, `CuCrZr solution annealed` and `CuCrZr solution + aged`. `CuCrZr AM` defaults to the direct-aged thermal block from 8–293 K. Powder specification CW106C does not establish C18150 certification. Pin a treatment by name. Test bars and thermal blocks have distinct IDs. The 77 K LPBF steel strength results belong only to 316L.
+- [IN718 LPBF aged](docs/low_temperature.md#printed-inconel-718) pins `lt-weiss`. Its digitized thermal conductivity and strain are in-plane. Specific heat has no assigned direction. `IN718 AM` uses this build when possible. Check `reference_K` before comparing free strains. The SLM zero is 290 K, the NIST equation uses 293 K. Use `estimate` for interpolations, `observations.low_temperature()` for recorded coordinates.
+- [Cryogenic CuCrZr and IN718](docs/low_temperature.md) use `osl.observations.low_temperature()`. Keep `digitized`, `digitized_fit`, `published_fit` and `derived` distinct from measured tests. The standalone `vonka-x`, `vonka-a` and `vonka-h` sheet curves are chart estimates. For 718 distinguish `E_dynamic` and `nu_dynamic` from static properties. Keep the 20 K `lt-ono-2006`, 76 K `lt-tobler` and 77 K `lt-ono` forging results separate from the 78.15 K `lt-ahmad` LP-DED result. The 2006 paper repeats the 2004 stresses at 4, 77 and 293 K. Never transfer strength across routes. Specimen fracture results are observation-only, with geometry holds. Query `held=False` to exclude all review holds.
 - [AM transport and expansion](docs/thermomechanical_observations.md) includes digitized diffusivity and derived GRCop strain. Use `estimate.records()` for the inputs. For a derived strain record, `history["parent_row_id"]` identifies the original mean coefficient. A `secant` estimate interpolates that coefficient and multiplies by the interval from `reference_K`. Never count both records as independent tests.
+- Optional local PDF readers `obs.oliveira(path)` for [CuCrZr true stress](docs/low_temperature.md#read-the-optional-cucrzr-thesis) and `obs.pereira(path)` for [IN718](docs/low_temperature.md#read-the-optional-lpbf-thesis) require the pdf extra. Their observations stay outside the installed packs and profiles. Distinguish true stress and engineering strength.
 - [Local report input](docs/thermomechanical_observations.md#read-local-reports) requires the PDF extra and two user-supplied files. It returns a separate research catalog. Respect holds, exact orientation, source scope and distribution limits.
 
 ## JSON examples
 
 ```sh
 opensolids profiles --process AM
+opensolids get "CuCrZr direct aged" --property k --temperature 77
+opensolids observations --low-temperature --condition-id lt-cucrzr-21017 --temperature 77 --unheld
 opensolids observations --thermomechanical --condition-id tm-lens-316l --unheld
 opensolids sweep "GRCop-42" k 200 250 400 --missing none
 opensolids get "6061 AM" --property k --temperature 300 --source rong-6061

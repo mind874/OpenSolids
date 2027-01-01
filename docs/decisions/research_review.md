@@ -1,6 +1,6 @@
 # Where additional measurements would help
 
-The [review queue](../../materials/review_queue.csv) covers 68 cells in the [priority matrix](../../materials/priority_coverage.csv). The distributed edition has 63 without matching evidence and five with only held results. A cell is one material family, manufacturing route and property. Exact temperatures, processing details and specimen alignment still matter within a cell.
+The [review queue](../../materials/review_queue.csv) covers 67 cells in the [priority matrix](../../materials/priority_coverage.csv). The distributed edition has 62 without matching evidence and five with only held results. A cell is one material family, manufacturing route and property. Exact temperatures, processing details and specimen alignment still matter within a cell.
 
 ## Start with five source checks
 
@@ -24,7 +24,7 @@ Each row has one suggested next check. The categories follow this order so that 
 | `review_basis` | 8 | A numerical record is available only on a different basis, such as a typical or reported value. Distinguish [C10100](https://alloys.copper.org/alloy/C10100) from [C11000](https://alloys.copper.org/alloy/C11000). Check the underlying references in [NIST Monograph 177, Tables 7.2 and 7.8](https://doi.org/10.6028/NIST.MONO.177) before attributing heat capacity to a particular stock. |
 | `verify_temperature` | 3 | Recover a test temperature for the C101 modulus or 6061-T6511 yield measurements. For CuCrZr density, the [Xie paper, §2.3](https://www.sciencedirect.com/science/article/pii/S2238785425027139) gives an approximate input to the conductivity calculation. Seek the coupon, method details and temperature before using it independently. |
 | `resolve_hold` | 10 | Only disputed results match. Inspect the hold IDs and the specific measurements involved. For GRCop expansion, keep [mean expansion and local slopes](../expansion_observations.md) separate. |
-| `find_evidence` | 42 | Neither the distributed catalogs nor the checked local collection contains a matching record. Other laboratories may have data. |
+| `find_evidence` | 41 | Neither the distributed catalogs nor the checked local collection contains a matching record. Other laboratories may have data. |
 
 The counts cover **551 additional local records** from 19 source IDs. Of these, 251 are held, 293 have a numerical temperature and SI value without a hold, and seven have an unknown temperature without a hold. Of the 293, 265 carry the measured label. No row in this queue has been approved for evaluation. The counts cannot establish statistical independence. One paper can have several source IDs.
 

@@ -1,10 +1,10 @@
 profile,T_C,T_K,condition_id,table_row,basis,input_mm2_s,profile_mean_mm2_s,chart_allowance_mm2_s,row_id,source,locator,version
-SS316L AM,40.2,313.35,tm-lens-316l,1,measured,4.874,4.9446666666666665,,3ce9f1e9948f8212a494686d,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 1 (40.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,40.2,313.35,tm-lens-316l,2,measured,5.087,4.9446666666666665,,f281a982dae40172fcf513dd,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 2 (40.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,40.2,313.35,tm-lens-316l,3,measured,4.873,4.9446666666666665,,3cc3d467559da22b890cd99b,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 3 (40.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,60.2,333.35,tm-lens-316l,4,measured,4.997,4.956333333333333,,bc2c66557a2ba728d53b2691,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 4 (60.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,60.2,333.35,tm-lens-316l,5,measured,5.021,4.956333333333333,,c90796f8c01fb605c3260707,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 5 (60.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,60.2,333.35,tm-lens-316l,6,measured,4.851,4.956333333333333,,ff3cdb4ce09739fdddf2ebf1,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 6 (60.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,80.2,353.35,tm-lens-316l,7,measured,5.061,5.087,,1b12d5b829bcdbba54f924b4,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 7 (80.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,80.2,353.35,tm-lens-316l,8,measured,5.099,5.087,,f8616e794a45e7fd6ab02a9b,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 8 (80.2 °C). Table 1 and §2.",0.7.0
-SS316L AM,80.2,353.35,tm-lens-316l,9,measured,5.101,5.087,,b69987c9ffc4274531466fd2,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 9 (80.2 °C). Table 1 and §2.",0.7.0
+SS316L AM,40.2,313.35,tm-lens-316l,1,measured,4.874,4.9446666666666665,,3ce9f1e9948f8212a494686d,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 1 (40.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,40.2,313.35,tm-lens-316l,2,measured,5.087,4.9446666666666665,,f281a982dae40172fcf513dd,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 2 (40.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,40.2,313.35,tm-lens-316l,3,measured,4.873,4.9446666666666665,,3cc3d467559da22b890cd99b,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 3 (40.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,60.2,333.35,tm-lens-316l,4,measured,4.997,4.956333333333333,,bc2c66557a2ba728d53b2691,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 4 (60.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,60.2,333.35,tm-lens-316l,5,measured,5.021,4.956333333333333,,c90796f8c01fb605c3260707,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 5 (60.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,60.2,333.35,tm-lens-316l,6,measured,4.851,4.956333333333333,,ff3cdb4ce09739fdddf2ebf1,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 6 (60.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,80.2,353.35,tm-lens-316l,7,measured,5.061,5.087,,1b12d5b829bcdbba54f924b4,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 7 (80.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,80.2,353.35,tm-lens-316l,8,measured,5.099,5.087,,f8616e794a45e7fd6ab02a9b,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 8 (80.2 °C). Table 1 and §2.",0.8.0
+SS316L AM,80.2,353.35,tm-lens-316l,9,measured,5.101,5.087,,b69987c9ffc4274531466fd2,https://doi.org/10.1016/j.measurement.2022.111955,"Table 3, 316L, data row 9 (80.2 °C). Table 1 and §2.",0.8.0

@@ -48,8 +48,8 @@
 .card-bottom{font-size:13px;line-height:1.35;color:var(--muted);gap:6px;margin-top:auto;flex-wrap:wrap}
 .card-family{font:600 11px/1.5 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--ink);background:#ffebd8;padding:3px 7px;border-radius:4px}
 [data-process="stock"] .card-family{background:#d9f2eb}
-.treatments{display:flex;gap:6px;position:absolute;left:13px;top:calc(var(--photo) - 43px)}
-.treatments a{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:var(--ink);background:var(--cream);padding:6px 10px;text-decoration:none;border-radius:5px;box-shadow:0 1px 5px #10263854}
+.treatments{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--rule);padding:10px 16px}
+.treatments a{font-size:13px;line-height:1.4;font-weight:600;letter-spacing:-.01em;color:var(--ink);background:#ffebd8;padding:6px 10px;text-decoration:none;border-radius:5px}
 .treatments a:hover,.treatments a:focus-visible{background:var(--gold);text-decoration:underline}
 .card-reading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;border-top:1px solid var(--rule);padding-top:10px;font-size:16px}
 .card-reading.gap{font-size:14px;color:var(--muted)}
@@ -159,7 +159,7 @@
   .gallery-toolbar:has(#comparisonPicker:not([hidden])) .property-filter{flex:1;max-width:100%}
   .gallery-toolbar:has(#comparisonPicker:not([hidden])) #cardCount{display:none}
   #comparisonNote{font-size:13px;margin-bottom:12px;padding:8px 11px}
-  .treatments{gap:3px;left:5px;top:calc(var(--photo) - 33px)}.treatments a{padding:5px 6px;font-size:11px}
+  .treatments{gap:4px;padding:8px 10px}.treatments a{padding:5px 6px;font-size:11px}
   .profile-trail{font-size:13px;gap:8px}#profileSteps{gap:7px;font-size:12px}#profileSteps button{padding:9px 10px}
   #branchName{display:none}.profile-search input{height:45px}.profile-search svg{top:14px}.profile-search kbd{display:none}
   .card-reading{font-size:14px}
@@ -180,8 +180,8 @@
   .metal-card .swatch::before{width:auto;min-width:102%;height:102%;left:50%;right:auto;transform:translate(-50%,-50%)}
   .card-top{font-size:19px}.card-bottom{font-size:13px}.card-main{padding:13px;gap:9px;justify-content:center}.card-bottom{margin:0}
   .card-family{font-size:10px}.card-reading{font-size:14px}
-  .treatments{position:static;gap:5px;border-top:1px solid var(--rule);padding:5px 10px}
-  .treatments a{padding:7px 11px;font-size:13px;box-shadow:none;background:#ffebd8}
+  .treatments{gap:5px;padding:6px 10px}
+  .treatments a{padding:7px 11px;font-size:13px}
 }
 @media(max-width:440px){
   .gallery-toolbar:has(#comparisonPicker:not([hidden])) .property-filter:first-of-type{flex-basis:100%}

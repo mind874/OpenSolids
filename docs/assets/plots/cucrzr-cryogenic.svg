@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="585" viewBox="0 0 960 585" role="img" aria-labelledby="title desc">
+<title id="title">CuCrZr at low temperatures</title>
+<desc id="desc">Three CuCrZr sheet conditions have different conductivity at 77 K. Independent plate readings are shown only at their digitized temperatures.</desc>
+<rect width="960" height="585" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">CuCrZr at low temperatures</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">THERMAL CONDUCTIVITY</text>
+<text x="36.00" y="119.00" text-anchor="start" font-size="19" font-weight="700" fill="#0c283e">W/(m·K)</text>
+<text x="714.00" y="119.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">Temperature in K  /  log scale</text>
+<rect x="740" y="102" width="192" height="360" rx="12" fill="#e9e9db"/>
+<text x="836.00" y="137.00" text-anchor="middle" font-size="21" font-weight="740" fill="#0c283e">Sheet at 77 K</text>
+<path d="M76.00 423.00L706.00 423.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="62.00" y="429.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M76.00 356.50L706.00 356.50" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="62.00" y="362.50" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">80</text>
+<path d="M76.00 290.00L706.00 290.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="62.00" y="296.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">160</text>
+<path d="M76.00 223.50L706.00 223.50" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="62.00" y="229.50" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">240</text>
+<path d="M76.00 157.00L706.00 157.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="62.00" y="163.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">320</text>
+<path d="M108.56 423.00L108.56 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="108.56" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">5</text>
+<path d="M209.70 423.00L209.70 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="209.70" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10</text>
+<path d="M310.85 423.00L310.85 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="310.85" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">20</text>
+<path d="M411.99 423.00L411.99 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="411.99" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">40</text>
+<path d="M507.55 148V423" stroke="#405d69" stroke-width="2" stroke-dasharray="4 6"/>
+<text x="507.55" y="451.00" text-anchor="middle" font-size="18" font-weight="750" fill="#0c283e">77</text>
+<path d="M604.86 423.00L604.86 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="604.86" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">150</text>
+<path d="M706.00 423.00L706.00 430.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="706.00" y="451.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">300</text>
+<polyline fill="none" stroke="#00736d" stroke-linejoin="round" stroke-width="4.5" points="135.16,392.58 157.66,387.34 177.14,382.02 209.70,371.55 236.31,361.74 268.87,346.11 295.47,329.90 310.85,320.76 337.45,303.30 354.64,289.17 370.01,275.87 392.50,253.43 411.99,237.63 429.18,227.66 444.55,218.51 458.46,212.69 471.15,209.37 493.65,203.55 507.55,200.22 521.98,197.73 530.32,196.90 545.69,194.41 566.09,190.25 583.98,185.26 604.86,180.28 627.35,172.79 646.84,166.14 664.02,160.32 679.40,156.17 693.30,152.84 698.52,152.01"/>
+<circle cx="507.55" cy="200.22" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Hardened at 77 K, approximately 268 W/(m·K)</title></circle>
+<path d="M758.00 158.00L914.00 158.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="836.00" y="187.00" text-anchor="middle" font-size="18" font-weight="550" fill="#00736d">Hardened</text>
+<text x="836.00" y="228.00" text-anchor="middle" font-size="34" font-weight="750" fill="#00736d">≈ 268</text>
+<polyline fill="none" stroke="#0c283e" stroke-linejoin="round" stroke-width="4.5" points="108.56,400.06 135.16,394.99 157.66,390.83 177.14,386.43 209.70,377.45 236.31,369.63 268.87,356.33 295.47,344.61 310.85,336.55 337.45,319.09 354.64,308.29 370.01,299.98 392.50,285.84 411.99,271.71 429.18,258.41 444.55,246.78 458.46,237.63 471.15,231.81 493.65,222.67 507.55,218.51 521.98,214.36 530.32,211.86 545.69,208.54 566.09,202.72 583.98,196.90 604.86,191.91 627.35,182.77 646.84,177.78 664.02,171.13 679.40,166.14 693.30,161.16 702.63,158.66"/>
+<rect x="501.55" y="212.51" width="12" height="12" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>As received at 77 K, approximately 246 W/(m·K)</title></rect>
+<path d="M758.00 253.00L914.00 253.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="836.00" y="282.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">As received</text>
+<text x="836.00" y="323.00" text-anchor="middle" font-size="34" font-weight="750" fill="#0c283e">≈ 246</text>
+<polyline fill="none" stroke="#c54b15" stroke-linejoin="round" stroke-width="4.5" points="135.16,418.61 157.66,417.46 177.14,416.28 209.70,413.77 236.31,410.78 268.87,407.12 295.47,403.30 310.85,400.72 337.45,395.74 354.64,392.33 370.01,389.50 392.50,385.10 411.99,381.35 429.18,378.53 444.55,376.70 458.46,374.29 471.15,371.38 493.65,366.56 507.55,364.56 521.98,362.40 530.32,360.16 545.69,355.75 566.09,350.18 583.98,344.86 604.86,337.38 627.35,328.24 646.84,321.59 664.02,315.77 679.40,309.12 693.30,301.64 702.63,297.48"/>
+<circle cx="507.55" cy="364.56" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Annealed at 77 K, approximately 70.3 W/(m·K)</title></circle>
+<path d="M758.00 348.00L914.00 348.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="836.00" y="377.00" text-anchor="middle" font-size="18" font-weight="550" fill="#c54b15">Annealed</text>
+<text x="836.00" y="418.00" text-anchor="middle" font-size="34" font-weight="750" fill="#c54b15">≈ 70.3</text>
+<circle cx="92.21" cy="403.38" r="3.4" fill="#70508e"><title>20% cold rolled, ≈4.47 K, ≈23.6 W/(m·K)</title></circle>
+<circle cx="98.28" cy="401.06" r="3.4" fill="#70508e"><title>20% cold rolled, ≈4.66 K, ≈26.4 W/(m·K)</title></circle>
+<circle cx="104.12" cy="399.56" r="3.4" fill="#70508e"><title>20% cold rolled, ≈4.85 K, ≈28.2 W/(m·K)</title></circle>
+<circle cx="112.87" cy="397.31" r="3.4" fill="#70508e"><title>20% cold rolled, ≈5.15 K, ≈30.9 W/(m·K)</title></circle>
+<circle cx="118.98" cy="395.57" r="3.4" fill="#70508e"><title>20% cold rolled, ≈5.37 K, ≈33 W/(m·K)</title></circle>
+<circle cx="130.72" cy="393.66" r="3.4" fill="#70508e"><title>20% cold rolled, ≈5.82 K, ≈35.3 W/(m·K)</title></circle>
+<circle cx="139.71" cy="391.58" r="3.4" fill="#70508e"><title>20% cold rolled, ≈6.19 K, ≈37.8 W/(m·K)</title></circle>
+<circle cx="145.49" cy="390.17" r="3.4" fill="#70508e"><title>20% cold rolled, ≈6.44 K, ≈39.5 W/(m·K)</title></circle>
+<circle cx="151.48" cy="388.67" r="3.4" fill="#70508e"><title>20% cold rolled, ≈6.71 K, ≈41.3 W/(m·K)</title></circle>
+<circle cx="157.45" cy="387.09" r="3.4" fill="#70508e"><title>20% cold rolled, ≈6.99 K, ≈43.2 W/(m·K)</title></circle>
+<circle cx="163.18" cy="385.43" r="3.4" fill="#70508e"><title>20% cold rolled, ≈7.27 K, ≈45.2 W/(m·K)</title></circle>
+<circle cx="169.27" cy="384.60" r="3.4" fill="#70508e"><title>20% cold rolled, ≈7.58 K, ≈46.2 W/(m·K)</title></circle>
+<circle cx="181.10" cy="380.02" r="3.4" fill="#70508e"><title>20% cold rolled, ≈8.22 K, ≈51.7 W/(m·K)</title></circle>
+<circle cx="186.84" cy="378.03" r="3.4" fill="#70508e"><title>20% cold rolled, ≈8.55 K, ≈54.1 W/(m·K)</title></circle>
+<circle cx="192.86" cy="375.95" r="3.4" fill="#70508e"><title>20% cold rolled, ≈8.91 K, ≈56.6 W/(m·K)</title></circle>
+<circle cx="201.76" cy="373.79" r="3.4" fill="#70508e"><title>20% cold rolled, ≈9.47 K, ≈59.2 W/(m·K)</title></circle>
+<circle cx="207.65" cy="371.55" r="3.4" fill="#70508e"><title>20% cold rolled, ≈9.86 K, ≈61.9 W/(m·K)</title></circle>
+<circle cx="216.82" cy="367.97" r="3.4" fill="#70508e"><title>20% cold rolled, ≈10.5 K, ≈66.2 W/(m·K)</title></circle>
+<circle cx="222.28" cy="364.06" r="3.4" fill="#70508e"><title>20% cold rolled, ≈10.9 K, ≈70.9 W/(m·K)</title></circle>
+<circle cx="231.36" cy="359.99" r="3.4" fill="#70508e"><title>20% cold rolled, ≈11.6 K, ≈75.8 W/(m·K)</title></circle>
+<circle cx="239.91" cy="355.59" r="3.4" fill="#70508e"><title>20% cold rolled, ≈12.3 K, ≈81.1 W/(m·K)</title></circle>
+<circle cx="252.41" cy="350.93" r="3.4" fill="#70508e"><title>20% cold rolled, ≈13.4 K, ≈86.7 W/(m·K)</title></circle>
+<circle cx="260.87" cy="345.86" r="3.4" fill="#70508e"><title>20% cold rolled, ≈14.2 K, ≈92.8 W/(m·K)</title></circle>
+<circle cx="272.71" cy="338.21" r="3.4" fill="#70508e"><title>20% cold rolled, ≈15.4 K, ≈102 W/(m·K)</title></circle>
+<circle cx="284.53" cy="332.39" r="3.4" fill="#70508e"><title>20% cold rolled, ≈16.7 K, ≈109 W/(m·K)</title></circle>
+<circle cx="293.02" cy="326.57" r="3.4" fill="#70508e"><title>20% cold rolled, ≈17.7 K, ≈116 W/(m·K)</title></circle>
+<circle cx="302.59" cy="319.93" r="3.4" fill="#70508e"><title>20% cold rolled, ≈18.9 K, ≈124 W/(m·K)</title></circle>
+<circle cx="310.85" cy="312.44" r="3.4" fill="#70508e"><title>20% cold rolled, ≈20 K, ≈133 W/(m·K)</title></circle>
+<circle cx="320.04" cy="304.96" r="3.4" fill="#70508e"><title>20% cold rolled, ≈21.3 K, ≈142 W/(m·K)</title></circle>
+<circle cx="331.87" cy="296.65" r="3.4" fill="#70508e"><title>20% cold rolled, ≈23.1 K, ≈152 W/(m·K)</title></circle>
+<circle cx="340.46" cy="287.51" r="3.4" fill="#70508e"><title>20% cold rolled, ≈24.5 K, ≈163 W/(m·K)</title></circle>
+<circle cx="352.46" cy="275.04" r="3.4" fill="#70508e"><title>20% cold rolled, ≈26.6 K, ≈178 W/(m·K)</title></circle>
+<circle cx="361.50" cy="268.39" r="3.4" fill="#70508e"><title>20% cold rolled, ≈28.3 K, ≈186 W/(m·K)</title></circle>
+<circle cx="370.50" cy="257.58" r="3.4" fill="#70508e"><title>20% cold rolled, ≈30.1 K, ≈199 W/(m·K)</title></circle>
+<circle cx="382.14" cy="245.94" r="3.4" fill="#70508e"><title>20% cold rolled, ≈32.6 K, ≈213 W/(m·K)</title></circle>
+<circle cx="394.16" cy="229.32" r="3.4" fill="#70508e"><title>20% cold rolled, ≈35.4 K, ≈233 W/(m·K)</title></circle>
+<circle cx="405.65" cy="216.02" r="3.4" fill="#70508e"><title>20% cold rolled, ≈38.3 K, ≈249 W/(m·K)</title></circle>
+<circle cx="420.49" cy="211.03" r="3.4" fill="#70508e"><title>20% cold rolled, ≈42.4 K, ≈255 W/(m·K)</title></circle>
+<circle cx="429.50" cy="206.04" r="3.4" fill="#70508e"><title>20% cold rolled, ≈45.1 K, ≈261 W/(m·K)</title></circle>
+<circle cx="447.15" cy="191.08" r="3.4" fill="#70508e"><title>20% cold rolled, ≈50.9 K, ≈279 W/(m·K)</title></circle>
+<circle cx="458.99" cy="180.28" r="3.4" fill="#70508e"><title>20% cold rolled, ≈55.2 K, ≈292 W/(m·K)</title></circle>
+<path d="M30.00 482.00L930.00 482.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="46" cy="514" r="6" fill="#70508e"/>
+<text x="65.00" y="521.00" text-anchor="start" font-size="19" font-weight="700" fill="#70508e">Plate, 20% cold rolled</text>
+<text x="309.00" y="521.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Markers span about 4.47–55.2 K.</text>
+<text x="36.00" y="558.00" text-anchor="start" font-size="19" font-weight="550" fill="#405d69">Lines are estimates from three sheet traces. All four conditions are conventional.</text>
+</g></svg>

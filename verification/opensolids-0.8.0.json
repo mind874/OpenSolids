@@ -1,0 +1,303 @@
+{
+  "artifacts": {
+    "opensolids-0.8.0-py3-none-any.whl": {
+      "sha256": "70cc42dcbecf2aa4f25055f2b3f12ab8672498af548ddada89104f3dbf93e90f",
+      "size": 2868330
+    },
+    "opensolids-0.8.0.tar.gz": {
+      "sha256": "08fa80e318f4c8d6656f229dd9b289c9b5b7f7d58fa086fbff60a84399049dae",
+      "size": 2682221
+    }
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pint": "0.25.3",
+    "requests": "2.34.2",
+    "scipy": "1.17.1"
+  },
+  "estimate_checks": {
+    "am_profiles": 18,
+    "checked_table_values_including_reuse": 1685,
+    "distinct_input_rows": 867,
+    "expected_refusals": 1578,
+    "handbook_checks": 9562,
+    "handbook_fits": 8,
+    "linked_equations": 11,
+    "lookup_probes": 8278,
+    "profiles": 27,
+    "replayed_knots": 834,
+    "series_uses": 270,
+    "standalone_controls": 105,
+    "standalone_source_ids": 39,
+    "standalone_values": 559,
+    "status": "passed"
+  },
+  "installation": {
+    "code_version": "0.8.0",
+    "data_lock_sha256": "9cb5e5a40440c44447667f01bdf16b927b4c31b1f098930bbc3a02210c6333f8",
+    "explorer_sha256": "4a39b292c3c1d2924861bb1bf16582b66f57321ee47970b1e12d0edac60fc295",
+    "materials": 81,
+    "observation_conditions": 204,
+    "observation_revision": "e6b444557e10c6742ba63cab8dce300335a19c891b150718a48ab43d77baa846",
+    "observation_sources": 50,
+    "observations": {
+      "ambench": {
+        "held": 8,
+        "records": 744,
+        "revision": "a52f0bc963707354eaefd35320d29c2efc38c59160340acc1166c563ad19db07"
+      },
+      "bam-pilot": {
+        "held": 1,
+        "records": 234,
+        "revision": "0fb590a16086bea50742133d0988430ae28bacfb60b37715e41461eb8e06ec3f"
+      },
+      "bending": {
+        "held": 1,
+        "records": 54,
+        "revision": "bedf690998296efd5670dab7e4f46c4b4c8e3782cb06b4d04699c5dbf36255a6"
+      },
+      "compression": {
+        "held": 0,
+        "records": 57,
+        "revision": "720441d6ab97cf360ac7a151a4d260208618c9d2f131b558bbf9e482f8af80f6"
+      },
+      "creep": {
+        "held": 7,
+        "records": 36,
+        "revision": "d2c7ee510aa547167272a3fee011044cb07fbe9c7711a3e5ce16f5025e1fcff5"
+      },
+      "cryogenic": {
+        "held": 20,
+        "records": 64,
+        "revision": "b81b73a384a6abb5dd0f34974830c8ab76135f91f263a88eea09b740798f84d0"
+      },
+      "cucrzr": {
+        "held": 9,
+        "records": 75,
+        "revision": "651d0a9421e773c046a7e2efc79ae43a06a9c210a3da358d3f7d0aca3cc56d73"
+      },
+      "expansion": {
+        "held": 96,
+        "records": 192,
+        "revision": "dbdf5d1164f2222d8790811a991533437c79ae52aa30bda5fe172e64eff381a4"
+      },
+      "experimental": {
+        "held": 43,
+        "records": 451,
+        "revision": "6ac45cdd5ec6035c5b414fc8aabb0841736f3e913c222f630a0e5d6db5b77129"
+      },
+      "low-temperature": {
+        "held": 43,
+        "records": 568,
+        "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03"
+      },
+      "reports": {
+        "held": 10,
+        "records": 78,
+        "revision": "5ffe7e7f18d5fd7409104be6f9394aced5ae329fc1ee5c3ddb3f591bb85f4a6f"
+      },
+      "reversals": {
+        "held": 0,
+        "records": 72,
+        "revision": "b717e7f149051243cbbf3e64dba9e29334d430f713b9a4349fdc65bcdc9282ed"
+      },
+      "service": {
+        "held": 1,
+        "records": 90,
+        "revision": "fc47224835f459dc5dd3456454e055cf7310dafb508efa39b86dbcd665ed6b0b"
+      },
+      "steel": {
+        "held": 2,
+        "records": 61,
+        "revision": "777059dbeaa9b070c8429fc009e7214ca32f0ced9982aba3bd52d726042a941f"
+      },
+      "supplement": {
+        "held": 1,
+        "records": 4,
+        "revision": "30f772b0afac1c4c8662c3636f32098184e137e8cac5c8a29db196dc0a21b196"
+      },
+      "tensile": {
+        "held": 2,
+        "records": 92,
+        "revision": "df449d1c75526ac5669b658a4132cd3520669d5dfadc6b3cb5dce5a2ee6cb780"
+      },
+      "thermal": {
+        "held": 16,
+        "records": 105,
+        "revision": "1f688eedcb6ea488d172fd7c6e2a185bcee72496f385cd130e710195e769efc9"
+      },
+      "thermomechanical": {
+        "held": 16,
+        "records": 184,
+        "revision": "f8e17d19d7825cfe246fe50c6df5092204191029703538779279e4cccec92c14"
+      }
+    },
+    "profiles": {
+      "6061 AM": "78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942",
+      "6061-T6": "f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b",
+      "6061-T6511": "06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2",
+      "A6061-RAM2": "7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b",
+      "A6061-RAM2 HIP T62": "0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5",
+      "A6061-RAM2 T6": "a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a",
+      "A6061-RAM2 as-built": "86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67",
+      "AlSi10Mg AM": "3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a",
+      "C10100": "43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323",
+      "C11000": "ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2",
+      "CuCrZr": "79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9",
+      "CuCrZr AM": "08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472",
+      "CuCrZr as-built": "ee7fc71e0d6fc46c7df89f9025909cf13156b559eba99128579c80b2cc672ffb",
+      "CuCrZr direct aged": "491c4f74ad65d0021a6a76e3ad87c42ea0c86d50f4c4406f007c036e704181d7",
+      "CuCrZr solution + aged": "116cc9b5112d1c291b4b745bb558569f54e763623f9a6aa13eeb72b8214d4b49",
+      "CuCrZr solution annealed": "a6a38f3840e11af7bacd15fc5eafe3c19a00ecdf8044f7eba4372e2a24efc5ec",
+      "GRCop-42 AM": "edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e",
+      "GRCop-84 AM": "83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949",
+      "Inconel 625": "51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17",
+      "Inconel 625 AM": "07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68",
+      "Inconel 718": "af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0",
+      "Inconel 718 AM": "e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73",
+      "Inconel 718 LPBF aged": "560d8cfccb6ea6ad946c6acbf38a83aaab912d70934366e222533071c1959923",
+      "Inconel 718 as-deposited": "be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224",
+      "SS316": "ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2",
+      "SS316L": "6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082",
+      "SS316L AM": "e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66"
+    },
+    "providers": {
+      "curated-public": {
+        "discrete_points": 444,
+        "materials": 63,
+        "properties": 93,
+        "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
+        "sources": 10,
+        "version": "0.8.0"
+      },
+      "mil-hdbk-5": {
+        "discrete_points": 0,
+        "materials": 0,
+        "properties": 0,
+        "revision": "9a1665ee4aaa244d140691a2088e6090ef10330770225d7025290a46baaa3ce3",
+        "sources": 0,
+        "version": "0.8.0"
+      },
+      "nist-cryo": {
+        "discrete_points": 0,
+        "materials": 10,
+        "properties": 21,
+        "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
+        "sources": 10,
+        "version": "0.8.0"
+      },
+      "ntrs": {
+        "discrete_points": 16,
+        "materials": 8,
+        "properties": 16,
+        "revision": "d55cd0f6b3e0b98170c1216e58235fdaa5c158f097e68a222a8890167e257987",
+        "sources": 1,
+        "version": "0.8.0"
+      }
+    }
+  },
+  "nist": {
+    "branches": 28,
+    "checkpoints": 287,
+    "checkpoints_accepted": 278,
+    "checkpoints_rejected": [
+      [
+        "nist-cryo:aluminum-6061-t6",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        4.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.0
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        293.15
+      ],
+      [
+        "nist-cryo:inconel-718",
+        "k",
+        300.0
+      ],
+      [
+        "nist-cryo:stainless-steel-304",
+        "k",
+        1.0
+      ],
+      [
+        "ss304",
+        "k",
+        1.0
+      ],
+      [
+        "nist-cryo:stainless-steel-316",
+        "k",
+        1.0
+      ],
+      [
+        "ss316",
+        "k",
+        1.0
+      ]
+    ],
+    "columns": 24,
+    "curves": 21,
+    "digits": 40,
+    "edition": "nist-trc-cryogenics-2026-12-29",
+    "grid_size": 4097,
+    "lookups": 20,
+    "opensolids": "0.8.0",
+    "rejected_temperatures_per_lookup_path": 68,
+    "relative_tolerance": 1e-09,
+    "samples_per_lookup_path": 229651,
+    "scalar_checks_per_lookup_path": 347,
+    "status": "passed",
+    "strain_absolute_tolerance": 1e-15,
+    "strain_relative_floor": 1e-06
+  },
+  "observation_checks": {
+    "observations": 3161,
+    "property_keys": 53,
+    "right_censored": {
+      "cycle": 16,
+      "reversal": 19
+    },
+    "status": "passed",
+    "temperature_labels": {
+      "RT": 950,
+      "numeric": 2062,
+      "unknown": 149
+    },
+    "uncertainties": 540,
+    "unit_pairs": 24,
+    "withheld_SI": 1
+  },
+  "points": {
+    "by_basis": {
+      "derived": 286,
+      "measured": 174
+    },
+    "control_sha256": [
+      "d30044739aadf876588e5a7f7a91117be89cc24c6ab4d35796fcc22e166dc941",
+      "607a8d21aaad32ad2bba89ff18891b4069fa56767519954cc070c04f078c54aa",
+      "333d00a8175ec87c4507ce51945f6ed22d50fbd3743cb0fa8cd38ff6f5a8240b"
+    ],
+    "curves": 109,
+    "excluded_inconsistent_cells": 4,
+    "points": 460,
+    "reported_uncertainties": 110,
+    "status": "passed",
+    "strength_pairs": 50,
+    "thermal_products": 10,
+    "version": "0.8.0"
+  },
+  "python": "3.11.16",
+  "status": "passed"
+}

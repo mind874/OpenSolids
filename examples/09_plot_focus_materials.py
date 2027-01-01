@@ -59,6 +59,8 @@ OBSERVATIONS = {
     "sup-c110-centre": "C110 wire   ·   EB-DED, 18–20 mm",
     "sup-c110-top": "C110 wire   ·   EB-DED, top",
     "cp-pacheco-rd": "C11000-H2   ·   sheet, rolling axis",
+    "lt-cucrzr-cr20": "CuCrZr   ·   aged, 20% cold rolled",
+    "lt-cucrzr-21017": "CuCrZr   ·   formed conductor",
     "lc-zheng-ab": "CuCrZr   ·   LPBF, as-built, XY",
     "lc-candela-1h": "CuCrZr   ·   550 °C, horizontal, 1 h",
     "lc-xie-thermal": "CuCrZr   ·   aged 500 °C, thermal",
@@ -73,6 +75,12 @@ OBSERVATIONS = {
     "tm-dld-625": "IN625   ·   laser deposition",
     "ni-625-b3-bd": "IN625   ·   LPBF, build Z, compression",
     "ni-625-b2-xy-90": "IN625   ·   LPBF, XY scan, 90°",
+    "lt-in718-hot-forged": "IN718   ·   hot forged, double aged",
+    "lt-in718-ams5663-20k": "IN718   ·   AMS 5663 forging, 20 K",
+    "lt-in718-forged-transverse": "IN718   ·   transverse forging",
+    "lt-in718-age-hardened": "IN718   ·   age hardened, transport",
+    "lt-in718-hot-rolled": "IN718   ·   hot rolled, ultrasonic",
+    "lt-in718-lp-ded": "IN718   ·   LP-DED, heat treated",
     "ns-718-sonntag-z": "IN718   ·   LPBF, vertical tension",
     "el-bam-in-a-v-1": "IN718   ·   LPBF, bar IN_A_V_1",
     "dur-718-lpbf-x": "IN718   ·   LPBF, X creep",
@@ -346,7 +354,7 @@ def coverage(cells):
         5,
         "Which properties are available?",
         "Selected conditions only. Fit = continuous model. M = measured points. D = derived points. A dash marks missing data.",
-        height=22.4,
+        height=24.4,
     )
     fig.set_figwidth(16.8)
     ax = fig.add_axes((0.047, 0.099, 0.906, 0.813))
@@ -380,6 +388,17 @@ def coverage(cells):
 
 
 SOURCES = {
+    "lt-kim": "Kim",
+    "lt-weiss": "Weiss",
+    "lt-ono": "Ono 2004",
+    "lt-ono-2006": "Ono 2006",
+    "lt-niu": "Niu",
+    "lt-umezawa": "Umezawa",
+    "lt-han": "Han",
+    "lt-tobler": "Tobler",
+    "lt-ahmad": "Ahmad",
+    "lt-weston": "Weston",
+    "lt-hust": "Hust",
     "ni-nist-2588": "NIST AM Bench",
     "ni-nist-2681": "NIST AM Bench",
     "dur-al-life": "Rahmdel",
@@ -417,6 +436,18 @@ SOURCES = {
     "gc-mahtabi": "Mahtabi",
 }
 METHODS = {
+    "four_probe_electrical": "Four-probe electrical",
+    "four_probe_thermal": "Four-probe thermal",
+    "heat_pulse": "Heat-pulse calorimetry",
+    "dilatometry": "Dilatometry · strain",
+    "compact_tension": "Compact tension · toughness",
+    "dynamic_ultrasonic": "Ultrasonic elastic fit",
+    "tensile_unload_reload": "Tension · reloading",
+    "electrical_transport": "Electrical resistivity",
+    "absolute_thermopower": "Thermopower fit",
+    "transport_ratio": "Lorenz number",
+    "steady_state": "Steady-state heat flow",
+    "four_point": "Four-point conductivity",
     "axial_fatigue": "Fatigue · reversals",
     "axial_dilatometry": "Axial dilatometry",
     "axial_heat_flow_regression": "Heat flow · fitted slope",
@@ -592,7 +623,7 @@ def methods(db):
     save(
         fig,
         "observation_methods",
-        "Numeric = reported test temperature. RT = room temperature without a number. Several properties may come from one specimen.",
+        "Numeric = temperature coordinate, including fits and chart readings. RT = room temperature without a number. Several properties may come from one specimen.",
         "† ETP grade link held. EB-DED grade applies to the wire only. See observation_methods.csv for sources, methods and holds. Credits in examples/README.md.",
     )
 

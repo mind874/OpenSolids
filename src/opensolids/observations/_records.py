@@ -74,7 +74,14 @@ class _Result(_Record):
         """Only rows originating in the frozen research snapshot inherit its pin."""
         return (
             None
-            if self.pack_id in {"thermomechanical", "local-graham-king"}
+            if self.pack_id
+            in {
+                "thermomechanical",
+                "low-temperature",
+                "local-graham-king",
+                "local-pereira",
+                "local-oliveira",
+            }
             or self.condition.track in {"report_extension", "supplement"}
             else MANIFEST_SHA256
         )

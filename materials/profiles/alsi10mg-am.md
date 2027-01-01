@@ -122,4 +122,4 @@ print(len(groups))
 
 [← GRCop-42 AM](grcop-42-am.md) · [All materials](README.md) · [SS316L AM →](ss316l-am.md)
 
-[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.7.0 · `0258a8cbe2534a4c`
+[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids 0.8.0 · `3dfb8ae285f88328`

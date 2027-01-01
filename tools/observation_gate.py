@@ -21,7 +21,7 @@ _BTU = Q("1055.05585262") / (3600 * Q("0.3048") * Q(5, 9))
 # but different methods, test endpoints or units of count.
 _SCALES = {
     "Pa": {"GPa": 10**9, "MPa": 10**6, "psi": _PSI},
-    "1": {"%": Q(1, 100), "mm/mm": 1, "1": 1},
+    "1": {"%": Q(1, 100), "mm/mm": 1, "1": 1, "um/m": Q(1, 10**6)},
     "1/K": {"ppm/K": Q(1, 10**6)},
     "W/(m*K)": {"W/(m*K)": 1, "Btu/(hr*ft*delta_degF)": _BTU},
     "kg/m^3": {"g/cm^3": 1000},
@@ -30,12 +30,19 @@ _SCALES = {
     "J/(kg*K)": {"J/(g*K)": 1000, "J/(kg*K)": 1},
     "m^2/s": {"mm^2/s": Q(1, 10**6)},
     "J/m^3": {"MPa": 10**6},
+    "Pa*m^0.5": {"MPa*m^0.5": 10**6},
+    "ohm*m": {"microohm*m": Q(1, 10**6)},
+    "S/m": {"% IACS": 58 * 10**6 // 100, "S/m": 1},
+    "V^2/K^2": {"1e-8 V^2/K^2": Q(1, 10**8)},
+    "V/K": {"microvolt/K": Q(1, 10**6)},
 }
 _GROUPS = {
     "Pa": (
         "E",
         "apparent_tensile_modulus",
         "shear_modulus",
+        "bulk_modulus",
+        "longitudinal_modulus",
         "vickers_hardness",
         "compressive_flow_stress",
         "compressive_yield",
@@ -71,6 +78,11 @@ _GROUPS = {
     "J/(kg*K)": ("cp",),
     "m^2/s": ("diffusivity",),
     "J/m^3": ("modulus_of_toughness",),
+    "Pa*m^0.5": ("fracture_toughness",),
+    "ohm*m": ("electrical_resistivity",),
+    "S/m": ("electrical_conductivity",),
+    "V^2/K^2": ("lorenz_number",),
+    "V/K": ("thermopower",),
 }
 _EXPECTED = {key: unit for unit, keys in _GROUPS.items() for key in keys}
 _EXPANSION = {
@@ -143,13 +155,14 @@ def check_one(row):
         (row.temperature_kind, row.T_K) == temperature(original),
         f"{uid} temperature",
     )
+    definition = _EXPANSION.get(key, ("", None))
+    if key == "eps_th":
+        definition = (
+            "axial strain",
+            {"sx-chen": 293.15, "lt-weiss": 290.0}.get(row.source_id, 293.0),
+        )
     require(
-        (row.expansion_kind, row.reference_K)
-        == (
-            ("axial strain", 293.15)
-            if row.source_id == "sx-chen" and key == "eps_th"
-            else _EXPANSION.get(key, ("", None))
-        ),
+        (row.expansion_kind, row.reference_K) == definition,
         f"{uid} expansion definition",
     )
     if row.source_id in ("ss-bam", "el-bam-in718"):
@@ -211,11 +224,11 @@ def check():
             censored[row.life_unit] += 1
     require(keys == set(_EXPECTED), "Review observation property inventory")
     require(
-        kinds == {"numeric": 1494, "RT": 950, "unknown": 149},
+        kinds == {"numeric": 2062, "RT": 950, "unknown": 149},
         "Review temperature inventory",
     )
     require(censored == {"cycle": 16, "reversal": 19}, "Review right-censored counts")
-    require(uncertainties == 522 and withheld == 1, "Review SI inventory")
+    require(uncertainties == 540 and withheld == 1, "Review SI inventory")
     return {
         "status": "passed",
         "observations": len(db),

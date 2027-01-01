@@ -19,7 +19,8 @@ OBS = TOOLS.parent / "src/opensolids/observations"
 PACK = OBS / "_thermomechanical/thermomechanical.json"
 CONTROLS = TOOLS / "data/thermomechanical.json"
 sys.path.insert(0, str(OBS))
-from _storage import _ORDER, _ROW_KEY, canonical, checked_id, validate_links
+from _builder import ObservationRows, require
+from _storage import canonical, checked_id
 from _thermomechanical import THERMOMECHANICAL_SHA256
 
 TRACK = "thermomechanical"
@@ -57,16 +58,9 @@ HOLDS = {
 }
 
 
-def require(ok, reason):
-    if not ok:
-        raise ValueError(reason)
-
-
-class Builder:
+class Builder(ObservationRows):
     def __init__(self, controls):
-        self.tables = {name: [] for name in _ORDER}
-        self.tables["holds"] = [{"rule": k, "reason": v} for k, v in HOLDS.items()]
-        self.details, self.credits, self.support = {}, {}, {}
+        super().__init__(TRACK, SCALES, HOLDS)
         for sid, info in controls["sources"].items():
             data = dict(info)
             credit = {
@@ -93,124 +87,6 @@ class Builder:
                     ),
                 )
             )
-
-    def condition(
-        self,
-        cid,
-        material,
-        route,
-        state,
-        form,
-        details,
-        *,
-        orientation="unknown",
-        reported=None,
-    ):
-        self.tables["conditions"].append(
-            {
-                "condition_id": cid,
-                "family": material,
-                "grade": material,
-                "material": reported or material,
-                "route": route,
-                "state": state,
-                "form": form,
-                "orientation": orientation,
-                "details": details,
-                "track": TRACK,
-            }
-        )
-
-    def add(
-        self,
-        sid,
-        cid,
-        prop,
-        value,
-        unit,
-        *,
-        locator,
-        method,
-        history,
-        notes,
-        basis="measured",
-        statistic="reported value",
-        temp="",
-        spread="",
-        kind="",
-        n="",
-        hold="",
-        flags=(),
-        specimen=None,
-        reference=None,
-        block=None,
-        steps=(),
-    ):
-        target, scale = SCALES[unit]
-        require(
-            isinstance(value, str) and D(value).is_finite() and D(value) > 0, locator
-        )
-        require(bool(spread) == bool(kind) and (not spread or D(spread) >= 0), locator)
-        require(not hold or hold in HOLDS, locator)
-        disputed = "unit disputed" in flags
-        require(not disputed or bool(hold), "Unresolved units require a hold")
-        numeric = temp not in ("", "RT")
-        if not numeric:
-            flags = (
-                *flags,
-                "room temperature label" if temp else "temperature unknown",
-            )
-        row = {
-            "source_id": sid,
-            "condition_id": cid,
-            "track": TRACK,
-            "csv_row": None,
-            "property": prop,
-            "value": value,
-            "unit": unit,
-            "uncertainty": spread,
-            "uncertainty_kind": kind,
-            "statistic": statistic,
-            "n": n,
-            "basis": basis,
-            "temperature": temp,
-            "temperature_unit": "degC" if numeric else "",
-            "T_K": float(D(temp) + D("273.15")) if numeric else None,
-            "value_SI": None if disputed else float(D(value) * scale),
-            "unit_SI": target,
-            "uncertainty_SI": float(D(spread) * scale)
-            if spread and not disputed
-            else None,
-            "reference_K": reference,
-            "expansion_kind": "axial strain" if reference is not None else "",
-            "locator": locator,
-            "notes": notes,
-            "flags": "|".join(flags),
-            "hold_ids": hold,
-        }
-        row["row_id"] = sha256(canonical([row[k] for k in _ROW_KEY])).hexdigest()[:24]
-        uid = checked_id(row)
-        self.tables["observations"].append(row)
-        self.tables["screening"].append({"row_id": uid, "split_block": block or sid})
-        if hold:
-            self.tables["row_holds"].append({"row_id": uid, "rule": hold})
-        self.details[uid] = {
-            "method": method,
-            "history": history,
-            "transformations": list(steps),
-        }
-        if specimen:
-            self.details[uid]["specimen_id"] = specimen
-        return uid
-
-    def result(self):
-        validate_links(self.tables)
-        return {
-            "tables": self.tables,
-            "row_details": self.details,
-            "credits": self.credits,
-            "support": self.support,
-        }
 
 
 def flash(b, controls):

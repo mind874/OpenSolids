@@ -36,6 +36,7 @@ def test_every_result_retains_its_pack_and_review(catalog):
         obs.tensile(),
         obs.reversals(),
         obs.thermomechanical(),
+        obs.low_temperature(),
     ):
         rows = catalog.find(pack_id=pack.pack_id)
         groups = catalog.discover(pack_id=pack.pack_id)
@@ -59,8 +60,8 @@ def test_every_result_retains_its_pack_and_review(catalog):
             assert row.revision == pack.revision != catalog.revision
         seen.update(ids)
     assert [r.row_id for r in catalog.find()] == sorted(seen)
-    assert len(seen) == len(catalog) == 2593
-    assert len(catalog.find(held=True)) == 233
+    assert len(seen) == len(catalog) == 3161
+    assert len(catalog.find(held=True)) == 276
 
 
 @pytest.mark.parametrize(
@@ -171,6 +172,7 @@ def test_duplicate_ids_do_not_merge(monkeypatch):
         "_tensile/tensile.json",
         "_reversals/reversals.json",
         "_thermomechanical/thermomechanical.json",
+        "_low_temperature/low_temperature.json",
     ],
 )
 def test_no_partial_bundled_catalog_on_changed_bytes(monkeypatch, file):

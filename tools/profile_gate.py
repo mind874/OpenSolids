@@ -25,7 +25,7 @@ LOCK = ROOT / "src/opensolids/_profiles/_revisions.py"
 
 
 CONTROLS = ROOT / "tests/fixtures/verification/profile_controls.csv"
-CONTROL_SHA256 = "8c56267c46ad039b72cc64eb10469a183ce69db180a72e07e41a7c8a98bd0af0"
+CONTROL_SHA256 = "bd276a035769e20006c4bc832a997569954283d5ba42080f9e9aa321a7ee959c"
 # Separate dimensional calculation. Temperatures are absolute. A per-degree
 # quantity instead uses a ratio of temperature differences.
 LB = Q("0.45359237")
@@ -54,7 +54,7 @@ SCALE = {
         "Btu_it/(lb*delta_degF)": IT_BTU * INVERSE_F / LB,
     },
     "m^2/s": {"m^2/s": 1, "mm^2/s": Q("1e-6")},
-    "1": {"1": 1, "ppm": Q("1e-6"), "mm/mm": 1},
+    "1": {"1": 1, "ppm": Q("1e-6"), "mm/mm": 1, "um/m": Q("1e-6")},
     "1/K": {"1/K": 1, "ppm/K": Q("1e-6"), "ppm/delta_degF": Q("1e-6") * INVERSE_F},
 }
 SI = {
@@ -67,6 +67,7 @@ SI = {
     "sigma_y": "Pa",
     "sigma_uts": "Pa",
     "nu": "1",
+    "nu_dynamic": "1",
     "eps_th": "1",
     "alpha": "1/K",
     "alpha_mean": "1/K",
@@ -242,7 +243,11 @@ def _decision(candidates, t):
         xs = s["temperatures"]
         if not xs:
             numeric = False
-        elif len(xs) == 1 or s["key"] in ("sigma_y", "sigma_uts"):
+        elif (
+            len(xs) == 1
+            or s["key"] in ("sigma_y", "sigma_uts")
+            or (s["key"] == "E" and s["source"]["identifier"] == "lt-han")
+        ):
             numeric = t in xs
         else:
             numeric = xs[0] <= t <= xs[-1]
@@ -426,7 +431,9 @@ def check():
                         vals.append(result.value)
                     else:
                         row = db.get(rid)
-                        expected_key = "E" if key == "E_dynamic" else key
+                        expected_key = {"E_dynamic": "E", "nu_dynamic": "nu"}.get(
+                            key, key
+                        )
                         source_K = row.T_K
                         if (
                             row.original["temperature_unit"] == "degF"
@@ -466,7 +473,14 @@ def check():
                 if not math.isclose(actual, math.fsum(vals) / len(vals), rel_tol=2e-14):
                     raise ValueError(f"Estimate input changed {name}, {key}, {kelvin}")
                 points += 1
-            if len(set(map(len, series["row_ids"]))) != 1:
+            if series["source"]["identifier"] == "lt-tobler":
+                expected = (2, 2, 3) if key == "sigma_uts" else (2, 2, 2)
+                if (
+                    tuple(map(len, series["row_ids"])) != expected
+                    or series["method"] != "point"
+                ):
+                    raise ValueError(f"Wrong forging tests for {name}, {key}")
+            elif len(set(map(len, series["row_ids"]))) != 1:
                 raise ValueError(f"Panel composition changed {name}, {key}")
     if checked != cells.keys():
         raise ValueError(f"Unused profile controls {cells.keys() - checked}")

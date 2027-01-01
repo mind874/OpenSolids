@@ -10,11 +10,11 @@
 <rect x="30" y="99" width="21" height="21" rx="3" fill="#00736d"/>
 <text x="61.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">22 Reference</text>
 <rect x="265" y="99" width="21" height="21" rx="3" fill="#f7d697"/>
-<text x="296.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">30 Observation only</text>
+<text x="296.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">31 Observation only</text>
 <rect x="554" y="99" width="21" height="21" rx="3" fill="#ffceba"/>
 <text x="585.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">5 Held</text>
 <rect x="762" y="99" width="21" height="21" rx="3" fill="#e8e8e0"/>
-<text x="793.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">63 Missing</text>
+<text x="793.00" y="117.00" text-anchor="start" font-size="20" font-weight="670" fill="#0c283e">62 Missing</text>
 <text x="26.00" y="162.00" text-anchor="start" font-size="19" font-weight="550" fill="#405d69">Material</text>
 <text x="248.00" y="162.00" text-anchor="end" font-size="19" font-weight="550" fill="#405d69">Route</text>
 <text x="297.00" y="162.00" text-anchor="middle" font-size="21" font-weight="730" fill="#0c283e">k</text>
@@ -39,8 +39,8 @@
 <text x="498.00" y="201.00" text-anchor="middle" font-size="20" font-weight="680" fill="#ffffff">10</text>
 <rect x="534" y="176" width="62" height="35" rx="4" fill="#e8e8e0"/>
 <text x="565.00" y="201.00" text-anchor="middle" font-size="20" font-weight="680" fill="#75858b">–</text>
-<rect x="601" y="176" width="62" height="35" rx="4" fill="#e8e8e0"/>
-<text x="632.00" y="201.00" text-anchor="middle" font-size="20" font-weight="680" fill="#75858b">–</text>
+<rect x="601" y="176" width="62" height="35" rx="4" fill="#f7d697"/>
+<text x="632.00" y="201.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">19</text>
 <rect x="668" y="176" width="62" height="35" rx="4" fill="#f7d697"/>
 <text x="699.00" y="201.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">12</text>
 <rect x="735" y="176" width="62" height="35" rx="4" fill="#e8e8e0"/>
@@ -90,9 +90,9 @@
 <rect x="735" y="256" width="62" height="35" rx="4" fill="#e8e8e0"/>
 <text x="766.00" y="281.00" text-anchor="middle" font-size="20" font-weight="680" fill="#75858b">–</text>
 <rect x="802" y="256" width="62" height="35" rx="4" fill="#f7d697"/>
-<text x="833.00" y="281.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">5</text>
+<text x="833.00" y="281.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">6</text>
 <rect x="869" y="256" width="62" height="35" rx="4" fill="#f7d697"/>
-<text x="900.00" y="281.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">3</text>
+<text x="900.00" y="281.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">4</text>
 <text x="26.00" y="320.00" text-anchor="start" font-size="20" font-weight="680" fill="#0c283e">AlSi10Mg</text>
 <text x="248.00" y="320.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">AM</text>
 <rect x="266" y="296" width="62" height="35" rx="4" fill="#f7d697"/>
@@ -134,9 +134,9 @@
 <rect x="735" y="336" width="62" height="35" rx="4" fill="#f7d697"/>
 <text x="766.00" y="361.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">?</text>
 <rect x="802" y="336" width="62" height="35" rx="4" fill="#f7d697"/>
-<text x="833.00" y="361.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">2</text>
+<text x="833.00" y="361.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">3</text>
 <rect x="869" y="336" width="62" height="35" rx="4" fill="#f7d697"/>
-<text x="900.00" y="361.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">2</text>
+<text x="900.00" y="361.00" text-anchor="middle" font-size="20" font-weight="680" fill="#583911">3</text>
 <text x="26.00" y="400.00" text-anchor="start" font-size="20" font-weight="680" fill="#0c283e">GRCop-42</text>
 <text x="248.00" y="400.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">AM</text>
 <rect x="266" y="376" width="62" height="35" rx="4" fill="#00736d"/>

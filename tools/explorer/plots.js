@@ -40,7 +40,9 @@
 
   // Exact records stay discrete, including when all the rows are unheld.
   const graphable=new Set(["k","cp","rho","diffusivity","E","shear_modulus","nu",
-    "alpha_mean","alpha","eps_th","sigma_y","sigma_uts"]);
+    "alpha_mean","alpha","eps_th","sigma_y","sigma_uts","electrical_resistivity",
+    "electrical_conductivity","lorenz_number","thermopower","fracture_toughness","bulk_modulus",
+    "longitudinal_modulus","elongation","reduction_area","reduction_of_area"]);
   function drawTests(g) {
     const host=el("testGraph");
     if(!host || !g || !graphable.has(g.property)) return;

@@ -61,7 +61,7 @@ def test_inventory_and_route_do_not_modify_reference_registry():
     stock = osl.profiles(process="machined")
     assert set(additive).isdisjoint(stock)
     assert sorted(additive + stock) == sorted(osl.profiles())
-    assert len(additive) == 13 and len(stock) == 9
+    assert len(additive) == 18 and len(stock) == 9
     for p in library.ENTRIES:
         item = osl.get(p.name)
         assert isinstance(item, osl.Profile)
@@ -235,7 +235,11 @@ def test_printed_cryogenic_observations_are_points_only(name, young, strain):
 
 def test_718_printed_priority_overlap_and_unresolved_boundary():
     m = osl.get("718 AM")
-    for trace in (m.estimate("eps_th", 293), osl.get("UNS N07718").estimate("k", 100)):
+    assert m.estimate("eps_th", 293).source.identifier == "lt-weiss"
+    for trace in (
+        m.estimate("eps_th", 293, source="nist-cryo-src:inconel-718"),
+        osl.get("UNS N07718").estimate("k", 100),
+    ):
         assert "N07718" in trace.source.notes and "N107718" in trace.source.notes
     single = osl.get("IN718 as-deposited")
     before = m.estimate("k", math.nextafter(323.15, 0))
@@ -865,7 +869,7 @@ def test_source_constraint_works_for_every_series_and_property():
                 y = getattr(m, s.key)([at], source=selector)
             assert y[0] == pytest.approx(result.value, rel=5e-14, abs=0)
             seen += 1
-    assert seen == 220
+    assert seen == 270
 
 
 @pytest.mark.parametrize(

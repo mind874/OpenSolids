@@ -61,7 +61,7 @@ def test_figures_have_captions_and_no_network_dependencies():
             for attr, value in node.items():
                 assert not attr.startswith("on") and not attr.endswith("href")
                 assert "url(" not in value.lower()
-    assert len(titles) == 10
+    assert len(titles) == 15
 
 
 def test_grcop_points_from_two_disjoint_studies():
@@ -176,7 +176,7 @@ def test_expansion_uses_unheld_means_at_the_original_endpoints(capsys):
 def test_series_index_preserves_discrete_and_ambient_support():
     records = read(ROOT / "materials/profile_sources.csv")
     index = {(r["profile"], int(r["series_number"])): r for r in records}
-    assert len(index) == len(records) == 220
+    assert len(index) == len(records) == 270
     assert {p for p, _ in index} == set(osl.profiles())
     for name in osl.profiles():
         data = osl.get(name).describe()
@@ -242,3 +242,211 @@ def test_diffusivity_plots_match_individual_measurements_and_script(
     markers = svg.findall(".//{*}circle/{*}title") + svg.findall(".//{*}rect/{*}title")
     assert len([m for m in markers if "mm²/s" in m.text]) == count
     assert len(svg.findall(".//{*}polyline")) == (0 if options else 2)
+
+
+@pytest.mark.parametrize(
+    ("name", "option", "count"),
+    [
+        ("cucrzr-cryogenic", [], 135),
+        ("in718-cryogenic", ["--nickel"], 309),
+        ("tension-cryogenic", ["--tension"], 20),
+    ],
+)
+def test_cold_exports_are_reproducible_and_plotted_without_unstated_joins(
+    name, option, count, monkeypatch, capsys
+):
+    import sys
+
+    records = table(name)
+    assert len(records) == count
+    script = str(ROOT / "examples/19_cryogenic_properties.py")
+    monkeypatch.setattr(sys, "argv", [script, *option])
+    runpy.run_path(script, run_name="__main__")
+    assert capsys.readouterr().out == (ASSETS / f"tables/{name}.csv").read_text(
+        encoding="utf-8"
+    )
+    svg = ElementTree.fromstring((ASSETS / f"plots/{name}.svg").read_bytes())
+    lines = [line.get("points").split() for line in svg.findall(".//{*}polyline")]
+    markers = [
+        e.text
+        for e in svg.findall(".//{*}circle/{*}title")
+        + svg.findall(".//{*}rect/{*}title")
+    ]
+    db = osl.observations.low_temperature()
+    if name == "tension-cryogenic":
+        assert not lines and len([s for s in markers if " MPa" in s]) == 16
+        assert len({r["row_id"] for r in records}) == count
+        for r in records:
+            test = db.get(r["row_id"])
+            assert (
+                test.T_K == float(r["T_K"])
+                and test.original["temperature"] == r["temperature"]
+            )
+            assert test.original["temperature_unit"] == r["scale"]
+            assert test.original["value"] == r["value"] and test.unit == r["unit"]
+            assert (
+                test.source_id == r["source"] and test.condition_id == r["condition_id"]
+            )
+            assert not test.held and test.property == r["property"]
+            assert test.statistic == r["statistic"] and test.basis == r["basis"]
+            others = db.find(
+                condition_id=test.condition_id,
+                temperature=test.T_K,
+                property=test.property,
+            )
+            assert math.fsum(item.value_SI for item in others) / len(
+                others
+            ) / 1e6 == pytest.approx(float(r["profile_MPa"]))
+        return
+    assert len({(r["source"], r["T_K"]) for r in records}) == len(records)
+    for r in records:
+        T = float(r["T_K"])
+        trace = osl.get(r["material"]).estimate("k", T, source=r["source"])
+        assert (
+            not trace.proxy
+            and trace.method == r["method"]
+            and trace.input_basis == (r["basis"],)
+        )
+        assert trace.source.condition == r["condition"] and trace.source.url == r["url"]
+        assert trace.revision == r["revision"] and trace.units == "W/(m*K)"
+        assert trace.value == pytest.approx(float(r["k_W_mK"]), rel=5e-10)
+        if r["row_id"]:
+            assert trace.row_ids == (r["row_id"],)
+            original = db.get(r["row_id"])
+            assert (
+                original.T_K == T
+                and original.value == float(r["k_W_mK"])
+                and not original.held
+            )
+        else:
+            assert not trace.row_ids and r["basis"] in (
+                "chart_estimate",
+                "published_fit",
+            )
+    if name == "in718-cryogenic":
+        assert list(map(len, lines)) == [270]
+        assert len([s for s in markers if " W/(m·K)" in s]) == 39
+        differences = [s for s in markers if s.endswith("%")]
+        assert len(differences) == 38
+        assert all("280 K" not in s for s in differences)
+        by_T = {
+            r["T_K"]: float(r["k_W_mK"]) for r in records if r["source"] != "lt-hust"
+        }
+        expected = [
+            f"{r['T_K']} K, {100 * (float(r['k_W_mK']) / by_T[r['T_K']] - 1):+.2f}%"
+            for r in records
+            if r["source"] == "lt-hust" and r["T_K"] in by_T
+        ]
+        assert differences == expected
+    else:
+        assert list(map(len, lines)) == [31, 32, 31]
+        assert sum("20% cold rolled" in s for s in markers) == 41
+        assert sum("at 77 K" in s for s in markers) == 3
+
+
+def test_printed_copper_plot_uses_one_treatment_per_trace(monkeypatch, capsys):
+    import sys
+
+    stem = "cucrzr-lpbf-cold"
+    rows = table(stem)
+    assert len(rows) == len({r["row_id"] for r in rows}) == 24
+    script = str(ROOT / "examples/19_cryogenic_properties.py")
+    monkeypatch.setattr(sys, "argv", [script, "--printed"])
+    runpy.run_path(script, run_name="__main__")
+    assert capsys.readouterr().out == (ASSETS / f"tables/{stem}.csv").read_text(
+        encoding="utf-8"
+    )
+    svg = ElementTree.fromstring((ASSETS / f"plots/{stem}.svg").read_bytes())
+    lines = [line.get("points").split() for line in svg.findall(".//{*}polyline")]
+    assert list(map(len, lines)) == [4] * 4
+    markers = [
+        e.text
+        for e in svg.findall(".//{*}circle/{*}title")
+        + svg.findall(".//{*}rect/{*}title")
+    ]
+    assert sum("W/(m·K)" in m for m in markers) == 16
+    assert sum(" MPa" in m for m in markers) == 8
+    db = osl.observations.low_temperature()
+    for line, code in zip(lines, ("SA+A", "SA", "DA", "AB"), strict=True):
+        group = [r for r in rows if r["treatment"] == code]
+        assert len(group) == 6 and len({r["profile"] for r in group}) == 1
+        block = [r for r in group if r["property"] == "k"]
+        assert [float(r["T_K"]) for r in block] == [20, 40, 77, 90]
+        for xy, r in zip(line, block, strict=True):
+            x, y = map(float, xy.split(","))
+            assert x == pytest.approx(84 + 4.85 * (float(r["T_K"]) - 20), abs=0.006)
+            assert y == pytest.approx(451 - 0.57 * float(r["value"]), abs=0.006)
+        for r in group:
+            reading = db.get(r["row_id"])
+            assert reading.source_id == r["source"] == "lt-kim" and not reading.held
+            assert (
+                reading.condition_id == r["condition_id"]
+                and reading.history["treatment_code"] == code
+            )
+            assert reading.original["value"] == r["value"] and reading.unit == r["unit"]
+            assert reading.basis == r["basis"] and reading.statistic == r["statistic"]
+            assert reading.T_K == float(r["T_K"]) and reading.property == r["property"]
+            assert reading.locator == r["locator"] and reading.source.url == r["url"]
+            assert reading.original.get("uncertainty", "") == r["reported_error"]
+            assert reading.original.get("uncertainty_kind", "") == r["error_kind"]
+            p = osl.get(r["profile"]).estimate(reading.property, reading.T_K)
+            assert (
+                not p.proxy
+                and p.revision == r["revision"]
+                and p.row_ids == (reading.row_id,)
+            )
+            if reading.property != "k":
+                assert reading.T_K == 77 and reading.n == int(r["n"]) == 3
+                assert any(m.endswith(" " + r["value"] + " MPa") for m in markers)
+
+
+def test_aged_718_plot_and_export_follow_individual_cold_series(monkeypatch, capsys):
+    import sys
+
+    name = "in718-lpbf-cold"
+    rows = table(name)
+    script = str(ROOT / "examples/19_cryogenic_properties.py")
+    monkeypatch.setattr(sys, "argv", [script, "--slm"])
+    runpy.run_path(script, run_name="__main__")
+    assert capsys.readouterr().out == (ASSETS / f"tables/{name}.csv").read_text(
+        encoding="utf-8"
+    )
+    db = osl.observations.low_temperature()
+    aged = osl.get("IN718 LPBF aged")
+    assert Counter(r["property"] for r in rows) == {"k": 19, "cp": 37, "eps_th": 19}
+    assert len({r["row_id"] for r in rows}) == 75
+    for row in rows:
+        r = db.get(row["row_id"])
+        key = row["property"]
+        assert r.source_id == row["source"] == "lt-weiss" and not r.held
+        assert r.condition_id == row["condition_id"] and r.T_K == float(row["T_K"])
+        assert (
+            r.property == key and r.basis == row["basis"] and r.method == row["method"]
+        )
+        assert row["revision"] == r.revision and r.source.url == row["url"]
+        assert (
+            r.original["value"] == row["original_value"]
+            and r.unit == row["original_unit"]
+        )
+        assert row["orientation"] == r.condition.orientation
+        assert row["reference_K"] == ("290.0" if key == "eps_th" else "")
+        point = aged.estimate(key, r.T_K, units=row["unit"])
+        assert point.row_ids == (r.row_id,) and point.value == pytest.approx(
+            float(row["value"])
+        )
+    svg = ElementTree.fromstring((ASSETS / f"plots/{name}.svg").read_bytes())
+    assert [len(s.get("points").split()) for s in svg.findall(".//{*}polyline")] == [
+        19,
+        37,
+        19,
+    ]
+    values = [
+        m.text
+        for m in svg.findall(".//{*}circle/{*}title")
+        if m.text.startswith("At 77 K")
+    ]
+    assert values == [
+        "At 77 K · 6.04 W/(m·K)",
+        "At 77 K · 178 J/(kg·K)",
+        "At 77 K · −2,150 µm/m",
+    ]

@@ -35,6 +35,7 @@ UNITS = {
     "E": ("Young’s modulus", "GPa", "GPa"),
     "E_dynamic": ("Dynamic modulus", "GPa", "GPa"),
     "nu": ("Poisson’s ratio", "1", ""),
+    "nu_dynamic": ("Dynamic Poisson’s ratio", "1", ""),
     "alpha": ("Expansion derivative", "ppm/K", "ppm/K"),
     "alpha_mean": ("Mean expansion", "ppm/K", "ppm/K"),
     "alpha_model": ("Expansion input", "ppm/K", "ppm/K"),
@@ -71,7 +72,14 @@ GROUPS = {
 SECTIONS = {"AM": "Additive manufacturing", "stock": "Conventional"}
 PROPERTY_GROUPS = {
     "Heat and mass": ("k", "cp", "rho", "diffusivity"),
-    "Elasticity and strength": ("E", "E_dynamic", "nu", "sigma_y", "sigma_uts"),
+    "Elasticity and strength": (
+        "E",
+        "E_dynamic",
+        "nu",
+        "nu_dynamic",
+        "sigma_y",
+        "sigma_uts",
+    ),
     "Expansion and strain": ("alpha", "alpha_mean", "alpha_model", "eps_th"),
 }
 METHODS = {
@@ -236,9 +244,30 @@ def property_link(key, *, here=False):
     return f"[{label}]({'' if here else 'properties.md'}#{anchor(label)})"
 
 
+def displayed(series, value):
+    """Avoid excess digits for preliminary readouts of the SLM charts."""
+    if series["source"]["identifier"] == "lt-weiss" and value:
+        return f"≈ {value:.3g}"
+    return f"{value:.6g}"
+
+
 def basis_for(s, method):
     proxy = "**Proxy** · " if s["proxy"] else ""
     model = "model input · " if s["origin"].endswith("model") else ""
+    if s["origin"] == "chart_estimate":
+        return proxy + "resampled chart estimate"
+    if s["source"]["identifier"] == "lt-weston":
+        return proxy + "digitized ultrasonic fit"
+    if s["source"]["identifier"] == "lt-weiss" and s["key"] == "eps_th":
+        return "digitized strain · 290 K reference"
+    if s["source"]["identifier"] in ("lt-umezawa", "lt-weiss"):
+        return proxy + (
+            "digitized marker" if method == "point" else "interpolated chart reading"
+        )
+    if s["source"]["identifier"] == "lt-ono-2006":
+        return "reported tensile mean"
+    if s["source"]["identifier"] == "lt-ahmad":
+        return proxy + "digitized strength"
     if method == "point":
         if s["method"] == "secant":
             return proxy + "strain from mean expansion"
@@ -416,7 +445,12 @@ def shared_temperatures():
     special = {
         *ROOM,
         DEFAULT_K,
+        8,
+        76,
         77,
+        78.15,
+        90,
+        111,
         293,
         294,
         295,
@@ -517,7 +551,11 @@ def preview(entry):
             raise ValueError(f"No source preview for {entry.name} / {key}")
         item["readings"] = readings
     data["samples"] = snap
-    data["initial_K"] = DEFAULT_K if "298.15" in snap else float(next(iter(snap)))
+    if entry.variant_of == "CuCrZr AM" or entry.name == "Inconel 718 LPBF aged":
+        # At 77 K these profiles can show all three of their properties.
+        data["initial_K"] = 77
+    else:
+        data["initial_K"] = DEFAULT_K if "298.15" in snap else float(next(iter(snap)))
     return data
 
 
@@ -710,6 +748,8 @@ def evidence_lines(family):
             pack = (
                 f"[`{p}`](../../docs/thermomechanical_observations.md)"
                 if p == "thermomechanical"
+                else f"[`{p}`](../../docs/low_temperature.md)"
+                if p == "low-temperature"
                 else f"`{p}`"
             )
             lines.append(
@@ -784,7 +824,25 @@ def page(data, chart, neighbors):
         "Inconel 625 AM": ("inconel-625-by-process", "Compare deposition routes"),
         "Inconel 625": ("inconel-625-by-process", "Compare deposition routes"),
         "AlSi10Mg AM": ("alsi10mg-yield-strength", "Compare build orientations"),
-        "CuCrZr AM": ("cucrzr-heat-treatments", "Compare heat treatments"),
+        "CuCrZr AM": ("printed-cucrzr", "Compare four LPBF conditions"),
+        **{
+            v.name: ("printed-cucrzr", "Compare four LPBF conditions")
+            for v in ENTRIES
+            if v.variant_of == "CuCrZr AM"
+        },
+        "CuCrZr": ("cucrzr-in-the-cold", "Compare conventional treatments"),
+        "Inconel 718": (
+            "inconel-718-at-low-temperatures",
+            "Compare cold conductivity sources",
+        ),
+        "Inconel 718 AM": (
+            "printed-inconel-718",
+            "See cold conductivity, heat capacity and strain",
+        ),
+        "Inconel 718 LPBF aged": (
+            "printed-inconel-718",
+            "Compare all three tests at 77 K",
+        ),
         "Inconel 718 as-deposited": (
             "inconel-718-thermal-properties",
             "Plot a temperature sweep",
@@ -797,7 +855,7 @@ def page(data, chart, neighbors):
     top += [
         "## Use in Python",
         "",
-        f"{label} at {kelvin_text(T)} K · **{value:.6g} {symbol}** · {basis_for(selected, method)} · {source_link(data, index, here=True)}",
+        f"{label} at {kelvin_text(T)} K · **{displayed(selected, value)} {symbol}** · {basis_for(selected, method)} · {source_link(data, index, here=True)}",
         "",
         "```python",
         "import opensolids as osl",
@@ -822,7 +880,7 @@ def page(data, chart, neighbors):
     for k, (value, i, method, _) in sample.items():
         s = series[i]
         unit = UNITS[k][2]
-        reading = f"{value:.6g} {unit}".rstrip()
+        reading = f"{displayed(s, value)} {unit}".rstrip()
         top.append(
             f"| **{property_link(k)}** `{k}`<br>{basis_for(s, method)} · {source_link(data, i, here=True)} | {reading} |"
         )
@@ -1112,7 +1170,7 @@ def property_index(profiles):
                     value, i, method, _ = row
                     basis = basis_for(p["series"][i], method)
                     out.append(
-                        f"| {value:.6g} | **{name}** · {basis} · {source_link(p, i)} |"
+                        f"| {displayed(p['series'][i], value)} | **{name}** · {basis} · {source_link(p, i)} |"
                     )
                 else:
                     nearest = min(

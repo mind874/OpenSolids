@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "purpose": "estimate",
   "default_K": 298.15,
   "temperature_unit": "K",
@@ -335,11 +335,16 @@
       "aliases": [
         "CuCrZr",
         "Copper Chromium Zirconium",
-        "C18150"
+        "C18150",
+        "CuCrZr LPBF",
+        "CuCr1Zr AM",
+        "CuCr1Zr LPBF"
       ],
       "variant_of": "",
       "properties": [
         "k",
+        "sigma_y",
+        "sigma_uts",
         "cp",
         "diffusivity",
         "rho",
@@ -349,9 +354,9 @@
         "nu"
       ],
       "purpose": "estimate",
-      "description": "Solution-treated conductivity and direct-aged heat capacity and diffusivity. Rolled CuCrZr and C18150 model inputs fill selected gaps.",
-      "revision": "0e10e6bcdf20e35b917a5769c4b7daf745172593a7563e790c2e87081b9ea2e6",
-      "code_version": "0.7.0",
+      "description": "LPBF CuCr1Zr direct aged for 2 h at 500 °C supplies cold conductivity and 77 K strengths. Separate studies cover room and hot inputs. Rolled sheet and plate are proxies.",
+      "revision": "08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -438,7 +443,7 @@
           "material_ids": [
             "cucrzr-lpbf-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -458,6 +463,829 @@
           "breakpoints_K": [],
           "method": "linear",
           "support": "298.15–1273.15 K, ambient 293.15–303.15 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, 25 × 25 × 50 mm block",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., Table 5. Reported comparison grid from the heat-flow test. Specimen count and heat-flow direction relative to build unresolved. CW106C powder specification, no C18150 certification. Mean porosity of 5.3% across six specimens, individual porosity unknown.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            8,
+            20,
+            40,
+            77,
+            90,
+            111,
+            200,
+            293
+          ],
+          "values": [
+            51.7,
+            124.8,
+            222.6,
+            258.3,
+            264.1,
+            264.9,
+            309.1,
+            347.8
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "68667199c1c5e1ad9517678e"
+            ],
+            [
+              "8cb5a8d74983f9d5e5a0e939"
+            ],
+            [
+              "ac93778c7a6b4b8dc7d9d969"
+            ],
+            [
+              "67afc30f5ee200d602029c0e"
+            ],
+            [
+              "fe421375f0b7ecd96ceaceea"
+            ],
+            [
+              "1c873a8162bf651cdf328ed0"
+            ],
+            [
+              "05923288b092f8165ad1c3df"
+            ],
+            [
+              "5b651b57e20f51be6a1a0806"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "8–293 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            412.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "27c366d6c035e7758544cda2"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            591.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7f8e8c6ca4afc7d25c539202"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "vonka-x",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-X, as received from supplier",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-X",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            293.15
+          ],
+          "values": [
+            27.6,
+            33.7,
+            38.7,
+            44,
+            54.8,
+            64.2,
+            80.2,
+            94.3,
+            104,
+            125,
+            138,
+            148,
+            165,
+            182,
+            198,
+            212,
+            223,
+            230,
+            241,
+            246,
+            251,
+            254,
+            258,
+            265,
+            272,
+            278,
+            289,
+            295,
+            303,
+            309,
+            315,
+            318
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "8bd6c773e6c26222bf7250d2de771b67b4f9027ee2202a4c2c3f8be6f6095ae6",
+          "proxy": "Conventional rolled CuCrZr. No matching printed microstructure or process.",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "5–293.15 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "vonka-h",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-H, solution annealed at 980 °C for 1.5 h, water quenched, then hardened at 480 °C for 5 h and slowly air cooled",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-H",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            285
+          ],
+          "values": [
+            36.6,
+            42.9,
+            49.3,
+            61.9,
+            73.7,
+            92.5,
+            112,
+            123,
+            144,
+            161,
+            177,
+            204,
+            223,
+            235,
+            246,
+            253,
+            257,
+            264,
+            268,
+            271,
+            272,
+            275,
+            280,
+            286,
+            292,
+            301,
+            309,
+            316,
+            321,
+            325,
+            326
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "ffa5687ea6d039533ecb08e2602164a1f6a4292f4b7d9e9f5ca659228e017dd9",
+          "proxy": "Conventional rolled CuCrZr. No matching printed microstructure or process.",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "6–285 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "vonka-a",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-A, solution annealed at 980 °C for 1.5 h, water quenched",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-A",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            293.15
+          ],
+          "values": [
+            5.28,
+            6.67,
+            8.09,
+            11.1,
+            14.7,
+            19.1,
+            23.7,
+            26.8,
+            32.8,
+            36.9,
+            40.3,
+            45.6,
+            50.1,
+            53.5,
+            55.7,
+            58.6,
+            62.1,
+            67.9,
+            70.3,
+            72.9,
+            75.6,
+            80.9,
+            87.6,
+            94,
+            103,
+            114,
+            122,
+            129,
+            137,
+            146,
+            151
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "eac477ba15ec715161f9818b009e9f080b03e4c22de7485e7933e4412b36097f",
+          "proxy": "Conventional rolled CuCrZr. No matching printed microstructure or process.",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "6–293.15 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-umezawa",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%",
+            "url": "https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf",
+            "locator": "Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature",
+            "notes": "Umezawa, Fig. 7. Steady-state heat flow. Both temperature and conductivity are approximate chart readings. Use only the stated measurement interval.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            4.47,
+            4.66,
+            4.85,
+            5.15,
+            5.37,
+            5.82,
+            6.19,
+            6.44,
+            6.71,
+            6.99,
+            7.27,
+            7.58,
+            8.22,
+            8.55,
+            8.91,
+            9.47,
+            9.86,
+            10.5,
+            10.9,
+            11.6,
+            12.3,
+            13.4,
+            14.2,
+            15.4,
+            16.7,
+            17.7,
+            18.9,
+            20,
+            21.3,
+            23.1,
+            24.5,
+            26.6,
+            28.3,
+            30.1,
+            32.6,
+            35.4,
+            38.3,
+            42.4,
+            45.1,
+            50.9,
+            55.2
+          ],
+          "values": [
+            23.6,
+            26.4,
+            28.2,
+            30.9,
+            33.0,
+            35.3,
+            37.8,
+            39.5,
+            41.3,
+            43.2,
+            45.2,
+            46.2,
+            51.7,
+            54.1,
+            56.6,
+            59.2,
+            61.9,
+            66.2,
+            70.9,
+            75.8,
+            81.1,
+            86.7,
+            92.8,
+            102.0,
+            109.0,
+            116.0,
+            124.0,
+            133.0,
+            142.0,
+            152.0,
+            163.0,
+            178.0,
+            186.0,
+            199.0,
+            213.0,
+            233.0,
+            249.0,
+            255.0,
+            261.0,
+            279.0,
+            292.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "3e08d62eb971f4369ec9f96b"
+            ],
+            [
+              "e32495d262b54cc359e5eff8"
+            ],
+            [
+              "e336ef2484eae267b8edc16b"
+            ],
+            [
+              "6c065a3fddaa8a184746cba7"
+            ],
+            [
+              "443d2d58e81df4b156d9d608"
+            ],
+            [
+              "2c1c04dae42d8a47a5a848ff"
+            ],
+            [
+              "d1797db3c9a69980a4472f59"
+            ],
+            [
+              "36f5fceba75ddd57a73c8ba6"
+            ],
+            [
+              "69901ae19c4888d6a661fe70"
+            ],
+            [
+              "2671a716a7fb527601e7bc82"
+            ],
+            [
+              "d3a4fbf8381a8b967c7f9853"
+            ],
+            [
+              "78cb0a4dd3fdacb5a94c2a4b"
+            ],
+            [
+              "b1e37578d8dfe3cffae2ee11"
+            ],
+            [
+              "5c72b287143ac55c0b7e0afb"
+            ],
+            [
+              "0ce70922b03aaa1bfbb800e3"
+            ],
+            [
+              "e96ba5dcc0004f7af191e4c7"
+            ],
+            [
+              "db7eba8ceb97220310e17b30"
+            ],
+            [
+              "464e3954492681749335174e"
+            ],
+            [
+              "54aff15a0cc7f0925f373eba"
+            ],
+            [
+              "5f5a29ec4487184a62f18cdb"
+            ],
+            [
+              "21b844872cbe3d089608aec1"
+            ],
+            [
+              "1d5029eb5dabe4b42cb375cb"
+            ],
+            [
+              "67b5c86ca0c915abb2717f09"
+            ],
+            [
+              "d6c31bc8b7b466488a2ee12f"
+            ],
+            [
+              "51c186ec37d6919f522f8df2"
+            ],
+            [
+              "2409ce6426f91488b0d9e4cd"
+            ],
+            [
+              "a7760957d2cf9153f367b37c"
+            ],
+            [
+              "0c700ca7e38f1c98154980d3"
+            ],
+            [
+              "131465282cb050a4286e3a28"
+            ],
+            [
+              "18d3a973a9a2cfe857eeb464"
+            ],
+            [
+              "47d453d3b05798a72bfb55ad"
+            ],
+            [
+              "b256b3ff7746f00ac951a890"
+            ],
+            [
+              "f041e98db2d78ca83744d29c"
+            ],
+            [
+              "d57de9d5f4aab1f9467fd31b"
+            ],
+            [
+              "c84a5f2483224408a795d353"
+            ],
+            [
+              "16bb55d1d04357418f023d68"
+            ],
+            [
+              "9c2b66894e320d63a6b166d4"
+            ],
+            [
+              "061ef483c018f88a28a88d40"
+            ],
+            [
+              "40edd2791bc18c69f3102924"
+            ],
+            [
+              "7157fbbe2fef5c7a795a20f9"
+            ],
+            [
+              "c6df4973522a22c6136473d9"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "Conventional rolled CuCrZr. No matching printed microstructure or process.",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4.47–55.2 K",
           "output_unit": "W/(m*K)"
         },
         {
@@ -952,6 +1780,10 @@
         }
       ],
       "related": [
+        "CuCrZr as-built",
+        "CuCrZr direct aged",
+        "CuCrZr solution annealed",
+        "CuCrZr solution + aged",
         "CuCrZr"
       ],
       "slug": "cucrzr-am",
@@ -974,18 +1806,19 @@
         "cp",
         "rho",
         "diffusivity",
+        "eps_th",
         "E_dynamic",
         "sigma_y",
         "sigma_uts",
-        "eps_th",
+        "nu_dynamic",
         "E",
         "nu",
         "alpha_model"
       ],
       "purpose": "estimate",
-      "description": "As-deposited thermal data, a heat-treated conductivity series and vertical bar stiffness. Handbook fits and model inputs fill gaps. The thermal source changes with temperature.",
-      "revision": "ff1276b3c67a715a0af65d8746dce6210133765b954fba70ff23d5430e3dfd7e",
-      "code_version": "0.7.0",
+      "description": "Cold conductivity, specific heat and free strain from aged LPBF 718. Separate builds supply hot thermal data, stiffness and LP-DED strengths. Conventional tests and fits fill selected gaps.",
+      "revision": "e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -1067,7 +1900,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1163,7 +1996,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1259,7 +2092,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1355,7 +2188,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1375,6 +2208,558 @@
           "method": "linear",
           "support": "323.15–1173.15 K",
           "output_unit": "m^2/s"
+        },
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, x direction",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 7b. Four-probe measurement. Only isolated filled x markers. Temperature and conductivity are approximate. Use the nearest bracketing marker below 4 K. The z symbols, merged tail and bulk reference line are excluded.",
+            "test_method": "four_probe_thermal"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            3.38,
+            4.36,
+            5.11,
+            6.18,
+            8.2,
+            10.3,
+            15.2,
+            20.1,
+            25.1,
+            30.1,
+            40.1,
+            50.3,
+            60.4,
+            77.5,
+            90.7,
+            121,
+            141,
+            161,
+            181
+          ],
+          "values": [
+            0.213,
+            0.295,
+            0.366,
+            0.487,
+            0.719,
+            0.972,
+            1.56,
+            2.14,
+            2.67,
+            3.2,
+            4.11,
+            4.82,
+            5.37,
+            6.06,
+            6.5,
+            7.25,
+            7.63,
+            8.02,
+            8.41
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "cfc851ebb16fcf4ad74a4ece"
+            ],
+            [
+              "e512d6f4de86c13c1278ab60"
+            ],
+            [
+              "0dd48256d5b956e64eccc902"
+            ],
+            [
+              "5f797115e2540ede3bb3c960"
+            ],
+            [
+              "e993f24c572d0834f031e2fc"
+            ],
+            [
+              "c52c5c940dcb1a41f3b0c41e"
+            ],
+            [
+              "201acff8062cfc4316010c42"
+            ],
+            [
+              "cab509739de5b92f60521883"
+            ],
+            [
+              "2aad9c5883844ba8e08fa206"
+            ],
+            [
+              "3ddb3015a4dd81d9c8f54389"
+            ],
+            [
+              "36db29d51c23b9560dea1930"
+            ],
+            [
+              "112c801bbe9a776e4c2b4af5"
+            ],
+            [
+              "e54a6bc021077c9ea834394f"
+            ],
+            [
+              "c2d5dbf1e6064930fa9b156f"
+            ],
+            [
+              "cf1a7aece2135ee8590a55de"
+            ],
+            [
+              "af79912c121ce5f6af05f60e"
+            ],
+            [
+              "ae6d683c763db8528d69f9ad"
+            ],
+            [
+              "baa85770ce88d79e54a7ebce"
+            ],
+            [
+              "6cdc8dbe4d33afc57f123233"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "3.38–181 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, calorimetry cube",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 10a. Heat-pulse measurements. Both coordinates are approximate. Section 4.4 and the legend identify a single series. No direction is assigned.",
+            "test_method": "heat_pulse"
+          },
+          "key": "cp",
+          "unit": "J/(g*K)",
+          "temperatures": [
+            3.55,
+            4.15,
+            4.86,
+            5.49,
+            6.42,
+            7.21,
+            8.11,
+            9.14,
+            10.3,
+            11.6,
+            13.1,
+            14.7,
+            16.5,
+            18.6,
+            20.9,
+            23.6,
+            26.6,
+            29.9,
+            33.8,
+            38.1,
+            42.9,
+            48.3,
+            54.4,
+            60.9,
+            68.3,
+            76.6,
+            85.7,
+            95.9,
+            108,
+            121,
+            135,
+            152,
+            170,
+            191,
+            214,
+            239,
+            270
+          ],
+          "values": [
+            0.00123,
+            0.00142,
+            0.00163,
+            0.00183,
+            0.00213,
+            0.0024,
+            0.00269,
+            0.00305,
+            0.00348,
+            0.00399,
+            0.00462,
+            0.00537,
+            0.00646,
+            0.00786,
+            0.00977,
+            0.0126,
+            0.0166,
+            0.0223,
+            0.0304,
+            0.0411,
+            0.056,
+            0.074,
+            0.0962,
+            0.121,
+            0.147,
+            0.177,
+            0.207,
+            0.236,
+            0.266,
+            0.295,
+            0.321,
+            0.344,
+            0.363,
+            0.382,
+            0.4,
+            0.412,
+            0.422
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7159368c2b785a3002912850"
+            ],
+            [
+              "3722900a2825816151935740"
+            ],
+            [
+              "e84618188f7a2e8303a3c4ec"
+            ],
+            [
+              "508a07a2dbffc3cd47371734"
+            ],
+            [
+              "4a89c1553bbe256015e3ef5e"
+            ],
+            [
+              "f5eb6c20dcf3418842b4a900"
+            ],
+            [
+              "8a7f48e8639ecdd2b5743d27"
+            ],
+            [
+              "3c7418a98b61ba104c9871c2"
+            ],
+            [
+              "0683583611723009f87b165f"
+            ],
+            [
+              "e8ed2720a6dc5f68818df7d6"
+            ],
+            [
+              "6e67d31dd4cca639bef55823"
+            ],
+            [
+              "276428f8a2b0a0b4384c7365"
+            ],
+            [
+              "ae53896fc1e61dd5516c181b"
+            ],
+            [
+              "6af80723eba149f4d8a154f4"
+            ],
+            [
+              "4dc98f766de067151dd1dcb8"
+            ],
+            [
+              "71b94d976c1db62ba037dc72"
+            ],
+            [
+              "52311ada0604d83ef350260c"
+            ],
+            [
+              "d327f920518358e18abb3886"
+            ],
+            [
+              "c8d55d972bda0c3646f9d2a6"
+            ],
+            [
+              "40583eb82f5eba2765b7fd69"
+            ],
+            [
+              "12c89f82b8676fae0bec25db"
+            ],
+            [
+              "30be651d20330f4446ba7ff7"
+            ],
+            [
+              "e8b4a53588258149d04a2736"
+            ],
+            [
+              "7925865792e6e14edc255ae5"
+            ],
+            [
+              "d2f789c4e5fa7957c959196a"
+            ],
+            [
+              "bdea63b54158ba75b176dd7b"
+            ],
+            [
+              "21146bd25fc9a9406267f613"
+            ],
+            [
+              "26f5ea0dac29bed6b0014f4e"
+            ],
+            [
+              "8a4736e6b4a7ba3de634f470"
+            ],
+            [
+              "d064cca1284307ef3aa517ac"
+            ],
+            [
+              "d1a96c0f2e5461539439848b"
+            ],
+            [
+              "bc684c886168049b1c570237"
+            ],
+            [
+              "e0f480f6803a91841d515c7d"
+            ],
+            [
+              "29b055e90c4e4a14883cfb66"
+            ],
+            [
+              "84be27530f7d823c53db65b4"
+            ],
+            [
+              "63cc6780fe22d903b01280f7"
+            ],
+            [
+              "f51aba9e9b217e62bf540551"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "3.55–270 K",
+          "output_unit": "J/(kg*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, x direction by legend order",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 9a. Digitized violet trace. Axial strain relative to 290 K. The z trace is partly obscured. No differentiation into an expansion coefficient.",
+            "test_method": "dilatometry"
+          },
+          "key": "eps_th",
+          "unit": "um/m",
+          "temperatures": [
+            4,
+            10,
+            20,
+            40,
+            60,
+            77,
+            90,
+            110,
+            130,
+            150,
+            170,
+            190,
+            210,
+            230,
+            250,
+            270,
+            280,
+            290,
+            300
+          ],
+          "values": [
+            -2320.0,
+            -2320.0,
+            -2320.0,
+            -2290.0,
+            -2230.0,
+            -2150.0,
+            -2080.0,
+            -1930.0,
+            -1760.0,
+            -1570.0,
+            -1360.0,
+            -1150.0,
+            -930.0,
+            -700.0,
+            -470.0,
+            -240.0,
+            -120.0,
+            0.0,
+            120.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": 290.0,
+          "row_ids": [
+            [
+              "37fb41b66de1f15aef2747b0"
+            ],
+            [
+              "b8538f559952ed2dfe85574e"
+            ],
+            [
+              "61b7dbeed2ce055e85027434"
+            ],
+            [
+              "b73c8c4dabdd065d54b21a46"
+            ],
+            [
+              "c83ed2e60b4f4ddbcac57c57"
+            ],
+            [
+              "6b3033d2298f9ad30c6dcd30"
+            ],
+            [
+              "7b0889a5f09ea981659f7727"
+            ],
+            [
+              "ad90c6dcc8812f3ae7160a51"
+            ],
+            [
+              "0f605bca2e53cabd87926023"
+            ],
+            [
+              "dbb28fde9bd7747162b003f7"
+            ],
+            [
+              "6a46a6999707e010f59a2f6f"
+            ],
+            [
+              "c3031aaa64b7760192a93506"
+            ],
+            [
+              "b404bf6d48db50d20a4f9bdb"
+            ],
+            [
+              "be30e6a1d77b0e210354a5f6"
+            ],
+            [
+              "db73a9648f68879c87eed9dc"
+            ],
+            [
+              "1a29d18c8be78d6609d11848"
+            ],
+            [
+              "bf76dad4bb98f80d96793a1f"
+            ],
+            [
+              "0fe1bd96bdf59f86f2c75cf5"
+            ],
+            [
+              "e74b901de4a5aa2fb70de3cb"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "derived",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–300 K",
+          "output_unit": "1"
         },
         {
           "source": {
@@ -1456,7 +2841,7 @@
           "material_ids": [
             "in718-lpbf-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1655,7 +3040,7 @@
           "material_ids": [
             "in718-lpbf-ab-pht1"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1697,7 +3082,7 @@
           "material_ids": [
             "in718-lpbf-ab-pht1"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -1707,6 +3092,98 @@
           "breakpoints_K": [],
           "method": "point",
           "support": "923.15 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ahmad",
+            "material": "IN718",
+            "route": "LP-DED",
+            "condition": "Heat-treated laser powder directed energy deposition, orientation unresolved",
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0921509322009157-gr5_lrg.jpg",
+            "locator": "Revealing deformation mechanisms in additively manufactured Alloy 718: Cryogenic to elevated temperatures",
+            "notes": "Ahmad et al., Fig. 5b. Chart readings at −195 °C and 25 °C. Allow ±15 MPa for reading the graph, separate from experimental scatter. No yield offset assigned.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            78.15,
+            298.15
+          ],
+          "values": [
+            1270.0,
+            1080.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "1eecc5d01fafee0b221c6bc5"
+            ],
+            [
+              "22df51ca441913118f23169b"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "78.15 K, 298.15 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ahmad",
+            "material": "IN718",
+            "route": "LP-DED",
+            "condition": "Heat-treated laser powder directed energy deposition, orientation unresolved",
+            "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0921509322009157-gr5_lrg.jpg",
+            "locator": "Revealing deformation mechanisms in additively manufactured Alloy 718: Cryogenic to elevated temperatures",
+            "notes": "Ahmad et al., Fig. 5b. Chart readings at −195 °C and 25 °C. Allow ±15 MPa for reading the graph, separate from experimental scatter. No yield offset assigned.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            78.15,
+            298.15
+          ],
+          "values": [
+            1660.0,
+            1280.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "1ea345ef1642cad5c3a31247"
+            ],
+            [
+              "921fc6c1c7dcf8370beb1642"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "78.15 K, 298.15 K",
           "output_unit": "Pa"
         },
         {
@@ -1734,8 +3211,8 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "published_fit"
@@ -1771,8 +3248,8 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "published_fit"
@@ -1783,6 +3260,606 @@
           ],
           "method": "equation",
           "support": "4–300 K",
+          "output_unit": "1"
+        },
+        {
+          "source": {
+            "identifier": "lt-hust",
+            "material": "IN718",
+            "route": "conventional",
+            "condition": "Age hardened, Rockwell C39",
+            "url": "https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5",
+            "locator": "Thermal Conductivity, Electrical Resistivity, and Thermopower of Aerospace Alloys from 4 to 300 K",
+            "notes": "Hust et al., Table 8. Smoothed conductivity tabulation for one specimen. Linear interpolation here is independent of the NIST cryogenic equation.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            110,
+            120,
+            130,
+            140,
+            150,
+            160,
+            170,
+            180,
+            190,
+            200,
+            220,
+            240,
+            260,
+            280
+          ],
+          "values": [
+            0.67,
+            0.801,
+            0.938,
+            1.08,
+            1.36,
+            1.63,
+            1.9,
+            2.16,
+            2.4,
+            2.97,
+            3.48,
+            3.94,
+            4.35,
+            4.72,
+            5.05,
+            5.35,
+            5.62,
+            5.86,
+            6.09,
+            6.29,
+            6.47,
+            6.64,
+            6.8,
+            6.95,
+            7.09,
+            7.34,
+            7.58,
+            7.81,
+            8.02,
+            8.24,
+            8.45,
+            8.66,
+            8.88,
+            9.09,
+            9.3,
+            9.73,
+            10.1,
+            10.5,
+            10.9
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "2aceac11978c569d782ab263"
+            ],
+            [
+              "8b1766178b431e95c0abbe36"
+            ],
+            [
+              "2b93f6df2448533fc8aea047"
+            ],
+            [
+              "42f04b133190f234889c5201"
+            ],
+            [
+              "768687fa0f7d502182dd6658"
+            ],
+            [
+              "8ce616d08384bd2985a09576"
+            ],
+            [
+              "53b3d7b42971d8fb479fd98c"
+            ],
+            [
+              "21d54d6b098482798681d6c6"
+            ],
+            [
+              "df5478edf543352a0a19a77b"
+            ],
+            [
+              "f5e37551cacb43ad8b639ea3"
+            ],
+            [
+              "9924d34c68649d0bf3d57dbe"
+            ],
+            [
+              "6304fb58daf199276691225a"
+            ],
+            [
+              "eab56197fe122307099aed26"
+            ],
+            [
+              "b0fe67591eeacbbc1f5434e2"
+            ],
+            [
+              "186bf4d04688b49f06898b21"
+            ],
+            [
+              "d3bf0dddb7573a3cab200629"
+            ],
+            [
+              "303eb444b37cc50a0344ff99"
+            ],
+            [
+              "d425aeda60451d824c8477cf"
+            ],
+            [
+              "0863f2277498de0fb8666a0a"
+            ],
+            [
+              "525d9ea17d3853db6d29dce8"
+            ],
+            [
+              "4bfbaa695cac7e8542b93037"
+            ],
+            [
+              "2b29e58089be0ad12a302211"
+            ],
+            [
+              "1f3fe476874184ee8826fc24"
+            ],
+            [
+              "7410f266ba40beb5916192d3"
+            ],
+            [
+              "6f7ab257edfe89babb8d16f3"
+            ],
+            [
+              "84908abf15c83dc1fae28945"
+            ],
+            [
+              "17f63768652dcc7b80af02be"
+            ],
+            [
+              "e184b46d86769e259c0ca465"
+            ],
+            [
+              "feb1ecdbe4d5186678c33a46"
+            ],
+            [
+              "d3d2a0e4df2d82dd1c4c7b53"
+            ],
+            [
+              "806572b2de1d8c45e0a9ee48"
+            ],
+            [
+              "21aaee9dc016928ec8f6a193"
+            ],
+            [
+              "0a96f2a1b5c3d0d9f219137f"
+            ],
+            [
+              "85d17c265dbb4ea01f474118"
+            ],
+            [
+              "a79a310824306130ca7df67b"
+            ],
+            [
+              "fe93e1960234d85632cd2412"
+            ],
+            [
+              "d62a8a8b14099ccf53ba0b2b"
+            ],
+            [
+              "32894f97adda09639ccf7ce3"
+            ],
+            [
+              "30475f083616f5d1f6f15f28"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
+          "coefficients": [],
+          "input_basis": [
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "7–280 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weston",
+            "material": "IN718",
+            "route": "wrought",
+            "condition": "As-received hot-rolled rod, 10 MHz pulse-echo",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193",
+            "locator": "Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy",
+            "notes": "Weston and Ledbetter, Fig. 3. Digitized fit on a common grid. Ultrasonic response only. Static tensile behavior is unresolved.",
+            "test_method": "dynamic_ultrasonic"
+          },
+          "key": "E_dynamic",
+          "unit": "GPa",
+          "temperatures": [
+            4,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            77,
+            90,
+            100,
+            110,
+            120,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            290,
+            295
+          ],
+          "values": [
+            211.1,
+            211.1,
+            211.1,
+            211.1,
+            210.9,
+            210.8,
+            210.5,
+            210.2,
+            210.0,
+            209.5,
+            209.1,
+            208.6,
+            208.2,
+            207.7,
+            206.8,
+            205.6,
+            204.3,
+            203.0,
+            201.7,
+            200.4,
+            199.6,
+            199.3
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "56882876c26981dfff45417c"
+            ],
+            [
+              "0cc291255a448c762b49d95f"
+            ],
+            [
+              "00c5df9a0360628620edfc2d"
+            ],
+            [
+              "84b0f40561145c5c2e771df9"
+            ],
+            [
+              "a89229fa06ab39b6d4ace734"
+            ],
+            [
+              "4dd5309500d9cd260bb2e988"
+            ],
+            [
+              "bb01e4667cac3eef8264474c"
+            ],
+            [
+              "07b884cadce40177a9478779"
+            ],
+            [
+              "c4ec0aec3466f93dbd6aca59"
+            ],
+            [
+              "d07d59b5b63140e7a9060c8b"
+            ],
+            [
+              "f9ea33e048333e421027661a"
+            ],
+            [
+              "18f22fda7e2694a68bb7e432"
+            ],
+            [
+              "95cd847de4cedbf98e2a25ba"
+            ],
+            [
+              "bf5b84add7dfd346f3ab27a0"
+            ],
+            [
+              "3dd861a111f2765197f1ad35"
+            ],
+            [
+              "c85ec1bed937612ca7cdc0de"
+            ],
+            [
+              "9b2a34bb8a5800910f806c14"
+            ],
+            [
+              "4f1cca3ddb5d9ffe3d6f18ce"
+            ],
+            [
+              "842aaed580301c0664ab0dbd"
+            ],
+            [
+              "a57b666ab64c5b4a91f273f7"
+            ],
+            [
+              "ddceb524a51710141f89094a"
+            ],
+            [
+              "f2cd026754d796e9d824f8a3"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
+          "coefficients": [],
+          "input_basis": [
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-weston",
+            "material": "IN718",
+            "route": "wrought",
+            "condition": "As-received hot-rolled rod, 10 MHz pulse-echo",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193",
+            "locator": "Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy",
+            "notes": "Weston and Ledbetter, Fig. 5. Digitized fit on a common grid. Ultrasonic response only. Static tensile behavior is unresolved.",
+            "test_method": "dynamic_ultrasonic"
+          },
+          "key": "nu_dynamic",
+          "unit": "1",
+          "temperatures": [
+            4,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            77,
+            90,
+            100,
+            110,
+            120,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            290,
+            295
+          ],
+          "values": [
+            0.2953,
+            0.2953,
+            0.2954,
+            0.2955,
+            0.2957,
+            0.2959,
+            0.2963,
+            0.2966,
+            0.2969,
+            0.2974,
+            0.2978,
+            0.2981,
+            0.2985,
+            0.2988,
+            0.2995,
+            0.3003,
+            0.301,
+            0.3018,
+            0.3025,
+            0.3032,
+            0.3036,
+            0.3038
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "f94020698c111a37e8374eff"
+            ],
+            [
+              "bbbc18e0386adeab857e3c29"
+            ],
+            [
+              "2a23d02751c0ee52225a2344"
+            ],
+            [
+              "f18281b6465206f40004fc3b"
+            ],
+            [
+              "dd7269515ea9a9ef50b653d1"
+            ],
+            [
+              "8c1c076be74e05ea59b807b0"
+            ],
+            [
+              "29d2beade91dce134b3bacf0"
+            ],
+            [
+              "3de28a70cb4024c73a78eeb6"
+            ],
+            [
+              "ee8cb23ff371a1a6570e0bea"
+            ],
+            [
+              "a1bdb2439d65e1c620aa78b4"
+            ],
+            [
+              "575763783dd4daef4c537e89"
+            ],
+            [
+              "04c7553bc2ece6b52e7ed69c"
+            ],
+            [
+              "f43cbabf45bd133a96de2b19"
+            ],
+            [
+              "a56f4c881269266088e6a8ce"
+            ],
+            [
+              "8eb9d16c3a8bbf4950ab424f"
+            ],
+            [
+              "e0bd5e9e9879e775470e9a94"
+            ],
+            [
+              "756940b60c6f8c255f724c35"
+            ],
+            [
+              "d5cafe3f2b225b3e43c3fd1d"
+            ],
+            [
+              "f1ef4af41b89f9d6def20abf"
+            ],
+            [
+              "39be2d27c5a96803342dd59e"
+            ],
+            [
+              "c4889223f3c5cc76c576b1c7"
+            ],
+            [
+              "95503d1307a750c0c0a54047"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
+          "coefficients": [],
+          "input_basis": [
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–295 K",
           "output_unit": "1"
         },
         {
@@ -1809,7 +3886,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "41bfca2da16a13e5f276eb8957c776ed9e0798f4d5c35ee0c22a5366f74cc5f5",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [
             6.29,
             16.05,
@@ -1849,7 +3926,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "0c092cf220c0399175b5a2079c8fb9b57dfa992fc2f7dae6610ee7fca1e3073e",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [
             3.356e-05,
             -0.003836,
@@ -1891,7 +3968,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "5734f7bbfbf1e2329d2b2f9c5a81ee6262d417517d8e4d930f45369daf88f49e",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [
             8220,
             -0.2477,
@@ -1938,7 +4015,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "e82a9f9bc0279a955f70c52781a72a7c0541527f23ad70c457165d91471a8975",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [
             223.8,
             -95.22,
@@ -1978,7 +4055,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "56da123bf15e8ae88ad2425898fd5965fac5cf44ee761e6d202db2e4d197c17c",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [
             0.2236,
             0.5184,
@@ -2030,7 +4107,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "c0811186a087d5547580c015ac42ab3b28e0be21ef656d189383c59e14af8a88",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "model",
@@ -2073,7 +4150,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "4b0f7d63ba0b2a52d62fc1c6e7c30e6411689cf1eed3de74656e2a9566384210",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "constant_model",
@@ -2124,7 +4201,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "e9c2c0ba91966a3de8c9b3ab891fb8213555680cbbad543591dc1418afe86187",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "model",
@@ -2169,7 +4246,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "c074466f98a1343b311eaf77c3603e4787b5a7a8acc0173439a5e503a320f6b9",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "constant_model",
@@ -2218,7 +4295,7 @@
           "row_ids": [],
           "material_ids": [],
           "revision": "680de28f689856dff071261cfaeb58265d03be864ca6e89b4fcefeabcba56db4",
-          "proxy": "Handbook fit, unspecified route or simulation input. No matching printed test.",
+          "proxy": "Conventional test, handbook fit or model. No matching printed test.",
           "coefficients": [],
           "input_basis": [
             "model",
@@ -2238,6 +4315,7 @@
       ],
       "related": [
         "Inconel 718 as-deposited",
+        "Inconel 718 LPBF aged",
         "Inconel 718"
       ],
       "slug": "inconel-718-am",
@@ -2268,8 +4346,8 @@
       ],
       "purpose": "estimate",
       "description": "Unmodified 6061. A porous LPBF T6 study supplies nominal density. Other properties use conventional or unspecified-route 6061 estimates.",
-      "revision": "79d83cb544995512495469a25236f88dde96cdba1515e4c0571450c835800ce4",
-      "code_version": "0.7.0",
+      "revision": "78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -2335,7 +4413,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2372,7 +4450,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2409,7 +4487,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2446,7 +4524,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "T6 reference or model. Printing, porosity, direction and temper changes are unresolved.",
           "coefficients": [],
           "input_basis": [
@@ -2842,7 +4920,7 @@
       "purpose": "estimate",
       "description": "Elementum 3D modified aluminum. HIP + T62 thermal data, T6 supplier values, as-built stiffness and a density proxy. Treatment is unresolved for the cryogenic tests.",
       "revision": "7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -3318,8 +5396,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF copper-chromium-niobium. The profile combines conductivity, xenon-flash diffusivity and free strain from different specimen groups. Conductivity has a gap between 200 and 298.15 K.",
-      "revision": "0a5333695beb61f5b20cd573a3777d9ce4e95b810050cefa89b598d2944abe42",
-      "code_version": "0.7.0",
+      "revision": "edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -3445,7 +5523,7 @@
             "grcop-42-6-lpbf-bhandari",
             "grcop-42-7-lpbf-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3803,7 +5881,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-k"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3868,7 +5946,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-elastic"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3928,7 +6006,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-elastic"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -3983,7 +6061,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-tensile"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4037,7 +6115,7 @@
           "material_ids": [
             "grcop-42-lpbf-ht-tensile"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4359,8 +6437,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF thermal measurements, supplier typicals and stress-relieved vertical specimens. Model inputs cover selected gaps.",
-      "revision": "0258a8cbe2534a4c301c2eb4953ccf0dcc0adf03e3664447a678a68b8db31961",
-      "code_version": "0.7.0",
+      "revision": "3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -4812,7 +6890,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4865,7 +6943,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -4919,7 +6997,7 @@
           "material_ids": [
             "alsi10mg-lpbf-sr-0deg"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -5186,6 +7264,8 @@
         "k",
         "E_dynamic",
         "rho",
+        "sigma_y",
+        "sigma_uts",
         "nu",
         "alpha_mean",
         "cp",
@@ -5194,9 +7274,9 @@
         "diffusivity"
       ],
       "purpose": "estimate",
-      "description": "Low-carbon stainless. Conductivity, LENS diffusivity and LPBF dynamic stiffness come from separate tests. The static modulus estimate comes from a model.",
-      "revision": "b874977e319f344cd67ac950a5c9694c82c75ea74787c9039ae2cbfc9488a334",
-      "code_version": "0.7.0",
+      "description": "Low-carbon stainless. LPBF strengths at 77 K, conductivity, LENS diffusivity and dynamic stiffness come from separate tests. The static modulus estimate comes from a model.",
+      "revision": "e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -5283,7 +7363,7 @@
           "material_ids": [
             "ss316l-ded-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -5452,6 +7532,86 @@
           "method": "point",
           "support": "297.15 K, ambient 293.15–303.15 K",
           "output_unit": "kg/m^3"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "SS316L",
+            "route": "LPBF",
+            "condition": "STS 316L as built, pin-loaded LPBF bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests, 0.2% offset yield. The ± error type and build orientation are unresolved. No transfer to Type 316.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            753.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "d659eb141f83f29dcbfaaf9c"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "SS316L",
+            "route": "LPBF",
+            "condition": "STS 316L as built, pin-loaded LPBF bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests, 0.2% offset yield. The ± error type and build orientation are unresolved. No transfer to Type 316.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            1103.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "e3ac5971aea12b27a7fad0ce"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
         },
         {
           "source": {
@@ -5911,8 +8071,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF conductivity, miniature tensile tests at room temperature and a separate solution-treated strength series.",
-      "revision": "700b465431dd13e651378ca82bc8ceaebfba92b1316e288d55ca97dc010ff87b",
-      "code_version": "0.7.0",
+      "revision": "07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -5999,7 +8159,7 @@
           "material_ids": [
             "in625-lpbf-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -6105,7 +8265,7 @@
           "material_ids": [
             "in625-lpbf-powder-1-st"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -6153,7 +8313,7 @@
           "material_ids": [
             "in625-lpbf-powder-1-st"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -6468,8 +8628,8 @@
       ],
       "purpose": "estimate",
       "description": "LPBF conductivity and diffusivity, calculated heat capacity and free strain from cycled samples. Density and additional thermal ranges use handbook estimates.",
-      "revision": "c0f70e9059f3186152d73a6dac7c7cd7f0e8e5ceffee452683b721bca100b310",
-      "code_version": "0.7.0",
+      "revision": "83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -6550,7 +8710,7 @@
             "grcop-84-1-lpbf-bhandari",
             "grcop-84-2-lpbf-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7136,6 +9296,780 @@
       "surface": 12
     },
     {
+      "name": "CuCrZr as-built",
+      "process": "AM",
+      "family": "CuCrZr",
+      "aliases": [
+        "CuCrZr as-built",
+        "CuCrZr AB",
+        "CuCrZr AM as-built",
+        "CuCrZr AM AB",
+        "CuCrZr LPBF as-built",
+        "CuCrZr LPBF AB",
+        "CuCr1Zr as-built",
+        "CuCr1Zr AB",
+        "CuCr1Zr AM as-built",
+        "CuCr1Zr AM AB",
+        "CuCr1Zr LPBF as-built",
+        "CuCr1Zr LPBF AB"
+      ],
+      "variant_of": "CuCrZr AM",
+      "properties": [
+        "k",
+        "sigma_y",
+        "sigma_uts"
+      ],
+      "purpose": "estimate",
+      "description": "LPBF CuCr1Zr, as built. Conductivity at 20–90 K and tensile strengths at 77 K. Separate specimens, no proxies.",
+      "revision": "ee7fc71e0d6fc46c7df89f9025909cf13156b559eba99128579c80b2cc672ffb",
+      "code_version": "0.8.0",
+      "default_K": 298.15,
+      "ambient_window_K": [
+        293.15,
+        303.15
+      ],
+      "series": [
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, as built, 25 × 25 × 50 mm block",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., Table 5. Reported comparison grid from the heat-flow test. Specimen count and heat-flow direction relative to build unresolved. CW106C powder specification, no C18150 certification. Mean porosity of 5.3% across six specimens, individual porosity unknown.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            20,
+            40,
+            77,
+            90
+          ],
+          "values": [
+            20.7,
+            38.1,
+            53.3,
+            58.2
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "728ac7cbca89c912ee69c6cc"
+            ],
+            [
+              "5db489d259aa05a1c7b8e5c8"
+            ],
+            [
+              "9755e27756714b79c3e1bf1d"
+            ],
+            [
+              "95df25743d456fc708937bec"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "derived",
+            "derived",
+            "derived",
+            "derived"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "20–90 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, as built, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            182.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "b5a3b0e057f84740d01ccbfe"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, as built, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            338.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "96df653bdc900fb3783e5680"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        }
+      ],
+      "related": [
+        "CuCrZr AM",
+        "CuCrZr direct aged",
+        "CuCrZr solution annealed",
+        "CuCrZr solution + aged",
+        "CuCrZr"
+      ],
+      "slug": "cucrzr-as-built",
+      "surface": 0
+    },
+    {
+      "name": "CuCrZr direct aged",
+      "process": "AM",
+      "family": "CuCrZr",
+      "aliases": [
+        "CuCrZr direct aged",
+        "CuCrZr DA",
+        "CuCrZr direct aging",
+        "CuCrZr AM direct aged",
+        "CuCrZr AM DA",
+        "CuCrZr AM direct aging",
+        "CuCrZr LPBF direct aged",
+        "CuCrZr LPBF DA",
+        "CuCrZr LPBF direct aging",
+        "CuCr1Zr direct aged",
+        "CuCr1Zr DA",
+        "CuCr1Zr direct aging",
+        "CuCr1Zr AM direct aged",
+        "CuCr1Zr AM DA",
+        "CuCr1Zr AM direct aging",
+        "CuCr1Zr LPBF direct aged",
+        "CuCr1Zr LPBF DA",
+        "CuCr1Zr LPBF direct aging"
+      ],
+      "variant_of": "CuCrZr AM",
+      "properties": [
+        "k",
+        "sigma_y",
+        "sigma_uts"
+      ],
+      "purpose": "estimate",
+      "description": "LPBF CuCr1Zr, direct aged at 500 °C for 2 h. Conductivity at 8–293 K and tensile strengths at 77 K. Separate specimens, no proxies.",
+      "revision": "491c4f74ad65d0021a6a76e3ad87c42ea0c86d50f4c4406f007c036e704181d7",
+      "code_version": "0.8.0",
+      "default_K": 298.15,
+      "ambient_window_K": [
+        293.15,
+        303.15
+      ],
+      "series": [
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, 25 × 25 × 50 mm block",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., Table 5. Reported comparison grid from the heat-flow test. Specimen count and heat-flow direction relative to build unresolved. CW106C powder specification, no C18150 certification. Mean porosity of 5.3% across six specimens, individual porosity unknown.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            8,
+            20,
+            40,
+            77,
+            90,
+            111,
+            200,
+            293
+          ],
+          "values": [
+            51.7,
+            124.8,
+            222.6,
+            258.3,
+            264.1,
+            264.9,
+            309.1,
+            347.8
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "68667199c1c5e1ad9517678e"
+            ],
+            [
+              "8cb5a8d74983f9d5e5a0e939"
+            ],
+            [
+              "ac93778c7a6b4b8dc7d9d969"
+            ],
+            [
+              "67afc30f5ee200d602029c0e"
+            ],
+            [
+              "fe421375f0b7ecd96ceaceea"
+            ],
+            [
+              "1c873a8162bf651cdf328ed0"
+            ],
+            [
+              "05923288b092f8165ad1c3df"
+            ],
+            [
+              "5b651b57e20f51be6a1a0806"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived",
+            "derived"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "8–293 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            412.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "27c366d6c035e7758544cda2"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, direct aged at 500 °C for 120 min, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            591.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7f8e8c6ca4afc7d25c539202"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        }
+      ],
+      "related": [
+        "CuCrZr AM",
+        "CuCrZr as-built",
+        "CuCrZr solution annealed",
+        "CuCrZr solution + aged",
+        "CuCrZr"
+      ],
+      "slug": "cucrzr-direct-aged",
+      "surface": 0
+    },
+    {
+      "name": "CuCrZr solution annealed",
+      "process": "AM",
+      "family": "CuCrZr",
+      "aliases": [
+        "CuCrZr solution annealed",
+        "CuCrZr SA",
+        "CuCrZr AM solution annealed",
+        "CuCrZr AM SA",
+        "CuCrZr LPBF solution annealed",
+        "CuCrZr LPBF SA",
+        "CuCr1Zr solution annealed",
+        "CuCr1Zr SA",
+        "CuCr1Zr AM solution annealed",
+        "CuCr1Zr AM SA",
+        "CuCr1Zr LPBF solution annealed",
+        "CuCr1Zr LPBF SA"
+      ],
+      "variant_of": "CuCrZr AM",
+      "properties": [
+        "k",
+        "sigma_y",
+        "sigma_uts"
+      ],
+      "purpose": "estimate",
+      "description": "LPBF CuCr1Zr, solution annealed at 950 °C for 30 min, furnace cooled. Conductivity at 20–90 K and tensile strengths at 77 K. Separate specimens, no proxies.",
+      "revision": "a6a38f3840e11af7bacd15fc5eafe3c19a00ecdf8044f7eba4372e2a24efc5ec",
+      "code_version": "0.8.0",
+      "default_K": 298.15,
+      "ambient_window_K": [
+        293.15,
+        303.15
+      ],
+      "series": [
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min. Furnace cooled after solution annealing, 25 × 25 × 50 mm block",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., Table 5. Reported comparison grid from the heat-flow test. Specimen count and heat-flow direction relative to build unresolved. CW106C powder specification, no C18150 certification. Mean porosity of 5.3% across six specimens, individual porosity unknown.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            20,
+            40,
+            77,
+            90
+          ],
+          "values": [
+            301.7,
+            454.1,
+            401.7,
+            395.7
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "812fed7ee02d9568cdccbdf2"
+            ],
+            [
+              "320bb935805db217f461fd45"
+            ],
+            [
+              "37184acce59c7be651162c04"
+            ],
+            [
+              "b1af9b9e113460eb72d08a51"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "derived",
+            "derived",
+            "derived",
+            "derived"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "20–90 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min. Furnace cooled after solution annealing, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            100.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "11405127e86471ecbe6d438f"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min. Furnace cooled after solution annealing, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            310.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "3db301b0df9442ee589114d4"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        }
+      ],
+      "related": [
+        "CuCrZr AM",
+        "CuCrZr as-built",
+        "CuCrZr direct aged",
+        "CuCrZr solution + aged",
+        "CuCrZr"
+      ],
+      "slug": "cucrzr-solution-annealed",
+      "surface": 0
+    },
+    {
+      "name": "CuCrZr solution + aged",
+      "process": "AM",
+      "family": "CuCrZr",
+      "aliases": [
+        "CuCrZr solution + aged",
+        "CuCrZr SA+A",
+        "CuCrZr SAA",
+        "CuCrZr solution annealed and aged",
+        "CuCrZr AM solution + aged",
+        "CuCrZr AM SA+A",
+        "CuCrZr AM SAA",
+        "CuCrZr AM solution annealed and aged",
+        "CuCrZr LPBF solution + aged",
+        "CuCrZr LPBF SA+A",
+        "CuCrZr LPBF SAA",
+        "CuCrZr LPBF solution annealed and aged",
+        "CuCr1Zr solution + aged",
+        "CuCr1Zr SA+A",
+        "CuCr1Zr SAA",
+        "CuCr1Zr solution annealed and aged",
+        "CuCr1Zr AM solution + aged",
+        "CuCr1Zr AM SA+A",
+        "CuCr1Zr AM SAA",
+        "CuCr1Zr AM solution annealed and aged",
+        "CuCr1Zr LPBF solution + aged",
+        "CuCr1Zr LPBF SA+A",
+        "CuCr1Zr LPBF SAA",
+        "CuCr1Zr LPBF solution annealed and aged"
+      ],
+      "variant_of": "CuCrZr AM",
+      "properties": [
+        "k",
+        "sigma_y",
+        "sigma_uts"
+      ],
+      "purpose": "estimate",
+      "description": "LPBF CuCr1Zr, solution annealed at 950 °C for 30 min, furnace cooled and aged at 500 °C for 2 h. Conductivity at 20–90 K and tensile strengths at 77 K. Separate specimens, no proxies.",
+      "revision": "116cc9b5112d1c291b4b745bb558569f54e763623f9a6aa13eeb72b8214d4b49",
+      "code_version": "0.8.0",
+      "default_K": 298.15,
+      "ambient_window_K": [
+        293.15,
+        303.15
+      ],
+      "series": [
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min then aged at 500 °C for 120 min. Furnace cooled after solution annealing, 25 × 25 × 50 mm block",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., Table 5. Reported comparison grid from the heat-flow test. Specimen count and heat-flow direction relative to build unresolved. CW106C powder specification, no C18150 certification. Mean porosity of 5.3% across six specimens, individual porosity unknown.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            20,
+            40,
+            77,
+            90
+          ],
+          "values": [
+            332.1,
+            484.3,
+            414.4,
+            406.8
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7b1040d555665b2be56bcade"
+            ],
+            [
+              "0dedaaa02abe466f5a1f49f1"
+            ],
+            [
+              "f62039fb71ecb1378f5dc62b"
+            ],
+            [
+              "e4ead4d3a5566db4a431a03d"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "derived",
+            "derived",
+            "derived",
+            "derived"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "20–90 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min then aged at 500 °C for 120 min. Furnace cooled after solution annealing, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            114.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "9865593a8d55b5ccceb0ff25"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-kim",
+            "material": "CuCrZr",
+            "route": "LPBF",
+            "condition": "CuCr1Zr, solution annealed at 950 °C for 30 min then aged at 500 °C for 120 min. Furnace cooled after solution annealing, pin-loaded tensile bars",
+            "url": "https://koreascience.or.kr/article/JAKO202423274140713.pdf",
+            "locator": "Mechanical and thermal properties of 3D printing metallic materials at cryogenic temperatures",
+            "notes": "Kim et al., mechanical Table 4. Means of three tests. The ± error type, yield offset in copper and build orientation are unresolved.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77
+          ],
+          "values": [
+            311.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "3a31e30d94eb735e26c56560"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K",
+          "output_unit": "Pa"
+        }
+      ],
+      "related": [
+        "CuCrZr AM",
+        "CuCrZr as-built",
+        "CuCrZr direct aged",
+        "CuCrZr solution annealed",
+        "CuCrZr"
+      ],
+      "slug": "cucrzr-solution-aged",
+      "surface": 0
+    },
+    {
       "name": "A6061-RAM2 as-built",
       "process": "AM",
       "family": "Al6061-modified",
@@ -7157,7 +10091,7 @@
       "purpose": "estimate",
       "description": "Horizontal LPBF tensile bars and polished cubes. The paper reports incomplete reaction of the additives. Cube pycnometry supplies an approximate density.",
       "revision": "86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7267,7 +10201,7 @@
       "purpose": "estimate",
       "description": "Supplier T6 typicals. Ultrasonic modulus, conductivity and the expansion input lack a numerical test temperature.",
       "revision": "a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7419,7 +10353,7 @@
       "purpose": "estimate",
       "description": "One M290 specimen. Thermal estimates from 25 to 180 °C, with the original nine temperatures preserved.",
       "revision": "0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7638,8 +10572,8 @@
       ],
       "purpose": "estimate",
       "description": "A single LPBF study. Heat capacity, density, diffusivity and conductivity from 50 to 900 °C.",
-      "revision": "64350c8ec5ecf17135d3d3a46aeca135d200e03b25b8c21795cc40fdb7afd873",
-      "code_version": "0.7.0",
+      "revision": "be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -7721,7 +10655,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7817,7 +10751,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -7913,7 +10847,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8009,7 +10943,7 @@
           "material_ids": [
             "in718-lpbf-as-deposited"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8033,9 +10967,608 @@
       ],
       "related": [
         "Inconel 718 AM",
+        "Inconel 718 LPBF aged",
         "Inconel 718"
       ],
       "slug": "inconel-718-as-deposited",
+      "surface": 1
+    },
+    {
+      "name": "Inconel 718 LPBF aged",
+      "process": "AM",
+      "family": "IN718",
+      "aliases": [
+        "Inconel 718 LPBF aged",
+        "Inconel 718 SLM aged",
+        "Inconel 718 CryoMaK",
+        "IN718 LPBF aged",
+        "IN718 SLM aged",
+        "IN718 CryoMaK",
+        "Alloy 718 LPBF aged",
+        "Alloy 718 SLM aged",
+        "Alloy 718 CryoMaK",
+        "718 LPBF aged",
+        "718 SLM aged",
+        "718 CryoMaK",
+        "UNS N07718 LPBF aged",
+        "UNS N07718 SLM aged",
+        "UNS N07718 CryoMaK"
+      ],
+      "variant_of": "Inconel 718 AM",
+      "properties": [
+        "k",
+        "cp",
+        "eps_th"
+      ],
+      "purpose": "estimate",
+      "description": "One CryoMaK study. Solution treated at 980 °C and aged at 720 and 620 °C. Digitized conductivity, specific heat and free strain relative to 290 K. No proxies.",
+      "revision": "560d8cfccb6ea6ad946c6acbf38a83aaab912d70934366e222533071c1959923",
+      "code_version": "0.8.0",
+      "default_K": 298.15,
+      "ambient_window_K": [
+        293.15,
+        303.15
+      ],
+      "series": [
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, x direction",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 7b. Four-probe measurement. Only isolated filled x markers. Temperature and conductivity are approximate. Use the nearest bracketing marker below 4 K. The z symbols, merged tail and bulk reference line are excluded.",
+            "test_method": "four_probe_thermal"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            3.38,
+            4.36,
+            5.11,
+            6.18,
+            8.2,
+            10.3,
+            15.2,
+            20.1,
+            25.1,
+            30.1,
+            40.1,
+            50.3,
+            60.4,
+            77.5,
+            90.7,
+            121,
+            141,
+            161,
+            181
+          ],
+          "values": [
+            0.213,
+            0.295,
+            0.366,
+            0.487,
+            0.719,
+            0.972,
+            1.56,
+            2.14,
+            2.67,
+            3.2,
+            4.11,
+            4.82,
+            5.37,
+            6.06,
+            6.5,
+            7.25,
+            7.63,
+            8.02,
+            8.41
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "cfc851ebb16fcf4ad74a4ece"
+            ],
+            [
+              "e512d6f4de86c13c1278ab60"
+            ],
+            [
+              "0dd48256d5b956e64eccc902"
+            ],
+            [
+              "5f797115e2540ede3bb3c960"
+            ],
+            [
+              "e993f24c572d0834f031e2fc"
+            ],
+            [
+              "c52c5c940dcb1a41f3b0c41e"
+            ],
+            [
+              "201acff8062cfc4316010c42"
+            ],
+            [
+              "cab509739de5b92f60521883"
+            ],
+            [
+              "2aad9c5883844ba8e08fa206"
+            ],
+            [
+              "3ddb3015a4dd81d9c8f54389"
+            ],
+            [
+              "36db29d51c23b9560dea1930"
+            ],
+            [
+              "112c801bbe9a776e4c2b4af5"
+            ],
+            [
+              "e54a6bc021077c9ea834394f"
+            ],
+            [
+              "c2d5dbf1e6064930fa9b156f"
+            ],
+            [
+              "cf1a7aece2135ee8590a55de"
+            ],
+            [
+              "af79912c121ce5f6af05f60e"
+            ],
+            [
+              "ae6d683c763db8528d69f9ad"
+            ],
+            [
+              "baa85770ce88d79e54a7ebce"
+            ],
+            [
+              "6cdc8dbe4d33afc57f123233"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "3.38–181 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, calorimetry cube",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 10a. Heat-pulse measurements. Both coordinates are approximate. Section 4.4 and the legend identify a single series. No direction is assigned.",
+            "test_method": "heat_pulse"
+          },
+          "key": "cp",
+          "unit": "J/(g*K)",
+          "temperatures": [
+            3.55,
+            4.15,
+            4.86,
+            5.49,
+            6.42,
+            7.21,
+            8.11,
+            9.14,
+            10.3,
+            11.6,
+            13.1,
+            14.7,
+            16.5,
+            18.6,
+            20.9,
+            23.6,
+            26.6,
+            29.9,
+            33.8,
+            38.1,
+            42.9,
+            48.3,
+            54.4,
+            60.9,
+            68.3,
+            76.6,
+            85.7,
+            95.9,
+            108,
+            121,
+            135,
+            152,
+            170,
+            191,
+            214,
+            239,
+            270
+          ],
+          "values": [
+            0.00123,
+            0.00142,
+            0.00163,
+            0.00183,
+            0.00213,
+            0.0024,
+            0.00269,
+            0.00305,
+            0.00348,
+            0.00399,
+            0.00462,
+            0.00537,
+            0.00646,
+            0.00786,
+            0.00977,
+            0.0126,
+            0.0166,
+            0.0223,
+            0.0304,
+            0.0411,
+            0.056,
+            0.074,
+            0.0962,
+            0.121,
+            0.147,
+            0.177,
+            0.207,
+            0.236,
+            0.266,
+            0.295,
+            0.321,
+            0.344,
+            0.363,
+            0.382,
+            0.4,
+            0.412,
+            0.422
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7159368c2b785a3002912850"
+            ],
+            [
+              "3722900a2825816151935740"
+            ],
+            [
+              "e84618188f7a2e8303a3c4ec"
+            ],
+            [
+              "508a07a2dbffc3cd47371734"
+            ],
+            [
+              "4a89c1553bbe256015e3ef5e"
+            ],
+            [
+              "f5eb6c20dcf3418842b4a900"
+            ],
+            [
+              "8a7f48e8639ecdd2b5743d27"
+            ],
+            [
+              "3c7418a98b61ba104c9871c2"
+            ],
+            [
+              "0683583611723009f87b165f"
+            ],
+            [
+              "e8ed2720a6dc5f68818df7d6"
+            ],
+            [
+              "6e67d31dd4cca639bef55823"
+            ],
+            [
+              "276428f8a2b0a0b4384c7365"
+            ],
+            [
+              "ae53896fc1e61dd5516c181b"
+            ],
+            [
+              "6af80723eba149f4d8a154f4"
+            ],
+            [
+              "4dc98f766de067151dd1dcb8"
+            ],
+            [
+              "71b94d976c1db62ba037dc72"
+            ],
+            [
+              "52311ada0604d83ef350260c"
+            ],
+            [
+              "d327f920518358e18abb3886"
+            ],
+            [
+              "c8d55d972bda0c3646f9d2a6"
+            ],
+            [
+              "40583eb82f5eba2765b7fd69"
+            ],
+            [
+              "12c89f82b8676fae0bec25db"
+            ],
+            [
+              "30be651d20330f4446ba7ff7"
+            ],
+            [
+              "e8b4a53588258149d04a2736"
+            ],
+            [
+              "7925865792e6e14edc255ae5"
+            ],
+            [
+              "d2f789c4e5fa7957c959196a"
+            ],
+            [
+              "bdea63b54158ba75b176dd7b"
+            ],
+            [
+              "21146bd25fc9a9406267f613"
+            ],
+            [
+              "26f5ea0dac29bed6b0014f4e"
+            ],
+            [
+              "8a4736e6b4a7ba3de634f470"
+            ],
+            [
+              "d064cca1284307ef3aa517ac"
+            ],
+            [
+              "d1a96c0f2e5461539439848b"
+            ],
+            [
+              "bc684c886168049b1c570237"
+            ],
+            [
+              "e0f480f6803a91841d515c7d"
+            ],
+            [
+              "29b055e90c4e4a14883cfb66"
+            ],
+            [
+              "84be27530f7d823c53db65b4"
+            ],
+            [
+              "63cc6780fe22d903b01280f7"
+            ],
+            [
+              "f51aba9e9b217e62bf540551"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "3.55–270 K",
+          "output_unit": "J/(kg*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weiss",
+            "material": "IN718",
+            "route": "LPBF",
+            "condition": "SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, x direction by legend order",
+            "url": "https://publikationen.bibliothek.kit.edu/1000180048/157840319#page=7",
+            "locator": "Cryogenic thermo-physical properties of additive manufactured materials",
+            "notes": "Weiss et al., Fig. 9a. Digitized violet trace. Axial strain relative to 290 K. The z trace is partly obscured. No differentiation into an expansion coefficient.",
+            "test_method": "dilatometry"
+          },
+          "key": "eps_th",
+          "unit": "um/m",
+          "temperatures": [
+            4,
+            10,
+            20,
+            40,
+            60,
+            77,
+            90,
+            110,
+            130,
+            150,
+            170,
+            190,
+            210,
+            230,
+            250,
+            270,
+            280,
+            290,
+            300
+          ],
+          "values": [
+            -2320.0,
+            -2320.0,
+            -2320.0,
+            -2290.0,
+            -2230.0,
+            -2150.0,
+            -2080.0,
+            -1930.0,
+            -1760.0,
+            -1570.0,
+            -1360.0,
+            -1150.0,
+            -930.0,
+            -700.0,
+            -470.0,
+            -240.0,
+            -120.0,
+            0.0,
+            120.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": 290.0,
+          "row_ids": [
+            [
+              "37fb41b66de1f15aef2747b0"
+            ],
+            [
+              "b8538f559952ed2dfe85574e"
+            ],
+            [
+              "61b7dbeed2ce055e85027434"
+            ],
+            [
+              "b73c8c4dabdd065d54b21a46"
+            ],
+            [
+              "c83ed2e60b4f4ddbcac57c57"
+            ],
+            [
+              "6b3033d2298f9ad30c6dcd30"
+            ],
+            [
+              "7b0889a5f09ea981659f7727"
+            ],
+            [
+              "ad90c6dcc8812f3ae7160a51"
+            ],
+            [
+              "0f605bca2e53cabd87926023"
+            ],
+            [
+              "dbb28fde9bd7747162b003f7"
+            ],
+            [
+              "6a46a6999707e010f59a2f6f"
+            ],
+            [
+              "c3031aaa64b7760192a93506"
+            ],
+            [
+              "b404bf6d48db50d20a4f9bdb"
+            ],
+            [
+              "be30e6a1d77b0e210354a5f6"
+            ],
+            [
+              "db73a9648f68879c87eed9dc"
+            ],
+            [
+              "1a29d18c8be78d6609d11848"
+            ],
+            [
+              "bf76dad4bb98f80d96793a1f"
+            ],
+            [
+              "0fe1bd96bdf59f86f2c75cf5"
+            ],
+            [
+              "e74b901de4a5aa2fb70de3cb"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "derived",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–300 K",
+          "output_unit": "1"
+        }
+      ],
+      "related": [
+        "Inconel 718 AM",
+        "Inconel 718 as-deposited",
+        "Inconel 718"
+      ],
+      "slug": "inconel-718-lpbf-aged",
       "surface": 1
     },
     {
@@ -8069,8 +11602,8 @@
       ],
       "purpose": "estimate",
       "description": "Typical 6061 starting point. NIST fits cover lower temperatures. Hot estimates use separate simulation inputs.",
-      "revision": "01fcf3233a600f367d08deb788c747d2b5991ccbf5cbb51266ca946a56d7d0f6",
-      "code_version": "0.7.0",
+      "revision": "f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -8102,7 +11635,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8139,7 +11672,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8176,7 +11709,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8213,7 +11746,7 @@
           "material_ids": [
             "al-6061-t6"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -8606,7 +12139,7 @@
       "purpose": "estimate",
       "description": "A specific T6511 compression study supports room estimates. Thermal properties use generic 6061 data.",
       "revision": "06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -9010,7 +12543,7 @@
       "purpose": "estimate",
       "description": "Electrolytic tough pitch copper. The default for plain copper. A Cu-ETP simulation supplies hot estimates through 600 °C.",
       "revision": "ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2",
-      "code_version": "0.7.0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -9527,8 +13060,8 @@
       ],
       "purpose": "estimate",
       "description": "Oxygen-free electronic copper. Annealed discs supply two conductivity points. Cold heat capacity uses an OFHC family fit. Expansion uses a reference rod.",
-      "revision": "8c8c785fb155dbf87242b872572b7ae406a43aae288d6512fcf401f1f7badb7f",
-      "code_version": "0.7.0",
+      "revision": "43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -9746,7 +13279,7 @@
           "material_ids": [
             "c101-annealed-krishna"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -10138,7 +13671,7 @@
           "material_ids": [
             "ofhc"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "The NIST OFHC fit covers both C10100 and C10200. No temper, route or individual heat is identified.",
           "coefficients": [],
           "input_basis": [
@@ -10223,8 +13756,8 @@
       ],
       "purpose": "estimate",
       "description": "Type 316. NIST cryogenic fits, conductivity from an annealed bar, conventional elastic properties, annealed expansion and separate thermal models.",
-      "revision": "cf032010551727699e957a11a6a4ed3b8695802d9640e0fc19e47d83fb2b3f5f",
-      "code_version": "0.7.0",
+      "revision": "ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -10256,7 +13789,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -10293,7 +13826,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -10332,7 +13865,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -10371,7 +13904,7 @@
           "material_ids": [
             "ss316"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -11246,8 +14779,8 @@
       ],
       "purpose": "estimate",
       "description": "Low-carbon Type 316L. Rolled sheet data, 1.4404 product typicals and separate model inputs. Dynamic and static stiffness have different sources.",
-      "revision": "667cada74d1728c9d9c8e50e0e87aa19a1a05ede6cbbaf0b4132c3d2ee4ee42c",
-      "code_version": "0.7.0",
+      "revision": "6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -11284,7 +14817,7 @@
           "material_ids": [
             "ss316l-rolled-eichler"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -11957,13 +15490,15 @@
         "rho",
         "E",
         "alpha_mean",
+        "sigma_y",
+        "sigma_uts",
         "alpha_model",
         "nu"
       ],
       "purpose": "estimate",
-      "description": "PNA 372 stock. The room conductivity represents the soft condition. Hot estimates use a separate C18150 model.",
-      "revision": "e2a035380690311ec0c5de7f9126518f6eabc853b65882426ee9e18a7aec0759",
-      "code_version": "0.7.0",
+      "description": "Cold sheet conductivity, conductor tests, soft PNA 372 typicals and a separate hot C18150 model.",
+      "revision": "79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -12143,6 +15678,909 @@
           "method": "point",
           "support": "573.15 K",
           "output_unit": "1/K"
+        },
+        {
+          "source": {
+            "identifier": "vonka-x",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-X, as received from supplier",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-X",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            293.15
+          ],
+          "values": [
+            27.6,
+            33.7,
+            38.7,
+            44,
+            54.8,
+            64.2,
+            80.2,
+            94.3,
+            104,
+            125,
+            138,
+            148,
+            165,
+            182,
+            198,
+            212,
+            223,
+            230,
+            241,
+            246,
+            251,
+            254,
+            258,
+            265,
+            272,
+            278,
+            289,
+            295,
+            303,
+            309,
+            315,
+            318
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "8bd6c773e6c26222bf7250d2de771b67b4f9027ee2202a4c2c3f8be6f6095ae6",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "5–293.15 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "vonka-h",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-H, solution annealed at 980 °C for 1.5 h, water quenched, then hardened at 480 °C for 5 h and slowly air cooled",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-H",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            285
+          ],
+          "values": [
+            36.6,
+            42.9,
+            49.3,
+            61.9,
+            73.7,
+            92.5,
+            112,
+            123,
+            144,
+            161,
+            177,
+            204,
+            223,
+            235,
+            246,
+            253,
+            257,
+            264,
+            268,
+            271,
+            272,
+            275,
+            280,
+            286,
+            292,
+            301,
+            309,
+            316,
+            321,
+            325,
+            326
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "ffa5687ea6d039533ecb08e2602164a1f6a4292f4b7d9e9f5ca659228e017dd9",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "6–285 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "vonka-a",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr-A, solution annealed at 980 °C for 1.5 h, water quenched",
+            "url": "https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29",
+            "locator": "J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-A",
+            "notes": "OpenSolids estimate from measured markers on log axes. The RRR predictions are excluded. 0.8 mm cold-rolled sheet, 0.71% Cr, 0.23% Zr. No UNS grade assigned. Rounded resampling grid, not the original test coordinates. Experimental uncertainty unresolved.",
+            "test_method": "resampled_conductivity_chart"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            6,
+            7,
+            8,
+            10,
+            12,
+            15,
+            18,
+            20,
+            24,
+            27,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70,
+            77,
+            85,
+            90,
+            100,
+            115,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            293.15
+          ],
+          "values": [
+            5.28,
+            6.67,
+            8.09,
+            11.1,
+            14.7,
+            19.1,
+            23.7,
+            26.8,
+            32.8,
+            36.9,
+            40.3,
+            45.6,
+            50.1,
+            53.5,
+            55.7,
+            58.6,
+            62.1,
+            67.9,
+            70.3,
+            72.9,
+            75.6,
+            80.9,
+            87.6,
+            94,
+            103,
+            114,
+            122,
+            129,
+            137,
+            146,
+            151
+          ],
+          "origin": "chart_estimate",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [],
+          "material_ids": [],
+          "revision": "eac477ba15ec715161f9818b009e9f080b03e4c22de7485e7933e4412b36097f",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate",
+            "chart_estimate"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "6–293.15 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-umezawa",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%",
+            "url": "https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf",
+            "locator": "Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature",
+            "notes": "Umezawa, Fig. 7. Steady-state heat flow. Both temperature and conductivity are approximate chart readings. Use only the stated measurement interval.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            4.47,
+            4.66,
+            4.85,
+            5.15,
+            5.37,
+            5.82,
+            6.19,
+            6.44,
+            6.71,
+            6.99,
+            7.27,
+            7.58,
+            8.22,
+            8.55,
+            8.91,
+            9.47,
+            9.86,
+            10.5,
+            10.9,
+            11.6,
+            12.3,
+            13.4,
+            14.2,
+            15.4,
+            16.7,
+            17.7,
+            18.9,
+            20,
+            21.3,
+            23.1,
+            24.5,
+            26.6,
+            28.3,
+            30.1,
+            32.6,
+            35.4,
+            38.3,
+            42.4,
+            45.1,
+            50.9,
+            55.2
+          ],
+          "values": [
+            23.6,
+            26.4,
+            28.2,
+            30.9,
+            33.0,
+            35.3,
+            37.8,
+            39.5,
+            41.3,
+            43.2,
+            45.2,
+            46.2,
+            51.7,
+            54.1,
+            56.6,
+            59.2,
+            61.9,
+            66.2,
+            70.9,
+            75.8,
+            81.1,
+            86.7,
+            92.8,
+            102.0,
+            109.0,
+            116.0,
+            124.0,
+            133.0,
+            142.0,
+            152.0,
+            163.0,
+            178.0,
+            186.0,
+            199.0,
+            213.0,
+            233.0,
+            249.0,
+            255.0,
+            261.0,
+            279.0,
+            292.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "3e08d62eb971f4369ec9f96b"
+            ],
+            [
+              "e32495d262b54cc359e5eff8"
+            ],
+            [
+              "e336ef2484eae267b8edc16b"
+            ],
+            [
+              "6c065a3fddaa8a184746cba7"
+            ],
+            [
+              "443d2d58e81df4b156d9d608"
+            ],
+            [
+              "2c1c04dae42d8a47a5a848ff"
+            ],
+            [
+              "d1797db3c9a69980a4472f59"
+            ],
+            [
+              "36f5fceba75ddd57a73c8ba6"
+            ],
+            [
+              "69901ae19c4888d6a661fe70"
+            ],
+            [
+              "2671a716a7fb527601e7bc82"
+            ],
+            [
+              "d3a4fbf8381a8b967c7f9853"
+            ],
+            [
+              "78cb0a4dd3fdacb5a94c2a4b"
+            ],
+            [
+              "b1e37578d8dfe3cffae2ee11"
+            ],
+            [
+              "5c72b287143ac55c0b7e0afb"
+            ],
+            [
+              "0ce70922b03aaa1bfbb800e3"
+            ],
+            [
+              "e96ba5dcc0004f7af191e4c7"
+            ],
+            [
+              "db7eba8ceb97220310e17b30"
+            ],
+            [
+              "464e3954492681749335174e"
+            ],
+            [
+              "54aff15a0cc7f0925f373eba"
+            ],
+            [
+              "5f5a29ec4487184a62f18cdb"
+            ],
+            [
+              "21b844872cbe3d089608aec1"
+            ],
+            [
+              "1d5029eb5dabe4b42cb375cb"
+            ],
+            [
+              "67b5c86ca0c915abb2717f09"
+            ],
+            [
+              "d6c31bc8b7b466488a2ee12f"
+            ],
+            [
+              "51c186ec37d6919f522f8df2"
+            ],
+            [
+              "2409ce6426f91488b0d9e4cd"
+            ],
+            [
+              "a7760957d2cf9153f367b37c"
+            ],
+            [
+              "0c700ca7e38f1c98154980d3"
+            ],
+            [
+              "131465282cb050a4286e3a28"
+            ],
+            [
+              "18d3a973a9a2cfe857eeb464"
+            ],
+            [
+              "47d453d3b05798a72bfb55ad"
+            ],
+            [
+              "b256b3ff7746f00ac951a890"
+            ],
+            [
+              "f041e98db2d78ca83744d29c"
+            ],
+            [
+              "d57de9d5f4aab1f9467fd31b"
+            ],
+            [
+              "c84a5f2483224408a795d353"
+            ],
+            [
+              "16bb55d1d04357418f023d68"
+            ],
+            [
+              "9c2b66894e320d63a6b166d4"
+            ],
+            [
+              "061ef483c018f88a28a88d40"
+            ],
+            [
+              "40edd2791bc18c69f3102924"
+            ],
+            [
+              "7157fbbe2fef5c7a795a20f9"
+            ],
+            [
+              "c6df4973522a22c6136473d9"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4.47–55.2 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-han",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor",
+            "url": "https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6",
+            "locator": "Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles",
+            "notes": "Han et al., Table 1. Batch results at 77 K and approximately 295 K. No yield offset assigned.",
+            "test_method": "tensile_unload_reload"
+          },
+          "key": "E",
+          "unit": "GPa",
+          "temperatures": [
+            77.0,
+            295.0
+          ],
+          "values": [
+            134.0,
+            117.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "c8b09bb4e1e48739ca3ee7a3"
+            ],
+            [
+              "cdb0d645be7462733f1167bf"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K, 295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-han",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor",
+            "url": "https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6",
+            "locator": "Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles",
+            "notes": "Han et al., Table 1. Batch results at 77 K and approximately 295 K. No yield offset assigned.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            77.0,
+            295.0
+          ],
+          "values": [
+            655.0,
+            563.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "749bebc8b43a60c7507703b4"
+            ],
+            [
+              "32dde609d5edef8938dc910a"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K, 295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-han",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor",
+            "url": "https://mdpi-res.com/d_attachment/materials/materials-18-02648/article_deploy/materials-18-02648.pdf#page=6",
+            "locator": "Comparison of Cu Strengthened by Ionic Bonded Particles and Cu Strengthened by Metallic Bonded Particles",
+            "notes": "Han et al., Table 1. Batch results at 77 K and approximately 295 K. No yield offset assigned.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            77.0,
+            295.0
+          ],
+          "values": [
+            708.0,
+            586.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "f55ab8b5a47d9598e616bccb"
+            ],
+            [
+              "a8f9846fc9ff70d1679b084b"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "77 K, 295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-umezawa",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%, along rolling direction",
+            "url": "https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf",
+            "locator": "Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature",
+            "notes": "Umezawa, Fig. 4a. Yield at 0.2% offset. Approximate readings within ±10 MPa on the chart. Other reductions are separate observations.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            4.0,
+            77.0,
+            293.0
+          ],
+          "values": [
+            660.0,
+            570.0,
+            490.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "7bcbd73e76722c05a8b8b0eb"
+            ],
+            [
+              "68c2ae8161b9f87e47cbe297"
+            ],
+            [
+              "2b3d3489775b3853a9d6231e"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 77 K, 293 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-umezawa",
+            "material": "CuCrZr",
+            "route": "wrought",
+            "condition": "Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%, along rolling direction",
+            "url": "https://iopscience.iop.org/article/10.1088/1757-899X/102/1/012006/pdf",
+            "locator": "Tensile properties and conductivities of a precipitation hardened and cold-rolled Cu-0.3Cr-0.1Zr alloy at cryogenic temperature",
+            "notes": "Umezawa, Fig. 4a. Yield at 0.2% offset. Approximate readings within ±10 MPa on the chart. Other reductions are separate observations.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            4.0,
+            77.0,
+            293.0
+          ],
+          "values": [
+            715.0,
+            605.0,
+            500.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "07443886097e43910d484464"
+            ],
+            [
+              "782308306073e8d9596f4b67"
+            ],
+            [
+              "488d703aece7ad8826d5cba5"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized",
+            "digitized",
+            "digitized"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 77 K, 293 K",
+          "output_unit": "Pa"
         },
         {
           "source": {
@@ -12404,7 +16842,11 @@
         }
       ],
       "related": [
-        "CuCrZr AM"
+        "CuCrZr AM",
+        "CuCrZr as-built",
+        "CuCrZr direct aged",
+        "CuCrZr solution annealed",
+        "CuCrZr solution + aged"
       ],
       "slug": "cucrzr",
       "surface": 15
@@ -12424,6 +16866,10 @@
       "properties": [
         "k",
         "eps_th",
+        "E_dynamic",
+        "nu_dynamic",
+        "sigma_y",
+        "sigma_uts",
         "cp",
         "rho",
         "E",
@@ -12431,9 +16877,9 @@
         "alpha_model"
       ],
       "purpose": "estimate",
-      "description": "General Alloy 718. NIST fits, NASA handbook estimates and literature inputs to a process model.",
-      "revision": "16b92de577e6088afb16c3258b721efd783e3eaad357fadf768212d68213b45a",
-      "code_version": "0.7.0",
+      "description": "NIST transport fits, ultrasonic rod data, tensile results from two forgings, NASA handbook and modeling inputs.",
+      "revision": "af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -12465,7 +16911,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -12502,7 +16948,7 @@
           "material_ids": [
             "in718-nist"
           ],
-          "revision": "0936d2b1a82f9686533f6b48547f9c2eaf14a40cbb585a88e0f427d6eebfb773",
+          "revision": "745c3ba4cb2f3888ea8c71f77d24375f0786ab48ff0aa6a735a5b92744b6436a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [
@@ -12515,6 +16961,901 @@
           "method": "equation",
           "support": "4–300 K",
           "output_unit": "1"
+        },
+        {
+          "source": {
+            "identifier": "lt-hust",
+            "material": "IN718",
+            "route": "conventional",
+            "condition": "Age hardened, Rockwell C39",
+            "url": "https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5",
+            "locator": "Thermal Conductivity, Electrical Resistivity, and Thermopower of Aerospace Alloys from 4 to 300 K",
+            "notes": "Hust et al., Table 8. Smoothed conductivity tabulation for one specimen. Linear interpolation here is independent of the NIST cryogenic equation.",
+            "test_method": "steady_state"
+          },
+          "key": "k",
+          "unit": "W/(m*K)",
+          "temperatures": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            65,
+            70,
+            75,
+            80,
+            85,
+            90,
+            95,
+            100,
+            110,
+            120,
+            130,
+            140,
+            150,
+            160,
+            170,
+            180,
+            190,
+            200,
+            220,
+            240,
+            260,
+            280
+          ],
+          "values": [
+            0.67,
+            0.801,
+            0.938,
+            1.08,
+            1.36,
+            1.63,
+            1.9,
+            2.16,
+            2.4,
+            2.97,
+            3.48,
+            3.94,
+            4.35,
+            4.72,
+            5.05,
+            5.35,
+            5.62,
+            5.86,
+            6.09,
+            6.29,
+            6.47,
+            6.64,
+            6.8,
+            6.95,
+            7.09,
+            7.34,
+            7.58,
+            7.81,
+            8.02,
+            8.24,
+            8.45,
+            8.66,
+            8.88,
+            9.09,
+            9.3,
+            9.73,
+            10.1,
+            10.5,
+            10.9
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "2aceac11978c569d782ab263"
+            ],
+            [
+              "8b1766178b431e95c0abbe36"
+            ],
+            [
+              "2b93f6df2448533fc8aea047"
+            ],
+            [
+              "42f04b133190f234889c5201"
+            ],
+            [
+              "768687fa0f7d502182dd6658"
+            ],
+            [
+              "8ce616d08384bd2985a09576"
+            ],
+            [
+              "53b3d7b42971d8fb479fd98c"
+            ],
+            [
+              "21d54d6b098482798681d6c6"
+            ],
+            [
+              "df5478edf543352a0a19a77b"
+            ],
+            [
+              "f5e37551cacb43ad8b639ea3"
+            ],
+            [
+              "9924d34c68649d0bf3d57dbe"
+            ],
+            [
+              "6304fb58daf199276691225a"
+            ],
+            [
+              "eab56197fe122307099aed26"
+            ],
+            [
+              "b0fe67591eeacbbc1f5434e2"
+            ],
+            [
+              "186bf4d04688b49f06898b21"
+            ],
+            [
+              "d3bf0dddb7573a3cab200629"
+            ],
+            [
+              "303eb444b37cc50a0344ff99"
+            ],
+            [
+              "d425aeda60451d824c8477cf"
+            ],
+            [
+              "0863f2277498de0fb8666a0a"
+            ],
+            [
+              "525d9ea17d3853db6d29dce8"
+            ],
+            [
+              "4bfbaa695cac7e8542b93037"
+            ],
+            [
+              "2b29e58089be0ad12a302211"
+            ],
+            [
+              "1f3fe476874184ee8826fc24"
+            ],
+            [
+              "7410f266ba40beb5916192d3"
+            ],
+            [
+              "6f7ab257edfe89babb8d16f3"
+            ],
+            [
+              "84908abf15c83dc1fae28945"
+            ],
+            [
+              "17f63768652dcc7b80af02be"
+            ],
+            [
+              "e184b46d86769e259c0ca465"
+            ],
+            [
+              "feb1ecdbe4d5186678c33a46"
+            ],
+            [
+              "d3d2a0e4df2d82dd1c4c7b53"
+            ],
+            [
+              "806572b2de1d8c45e0a9ee48"
+            ],
+            [
+              "21aaee9dc016928ec8f6a193"
+            ],
+            [
+              "0a96f2a1b5c3d0d9f219137f"
+            ],
+            [
+              "85d17c265dbb4ea01f474118"
+            ],
+            [
+              "a79a310824306130ca7df67b"
+            ],
+            [
+              "fe93e1960234d85632cd2412"
+            ],
+            [
+              "d62a8a8b14099ccf53ba0b2b"
+            ],
+            [
+              "32894f97adda09639ccf7ce3"
+            ],
+            [
+              "30475f083616f5d1f6f15f28"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit",
+            "published_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "7–280 K",
+          "output_unit": "W/(m*K)"
+        },
+        {
+          "source": {
+            "identifier": "lt-weston",
+            "material": "IN718",
+            "route": "wrought",
+            "condition": "As-received hot-rolled rod, 10 MHz pulse-echo",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193",
+            "locator": "Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy",
+            "notes": "Weston and Ledbetter, Fig. 3. Digitized fit on a common grid. Ultrasonic response only. Static tensile behavior is unresolved.",
+            "test_method": "dynamic_ultrasonic"
+          },
+          "key": "E_dynamic",
+          "unit": "GPa",
+          "temperatures": [
+            4,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            77,
+            90,
+            100,
+            110,
+            120,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            290,
+            295
+          ],
+          "values": [
+            211.1,
+            211.1,
+            211.1,
+            211.1,
+            210.9,
+            210.8,
+            210.5,
+            210.2,
+            210.0,
+            209.5,
+            209.1,
+            208.6,
+            208.2,
+            207.7,
+            206.8,
+            205.6,
+            204.3,
+            203.0,
+            201.7,
+            200.4,
+            199.6,
+            199.3
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "56882876c26981dfff45417c"
+            ],
+            [
+              "0cc291255a448c762b49d95f"
+            ],
+            [
+              "00c5df9a0360628620edfc2d"
+            ],
+            [
+              "84b0f40561145c5c2e771df9"
+            ],
+            [
+              "a89229fa06ab39b6d4ace734"
+            ],
+            [
+              "4dd5309500d9cd260bb2e988"
+            ],
+            [
+              "bb01e4667cac3eef8264474c"
+            ],
+            [
+              "07b884cadce40177a9478779"
+            ],
+            [
+              "c4ec0aec3466f93dbd6aca59"
+            ],
+            [
+              "d07d59b5b63140e7a9060c8b"
+            ],
+            [
+              "f9ea33e048333e421027661a"
+            ],
+            [
+              "18f22fda7e2694a68bb7e432"
+            ],
+            [
+              "95cd847de4cedbf98e2a25ba"
+            ],
+            [
+              "bf5b84add7dfd346f3ab27a0"
+            ],
+            [
+              "3dd861a111f2765197f1ad35"
+            ],
+            [
+              "c85ec1bed937612ca7cdc0de"
+            ],
+            [
+              "9b2a34bb8a5800910f806c14"
+            ],
+            [
+              "4f1cca3ddb5d9ffe3d6f18ce"
+            ],
+            [
+              "842aaed580301c0664ab0dbd"
+            ],
+            [
+              "a57b666ab64c5b4a91f273f7"
+            ],
+            [
+              "ddceb524a51710141f89094a"
+            ],
+            [
+              "f2cd026754d796e9d824f8a3"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-weston",
+            "material": "IN718",
+            "route": "wrought",
+            "condition": "As-received hot-rolled rod, 10 MHz pulse-echo",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193",
+            "locator": "Low-temperature Elastic Properties of a Nickel-Chromium-Iron-Molybdenum Alloy",
+            "notes": "Weston and Ledbetter, Fig. 5. Digitized fit on a common grid. Ultrasonic response only. Static tensile behavior is unresolved.",
+            "test_method": "dynamic_ultrasonic"
+          },
+          "key": "nu_dynamic",
+          "unit": "1",
+          "temperatures": [
+            4,
+            10,
+            20,
+            30,
+            40,
+            50,
+            60,
+            70,
+            77,
+            90,
+            100,
+            110,
+            120,
+            130,
+            150,
+            175,
+            200,
+            225,
+            250,
+            275,
+            290,
+            295
+          ],
+          "values": [
+            0.2953,
+            0.2953,
+            0.2954,
+            0.2955,
+            0.2957,
+            0.2959,
+            0.2963,
+            0.2966,
+            0.2969,
+            0.2974,
+            0.2978,
+            0.2981,
+            0.2985,
+            0.2988,
+            0.2995,
+            0.3003,
+            0.301,
+            0.3018,
+            0.3025,
+            0.3032,
+            0.3036,
+            0.3038
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "f94020698c111a37e8374eff"
+            ],
+            [
+              "bbbc18e0386adeab857e3c29"
+            ],
+            [
+              "2a23d02751c0ee52225a2344"
+            ],
+            [
+              "f18281b6465206f40004fc3b"
+            ],
+            [
+              "dd7269515ea9a9ef50b653d1"
+            ],
+            [
+              "8c1c076be74e05ea59b807b0"
+            ],
+            [
+              "29d2beade91dce134b3bacf0"
+            ],
+            [
+              "3de28a70cb4024c73a78eeb6"
+            ],
+            [
+              "ee8cb23ff371a1a6570e0bea"
+            ],
+            [
+              "a1bdb2439d65e1c620aa78b4"
+            ],
+            [
+              "575763783dd4daef4c537e89"
+            ],
+            [
+              "04c7553bc2ece6b52e7ed69c"
+            ],
+            [
+              "f43cbabf45bd133a96de2b19"
+            ],
+            [
+              "a56f4c881269266088e6a8ce"
+            ],
+            [
+              "8eb9d16c3a8bbf4950ab424f"
+            ],
+            [
+              "e0bd5e9e9879e775470e9a94"
+            ],
+            [
+              "756940b60c6f8c255f724c35"
+            ],
+            [
+              "d5cafe3f2b225b3e43c3fd1d"
+            ],
+            [
+              "f1ef4af41b89f9d6def20abf"
+            ],
+            [
+              "39be2d27c5a96803342dd59e"
+            ],
+            [
+              "c4889223f3c5cc76c576b1c7"
+            ],
+            [
+              "95503d1307a750c0c0a54047"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit",
+            "digitized_fit"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "linear",
+          "support": "4–295 K",
+          "output_unit": "1"
+        },
+        {
+          "source": {
+            "identifier": "lt-tobler",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "Solution treated and double aged forging, transverse",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-839.pdf#page=108",
+            "locator": "Low Temperature Effects on the Fracture Behavior of Inconel 718",
+            "notes": "Tobler, Table 1. Means of individual tests in GPa. Yield at 0.2% offset. One missing yield at 295 K. The 76 K mean in ksi conflicts with the GPa cells and is excluded.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "GPa",
+          "temperatures": [
+            4.0,
+            76.0,
+            295.0
+          ],
+          "values": [
+            1.408,
+            1.3425,
+            1.1715
+          ],
+          "origin": "observation_mean",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "97e958a9b173aae75ac6498d",
+              "f0202890f001d593a033d059"
+            ],
+            [
+              "d792fdc9afe48868fc3c238a",
+              "dfa574d040928e2e19b7985f"
+            ],
+            [
+              "3ccf695d7a5dc9d1cbf51496",
+              "24dd9ad1a38893175fd8c67c"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 76 K, 295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-tobler",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "Solution treated and double aged forging, transverse",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-839.pdf#page=108",
+            "locator": "Low Temperature Effects on the Fracture Behavior of Inconel 718",
+            "notes": "Tobler, Table 1. Means of individual tests in GPa. Yield at 0.2% offset. One missing yield at 295 K. The 76 K mean in ksi conflicts with the GPa cells and is excluded.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "GPa",
+          "temperatures": [
+            4.0,
+            76.0,
+            295.0
+          ],
+          "values": [
+            1.816,
+            1.649,
+            1.404
+          ],
+          "origin": "observation_mean",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "cc4b0ef4fc09436354d2e771",
+              "0bb6a2ba42620383dc5ce4e6"
+            ],
+            [
+              "d42334481332a1e71ced610c",
+              "c428d2db5e2e076457afe4cf"
+            ],
+            [
+              "b54445f491518c5e1c27c939",
+              "1951dd90d0b0649ca97c1912",
+              "99ef25084e47aaa584f3f3d5"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 76 K, 295 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ono",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "Hot forged, solution treated at 1233 K and double aged at 993 and 898 K",
+            "url": "https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2",
+            "locator": "High-Cycle Fatigue Properties at Cryogenic Temperatures in INCONEL 718 Nickel-based Superalloy",
+            "notes": "Ono et al., Table 2. Yield at 0.2% offset. The orientation, count and statistic are unspecified. Tensile results only. No pooling with the transverse forging.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            4.0,
+            77.0,
+            293.0
+          ],
+          "values": [
+            1414.0,
+            1327.0,
+            1174.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "90351ad078c5098b5bfb6e17"
+            ],
+            [
+              "93cd25c8e38760bb1d012ad0"
+            ],
+            [
+              "1da38c17af5f7d053c47e9c1"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 77 K, 293 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ono",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "Hot forged, solution treated at 1233 K and double aged at 993 and 898 K",
+            "url": "https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2",
+            "locator": "High-Cycle Fatigue Properties at Cryogenic Temperatures in INCONEL 718 Nickel-based Superalloy",
+            "notes": "Ono et al., Table 2. Yield at 0.2% offset. The orientation, count and statistic are unspecified. Tensile results only. No pooling with the transverse forging.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            4.0,
+            77.0,
+            293.0
+          ],
+          "values": [
+            1822.0,
+            1640.0,
+            1369.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "ccb14528a838a5841e54291d"
+            ],
+            [
+              "f91f44cfd01b9a54df04e062"
+            ],
+            [
+              "baffa7eda37511f8b97a607c"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured",
+            "measured",
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "4 K, 77 K, 293 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ono-2006",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "AMS 5663 forging, solution treated at 1233 K",
+            "url": "https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2",
+            "locator": "High-Cycle Fatigue Properties at Cryogenic Temperatures of Materials for H-IIA Launch Vehicle Engines",
+            "notes": "Ono et al. (2006), Table 1. Reported 20 K means. Yield at 0.2% offset. Orientation, aging schedule and sample count unspecified. The other three temperatures repeat Ono et al. (2004) stresses and are excluded here.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_y",
+          "unit": "MPa",
+          "temperatures": [
+            20.0
+          ],
+          "values": [
+            1432.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "23f5c2c2a9c9da2a7513a421"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "20 K",
+          "output_unit": "Pa"
+        },
+        {
+          "source": {
+            "identifier": "lt-ono-2006",
+            "material": "IN718",
+            "route": "forged",
+            "condition": "AMS 5663 forging, solution treated at 1233 K",
+            "url": "https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2",
+            "locator": "High-Cycle Fatigue Properties at Cryogenic Temperatures of Materials for H-IIA Launch Vehicle Engines",
+            "notes": "Ono et al. (2006), Table 1. Reported 20 K means. Yield at 0.2% offset. Orientation, aging schedule and sample count unspecified. The other three temperatures repeat Ono et al. (2004) stresses and are excluded here.",
+            "test_method": "uniaxial_tensile"
+          },
+          "key": "sigma_uts",
+          "unit": "MPa",
+          "temperatures": [
+            20.0
+          ],
+          "values": [
+            1820.0
+          ],
+          "origin": "observation",
+          "room": false,
+          "reference_K": null,
+          "row_ids": [
+            [
+              "99e377f64aeac419e542912e"
+            ]
+          ],
+          "material_ids": [],
+          "revision": "c4d323d691c3a28da4a399c293bf098dbe84711e32b8630330138022d444ca03",
+          "proxy": "",
+          "coefficients": [],
+          "input_basis": [
+            "measured"
+          ],
+          "original_temperatures": [],
+          "breakpoints_K": [],
+          "method": "point",
+          "support": "20 K",
+          "output_unit": "Pa"
         },
         {
           "source": {
@@ -13023,7 +18364,8 @@
       ],
       "related": [
         "Inconel 718 AM",
-        "Inconel 718 as-deposited"
+        "Inconel 718 as-deposited",
+        "Inconel 718 LPBF aged"
       ],
       "slug": "inconel-718",
       "surface": 16
@@ -13050,8 +18392,8 @@
       ],
       "purpose": "estimate",
       "description": "Wrought conductivity, solution-treated elasticity data and alloy-level simulation inputs.",
-      "revision": "2ac7f5ed56f70b59da4642271000c6f38db64bde947bee5847f9a3b6e1ee1c27",
-      "code_version": "0.7.0",
+      "revision": "51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17",
+      "code_version": "0.8.0",
       "default_K": 298.15,
       "ambient_window_K": [
         293.15,
@@ -13138,7 +18480,7 @@
           "material_ids": [
             "in625-wrought-bhandari"
           ],
-          "revision": "116d1f63f72b36c24e9f22c0c17a54aa69bd20a5d247f48eb0f20ce0e73d49ab",
+          "revision": "1a8846bc2a61ae856c2e140240551bfd1941b3b50681d4e11d8d24c6a88eb31a",
           "proxy": "",
           "coefficients": [],
           "input_basis": [

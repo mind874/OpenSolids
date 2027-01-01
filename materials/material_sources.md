@@ -2,7 +2,7 @@
 
 # Reference properties by material
 
-OpenSolids 0.7.0 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
+OpenSolids 0.8.0 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
 
 **All temperatures are in kelvin.** Brackets denote closed intervals. Other values are individual setpoints. The [point file](reference_points.csv) retains the original units, locators and uncertainty types. Check the [catalog](canonical_materials.csv) for the processing history and geometry. These are reference data without a design basis.
 
@@ -79,7 +79,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## CuCrZr
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [CuCrZr AM](profiles/cucrzr-am.md) · [CuCrZr](profiles/cucrzr.md)
+[↑ All families](#reference-properties-by-material) · Estimate profiles — [CuCrZr AM](profiles/cucrzr-am.md) · [CuCrZr as-built](profiles/cucrzr-as-built.md) · [CuCrZr direct aged](profiles/cucrzr-direct-aged.md) · [CuCrZr solution annealed](profiles/cucrzr-solution-annealed.md) · [CuCrZr solution + aged](profiles/cucrzr-solution-aged.md) · [CuCrZr](profiles/cucrzr.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -174,7 +174,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## IN718
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [Inconel 718 AM](profiles/inconel-718-am.md) · [Inconel 718 as-deposited](profiles/inconel-718-as-deposited.md) · [Inconel 718](profiles/inconel-718.md)
+[↑ All families](#reference-properties-by-material) · Estimate profiles — [Inconel 718 AM](profiles/inconel-718-am.md) · [Inconel 718 as-deposited](profiles/inconel-718-as-deposited.md) · [Inconel 718 LPBF aged](profiles/inconel-718-lpbf-aged.md) · [Inconel 718](profiles/inconel-718.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |

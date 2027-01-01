@@ -21,10 +21,11 @@ For interactive plots, run `opensolids explore` after installing this checkout, 
 
 | File | Meaning |
 | --- | --- |
-| [profiles.json](profiles.json) | The 22 profile recipes with source IDs, URLs, coordinates, units, methods, aliases and revisions. No review holds enter the estimates. |
-| [profile_sources.csv](profile_sources.csv) | 220 profile series. Each row gives one property and source, the actual route, units, method, limits, reference temperature where applicable, proxy reason and revisions. Use `profile` and `series_number` together. |
+| [profiles.json](profiles.json) | The 27 profile recipes with source IDs, URLs, coordinates, units, methods, aliases and revisions. No review holds enter the estimates. |
+| [profile_sources.csv](profile_sources.csv) | 270 profile series. Each row gives one property and source, the actual route, units, method, limits, reference temperature where applicable, proxy reason and revisions. Use `profile` and `series_number` together. |
+| [low_temperature.csv](low_temperature.csv) | 568 [cold and comparison records](../docs/low_temperature.md), including 43 held rows. Original and SI values, condition IDs, source credits and review decisions. [SQLite export](../docs/low_temperature.md#csv-and-sqlite). |
 | [priority_coverage.csv](priority_coverage.csv) | 120 cells across twelve priority material and route combinations and ten properties. Counts include all reported temperatures. |
-| [review_queue.csv](review_queue.csv) | The [next evidence checks](../docs/decisions/research_review.md) for the 63 missing and five held-only cells. Local research counts and identifiers never confer numerical support. |
+| [review_queue.csv](review_queue.csv) | The [next evidence checks](../docs/decisions/research_review.md) for the 62 missing and five held-only cells. Local research counts and identifiers never confer numerical support. |
 | [canonical_materials.csv](canonical_materials.csv) | The 81 active public identities, their conditions, aliases, products, orientations and routes. |
 | [material_catalog.csv](material_catalog.csv) | The same numerical identities with provider-qualified IDs. Do not count them twice. |
 | [material_sources.md](material_sources.md) | Human-readable support, units, source links and credits by family. |
@@ -84,7 +85,7 @@ A lower bound (≥) on a fatigue result denotes right censoring. Check the count
 | `sigma_y` | Pa | Yield strength. Check offset and method. |
 | `sigma_uts` | Pa | Engineering ultimate tensile strength |
 
-Observation-only keys also include true stress, creep endpoints, hardness, shear modulus and apparent tensile modulus. Preserve the reported definitions and loading history. See [AM Bench conventions](../docs/ambench.md), [316L hot tensile and creep methods](../docs/service_observations.md), [IN718 load cases](../docs/creep_observations.md), [fatigue runouts](../docs/bending_observations.md), [GRCop expansion definitions](../docs/expansion_observations.md) and [CuCrZr controls](../docs/cucrzr_observations.md).
+Observation-only keys also include true stress, creep endpoints, hardness, shear modulus, fracture toughness, electrical transport and apparent tensile modulus. Preserve the reported definitions and loading history. See [AM Bench conventions](../docs/ambench.md), [316L hot tensile and creep methods](../docs/service_observations.md), [IN718 load cases](../docs/creep_observations.md), [fatigue runouts](../docs/bending_observations.md), [GRCop expansion definitions](../docs/expansion_observations.md) and [CuCrZr controls](../docs/cucrzr_observations.md).
 
 ## Rebuild
 

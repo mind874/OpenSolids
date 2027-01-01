@@ -98,6 +98,11 @@ class Estimate:
             if self.origin.endswith("model")
             else ""
         )
+        if any(
+            b in ("digitized", "digitized_fit", "chart_estimate")
+            for b in self.input_basis
+        ):
+            flag += "chart estimate, "
         units = "" if self.units == "1" else " " + self.units
         return (
             f"{self.value:.6g}{units} ({flag}{self.method}, "
@@ -422,6 +427,13 @@ class Profile:
                 notes.append(f"proxy from {s.source.material} ({s.source.route})")
             if ambient:
                 notes.append("assumed room-temperature value")
+            if s.origin == "chart_estimate" or s.source.identifier in (
+                "lt-ahmad",
+                "lt-weston",
+                "lt-umezawa",
+                "lt-weiss",
+            ):
+                notes.append("approximate chart readings")
             if s.method == "handbook":
                 notes.append("a handbook fit at theoretical density")
             if s.origin.endswith("model") and not s.proxy:
@@ -493,6 +505,12 @@ class Profile:
     ):
         """Dynamic modulus, method given in the trace."""
         return self._numbers("E_dynamic", T, units, source)
+
+    def nu_dynamic(
+        self, T=DEFAULT_K, *, units: str | None = None, source: str | None = None
+    ):
+        """Dynamic Poisson ratio derived from ultrasonic velocities."""
+        return self._numbers("nu_dynamic", T, units, source)
 
     def sigma_y(
         self, T=DEFAULT_K, *, units: str | None = None, source: str | None = None

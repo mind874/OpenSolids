@@ -11,6 +11,9 @@ from ._cucrzr import cucrzr
 from ._expansion import expansion
 from ._graham import graham_king
 from ._load import experimental, open_research, pilot
+from ._low_temperature import low_temperature
+from ._oliveira import oliveira
+from ._pereira import pereira
 from ._query import (
     AmbiguousObservation,
     Catalog,
@@ -49,7 +52,10 @@ __all__ = [
     "expansion",
     "experimental",
     "graham_king",
+    "low_temperature",
+    "oliveira",
     "open_research",
+    "pereira",
     "pilot",
     "reports",
     "reversals",
@@ -94,6 +100,7 @@ def bundled() -> Catalog:
         reversals(),
         tensile(),
         thermomechanical(),
+        low_temperature(),
     )
     digest = sha256("".join(p.revision for p in packs).encode()).hexdigest()
 
