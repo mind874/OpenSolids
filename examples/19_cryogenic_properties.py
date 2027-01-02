@@ -16,18 +16,20 @@ NIST = "nist-cryo-src:inconel-718"
 
 def conductivity(nickel=False):
     """Each trace has one source. Never connect temperatures across conditions."""
-    metal = osl.get("IN718" if nickel else "CuCrZr")
     sources = (
-        (NIST, "lt-hust") if nickel else ("vonka-x", "vonka-h", "vonka-a", "lt-umezawa")
+        ((NIST, "ref:in718-nist"), ("lt-hust", "obs:lt-in718-age-hardened"))
+        if nickel
+        else (
+            ("vonka-x", "table:vonka-x"),
+            ("vonka-h", "table:vonka-h"),
+            ("vonka-a", "table:vonka-a"),
+            ("lt-umezawa", "obs:lt-cucrzr-cr20"),
+        )
     )
-    series = {
-        s["source"]["identifier"]: s
-        for s in metal.describe()["series"]
-        if s["key"] == "k"
-    }
-    for source in sources:
-        curve = series[source]
-        temperatures = curve["temperatures"]
+    for source, ident in sources:
+        metal = osl.get(ident)
+        curve = next(d for d in metal.datasets if d.key == "k")
+        temperatures = curve.temperatures
         if source == NIST:
             start, end = temperatures
             temperatures = list(range(int(start), int(end) + 1))
@@ -35,7 +37,7 @@ def conductivity(nickel=False):
             if point.proxy or point.source.identifier != source:
                 raise ValueError("Unexpected substitution")
             yield {
-                "material": metal.name,
+                "material": metal.id,
                 "source": source,
                 "condition": point.source.condition,
                 "T_K": f"{point.temperature_K:g}",
@@ -51,13 +53,8 @@ def conductivity(nickel=False):
 
 def printed():
     """Export the four shared comparison temperatures and the 77 K tensile means."""
-    for treatment in (
-        "solution + aged",
-        "solution annealed",
-        "direct aged",
-        "as-built",
-    ):
-        metal = osl.get("CuCrZr " + treatment)
+    for treatment in ("saa", "sa", "da", "ab"):
+        metal = osl.get("obs:lt-cucrzr-lpbf-" + treatment)
         for prop, temps in (
             ("k", (20, 40, 77, 90)),
             ("sigma_y", (77,)),
@@ -69,7 +66,7 @@ def printed():
                 if r.held or r.source_id != "lt-kim" or result.proxy or r.T_K != t:
                     raise ValueError("Unexpected input to the LPBF comparison")
                 yield {
-                    "profile": metal.name,
+                    "profile": metal.id,
                     "treatment": r.history["treatment_code"],
                     "condition_id": r.condition_id,
                     "T_K": t,
@@ -93,14 +90,14 @@ def printed():
 def tension():
     """Follow selected points to chart readings, batch results or individual tests."""
     for name, source, t in (
-        ("CuCrZr", "lt-umezawa", 4),
-        ("CuCrZr", "lt-umezawa", 77),
-        ("CuCrZr", "lt-han", 77),
-        ("IN718", "lt-tobler", 4),
-        ("IN718", "lt-ono-2006", 20),
-        ("IN718", "lt-tobler", 76),
-        ("IN718", "lt-ono", 77),
-        ("IN718 AM", "lt-ahmad", 78.15),
+        ("obs:lt-cucrzr-cr20", "lt-umezawa", 4),
+        ("obs:lt-cucrzr-cr20", "lt-umezawa", 77),
+        ("obs:lt-cucrzr-21017", "lt-han", 77),
+        ("obs:lt-in718-forged-transverse", "lt-tobler", 4),
+        ("obs:lt-in718-ams5663-20k", "lt-ono-2006", 20),
+        ("obs:lt-in718-forged-transverse", "lt-tobler", 76),
+        ("obs:lt-in718-hot-forged", "lt-ono", 77),
+        ("obs:lt-in718-lp-ded", "lt-ahmad", 78.15),
     ):
         metal = osl.get(name)
         for key in ("sigma_y", "sigma_uts"):
@@ -109,7 +106,7 @@ def tension():
                 if r.held or r.T_K != t or r.property != key or result.proxy:
                     raise ValueError("Unexpected evidence in strength comparison")
                 yield {
-                    "material": metal.name,
+                    "material": metal.id,
                     "condition_id": r.condition_id,
                     "T_K": t,
                     "temperature": r.original["temperature"],
@@ -130,7 +127,7 @@ def tension():
 
 def slm():
     """Export each of the thermal profile inputs with its original units."""
-    metal = osl.get("IN718 LPBF aged")
+    metal = osl.get("obs:in718-lpbf-aged-weiss")
     for key, unit in (("k", "W/(m*K)"), ("cp", "J/(kg*K)"), ("eps_th", "um/m")):
         (series,) = [s for s in metal.describe()["series"] if s["key"] == key]
         for point in metal.sweep(

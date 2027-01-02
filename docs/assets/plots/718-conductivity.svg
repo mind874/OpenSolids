@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
-<title id="title">Inconel 718 as-deposited · thermal conductivity</title>
+<title id="title">ref:in718-lpbf-as-deposited · thermal conductivity</title>
 <desc id="desc">10 reported inputs from 323.15 to 1173.15 K. Linear estimates between inputs. Highlighted value 13.965 W/(m·K) at 473.15 K. Adapted from Arrizubieta et al., Table A1, doi:10.3390/app15031372, CC BY 4.0.</desc>
 <rect width="960" height="318" rx="16" fill="#f8f4e9"/>
 <g font-family="system-ui, sans-serif" fill="#0c283e">

@@ -1,6 +1,6 @@
-# Migrating to OpenSolids 0.5
+# Historical migration to OpenSolids 0.5
 
-OpenSolids 0.5 adds [preliminary profiles](../profiles.md) for quick comparisons. Try `osl.get("6061 AM").at(300)` for the estimates available at 300 K. A profile may borrow a conventional property and marks each substitution in the result. Existing `material` and `evaluate` calls never opt into those approximations.
+For the current API, read [upgrading to condition IDs](conditions.md). This page records the earlier transition. Versions 0.5 through 0.8 allowed cross-condition approximations. Current lookups keep a single condition through each run.
 
 The reference interface retains the stricter behavior introduced in 0.4. A numerical result identifies a condition, its source and valid temperature support. Some 0.3 calls now raise an exception. **Do not treat the first search result as an automatic replacement.**
 

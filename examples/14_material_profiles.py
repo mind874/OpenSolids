@@ -1,41 +1,31 @@
-"""Browse a metal, take a reading, then check which condition supplied it."""
+"""Choose a treatment and follow its evidence through a temperature sweep."""
 
 import opensolids as osl
 from opensolids.units import UREG
 
 
 def main():
-    print("Additive options", *osl.profiles(process="AM"), sep="\n  ")
+    for c in osl.conditions("CuCrZr", process="LPBF"):
+        print(c.id, c.state, c.properties)
 
-    copper = osl.get("CuCrZr AM")
-    print("CuCrZr conductivity at 500 K", copper.k(500), "W/(m·K)")
-
-    heat = copper.estimate("cp", 473.15)
-    for row in heat.records():
+    copper = osl.get("obs:lt-cucrzr-lpbf-da")
+    result = copper.estimate("k", UREG.Quantity(77, "K"))
+    print(copper.id, result.value, result.units, result.method)
+    for row in result.records():
         print(row.value, row.unit, row.basis, row.locator)
 
-    # Pick a broad profile when a single test condition lacks a property.
-    aluminum = osl.get("6061 AM")
-    for key, reading in aluminum.at(300).items():
-        print(key, reading)
-        if reading.proxy:
-            print("  Approximation:", reading.proxy)
+    coverage = copper.check_coverage((20, 293), ["k", "sigma_y"])
+    print(coverage["analyses"]["steady_thermal"])
+    print("Yield support in K", coverage["properties"]["sigma_y"]["points_K"])
 
-    # Keep one dataset across the sweep. This source is a conventional proxy.
-    for t in (300, 400, 500):
-        fixed = aluminum.estimate("k", t, source="rong-6061")
-        print(fixed.temperature_K, fixed.value, fixed.units, fixed.proxy)
+    # Keep the same condition even if a different one has data above 293 K.
+    temperatures = [200, 293, 293.01, 293.15]
+    for t, item in zip(temperatures, copper.sweep("k", temperatures, missing="none")):
+        print(t, item.value if item else "gap")
 
-    # Keep provenance with the value. Request absolute temperature in another scale.
-    printed = osl.get("A6061-RAM2 HIP T62")
-    result = printed.estimate("k", UREG.Quantity(25, "degC"))
-    print(result.value, result.units, result.method)
-    print(result.source.condition, result.source.locator, result.source.url)
-
-    # Each profile can have different coverage. Missing data never implies zero.
-    for name in ("6061-T6", "6061-T6511", "6061 AM", "A6061-RAM2"):
-        profile = osl.get(name)
-        print(name, profile.available_properties(500))
+    # This is another experiment at a different aging temperature and time.
+    other = osl.get("ref:cucrzr-lpbf-dat-zheng")
+    print(other.id, other.estimate("k", UREG.Quantity(25, "degC")))
 
 
 if __name__ == "__main__":

@@ -144,6 +144,13 @@ def test_observations_default_includes_every_installed_pack(capsys):
         "reversals",
         "thermomechanical",
         "low-temperature",
+        "elevated-aluminum",
+        "surface-tests",
+        "copper-fatigue",
+        "nasa-rods",
+        "dlr-tension",
+        "cold-fatigue",
+        "nasa-nickel",
     }
     (result,) = run(
         capsys,
@@ -172,7 +179,10 @@ def test_observations_default_includes_every_installed_pack(capsys):
     )
     assert event["specimen_id"] == "004A11f" and event["held"] is True
     runouts = run(capsys, "observations", "--right-censored")
-    assert len(runouts) == 35 and all(r["event_observed"] is False for r in runouts)
+    assert [r["source_id"] for r in runouts if r["pack_id"] == "copper-fatigue"] == [
+        "singh05"
+    ]
+    assert len(runouts) == 37 and all(r["event_observed"] is False for r in runouts)
     assert (
         sum(r["life_unit"] == "cycle" and r["pack_id"] == "bending" for r in runouts)
         == 16
@@ -195,6 +205,13 @@ def test_observations_default_includes_every_installed_pack(capsys):
         ("expansion", 192),
         ("thermomechanical", 184),
         ("low-temperature", 568),
+        ("elevated-aluminum", 508),
+        ("surface-tests", 58),
+        ("copper-fatigue", 117),
+        ("nasa-rods", 252),
+        ("dlr-tension", 413),
+        ("cold-fatigue", 25),
+        ("nasa-nickel", 32),
     ]:
         results = run(capsys, "observations", "--" + pack)
         assert len(results) == count and {r["pack_id"] for r in results} == {pack}
@@ -336,14 +353,14 @@ def test_explore_offline_cli(monkeypatch, capsys):
     )
     result = run(capsys, "explore", "--url-only", "Inconel 718 AM")
     assert result["url"].startswith("file:") and result["url"].endswith(
-        "#material/inconel-718-am"
+        "#AM?alloy=IN718"
     )
     assert not calls
     url = run(capsys, "explore", "Haynes 230", "--url-only")["url"]
-    assert url.endswith("#data?family=Haynes+230&kind=reference")
+    assert url.endswith("#all?alloy=Haynes+230")
     assert not calls
     result = run(capsys, "explore", "RAM 2")
-    assert result["url"].endswith("#material/a6061-ram2")
+    assert result["url"].endswith("#AM?alloy=A6061-RAM2")
     assert calls == [(result["url"], 2)]
     assert main(["explore", "T6511"]) == 2
     assert "AmbiguousMaterialError" in capsys.readouterr().err
@@ -352,33 +369,44 @@ def test_explore_offline_cli(monkeypatch, capsys):
 
 def test_get_source_constraint(capsys):
     args = ["get", "718 AM", "--property", "k", "--temperature", "500"]
-    preferred = run(capsys, *args)
-    chosen = run(capsys, *args, "--source", "snp-718")
-    assert preferred["source"]["route"] == "LPBF"
-    assert chosen["proxy"] and chosen["source"]["identifier"] == "snp-718"
-    assert chosen["method"] == "handbook" and chosen["value"] != preferred["value"]
+    assert main(args) == 2
+    error = json.loads(capsys.readouterr().err)
+    assert error["error"] == "AmbiguousMaterialError"
+    assert "ref:in718-lpbf-bhandari" in error["candidates"]
+    chosen = run(capsys, *args, "--source", "curated-public-src:bhandari")
+    assert chosen["source"]["route"] == "LPBF" and not chosen["proxy"]
+    assert chosen["condition_id"] == "ref:in718-lpbf-bhandari"
+    book = run(
+        capsys,
+        "get",
+        "718",
+        "--source",
+        "snp-718",
+        "--temperature",
+        "500",
+        "--property",
+        "k",
+    )
+    assert (
+        book["method"] == "handbook"
+        and not book["proxy"]
+        and book["condition_id"] == "table:snp-718"
+    )
     for command in (
         [*args, "--source", "nonexistent"],
-        [
-            "get",
-            "718 AM",
-            "--property",
-            "k",
-            "--temperature",
-            "100",
-            "--source",
-            "snp-718",
-        ],
-        ["get", "718 AM", "--source", "snp-718"],
-        ["get", "718 AM", "--source", "snp-718", "--describe"],
+        [*args, "--source", "snp-718"],
+        ["get", "ref:in718-lpbf-as-deposited", "--source", "snp-718", "--describe"],
     ):
         assert main(command) == 2
         error = capsys.readouterr()
-        assert not error.out and json.loads(error.err)
+        assert (
+            not error.out
+            and json.loads(error.err)["error"] == "MaterialUnavailableError"
+        )
 
 
 def test_sweep_preserves_requests_and_json_gaps(capsys):
-    args = ["sweep", "GRCop-42", "k", "200", "250", "400", "200"]
+    args = ["sweep", "ref:grcop-42-lpbf-ht-k", "k", "200", "250", "400", "200"]
     assert main(args) == 2
     err = capsys.readouterr()
     assert not err.out and json.loads(err.err)["error"] == "NoEstimateError"
@@ -389,7 +417,7 @@ def test_sweep_preserves_requests_and_json_gaps(capsys):
     )
     cold, gap, hot, repeat = reply["results"]
     assert cold == repeat and gap is None
-    assert cold["source"]["identifier"] != hot["source"]["identifier"]
+    assert hot is None and cold["condition_id"] == "ref:grcop-42-lpbf-ht-k"
     source = cold["source"]["identifier"]
     pinned = run(capsys, *args, "--missing", "none", "--source", source)
     assert pinned["source"] == source
@@ -397,7 +425,7 @@ def test_sweep_preserves_requests_and_json_gaps(capsys):
     converted = run(
         capsys,
         "sweep",
-        "718 as-deposited",
+        "ref:in718-lpbf-as-deposited",
         "cp",
         "200",
         "--units",
@@ -417,15 +445,41 @@ def test_sweep_conventional_and_strict_input_contract(capsys):
     assert run(capsys, "profiles", "--process", "conventional") == run(
         capsys, "profiles", "--process", "stock"
     )
-    result = run(capsys, "sweep", "6061", "k", "300", "--process", "conventional")
-    assert result["profile"] == "6061-T6"
+    result = run(
+        capsys,
+        "sweep",
+        "6061",
+        "k",
+        "298.15",
+        "--process",
+        "extruded",
+        "--temper",
+        "T6",
+    )
+    assert result["condition_id"] == "study:hydro19-6061-t6"
     for query in (
-        ["sweep", "6061", "k", "RT"],
-        ["sweep", "6061", "k", "nan"],
-        ["sweep", "6061", "k", "300.00000000000001"],
-        ["sweep", "6061", "k", "5000", "--units", "Pa", "--missing", "none"],
+        ["sweep", "ref:al-6061-t6", "k", "RT"],
+        ["sweep", "ref:al-6061-t6", "k", "nan"],
+        ["sweep", "ref:al-6061-t6", "k", "300.00000000000001"],
+        ["sweep", "ref:al-6061-t6", "k", "5000", "--units", "Pa", "--missing", "none"],
     ):
         assert main(query) == 2
         assert json.loads(capsys.readouterr().err)["error"]
     with pytest.raises(SystemExit):
         main(["sweep", "718", "k", "300", "--missing", "raise", "--missing", "none"])
+
+
+def test_discover_by_analysis_or_multiple_property_keys(capsys):
+    options = ["conditions", "IN718", "--process", "AM", "--range", "400", "700"]
+    rows = run(capsys, *options, "--analysis", "transient_thermal")
+    assert [r["id"] for r in rows] == ["ref:in718-lpbf-as-deposited"]
+    assert (
+        run(
+            capsys, *options, "--property", "k", "--property", "rho", "--property", "cp"
+        )
+        == rows
+    )
+    assert (
+        run(capsys, *options, "--analysis", "transient_thermal", "--property", "E")
+        == []
+    )

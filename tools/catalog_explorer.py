@@ -314,7 +314,13 @@ def render():
     if script.count("  // Gallery module") != 1:
         raise ValueError("Missing gallery hook")
     plots = (TEMPLATES / "plots.js").read_text(encoding="utf-8")
-    script = script.replace("  // Gallery module", plots + "\n" + gallery + "\n")
+    tests = (TEMPLATES / "tests.js").read_text(encoding="utf-8")
+    nominal = (TEMPLATES / "nominal.js").read_text(encoding="utf-8")
+    engine = (TEMPLATES / "conditions.js").read_text(encoding="utf-8")
+    script = script.replace(
+        "  // Gallery module",
+        engine + "\n" + plots + "\n" + tests + "\n" + nominal + "\n" + gallery + "\n",
+    )
     style += "\n" + (TEMPLATES / "gallery.css").read_text(encoding="utf-8") + "\n"
     for name in ("surfaces", "finishes"):
         atlas = (ROOT / f"docs/assets/materials/{name}.jpg").read_bytes()

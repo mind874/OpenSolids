@@ -1,0 +1,271 @@
+profile,series,v080_key,source,was_proxy,was_ambient,status,current_key,condition_ids,v080_revision
+CuCrZr AM,1,k,curated-public-src:bhandari,False,True,identified,k,ref:cucrzr-lpbf-bhandari,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,2,k,lt-kim,False,False,identified,k,obs:lt-cucrzr-lpbf-da,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,3,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-cucrzr-lpbf-da,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,4,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-cucrzr-lpbf-da,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,5,k,vonka-x,True,False,identified,k,table:vonka-x,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,6,k,vonka-h,True,False,identified,k,table:vonka-h,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,7,k,vonka-a,True,False,identified,k,table:vonka-a,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,8,k,lt-umezawa,True,False,identified,k,obs:lt-cucrzr-cr20,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,9,cp,lc-xie,False,False,identified,cp,obs:lc-xie-thermal,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,10,diffusivity,lc-xie,False,True,identified,diffusivity,obs:lc-xie-thermal,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,11,cp,aurubis-c18150,True,True,identified,cp,table:aurubis-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,12,rho,aurubis-c18150,True,True,identified,rho,table:aurubis-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,13,E,aurubis-c18150,True,True,identified,E_unspecified,table:aurubis-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,14,alpha_mean,aurubis-c18150,True,False,identified,alpha_mean,table:aurubis-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,15,cp,ferraiuolo-c18150,True,False,identified,cp,table:ferraiuolo-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,16,rho,ferraiuolo-c18150,True,False,identified,rho,table:ferraiuolo-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,17,alpha_model,ferraiuolo-c18150,True,False,identified,alpha_model,table:ferraiuolo-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,18,E,ferraiuolo-c18150,True,False,identified,E,table:ferraiuolo-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+CuCrZr AM,19,nu,ferraiuolo-c18150,True,False,identified,nu,table:ferraiuolo-c18150,08ca3e9756f0feca82aba8b0bca97c59a361616a096ca05ba0ff02717ebb4472
+Inconel 718 AM,1,k,curated-public-src:ni-718-thermal,False,False,identified,k,ref:in718-lpbf-as-deposited,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,2,cp,curated-public-src:ni-718-thermal,False,False,identified,cp,ref:in718-lpbf-as-deposited,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,3,rho,curated-public-src:ni-718-thermal,False,False,identified,rho,ref:in718-lpbf-as-deposited,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,4,diffusivity,curated-public-src:ni-718-thermal,False,False,identified,diffusivity,ref:in718-lpbf-as-deposited,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,5,k,lt-weiss,False,False,identified,k,obs:in718-lpbf-aged-weiss,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,6,cp,lt-weiss,False,False,identified,cp,obs:in718-lpbf-aged-weiss,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,7,eps_th,lt-weiss,False,False,identified,eps_th,obs:in718-lpbf-aged-weiss,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,8,k,curated-public-src:bhandari,False,True,identified,k,ref:in718-lpbf-bhandari,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,9,rho,bam-718-geometry,False,True,unmapped,,,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,10,E_dynamic,el-bam-in718,False,True,split,E_dynamic,obs:el-bam-in-a-v-1|obs:el-bam-in-a-v-2,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,11,sigma_y,curated-public-src:ni-718-surface,False,False,identified,sigma_y,ref:in718-lpbf-ab-pht1,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,12,sigma_uts,curated-public-src:ni-718-surface,False,False,identified,sigma_uts,ref:in718-lpbf-ab-pht1,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,13,sigma_y,lt-ahmad,False,False,identified,sigma_y,obs:lt-in718-lp-ded,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,14,sigma_uts,lt-ahmad,False,False,identified,sigma_uts,obs:lt-in718-lp-ded,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,15,k,nist-cryo-src:inconel-718,True,False,identified,k,ref:in718-nist,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,16,eps_th,nist-cryo-src:inconel-718,True,False,identified,eps_th,ref:in718-nist,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,17,k,lt-hust,True,False,identified,k,obs:lt-in718-age-hardened,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,18,E_dynamic,lt-weston,True,False,identified,E_dynamic,obs:lt-in718-hot-rolled,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,19,nu_dynamic,lt-weston,True,False,identified,nu_dynamic,obs:lt-in718-hot-rolled,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,20,k,snp-718,True,False,identified,k,table:snp-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,21,cp,snp-718,True,False,identified,cp,table:snp-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,22,rho,snp-718,True,False,identified,rho,table:snp-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,23,E,snp-718,True,False,identified,E_unspecified,table:snp-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,24,nu,snp-718,True,False,identified,nu_unspecified,table:snp-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,25,cp,failla-718,True,False,identified,cp,table:failla-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,26,rho,failla-718,True,False,identified,rho,table:failla-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,27,E,failla-718,True,True,identified,E,table:failla-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,28,nu,failla-718,True,True,identified,nu,table:failla-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+Inconel 718 AM,29,alpha_model,failla-718,True,False,identified,alpha_model,table:failla-718,e90f30de6f3f6a2b0265c2923d34af004c403ae9c59259bd98e2b8aea56e2c73
+6061 AM,1,rho,yilmaz-6061,False,True,identified,rho,table:yilmaz-6061,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,2,k,nist-cryo-src:aluminum-6061-t6,True,False,identified,k,ref:al-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,3,cp,nist-cryo-src:aluminum-6061-t6,True,False,identified,cp,ref:al-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,4,E,nist-cryo-src:aluminum-6061-t6,True,False,identified,E,ref:al-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,5,eps_th,nist-cryo-src:aluminum-6061-t6,True,False,identified,eps_th,ref:al-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,6,E,hu-6061-t6,True,False,identified,E,table:hu-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,7,cp,hu-6061-t6,True,False,identified,cp,table:hu-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,8,nu,hu-6061-t6,True,False,identified,nu,table:hu-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,9,alpha_model,hu-6061-t6,True,False,identified,alpha_model,table:hu-6061-t6,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,10,k,rong-6061,True,False,identified,k,table:rong-6061,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,11,rho,rong-6061,True,False,identified,rho,table:rong-6061,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+6061 AM,12,alpha_mean,kaiser-6061,True,False,identified,alpha_mean,table:kaiser-6061,78ba573372ea8749ca41ba74da733e569214ac07eda581a8fc12567fe64ae942
+A6061-RAM2,1,k,wsu-ram2-t62,False,False,identified,k,table:wsu-ram2-t62,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,2,cp,wsu-ram2-t62,False,False,identified,cp,table:wsu-ram2-t62,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,3,diffusivity,wsu-ram2-t62,False,False,identified,diffusivity,table:wsu-ram2-t62,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,4,k,e3d-ram2-t6,False,True,identified,k,table:e3d-ram2-t6,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,5,E_dynamic,e3d-ram2-t6,False,True,identified,E_dynamic,table:e3d-ram2-t6,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,6,alpha_model,e3d-ram2-t6,True,True,identified,alpha_model,table:e3d-ram2-t6-expansion,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,7,E,rosito-ram2,False,True,identified,E,table:rosito-ram2,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,8,rho,rosito-ram2,True,True,identified,rho,table:rosito-ram2-cubes,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,9,E,aa-adams,True,False,identified,E,obs:aa-adams-ram-xy,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+A6061-RAM2,10,eps_th,aa-shenton,True,False,identified,eps_th,obs:aa-shenton-ram-xy,7c019658a3aee07096e3e3c9da48e0a37a466315674d88d74fbf772cbff22a5b
+GRCop-42 AM,1,k,curated-public-src:bhandari,False,True,split,k,ref:grcop-42-1-lpbf-bhandari|ref:grcop-42-2-lpbf-bhandari|ref:grcop-42-3-lpbf-bhandari|ref:grcop-42-4-lpbf-bhandari|ref:grcop-42-5-lpbf-bhandari|ref:grcop-42-6-lpbf-bhandari|ref:grcop-42-7-lpbf-bhandari,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,2,cp,chen-42,True,True,identified,cp,table:chen-42,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,3,alpha_mean,sx-chen,False,False,split,alpha_mean,obs:sx-42-1|obs:sx-42-4|obs:sx-42-5|obs:sx-42-7,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,4,rho,velo3d-42,False,True,identified,rho,table:velo3d-42,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,5,k,curated-public-src:gc-cortis,False,False,identified,k,ref:grcop-42-lpbf-ht-k,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,6,E,curated-public-src:gc-cortis,False,True,identified,E,ref:grcop-42-lpbf-ht-elastic,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,7,nu,curated-public-src:gc-cortis,False,True,identified,nu,ref:grcop-42-lpbf-ht-elastic,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,8,sigma_y,curated-public-src:gc-cortis,False,False,identified,sigma_y,ref:grcop-42-lpbf-ht-tensile,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,9,sigma_uts,curated-public-src:gc-cortis,False,False,identified,sigma_uts,ref:grcop-42-lpbf-ht-tensile,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,10,diffusivity,tm-chen,False,True,split,diffusivity,obs:tm-lpbf-42-6|obs:tm-lpbf-42-7|obs:tm-lpbf-42-8,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+GRCop-42 AM,11,eps_th,sx-chen,False,False,split,eps_th,obs:sx-42-1|obs:sx-42-4|obs:sx-42-5|obs:sx-42-7,edde1aa58aabf819e46810374bb273eee876bf04176149e5a7914e9daacb758e
+AlSi10Mg AM,1,k,lc-akwaboa,False,False,identified,k,obs:lc-akwaboa-7,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,2,cp,lc-akwaboa,False,False,identified,cp,obs:lc-akwaboa-7,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,3,diffusivity,lc-akwaboa,False,False,identified,diffusivity,obs:lc-akwaboa-7,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,4,E,aa-adams,True,False,identified,E,obs:aa-adams-si-xy,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,5,eps_th,aa-shenton,True,False,identified,eps_th,obs:aa-shenton-si-xy,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,6,k,eos-alsi10mg,False,True,identified,k,table:eos-alsi10mg-vertical,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,7,rho,lc-akwaboa,False,True,identified,rho,obs:lc-akwaboa-7,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,8,alpha_mean,eos-alsi10mg,False,False,identified,alpha_mean,table:eos-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,9,E,lc-lehmhus,False,True,identified,E,ref:alsi10mg-lpbf-sr-0deg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,10,E,curated-public-src:lc-lehmhus,False,False,identified,E,ref:alsi10mg-lpbf-sr-0deg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,11,sigma_y,curated-public-src:lc-lehmhus,False,False,identified,sigma_y,ref:alsi10mg-lpbf-sr-0deg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,12,sigma_uts,curated-public-src:lc-lehmhus,False,False,identified,sigma_uts,ref:alsi10mg-lpbf-sr-0deg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,13,k,wu-alsi10mg,True,False,identified,k,table:wu-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,14,cp,wu-alsi10mg,True,False,identified,cp,table:wu-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,15,E,wu-alsi10mg,True,False,identified,E,table:wu-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,16,nu,wu-alsi10mg,True,False,identified,nu,table:wu-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+AlSi10Mg AM,17,alpha_model,wu-alsi10mg,True,False,identified,alpha_model,table:wu-alsi10mg,3dfb8ae285f883281de7ea42535beb9b617753b4256428618bfb024829dfcc7a
+SS316L AM,1,k,curated-public-src:bhandari,False,True,identified,k,ref:ss316l-ded-bhandari,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,2,E_dynamic,ss-bam,False,True,split,E_dynamic,obs:ss-bam-st-t-30-v-1|obs:ss-bam-st-t-30-v-2|obs:ss-bam-st-t-30-v-3,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,3,rho,ss-bam,False,True,split,rho,obs:ss-bam-st-t-30-v-1|obs:ss-bam-st-t-30-v-2|obs:ss-bam-st-t-30-v-3,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,4,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-316l-lpbf-ab,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,5,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-316l-lpbf-ab,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,6,nu,hayward-316l,False,True,identified,nu_dynamic,table:hayward-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,7,rho,bam-316l-geometry,True,False,unmapped,,,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,8,alpha_mean,assda-ss316l,True,False,identified,alpha_mean,table:assda-ss316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,9,cp,nain-316l,True,False,identified,cp,table:nain-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,10,E,nain-316l,True,False,identified,E,table:nain-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,11,nu,nain-316l,True,False,identified,nu,table:nain-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,12,alpha_model,nain-316l,True,False,identified,alpha_model,table:nain-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+SS316L AM,13,diffusivity,tm-adamczyk,False,False,identified,diffusivity,obs:tm-lens-316l,e70d6c280a668139fd58802bb7db6405b8613a04afbc305e82294196f34f1f66
+Inconel 625 AM,1,k,curated-public-src:bhandari,False,True,identified,k,ref:in625-lpbf-bhandari,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,2,E,ni-nist-2588,False,True,identified,E,obs:ni-625-b2-xy-0,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,3,sigma_y,curated-public-src:ni-625-fe,False,False,identified,sigma_y,ref:in625-lpbf-powder-1-st,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,4,sigma_uts,curated-public-src:ni-625-fe,False,False,identified,sigma_uts,ref:in625-lpbf-powder-1-st,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,5,cp,malmelov-625,True,False,identified,cp,table:malmelov-625,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,6,rho,special-metals-625,True,True,identified,rho,table:special-metals-625-nominal,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,7,E,malmelov-625,True,False,identified,E,table:malmelov-625,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,8,nu,special-metals-625,True,True,identified,nu_dynamic,table:special-metals-625,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+Inconel 625 AM,9,alpha_model,malmelov-625,True,False,identified,alpha_model,table:malmelov-625,07da93467db9512b97c0d0970ea965c86cc402a40373ccfb9b6738d474849f68
+GRCop-84 AM,1,k,curated-public-src:bhandari,False,True,split,k,ref:grcop-84-1-lpbf-bhandari|ref:grcop-84-2-lpbf-bhandari,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,2,cp,chen-84,True,True,identified,cp,table:chen-84,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,3,alpha_mean,sx-chen,False,False,split,alpha_mean,obs:sx-84-1|obs:sx-84-2,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,4,k,snp-84,True,False,identified,k,table:snp-84,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,5,cp,snp-84,True,False,identified,cp,table:snp-84,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,6,rho,snp-84,True,False,identified,rho,table:snp-84,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,7,diffusivity,tm-chen,False,True,split,diffusivity,obs:tm-lpbf-84-1|obs:tm-lpbf-84-2,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+GRCop-84 AM,8,eps_th,sx-chen,False,False,split,eps_th,obs:sx-84-1|obs:sx-84-2,83eb06959c32fd7bcb6899e656e378f8c42163ee7050741d09185455e3813949
+CuCrZr as-built,1,k,lt-kim,False,False,identified,k,obs:lt-cucrzr-lpbf-ab,ee7fc71e0d6fc46c7df89f9025909cf13156b559eba99128579c80b2cc672ffb
+CuCrZr as-built,2,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-cucrzr-lpbf-ab,ee7fc71e0d6fc46c7df89f9025909cf13156b559eba99128579c80b2cc672ffb
+CuCrZr as-built,3,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-cucrzr-lpbf-ab,ee7fc71e0d6fc46c7df89f9025909cf13156b559eba99128579c80b2cc672ffb
+CuCrZr direct aged,1,k,lt-kim,False,False,identified,k,obs:lt-cucrzr-lpbf-da,491c4f74ad65d0021a6a76e3ad87c42ea0c86d50f4c4406f007c036e704181d7
+CuCrZr direct aged,2,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-cucrzr-lpbf-da,491c4f74ad65d0021a6a76e3ad87c42ea0c86d50f4c4406f007c036e704181d7
+CuCrZr direct aged,3,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-cucrzr-lpbf-da,491c4f74ad65d0021a6a76e3ad87c42ea0c86d50f4c4406f007c036e704181d7
+CuCrZr solution annealed,1,k,lt-kim,False,False,identified,k,obs:lt-cucrzr-lpbf-sa,a6a38f3840e11af7bacd15fc5eafe3c19a00ecdf8044f7eba4372e2a24efc5ec
+CuCrZr solution annealed,2,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-cucrzr-lpbf-sa,a6a38f3840e11af7bacd15fc5eafe3c19a00ecdf8044f7eba4372e2a24efc5ec
+CuCrZr solution annealed,3,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-cucrzr-lpbf-sa,a6a38f3840e11af7bacd15fc5eafe3c19a00ecdf8044f7eba4372e2a24efc5ec
+CuCrZr solution + aged,1,k,lt-kim,False,False,identified,k,obs:lt-cucrzr-lpbf-saa,116cc9b5112d1c291b4b745bb558569f54e763623f9a6aa13eeb72b8214d4b49
+CuCrZr solution + aged,2,sigma_y,lt-kim,False,False,identified,sigma_y,obs:lt-cucrzr-lpbf-saa,116cc9b5112d1c291b4b745bb558569f54e763623f9a6aa13eeb72b8214d4b49
+CuCrZr solution + aged,3,sigma_uts,lt-kim,False,False,identified,sigma_uts,obs:lt-cucrzr-lpbf-saa,116cc9b5112d1c291b4b745bb558569f54e763623f9a6aa13eeb72b8214d4b49
+A6061-RAM2 as-built,1,E,rosito-ram2,False,True,identified,E,table:rosito-ram2,86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67
+A6061-RAM2 as-built,2,rho,rosito-ram2,True,True,identified,rho,table:rosito-ram2-cubes,86ce0e9ba794da8da5af622dcec946bd1a677a55bf3b616a850ddca47d552f67
+A6061-RAM2 T6,1,k,e3d-ram2-t6,False,True,identified,k,table:e3d-ram2-t6,a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a
+A6061-RAM2 T6,2,E_dynamic,e3d-ram2-t6,False,True,identified,E_dynamic,table:e3d-ram2-t6,a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a
+A6061-RAM2 T6,3,alpha_model,e3d-ram2-t6,True,True,identified,alpha_model,table:e3d-ram2-t6-expansion,a2e313484793f48d1462d937cc3d89e0c422d93164cbf59e69b2803f18df9c3a
+A6061-RAM2 HIP T62,1,k,wsu-ram2-t62,False,False,identified,k,table:wsu-ram2-t62,0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5
+A6061-RAM2 HIP T62,2,cp,wsu-ram2-t62,False,False,identified,cp,table:wsu-ram2-t62,0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5
+A6061-RAM2 HIP T62,3,diffusivity,wsu-ram2-t62,False,False,identified,diffusivity,table:wsu-ram2-t62,0323eaf38728ea5288eb376f0c930d734887dd97b9f4414ad3ec667e9aa8bec5
+Inconel 718 as-deposited,1,k,curated-public-src:ni-718-thermal,False,False,identified,k,ref:in718-lpbf-as-deposited,be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224
+Inconel 718 as-deposited,2,cp,curated-public-src:ni-718-thermal,False,False,identified,cp,ref:in718-lpbf-as-deposited,be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224
+Inconel 718 as-deposited,3,rho,curated-public-src:ni-718-thermal,False,False,identified,rho,ref:in718-lpbf-as-deposited,be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224
+Inconel 718 as-deposited,4,diffusivity,curated-public-src:ni-718-thermal,False,False,identified,diffusivity,ref:in718-lpbf-as-deposited,be16687f9661fa34bfc14961c4ff176d50b1b7f977e324e16a9aee03290e4224
+Inconel 718 LPBF aged,1,k,lt-weiss,False,False,identified,k,obs:in718-lpbf-aged-weiss,560d8cfccb6ea6ad946c6acbf38a83aaab912d70934366e222533071c1959923
+Inconel 718 LPBF aged,2,cp,lt-weiss,False,False,identified,cp,obs:in718-lpbf-aged-weiss,560d8cfccb6ea6ad946c6acbf38a83aaab912d70934366e222533071c1959923
+Inconel 718 LPBF aged,3,eps_th,lt-weiss,False,False,identified,eps_th,obs:in718-lpbf-aged-weiss,560d8cfccb6ea6ad946c6acbf38a83aaab912d70934366e222533071c1959923
+6061-T6,1,k,nist-cryo-src:aluminum-6061-t6,False,False,identified,k,ref:al-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,2,cp,nist-cryo-src:aluminum-6061-t6,False,False,identified,cp,ref:al-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,3,E,nist-cryo-src:aluminum-6061-t6,False,False,identified,E,ref:al-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,4,eps_th,nist-cryo-src:aluminum-6061-t6,False,False,identified,eps_th,ref:al-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,5,E,hu-6061-t6,False,False,identified,E,table:hu-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,6,cp,hu-6061-t6,False,False,identified,cp,table:hu-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,7,nu,hu-6061-t6,False,False,identified,nu,table:hu-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,8,alpha_model,hu-6061-t6,False,False,identified,alpha_model,table:hu-6061-t6,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,9,k,rong-6061,True,False,identified,k,table:rong-6061,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,10,rho,rong-6061,True,False,identified,rho,table:rong-6061,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6,11,alpha_mean,kaiser-6061,True,False,identified,alpha_mean,table:kaiser-6061,f02ebb506f2d5bdcb13e2decebc115f4135a93e2bca31a64844521b6da8c1d4b
+6061-T6511,1,E,dao-t6511,False,True,identified,E_compression,table:dao-t6511,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,2,nu,dao-t6511,False,True,identified,nu,table:dao-t6511-model,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,3,k,rong-6061,True,False,identified,k,table:rong-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,4,rho,rong-6061,True,False,identified,rho,table:rong-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,5,alpha_mean,kaiser-6061,True,False,identified,alpha_mean,table:kaiser-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,6,cp,rong-6061,True,False,identified,cp,table:rong-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,7,E,rong-6061,True,False,identified,E,table:rong-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+6061-T6511,8,alpha_model,rong-6061,True,False,identified,alpha_model,table:rong-6061,06d106656abe7336419c791fe75adc86dbfd4c1b34f7f947eba3f7fc7ad80af2
+C11000,1,k,cda-c11000,False,True,identified,k,table:cda-c11000,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,2,cp,cda-c11000,False,True,identified,cp,table:cda-c11000,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,3,rho,cda-c11000,False,True,identified,rho,table:cda-c11000,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,4,E,cda-c11000,False,True,identified,E,table:cda-c11000,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,5,k,su-etp,True,False,identified,k,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,6,cp,su-etp,True,False,identified,cp,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,7,rho,su-etp,True,False,identified,rho,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,8,E,su-etp,True,False,identified,E,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,9,nu,su-etp,True,False,identified,nu,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,10,alpha_model,su-etp,True,False,identified,alpha_model,table:su-etp,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C11000,11,alpha_mean,cda-c11000,False,False,identified,alpha_mean,table:cda-c11000,ba673f9699db112138f780ec9ac0bbda2f65626e78386ccbcc2d7697d349ebc2
+C10100,1,k,cda-c10100,False,True,identified,k,table:cda-c10100,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,2,cp,cda-c10100,False,True,identified,cp,table:cda-c10100,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,3,rho,cda-c10100,False,True,identified,rho,table:cda-c10100,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,4,E,cda-c10100,False,True,identified,E,table:cda-c10100,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,5,nu,cda-c10100,True,True,identified,nu,table:cda-c10100-calculated,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,6,k,curated-public-src:krishna-2012,False,False,identified,k,ref:c101-annealed-krishna,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,7,eps_th,nist-srm736,True,False,identified,eps_th,table:nist-srm736,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,8,alpha,nist-srm736,True,False,identified,alpha,table:nist-srm736,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,9,cp,nist-cryo-src:oxygen-free-copper,True,False,identified,cp,ref:ofhc,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+C10100,10,alpha_mean,cda-c10100,False,False,identified,alpha_mean,table:cda-c10100,43633b751506d4dc1eae38603f612415fef889dc61c9898d93c6b79ca450a323
+SS316,1,k,nist-cryo-src:stainless-steel-316,False,False,identified,k,ref:ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,2,cp,nist-cryo-src:stainless-steel-316,False,False,identified,cp,ref:ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,3,E,nist-cryo-src:stainless-steel-316,False,False,identified,E,ref:ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,4,eps_th,nist-cryo-src:stainless-steel-316,False,False,identified,eps_th,ref:ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,5,k,ss-nasa65,False,False,identified,k,obs:ss-nasa-3a,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,6,cp,outokumpu-ss316,False,True,identified,cp,table:outokumpu-ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,7,rho,outokumpu-ss316,False,True,identified,rho,table:outokumpu-ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,8,E,outokumpu-ss316,False,True,identified,E_unspecified,table:outokumpu-ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,9,alpha_mean,assda-ss316,False,False,identified,alpha_mean,table:assda-ss316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,10,E,inco-2980-316,False,True,identified,E_unspecified,table:inco-2980-316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,11,nu,inco-2978-316,False,True,identified,nu_unspecified,table:inco-2978-316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,12,k,moose-316,True,False,identified,k,table:moose-316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,13,cp,moose-316,True,False,identified,cp,table:moose-316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316,14,rho,moose-316,True,False,identified,rho,table:moose-316,ec67b87978186230e8e2d943431e3a7bdbe8cc6dd8fb63c1898061a4ec8a85d2
+SS316L,1,k,curated-public-src:eichler-2024,False,False,identified,k,ref:ss316l-rolled-eichler,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,2,E_dynamic,ss-bam,False,True,split,E_dynamic,obs:ss-bam-st-c-1|obs:ss-bam-st-c-2,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,3,rho,ss-bam,False,True,split,rho,obs:ss-bam-st-c-1|obs:ss-bam-st-c-2,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,4,k,outokumpu-ss316l,False,True,identified,k,table:outokumpu-ss316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,5,cp,outokumpu-ss316l,False,True,identified,cp,table:outokumpu-ss316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,6,E,outokumpu-ss316l,False,True,identified,E_unspecified,table:outokumpu-ss316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,7,alpha_mean,assda-ss316l,False,False,identified,alpha_mean,table:assda-ss316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,8,rho,bam-316l-sheet,True,False,unmapped,,,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,9,k,nain-316l,True,False,identified,k,table:nain-316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,10,cp,nain-316l,True,False,identified,cp,table:nain-316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,11,E,nain-316l,True,False,identified,E,table:nain-316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,12,nu,nain-316l,True,False,identified,nu,table:nain-316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+SS316L,13,alpha_model,nain-316l,True,False,identified,alpha_model,table:nain-316l,6b3290101d98a0a9a6399de489e1abcc46b1763164a562d22c1ae83930beb082
+CuCrZr,1,k,aurubis-c18150,False,True,identified,k,table:aurubis-c18150-soft,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,2,cp,aurubis-c18150,False,True,identified,cp,table:aurubis-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,3,rho,aurubis-c18150,False,True,identified,rho,table:aurubis-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,4,E,aurubis-c18150,False,True,identified,E_unspecified,table:aurubis-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,5,alpha_mean,aurubis-c18150,False,False,identified,alpha_mean,table:aurubis-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,6,k,vonka-x,False,False,identified,k,table:vonka-x,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,7,k,vonka-h,False,False,identified,k,table:vonka-h,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,8,k,vonka-a,False,False,identified,k,table:vonka-a,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,9,k,lt-umezawa,False,False,identified,k,obs:lt-cucrzr-cr20,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,10,E,lt-han,False,False,identified,E,obs:lt-cucrzr-21017,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,11,sigma_y,lt-han,False,False,identified,sigma_y,obs:lt-cucrzr-21017,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,12,sigma_uts,lt-han,False,False,identified,sigma_uts,obs:lt-cucrzr-21017,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,13,sigma_y,lt-umezawa,False,False,identified,sigma_y,obs:lt-cucrzr-cr20,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,14,sigma_uts,lt-umezawa,False,False,identified,sigma_uts,obs:lt-cucrzr-cr20,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,15,k,ferraiuolo-c18150,True,False,identified,k,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,16,cp,ferraiuolo-c18150,True,False,identified,cp,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,17,rho,ferraiuolo-c18150,True,False,identified,rho,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,18,alpha_model,ferraiuolo-c18150,True,False,identified,alpha_model,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,19,E,ferraiuolo-c18150,True,False,identified,E,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+CuCrZr,20,nu,ferraiuolo-c18150,True,False,identified,nu,table:ferraiuolo-c18150,79872c3f9567b27e39addc0b0569968a28dc169dc8af37094250c4be5a6d30d9
+Inconel 718,1,k,nist-cryo-src:inconel-718,False,False,identified,k,ref:in718-nist,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,2,eps_th,nist-cryo-src:inconel-718,False,False,identified,eps_th,ref:in718-nist,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,3,k,lt-hust,False,False,identified,k,obs:lt-in718-age-hardened,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,4,E_dynamic,lt-weston,False,False,identified,E_dynamic,obs:lt-in718-hot-rolled,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,5,nu_dynamic,lt-weston,False,False,identified,nu_dynamic,obs:lt-in718-hot-rolled,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,6,sigma_y,lt-tobler,False,False,identified,sigma_y,obs:lt-in718-forged-transverse,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,7,sigma_uts,lt-tobler,False,False,identified,sigma_uts,obs:lt-in718-forged-transverse,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,8,sigma_y,lt-ono,False,False,identified,sigma_y,obs:lt-in718-hot-forged,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,9,sigma_uts,lt-ono,False,False,identified,sigma_uts,obs:lt-in718-hot-forged,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,10,sigma_y,lt-ono-2006,False,False,identified,sigma_y,obs:lt-in718-ams5663-20k,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,11,sigma_uts,lt-ono-2006,False,False,identified,sigma_uts,obs:lt-in718-ams5663-20k,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,12,k,snp-718,False,False,identified,k,table:snp-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,13,cp,snp-718,False,False,identified,cp,table:snp-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,14,rho,snp-718,False,False,identified,rho,table:snp-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,15,E,snp-718,False,False,identified,E_unspecified,table:snp-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,16,nu,snp-718,False,False,identified,nu_unspecified,table:snp-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,17,k,failla-718,False,False,identified,k,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,18,cp,failla-718,False,False,identified,cp,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,19,rho,failla-718,False,False,identified,rho,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,20,E,failla-718,False,True,identified,E,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,21,nu,failla-718,False,True,identified,nu,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 718,22,alpha_model,failla-718,False,False,identified,alpha_model,table:failla-718,af3aa9dae3a5efedad3f7d033231c339967227c604c4648ad34ea052647e5ef0
+Inconel 625,1,k,curated-public-src:bhandari,False,True,identified,k,ref:in625-wrought-bhandari,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17
+Inconel 625,2,cp,malmelov-625,False,False,identified,cp,table:malmelov-625,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17
+Inconel 625,3,rho,special-metals-625,False,True,identified,rho,table:special-metals-625-nominal,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17
+Inconel 625,4,E,malmelov-625,False,False,identified,E,table:malmelov-625,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17
+Inconel 625,5,nu,special-metals-625,False,True,identified,nu_dynamic,table:special-metals-625,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17
+Inconel 625,6,alpha_model,malmelov-625,False,False,identified,alpha_model,table:malmelov-625,51d275e042d9328befd8ac7fb441af69ac0a98bb578335dac5ddc6760868ee17

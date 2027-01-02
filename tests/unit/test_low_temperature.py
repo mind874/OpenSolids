@@ -17,7 +17,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+# Keep the retired recipe behavior under direct regression tests for migration.
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids import observations as obs
 from opensolids._profiles import _cryo
 from opensolids._profiles._series import observed
@@ -144,7 +146,7 @@ def test_rolled_plate_thermal_marker_sequence_and_limits(db):
         }
         assert 3.5 < r.T_K * 0.93 < r.T_K * 1.07 < 60
         assert r.uncertainty is None and "Fig. 7" in r.locator
-        result = osl.get("CuCrZr").estimate("k", r.T_K, source=r.source_id)
+        result = historical.get("CuCrZr").estimate("k", r.T_K, source=r.source_id)
         assert result.row_ids == (r.row_id,) and result.value == r.value
     assert not db.find(source_id="lt-umezawa", property="k", temperature=77)
     assert not db.find(source_id="lt-umezawa", property="k", route="LPBF")
@@ -197,7 +199,7 @@ def test_formed_conductor_never_supplies_a_thermal_point(db):
         for r in db.find(source_id="lt-han", temperature=295)
     )
     assert not db.find(property="k", source_id="lt-han")
-    copper = osl.get("CuCrZr")
+    copper = historical.get("CuCrZr")
     assert copper.E(77, units="GPa") == 134
     assert copper.sigma_y(77, units="MPa") == 655
     result = copper.estimate("sigma_y", 77, source="lt-umezawa")
@@ -247,14 +249,14 @@ def test_718_age_hardened_transport_and_all_review_holds(db):
                 and rho.value_SI == 1.077e-6
                 and lorenz.value_SI == 1.29e-7
             )
-        trace = osl.get("IN718").estimate("k", t, source="lt-hust")
+        trace = historical.get("IN718").estimate("k", t, source="lt-hust")
         assert trace.row_ids == (k.row_id,) and trace.input_basis == ("published_fit",)
 
 
 def test_elastic_relations_and_dynamic_only(db):
     (group,) = db.discover(source_id="lt-weston")
     assert len(group.temperatures_K) == 22
-    metal = osl.get("IN718")
+    metal = historical.get("IN718")
     for t in group.temperatures_K:
         rows = db.find(source_id="lt-weston", temperature=t)
         for r in rows:
@@ -283,7 +285,7 @@ def test_elastic_relations_and_dynamic_only(db):
     assert metal.estimate("nu_dynamic", 77).value == 0.2969
     assert metal.estimate("E_dynamic", 75).basis_K == (70, 77)
     for name in ("IN718", "IN718 AM"):
-        profile = osl.get(name)
+        profile = historical.get(name)
         for key in ("nu", "E"):
             with pytest.raises(osl.NoEstimateError):
                 profile.estimate(key, 77)
@@ -313,7 +315,7 @@ def test_elastic_relations_and_dynamic_only(db):
 )
 def test_forged_coupon_means_keep_repeats_and_exclude_blank(db, t, proof, ultimate):
     for key, expected in (("sigma_y", proof), ("sigma_uts", ultimate)):
-        trace = osl.get("IN718").estimate(key, t, units="MPa")
+        trace = historical.get("IN718").estimate(key, t, units="MPa")
         rows = trace.records()
         assert tuple(r.value for r in rows) == expected
         assert len({r.specimen_id for r in rows}) == len(expected)
@@ -343,7 +345,7 @@ def test_forged_coupon_means_keep_repeats_and_exclude_blank(db, t, proof, ultima
 
 def test_strength_support_is_exact_and_preserves_native_units(db):
     T = UREG.Quantity(-195, "degC")
-    printed = osl.get("IN718 AM")
+    printed = historical.get("IN718 AM")
     record = db.get(property="sigma_y", temperature=T, route="LP-DED")
     assert record.T_K == 78.15
     assert record.original["temperature"] == "-195"
@@ -371,7 +373,7 @@ def test_strength_support_is_exact_and_preserves_native_units(db):
         ("CuCrZr", (4.2, 76, 78.15, 298.15)),
         ("CuCrZr AM", (4, 76, 77.1, 78.15)),
     ):
-        profile = osl.get(name)
+        profile = historical.get(name)
         for key in ("sigma_y", "sigma_uts"):
             for t in absent:
                 with pytest.raises(osl.NoEstimateError):
@@ -423,7 +425,7 @@ def test_sheet_profiles_are_estimates_with_disjoint_treatment_and_bounded_suppor
     source, bounds, k20, k77
 ):
     for name in ("CuCrZr", "CuCrZr AM"):
-        m = osl.get(name)
+        m = historical.get(name)
         for t, y in ((20, k20), (77, k77)):
             trace = m.estimate("k", t, source=source)
             assert trace.value == y and trace.units == "W/(m*K)"
@@ -453,8 +455,8 @@ def test_sheet_profiles_are_estimates_with_disjoint_treatment_and_bounded_suppor
 
 
 def test_defaults_and_explicit_choice_are_different_operations():
-    copper = osl.get("CuCrZr")
-    printed = osl.get("CuCrZr AM")
+    copper = historical.get("CuCrZr")
+    printed = historical.get("CuCrZr AM")
     assert copper.estimate("k", 4.99).source.identifier == "lt-umezawa"
     assert copper.estimate("k", 5).source.identifier == "vonka-x"
     assert copper.estimate("k", 77).value == 246
@@ -469,7 +471,7 @@ def test_defaults_and_explicit_choice_are_different_operations():
         for m in (copper, printed):
             with pytest.raises(osl.NoEstimateError):
                 m.estimate(key, 4)
-    for m in (osl.get("IN718"), osl.get("IN718 AM")):
+    for m in (historical.get("IN718"), historical.get("IN718 AM")):
         for t in (6, 7, 20, 77, 275):
             trace = m.estimate("k", t, source=NIST)
             if m.name.endswith("AM") and t < 181:
@@ -492,25 +494,26 @@ def test_defaults_and_explicit_choice_are_different_operations():
         with pytest.raises(osl.NoEstimateError):
             m.k(4, source=NIST)
     with pytest.raises(osl.NoEstimateError):
-        osl.get("IN718").k(4)
+        historical.get("IN718").k(4)
 
 
-def test_low_temperature_cli_discovery_hold_and_proxy(capsys):
+def test_low_temperature_cli_discovery_hold_and_no_proxy(capsys):
     def run(*args):
         assert main(list(args)) == 0
         out = capsys.readouterr()
         assert not out.err
         return json.loads(out.out)
 
-    query = ("get", "CuCrZr AM", "--property", "k", "--temperature", "77")
+    query = ("get", "obs:lt-cucrzr-lpbf-da", "--property", "k", "--temperature", "77")
     direct = run(*query)
     assert direct["value"] == 258.3 and not direct["proxy"]
     assert direct["source"]["identifier"] == "lt-kim" and direct["input_basis"] == [
         "derived"
     ]
-    proxy = run(*query, "--source", "vonka-x")
-    assert proxy["proxy"] and proxy["input_basis"] == ["chart_estimate"]
-    assert proxy["source"]["identifier"] == "vonka-x"
+    assert main([*query, "--source", "vonka-x"]) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == "MaterialUnavailableError"
+    assert main(["get", "CuCrZr AM", "--property", "k", "--temperature", "77"]) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == "AmbiguousMaterialError"
     (group,) = run(
         "observations",
         "--low-temperature",
@@ -550,8 +553,12 @@ def test_low_temperature_cli_discovery_hold_and_proxy(capsys):
 def test_lpbf_treatment_profiles_match_blocks_and_bars_without_merging_specimens(
     db, code, alias, name, k20, k77, ys, ys_err, uts, uts_err
 ):
-    m = osl.get("CuCrZr " + name)
-    assert m is osl.get("CuCr1Zr LPBF " + alias) is osl.get("CuCrZr AM " + alias)
+    m = historical.get("CuCrZr " + name)
+    assert (
+        m
+        is historical.get("CuCr1Zr LPBF " + alias)
+        is historical.get("CuCrZr AM " + alias)
+    )
     assert m.process == "AM" and set(m.available_properties(77)) == {
         "k",
         "sigma_y",
@@ -620,9 +627,9 @@ def test_lpbf_treatment_profiles_match_blocks_and_bars_without_merging_specimens
 
 
 def test_generic_lpbf_prioritizes_one_treatment_and_preserves_temperature_support(db):
-    printed = osl.get("CuCrZr AM")
-    assert printed is osl.get("CuCrZr LPBF") is osl.get("CuCr1Zr AM")
-    da = osl.get("CuCrZr direct aged")
+    printed = historical.get("CuCrZr AM")
+    assert printed is historical.get("CuCrZr LPBF") is historical.get("CuCr1Zr AM")
+    da = historical.get("CuCrZr direct aged")
     for t in (8, 20, 40, 58.5, 77, 90, 111, 200, 291, 293):
         for k, r in da.at(t).items():
             p = printed.estimate(k, t)
@@ -638,11 +645,11 @@ def test_generic_lpbf_prioritizes_one_treatment_and_preserves_temperature_suppor
     with pytest.raises(osl.NoEstimateError):
         printed.k(math.nextafter(8, 0), source="lt-kim")
     with pytest.raises(osl.NoEstimateError):
-        osl.get("CuCrZr").k(77, source="lt-kim")
+        historical.get("CuCrZr").k(77, source="lt-kim")
 
 
 def test_316l_cold_strength_is_separate_from_316_and_conventional_product(db):
-    steel = osl.get("316L AM")
+    steel = historical.get("316L AM")
     for prop, value, error in [("sigma_y", 753, 20), ("sigma_uts", 1103, 45)]:
         trace = steel.estimate(prop, 77, units="MPa")
         (r,) = trace.records()
@@ -661,7 +668,7 @@ def test_316l_cold_strength_is_separate_from_316_and_conventional_product(db):
             assert r.history["offset_pct"] == 0.2
         for m in ("316", "316L"):
             with pytest.raises(osl.NoEstimateError):
-                osl.get(m).estimate(prop, 77)
+                historical.get(m).estimate(prop, 77)
         with pytest.raises(osl.NoEstimateError):
             steel.estimate(prop, 77.1)
     assert not db.find(material="SS316") and not db.find(
@@ -697,7 +704,7 @@ def test_tobler_fracture_toughness_stays_in_observations_with_geometry_flags(db)
         assert r.history["orientation"] == "TS" and r.history["thickness_mm"] == 25.4
         assert "Table 2" in r.locator and r.uncertainty is None
     for key in ("IN718", "IN718 AM"):
-        assert "fracture_toughness" not in osl.get(key).describe()["properties"]
+        assert "fracture_toughness" not in historical.get(key).describe()["properties"]
 
 
 @pytest.mark.parametrize(
@@ -707,7 +714,7 @@ def test_tobler_fracture_toughness_stays_in_observations_with_geometry_flags(db)
 def test_ono_hot_forging_keeps_exact_stresses_and_a_separate_panel(
     db, temp, proof, ultimate
 ):
-    profile = osl.get("IN718")
+    profile = historical.get("IN718")
     for key, value in (("sigma_y", proof), ("sigma_uts", ultimate)):
         result = profile.estimate(key, temp, source="lt-ono", units="MPa")
         (row,) = result.records()
@@ -739,7 +746,7 @@ def test_ono_hot_forging_keeps_exact_stresses_and_a_separate_panel(
             with pytest.raises(osl.NoEstimateError):
                 profile.estimate(key, temp, source="lt-tobler")
         with pytest.raises(osl.NoEstimateError):
-            osl.get("IN718 AM").estimate(key, temp, source="lt-ono")
+            historical.get("IN718 AM").estimate(key, temp, source="lt-ono")
         for t in (76.5, math.nextafter(temp, 0), math.nextafter(temp, math.inf)):
             with pytest.raises(osl.NoEstimateError):
                 profile.estimate(key, t, source="lt-ono")
@@ -767,7 +774,7 @@ def test_ono_20k_keeps_only_new_averages_and_never_borrows_for_printed_alloy(db)
         assert r.history["solution_treatment_K"] == 1233 and "aging_K" not in r.history
         assert r.history.get("offset_pct") == (0.2 if r.property == "sigma_y" else None)
         assert r.source.doi == "10.14822/kjsass.54.632_259" and "Table 1" in r.locator
-    metal = osl.get("IN718")
+    metal = historical.get("IN718")
     for key in ("sigma_y", "sigma_uts"):
         point = metal.estimate(key, 20, units="MPa")
         assert point.value == expected[key][0] and point.source.identifier == source
@@ -783,7 +790,7 @@ def test_ono_20k_keeps_only_new_averages_and_never_borrows_for_printed_alloy(db)
                 metal.estimate(key, t, source=source)
         for name in ("IN718 AM", "IN718 LPBF aged"):
             with pytest.raises(osl.NoEstimateError):
-                osl.get(name).estimate(key, 20)
+                historical.get(name).estimate(key, 20)
 
 
 def test_drawn_wires_are_separate_specimen_histories_and_keep_error_units(db):
@@ -813,7 +820,10 @@ def test_drawn_wires_are_separate_specimen_histories_and_keep_error_units(db):
             assert row.uncertainty_SI == (1e9 if prop == "E" else 1e6) * error
             assert ("exact aging duration unresolved" in row.flags) == (code == "CCZS")
             assert (row.method == "tensile_unload_reload") == (prop == "E")
-            assert osl.get("CuCrZr").estimate(prop, 77).source.identifier == "lt-han"
+            assert (
+                historical.get("CuCrZr").estimate(prop, 77).source.identifier
+                == "lt-han"
+            )
     assert not db.find(source_id="lt-niu", property="k")
 
 
@@ -842,9 +852,9 @@ def test_drawn_wires_are_separate_specimen_histories_and_keep_error_units(db):
 def test_printed_718_replays_one_aged_slm_build_without_bulk_substitution(
     db, key, lo, hi, unit, expected, basis
 ):
-    aged = osl.get("IN718 LPBF aged")
-    assert osl.get("IN718 CryoMaK") is osl.get("718 SLM aged") is aged
-    printed = osl.get("IN718 AM")
+    aged = historical.get("IN718 LPBF aged")
+    assert historical.get("IN718 CryoMaK") is historical.get("718 SLM aged") is aged
+    printed = historical.get("IN718 AM")
     result = aged.estimate(key, 77)
     assert result.basis_K == basis and result.units == unit
     assert result.source.identifier == "lt-weiss" and not result.proxy
@@ -854,7 +864,7 @@ def test_printed_718_replays_one_aged_slm_build_without_bulk_substitution(
     assert result.value == pytest.approx(expected, rel=2e-14)
     assert printed.estimate(key, 77).row_ids == result.row_ids
     assert printed.estimate(key, 77, source="lt-weiss").row_ids == result.row_ids
-    assert osl.get("IN718").estimate(key, 77).source.identifier != "lt-weiss"
+    assert historical.get("IN718").estimate(key, 77).source.identifier != "lt-weiss"
     points = result.records()
     assert tuple(p.T_K for p in points) == basis
     assert all(not r.held and r.condition.route == "LPBF" for r in points)
@@ -887,8 +897,8 @@ def test_printed_718_replays_one_aged_slm_build_without_bulk_substitution(
 
 
 def test_weiss_markers_units_and_separate_strain_zeros(db):
-    metal = osl.get("IN718 AM")
-    aged = osl.get("IN718 LPBF aged")
+    metal = historical.get("IN718 AM")
+    aged = historical.get("IN718 LPBF aged")
     assert set(aged.available_properties()) == {"cp", "eps_th", "k"}
     assert aged.at(3.23) == {} and set(aged.at(182)) == {"cp", "eps_th"}
     assert set(aged.at(271)) == {"eps_th"}

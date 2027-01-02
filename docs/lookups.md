@@ -4,51 +4,29 @@
 
 | What do you need? | Where to start |
 | --- | --- |
-| A first estimate with a source | [Profile and proxy](#start-broad-then-inspect-the-evidence) |
+| A value with its condition and source | [Selection](#start-broad-then-inspect-the-evidence) |
 | A published value for a specific heat treatment | [CuCrZr at 25 °C](#check-an-exact-condition) |
 | A test method, specimen or review decision | [Inconel 718 at 800 °C](#check-availability-before-calculating) |
 | JSON for a script | [Command line](#command-line) |
 
 ## Start broad, then inspect the evidence
 
-`osl.get` selects a **preliminary profile**. Each property can have a different test, treatment or source. For example, the [6061 AM profile](../materials/profiles/6061-am.md) has a printed density estimate. Its conductivity at 300 K comes from a 6061-T6 fit with no specified manufacturing route.
+`osl.conditions` finds alternatives. `osl.get` requires one condition. Filter by process, treatment or study, then reuse the returned object. [6061](../materials/profiles/al6061.md) and [modified RAM2](../materials/profiles/a6061-ram2.md) have separate lists.
 
 ```python
 import opensolids as osl
 
-al = osl.get("6061 AM")
-print(al.available_properties(300))
+for option in osl.conditions("CuCrZr", process="LPBF"):
+    print(option.id, option.state)
 
-result = al.estimate("k", 300)
-print(result.value, result.units)
-print(result.source.material, result.source.url)
-print(result.proxy)       # Why another condition was used
+part = osl.get("obs:lt-cucrzr-lpbf-da")
+result = part.estimate("k", 77)
+print(part.id, result.value, result.units)
+print(result.source.url, result.source.locator)
+print(result.records())
 ```
 
-The [T6](../materials/profiles/6061-t6.md), [T6511](../materials/profiles/6061-t6511.md) and [modified RAM2](../materials/profiles/a6061-ram2.md) profiles have separate inputs. A plain `6061` lookup starts at T6. Use `osl.profiles(process="AM")` to list printed options.
-
-### Units, sources and treatments
-
-```python
-import opensolids as osl
-
-# Request specific units or see every available value at one temperature.
-d = osl.get("RAM2").diffusivity(300, units="mm^2/s")
-values = osl.get("CuCrZr AM").at(500)
-
-# Fix the source for a calculation or inspect the source behind an estimate.
-k = osl.get("6061 AM").estimate("k", 300, source="rong-6061")
-e = osl.get("316L AM").estimate("E", 500, units="GPa")
-print(k.value, e.value, e.source)
-
-# Find heat treatments and orientations, or inspect tests including review holds.
-conditions = osl.search("IN625", route="LPBF")
-observations = osl.observations.bundled().find(material="SS316L")
-```
-
-Plain numbers mean kelvin. Profiles default to 298.15 K. A value can change source as temperature changes. Use [one source for a sweep](profiles.md#stay-with-one-dataset) when you need comparable values. [How estimates work](profiles.md) covers interpolation, room assumptions and missing values.
-
-[Trace a sweep](profiles.md#trace-a-temperature-sweep) for a source at each temperature. The [plot gallery](../examples/plots.md) shows how to keep studies separate and display a gap.
+Plain numbers mean kelvin. Check temperature support before running a [sweep](profiles.md). A missing point stays missing. See the [plot gallery](../examples/plots.md) for comparisons of independent studies.
 
 ## Check an exact condition
 
@@ -127,9 +105,10 @@ Numeric test temperatures use absolute kelvin. Pass a single Pint quantity for o
 ```sh
 opensolids profiles --process AM
 opensolids profiles --process conventional
-opensolids sweep "GRCop-42" k 200 250 400 --missing none
-opensolids get "6061 AM" --temperature 300 --property k
-opensolids get "RAM2" --describe
+opensolids sweep obs:lt-cucrzr-lpbf-da k 200 250 400 --missing none
+opensolids get obs:lt-cucrzr-lpbf-da --temperature 77 --property k
+opensolids get ref:in718-nist --describe
+opensolids check-coverage obs:lt-cucrzr-lpbf-da --range 8 293 --properties k cp
 opensolids coverage "SS316L AM" --property sigma_y --temperature 600 --temperature-unit degC
 opensolids search IN625 --route LPBF --property k --temperature 298.15
 opensolids describe cucrzr-lpbf-dat-zheng

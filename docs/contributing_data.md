@@ -10,16 +10,18 @@ Start with one source, one condition and one property definition. Preserve what 
 | Conflicting units, identity, table cells, test history or status | Hold with a stable reason and supporting locator, or keep outside distribution if rights are unresolved | Inspect the disagreement where distribution permits. A held record cannot be a numerical reference. |
 | Reviewed property with an explicit numerical temperature and a reproducible source cell | A discrete reference in a numerical provider | Evaluate the exact published coordinates. A singleton is valid. |
 | Published equation with reviewed coefficients, units, branch convention and independent controls | A continuous reference, currently limited to [NIST](nist.md) in the release packs | Evaluate strictly within the intersection of supported data and equation intervals. |
-| Selected unheld data, a published simulation input, a derived value or a same-alloy approximation | Explicitly reviewed [profile](profiles.md) with its actual basis | Make preliminary comparisons. Never silently substitute it for a test. |
+| Unheld reported measurements or derived values, manufacturer limits and explicit simulation inputs | A distinct [condition](profiles.md) with support, limitations and traceable basis | Compare the exact histories. Treat models and specification limits separately. |
 | Unconfirmed grade, inferred condition or unresolved source terms | Separate research record | Investigate before including any values. |
 
 A chart marker inherits the precision of the chart and its calibration. Record page, panel, marker identity, axis transforms, control points and residuals. Keep digitization error separate from experimental scatter. An isolated room-temperature label remains `RT`. A missing test temperature remains `unknown`. A furnace setting, heat treatment or pretest temperature does not identify a specimen’s test temperature.
 
-## Adding a preliminary profile
+## Adding a condition
 
-Keep the source records separate. Add an ordered recipe to [the profile library](../src/opensolids/_profiles/), then register its name, aliases, process, related profile and illustration. Preserve the true source material, route, condition, test method, locator and units. State why a proxy is relevant and what the transfer leaves unresolved. Document any assumed room value. A nominal value has no test coordinate. Only explicitly ordered inputs from a compatible series may interpolate. Never connect unrelated builds or interpolate strength setpoints.
+Register an immutable ID with the [condition catalog](../src/opensolids/_conditions/_catalog.py). Reuse the reference provider or observation pack for existing evidence. For independent sources, follow [the study format](../src/opensolids/_conditions/_publication.py). Include a source fingerprint, original units, rights statement and locator. Record order and parameters for every known processing step. Preserve unknowns. Keep surface state separate from thermal history. Never modify frozen historical recipes to feed a new condition.
 
-Check every transcription independently, including any unit conversion, source terms and group selection. Add controls in [the profile tests](../tests/unit/test_profiles.py). Review the change to each profile before running `python tools/profile_gate.py --write`. Rebuild the [notices](../tools/notices.py), [gallery pages](../tools/profile_catalog.py) and [offline explorer](../tools/catalog_explorer.py), then run the [release checks](release.md). A new revision pin records an agreed recipe. It cannot validate source accuracy.
+Publish one dataset per property and support segment. Document compatibility for every contributing group. Changing direction, heat, treatment schedule, specimen form or otherwise unverified material history needs a separate ID. A common trade name alone is insufficient. Do not derive a regression through gaps, substitute a reference temperature for a room label or convert statistical limits into typical measurements.
+
+Add independent controls to [the verification tool](../tools/verify_studies.py) and [tests](../tests/unit/test_conditions.py). Check source terms, coordinate conversions, adjacent floating-point temperatures, vector equivalence, plotted domains and export round trips. After review, refresh the catalog pin with `python tools/condition_gate.py --write` and rebuild the [exports](../materials/README.md#rebuild) and notices. Review the changes to the [matrix](../materials/condition_coverage.csv).
 
 ## Capture the evidence
 

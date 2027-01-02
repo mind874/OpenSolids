@@ -2,7 +2,7 @@
 
 # Reference properties by material
 
-OpenSolids 0.8.0 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
+OpenSolids 0.9.0 · 81 conditions or fits · 130 property records · 460 exact points · 21 source records
 
 **All temperatures are in kelvin.** Brackets denote closed intervals. Other values are individual setpoints. The [point file](reference_points.csv) retains the original units, locators and uncertainty types. Check the [catalog](canonical_materials.csv) for the processing history and geometry. These are reference data without a design basis.
 
@@ -12,7 +12,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## 15-5, H1150
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [15-5, H1150](profiles/15-5-h1150.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -20,7 +20,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## 17-4, H1150
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [17-4, H1150](profiles/17-4-h1150.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -28,7 +28,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## Al6061-T6
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [6061-T6](profiles/6061-t6.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [Al6061](profiles/al6061.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -55,7 +55,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## AlSi10Mg
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [AlSi10Mg AM](profiles/alsi10mg-am.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [AlSi10Mg](profiles/alsi10mg.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -71,7 +71,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## C101
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [C10100](profiles/c10100.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [C10100](profiles/c10100.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -79,7 +79,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## CuCrZr
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [CuCrZr AM](profiles/cucrzr-am.md) · [CuCrZr as-built](profiles/cucrzr-as-built.md) · [CuCrZr direct aged](profiles/cucrzr-direct-aged.md) · [CuCrZr solution annealed](profiles/cucrzr-solution-annealed.md) · [CuCrZr solution + aged](profiles/cucrzr-solution-aged.md) · [CuCrZr](profiles/cucrzr.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [CuCrZr](profiles/cucrzr.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -91,7 +91,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## GRCop-42
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [GRCop-42 AM](profiles/grcop-42-am.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [GRCop-42](profiles/grcop-42.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -115,7 +115,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## GRCop-84
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [GRCop-84 AM](profiles/grcop-84-am.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [GRCop-84](profiles/grcop-84.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -124,7 +124,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## Hastelloy X
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [Hastelloy X](profiles/hastelloy-x.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -134,7 +134,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## Haynes 230
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [Haynes 230](profiles/haynes-230.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -144,7 +144,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## Haynes 282
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [Haynes 282](profiles/haynes-282.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -152,7 +152,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## IN625
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [Inconel 625 AM](profiles/inconel-625-am.md) · [Inconel 625](profiles/inconel-625.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [IN625](profiles/in625.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -174,7 +174,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## IN718
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [Inconel 718 AM](profiles/inconel-718-am.md) · [Inconel 718 as-deposited](profiles/inconel-718-as-deposited.md) · [Inconel 718 LPBF aged](profiles/inconel-718-lpbf-aged.md) · [Inconel 718](profiles/inconel-718.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [IN718](profiles/in718.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -210,7 +210,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## IN939
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [IN939](profiles/in939.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -218,7 +218,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## JBK-75
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [JBK-75](profiles/jbk-75.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -226,7 +226,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## NASA HR-1
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [NASA HR-1](profiles/nasa-hr-1.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -234,7 +234,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## OFHC
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [OFHC](profiles/ofhc.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -248,7 +248,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## SS304
 
-[↑ All families](#reference-properties-by-material)
+[↑ All families](#reference-properties-by-material) · Material conditions · [SS304](profiles/ss304.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -259,7 +259,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## SS316
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [SS316](profiles/ss316.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [SS316](profiles/ss316.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |
@@ -270,7 +270,7 @@ Measured and calculated values are kept separate. An empty uncertainty field mea
 
 ## SS316L
 
-[↑ All families](#reference-properties-by-material) · Estimate profiles — [SS316L AM](profiles/ss316l-am.md) · [SS316L](profiles/ss316l.md)
+[↑ All families](#reference-properties-by-material) · Material conditions · [SS316L](profiles/ss316l.md)
 
 | Property and unit | Condition, origin, source and temperatures (K) |
 | --- | --- |

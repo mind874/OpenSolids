@@ -25,7 +25,7 @@ cp = wall.cp(T, source=source)
 rho = wall.rho(T, source=source)
 ```
 
-[![Conductivity for as-deposited Inconel 718 with the first CSV row highlighted](../docs/assets/plots/718-conductivity.svg)](../materials/profiles/inconel-718-as-deposited.md#temperature-plots)
+[![Conductivity for as-deposited Inconel 718 with the first CSV row highlighted](../docs/assets/plots/718-conductivity.svg)](../materials/profiles/in718.md#am)
 
 Redrawn from [Arrizubieta et al., Table A1](https://doi.org/10.3390/app15031372) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The profile covers 323.15 to 1173.15 K, excluding the disputed 1000 °C row. The tests used different specimens. The first row is a published point. The 500 K row is an estimate between two points.
 
@@ -46,7 +46,7 @@ For a different process, [choose a profile](../materials/profiles/README.md) and
 
 [![Calculated free extension of 100 mm samples of GRCop-42 and GRCop-84 at reported temperatures up to 850 °C.](../docs/assets/plots/grcop-expansion.svg)](plots.md#free-expansion)
 
-Compare two grades using [mean expansion coefficients](plots.md#free-expansion) from [Chen et al., Appendix A](https://doi.org/10.1016/j.mtcomm.2023.106665) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Run the calculation offline or open the [CSV](../docs/assets/tables/grcop-expansion.csv). The [plot gallery](plots.md) includes seven more examples with source links and Python calls.
+Compare two grades using [mean expansion coefficients](plots.md#free-expansion) from [Chen et al., Appendix A](https://doi.org/10.1016/j.mtcomm.2023.106665) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Run the calculation offline or open the [CSV](../docs/assets/tables/grcop-expansion.csv). The [plot gallery](plots.md) includes more examples with source links and Python calls.
 
 ```sh
 python examples/17_free_expansion.py > extension.csv
@@ -56,23 +56,26 @@ python examples/17_free_expansion.py > extension.csv
 
 | Goal | Example |
 | --- | --- |
+| Check a solver mesh and restore the same conductivity curve | [21 · Solver integration](21_solver.py) |
+| Compare 12 sequential builds without assuming independent batches | [23 · Build variation](23_build_variation.py) · [Plot](plots.md#grcop-build-variation) |
+| Inspect true stress, fatigue and rupture by specimen | [22 · Mechanical tests](22_mechanical_tests.py) |
 | Plot a conductivity sweep with two sources and a gap | [16 · Plot a sweep](16_plot_sweep.py) |
 | Get all 568 cold and companion records with conditions, SI units and review holds | [20 · CSV and SQLite export](20_export_low_temperature.py) · [SQL example](../docs/low_temperature.md#csv-and-sqlite) · [CSV](../materials/low_temperature.csv) |
 | Compare printed and conventional CuCrZr, IN718 conductivity and cold tensile tests | [19 · Cryogenic CSV export](19_cryogenic_properties.py) · [Guide](../docs/low_temperature.md) · [Plots](plots.md#printed-cucrzr) |
 | Trace a diffusivity mean to its inputs | [18 · GRCop and 316L CSV export](18_diffusivity_inputs.py) · [Plots](plots.md#grcop-diffusivity) |
 | Calculate free extension from the reference temperature | [17 · Free expansion](17_free_expansion.py) |
 | Export conductivity, specific heat and density for a thermal model | [15 · Temperature sweep](15_temperature_sweep.py) |
-| Find an alloy, compare typical values at one temperature and identify borrowed data | [14 · Material profiles](14_material_profiles.py) |
+| Find an alloy and compare individual treatments | [14 · Material profiles](14_material_profiles.py) |
 | Evaluate a NIST fit and read a measured modulus with its reported spread | [01 · Quickstart](01_quickstart.py) |
 | Supply absolute Celsius, change output units and inspect the temperature actually used | [02 · Units and policies](02_units_and_policies.py) |
 | Select CuCrZr by route and trace a single conductivity to its table | [03 · Search and provenance](03_search_and_provenance.py) |
 | Check which exact conditions support a comparison at the same temperature | [04 · Availability by temperature](04_regen_trade_study.py) |
-| Inspect all eighteen observation packs, compare test methods and follow the inputs of a derived result | [08 · Specimen observations](08_database_workflows.py) |
+| Inspect all twenty-five observation packs, compare test methods and follow the inputs of a derived result | [08 · Specimen observations](08_database_workflows.py) |
 | Recheck numerical point units, temperatures, uncertainty conversions and fit endpoints | [11 · Verification](11_verify_units_and_sanity.py) |
 | Export the reference catalog | [12 · Material catalog](12_export_material_catalog.py) |
 | Trace every bundled observation family, hold reason and corresponding reference conditions, plus C101 and GRCop-42 | [13 · Source audit](13_audit_focus_material_sources.py) |
 
-For a quick comparison, [pick a profile](../materials/profiles/README.md) and call `osl.get("CuCrZr AM").k(500)`. A profile result is an estimate. See [how it selects a dataset](../docs/profiles.md).
+For a quick comparison, [choose a condition](../materials/profiles/README.md) and call `osl.get("obs:lt-cucrzr-lpbf-da").k(77)`. See [selection and support](../docs/profiles.md).
 
 **For a reference, choose the condition before the temperature.** For example, a single AlSi10Mg condition has different support for yield strength and Young’s modulus.
 
@@ -139,7 +142,7 @@ for rate in rates:
 
 The EB-DED grade identifies the **feed wire**. The paper gives no local grade certificate for the deposit. The upper copper result carries a direction hold. The rolled 316L minimum rate at 650 °C and 200 MPa carries an acquisition-gap hold. The measured rupture is retained. Querying the generic `c110-am` identity supplies no property model.
 
-**Avoid double counting.** The eighteen packs have 3,161 distinct row IDs including 276 held results, across 204 conditions from 50 source records. Of these, 2,402 also occur in the optional 5,720-row archive. The other 759 comprise three held ETP copper indentation pressures, four supplemental tests, 184 [thermomechanical results](../docs/thermomechanical_observations.md) and 568 [low-temperature and companion records](../docs/low_temperature.md). Use [`observations.reviewed_research(path)`](../docs/observations.md#optional-local-research-database) for a single view with 6,479 distinct IDs and current review decisions. The historical index retains its earlier holds. Preserve source and data revisions when exporting. Different row IDs can still refer to the same specimen or publication.
+**Avoid double counting.** The twenty-five packs have 4,566 distinct row IDs including 294 held results, across 234 conditions from 59 source records. Of these, 2,402 also occur in the optional 5,720-row archive. The other 2,164 comprise three held ETP copper indentation pressures, four supplemental tests, 508 elevated-temperature aluminum results, 252 NASA copper results, 413 DLR stress–strain readings, 117 copper fatigue cases, 25 forged 718 high-cycle tests, 32 NASA nickel tests, 58 surface tests, 184 [thermomechanical results](../docs/thermomechanical_observations.md) and 568 [low-temperature and companion records](../docs/low_temperature.md). Use [`observations.reviewed_research(path)`](../docs/observations.md#optional-local-research-database) for a single view with 7,884 distinct IDs and current review decisions. The historical index retains its earlier holds. Preserve source and data revisions when exporting. Different row IDs can still refer to the same specimen or publication.
 
 ## Recreate the figures
 
@@ -162,9 +165,9 @@ python examples/12_export_material_catalog.py
 | [All bundled observations by source and method](../docs/assets/plots/observation_methods.png)<br>Script [09](09_plot_focus_materials.py) | [Temperature labels, holds and counts](../docs/assets/data/observation_methods.csv) |
 | [6061-T6 from two independent sources](../docs/assets/plots/al6061_multidatabase.png)<br>Script [10](10_plot_multidatabase_6061.py) | [NIST conductivity](../docs/assets/data/al6061_nist_k.csv) and [NACA rod yield](../docs/assets/data/al6061_naca_sigma_y.csv) |
 
-- [Coverage](../docs/assets/data/focus_materials_coverage.csv) includes reference records, unavailable identities and eighteen separate observation packs. Each line identifies a condition with its grade, route and revision. The nineteen property columns show the model type, temperature kind of the unheld observations or a status of held or missing. `all_properties` includes additional properties and held records. `observation_count` includes `held_count`.
-- The methods figure counts each observation once by source, family, route and method. Across the eighteen packs, 1,811 unheld results have numeric temperatures, 933 have RT labels and 141 have unknown temperatures. A row with multiple hold reasons contributes one held count and stays outside the unheld temperature columns. AM Bench’s 744 results come from 93 miniature bars with eight properties each. Results on the same bar are related. Both the methods and coverage CSVs store `hold_reasons` as a JSON object keyed by rule, or a blank for no holds.
-- The [cell table](../docs/assets/data/focus_material_plot_status.csv) separates unheld counts and row IDs from held counts, IDs and reasons. Each cell retains its revision where available, and observations carry the applicable flags. `exact_K` lists distinct numerical setpoints. Multiple observations may share a temperature. RT and unknown test temperatures have their own counts. The reference panel distinguishes a missing T6511 extrusion model from observations on plate and flat bar. Slope is the bare coupon’s apparent tensile modulus. Life and Rate are creep rupture time and minimum creep rate. Cycles and Rev. include right-censored runouts. Rev. counts reversals. Comp. is compressive yield. Counts can span multiple stresses. The α and α avg columns separate provisional local slopes from mean coefficients referenced to 20 °C.
+- [Coverage](../docs/assets/data/focus_materials_coverage.csv) includes reference records, unavailable identities and twenty-five separate observation packs. Each line identifies a condition with its grade, route and revision. The 22 property columns show the model type, temperature kind of the unheld observations or a status of held or missing. `all_properties` includes additional properties and held records. `observation_count` includes `held_count`.
+- The methods figure counts each observation once by source, family, route and method. Across the twenty-five packs, 3,192 unheld results have numeric temperatures, 933 have RT labels and 147 have no single numeric temperature or RT label. A row with multiple hold reasons contributes one held count and stays outside the unheld temperature columns. AM Bench’s 744 results come from 93 miniature bars with eight properties each. Results on the same bar are related. Both the methods and coverage CSVs store `hold_reasons` as a JSON object keyed by rule, or a blank for no holds.
+- The [cell table](../docs/assets/data/focus_material_plot_status.csv) separates unheld counts and row IDs from held counts, IDs and reasons. Each cell retains its revision where available, and observations carry the applicable flags. `exact_K` lists distinct numerical setpoints. Multiple observations may share a temperature. RT and unknown test temperatures have their own counts. The reference panel distinguishes a missing T6511 extrusion model from observations on plate and flat bar. Slope is the bare coupon’s apparent tensile modulus. Life and Rate are creep rupture time and minimum creep rate. Cycles and Rev. include right-censored runouts. Rev. counts reversals. Comp. is compressive yield. IR ε is effective camera emissivity. TMF is the coated panel endpoint. True σ counts DLR marker readings on a curve. Counts can span multiple stresses. The α and α avg columns separate provisional local slopes from mean coefficients referenced to 20 °C.
 - [Missing cells](../docs/assets/data/focus_materials_missing_data.csv) apply only to the selected conditions in 09. [Plot exclusions](../docs/assets/data/plot_exclusions_by_property.csv) separate omitted reference records from unavailable properties in 05.
 - Empty uncertainty fields mean no per-point value was supplied. The numeric exports preserve the reported values alongside conversions. A fitted sample is a calculation. Marker counts and measurement counts can differ because a marker may represent a mean.
 

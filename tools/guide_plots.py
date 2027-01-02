@@ -12,6 +12,7 @@ import math
 import runpy
 from collections import Counter
 from html import escape
+from itertools import pairwise
 
 import opensolids as osl
 
@@ -79,13 +80,16 @@ def table(rows):
 
 def grcop():
     """Separate two studies and draw only within each study's profile support."""
-    metal = osl.get("GRCop-42 AM")
+    samples = [
+        osl.get("ref:grcop-42-lpbf-ht-k"),
+        osl.get("ref:grcop-42-1-lpbf-bhandari"),
+    ]
     cold = osl.material("grcop-42-lpbf-ht-k").curve("k").temperatures
     hot = osl.material("grcop-42-1-lpbf-bhandari").curve("k").temperatures
     if (
         cold[-1] != 200
         or hot[0] != 298.15
-        or metal.sweep("k", [250], missing="none") != (None,)
+        or any(m.sweep("k", [250], missing="none") != (None,) for m in samples)
     ):
         raise ValueError("Reassess the GRCop-42 gap and source boundaries")
 
@@ -100,9 +104,8 @@ def grcop():
         marker(38, 112, TEAL, "Cortis et al."),
         label(56, 120, "Cryogenic tests", 22),
         marker(293, 112, RUST, "Bhandari et al.", True),
-        label(312, 120, "Seven-series mean", 22),
-        '<rect x="595" y="101" width="28" height="21" rx="3" fill="#f6c6a7"/>',
-        label(636, 120, "Series min–max", 22),
+        label(312, 120, "Bhandari · build 1", 22),
+        label(668, 120, "Separate conditions", 22, color=MUTED),
     ]
     left, right = x(cold[-1]), x(hot[0])
     fig.append(
@@ -120,18 +123,19 @@ def grcop():
         ]
     fig += [label(501, 473, "Temperature (K)", 22, "middle", INK, 670)]
     rows = []
-    for temperatures, color, count in [(cold, TEAL, 1), (hot, RUST, 7)]:
+    for metal, temperatures, color in [
+        (samples[0], cold, TEAL),
+        (samples[1], hot, RUST),
+    ]:
         traces = metal.sweep("k", temperatures)
         points = []
-        lower = []
-        upper = []
         dots = []
         for trace in traces:
             raw = trace.records()
             t = trace.temperature_K
             values = [point.value for point in raw]
             if (
-                len(values) != count
+                len(values) != 1
                 or trace.proxy
                 or trace.method != "point"
                 or trace.units != "W/(m*K)"
@@ -140,24 +144,20 @@ def grcop():
             ):
                 raise ValueError("Unexpected GRCop-42 basis, grade or scale")
             points.append((x(t), y(trace.value)))
-            lower.append((x(t), y(min(values))))
-            upper.append((x(t), y(max(values))))
             dots.append(
                 marker(
                     x(t),
                     y(trace.value),
                     color,
                     f"{t:g} K · {trace.value:.2f} W/(m·K)",
-                    count > 1,
+                    color == RUST,
                 )
             )
             rows.append(
                 {
                     "T_K": t,
                     "k_W_mK": trace.value,
-                    "series": count,
-                    "min_W_mK": min(values),
-                    "max_W_mK": max(values),
+                    "condition_id": metal.id,
                     "source": trace.source.url,
                     "method": trace.method,
                     "origin": trace.origin,
@@ -169,10 +169,6 @@ def grcop():
         def coords(pairs):
             return " ".join(f"{a:.2f},{b:.2f}" for a, b in pairs)
 
-        if count > 1:
-            fig.append(
-                f'<polygon points="{coords(lower + upper[::-1])}" fill="#f6c6a7" fill-opacity=".83"/>'
-            )
         fig += [
             f'<polyline points="{coords(points)}" fill="none" stroke="{color}" stroke-width="4" stroke-linejoin="round"/>',
             *dots,
@@ -186,8 +182,8 @@ def grcop():
     ]
     return plate(
         "GRCop-42 conductivity across two LPBF studies",
-        "Unconnected temperature domains. The first covers 40–200 K. The second shows the mean and range of seven series over 298.15–973.15 K. "
-        "The shaded range is not a confidence interval. Adapted from Cortis et al., doi:10.3390/met15060604 and Bhandari et al., doi:10.3390/jmmp7050160, CC BY 4.0.",
+        "Unconnected temperature domains. The first covers 40–200 K. The second shows only build 1 over 298.15–973.15 K. "
+        "Adapted from Cortis et al., doi:10.3390/met15060604 and Bhandari et al., doi:10.3390/jmmp7050160, CC BY 4.0.",
         fig,
         494,
     ), table(rows)
@@ -381,14 +377,18 @@ COLUMNS = (
 
 def snapshot():
     """One temperature, actual source per cell. Never replace static E by dynamic E."""
-    profiles = [
-        osl.get(name)
-        for name in osl.profiles(process="AM")
-        if not osl.get(name).variant_of
-    ]
-    if len(profiles) != 9:
-        raise ValueError("Review the AM table layout")
-    fig = header("AM profiles at 500 K", "Preliminary estimates")
+    profiles = {
+        "IN718 · LPBF": "ref:in718-lpbf-as-deposited",
+        "CuCrZr · LPBF": "ref:cucrzr-lpbf-bhandari",
+        "GRCop-42 · 1": "ref:grcop-42-1-lpbf-bhandari",
+        "GRCop-84 · 1": "ref:grcop-84-1-lpbf-bhandari",
+        "AlSi10Mg · 4": "obs:lc-akwaboa-4",
+        "AlSi10Mg · 5": "obs:lc-akwaboa-5",
+        "GRCop-42 · 6": "obs:tm-lpbf-42-6",
+        "IN625 · DED": "ref:in625-ded-bhandari",
+        "316L · DED": "ref:ss316l-ded-bhandari",
+    }
+    fig = header("AM conditions at 500 K", "One history per row")
     fig += [label(26, 125, "Material", 20, color=MUTED)]
     for j, (_, name, _, symbol) in enumerate(COLUMNS):
         x = 284 + j * 145
@@ -397,22 +397,16 @@ def snapshot():
             label(x, 139, symbol, 18, "middle", MUTED),
         ]
     rows = []
-    for i, metal in enumerate(profiles):
+    for i, (name, ident) in enumerate(profiles.items()):
+        metal = osl.get(ident)
         y = 152 + i * 47
-        fig.append(label(25, y + 29, metal.name.removesuffix(" AM"), 22, weight=640))
+        fig.append(label(25, y + 29, name, 22, weight=640))
         available = metal.at(500)
         for j, (key, _, unit, _) in enumerate(COLUMNS):
             x = 284 + j * 145
             trace = metal.estimate(key, 500, units=unit) if key in available else None
             if trace is None:
                 status, display, background, ink = "gap", "—", "#eae9e1", "#667883"
-            elif trace.proxy:
-                status, display, background, ink = (
-                    "proxy",
-                    f"{trace.value:.4g} *",
-                    "#ffe1b7",
-                    "#79370d",
-                )
             else:
                 if trace.source.route not in (
                     "LPBF",
@@ -434,7 +428,7 @@ def snapshot():
             ]
             rows.append(
                 {
-                    "profile": metal.name,
+                    "profile": metal.id,
                     "T_K": 500,
                     "property": key,
                     "status": status,
@@ -460,7 +454,7 @@ def snapshot():
         label(
             385,
             610,
-            "*  Other condition or model",
+            "One source per row",
             20,
             color="#79370d",
             weight=660,
@@ -469,8 +463,8 @@ def snapshot():
     ]
     return plate(
         "AM profile estimates and gaps at 500 K",
-        "Nine profiles and five properties. Stars mark proxies. Each other number uses an AM source, including interpolation. "
-        "≈ flags one or more inputs read from a chart. A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.",
+        "Nine separate conditions and five properties. Includes interpolation within each record. "
+        "≈ flags one or more inputs read from a chart. See the companion CSV for provenance and the original sources in NOTICE.md.",
         fig,
         636,
     ), table(rows)
@@ -617,8 +611,8 @@ def expansion():
         ]
     fig.append(label(440, 516, "Endpoint temperature (°C)", 22, "middle", weight=680))
     rows = []
-    for grade, color, n in [(42, TEAL, 4), (84, RUST, 2)]:
-        metal = osl.get(f"GRCop-{grade} AM")
+    for grade, color, n in [(42, TEAL, 1), (84, RUST, 1)]:
+        metal = osl.get(f"obs:sx-{grade}-1")
         # Interpolate the coefficient first. A straight line between computed
         # length changes would imply a different model between source points.
         grid = range(100, 851, 5)
@@ -631,7 +625,7 @@ def expansion():
                 r.units != "1/K"
                 or r.reference_K != 293.15
                 or r.proxy
-                or r.origin != "observation_mean"
+                or r.origin != "observation"
             ):
                 raise ValueError("Recheck mean expansion convention")
             extension = 100 * (r.value * (r.temperature_K - r.reference_K))
@@ -645,7 +639,7 @@ def expansion():
                     raise ValueError("Unexpected specimen group")
                 rows.append(
                     {
-                        "profile": metal.name,
+                        "profile": metal.id,
                         "T_C": c,
                         "T_K": r.temperature_K,
                         "reference_K": r.reference_K,
@@ -683,7 +677,7 @@ def expansion():
         ]
     return plate(
         "Free thermal expansion of two LPBF copper alloys",
-        "Change in a hypothetical unrestrained 100 mm gauge length relative to 20 °C. Computed from the mean coefficients for cycles two and three, with linear interpolation of each coefficient between endpoints. "
+        "Change in a hypothetical unrestrained 100 mm gauge length relative to 20 °C. Computed from block 1 of each grade and its reported mean coefficients, with linear interpolation of each coefficient between endpoints. "
         "Adapted from Chen et al., Appendix A, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.",
         fig,
         541,
@@ -691,7 +685,7 @@ def expansion():
 
 
 def copper_diffusivity(rows):
-    """Five visible series and their means, with no reconstructed hidden markers."""
+    """Five independent build groups, without reconstructed hidden markers."""
     fig = header("Thermal diffusivity", "GRCop  /  LPBF + HIP")
     fig += [
         label(32, 122, "mm²/s", 22, weight=720),
@@ -699,7 +693,7 @@ def copper_diffusivity(rows):
         marker(301, 115, RUST, "GRCop-84 build group", True),
         label(322, 122, "Digitized build groups", 21, color=MUTED),
         line(679, 115, 720, 115, INK, 4),
-        label(736, 122, "Profile mean", 21, color=MUTED),
+        label(736, 122, "One build", 21, color=MUTED),
     ]
 
     def x(c):
@@ -721,11 +715,13 @@ def copper_diffusivity(rows):
         ]
     fig += [label(409, 536, "Test temperature (°C)", 22, "middle", weight=680)]
     for grade, color, count in ((42, TEAL, 3), (84, RUST, 2)):
-        profile = f"GRCop-{grade} AM"
-        points = []
+        profile = f"obs:tm-lpbf-{grade}-"
+        paths = {}
         symbols = []
         for c in grid:
-            block = [r for r in rows if r["profile"] == profile and r["T_C"] == c]
+            block = [
+                r for r in rows if r["profile"].startswith(profile) and r["T_C"] == c
+            ]
             if len(block) != count or any(
                 r["basis"] != "digitized" or r["chart_allowance_mm2_s"] != 0.4
                 for r in block
@@ -733,10 +729,11 @@ def copper_diffusivity(rows):
                 raise ValueError(
                     "Recheck selected GRCop build groups and reading allowance"
                 )
-            (average,) = {r["profile_mean_mm2_s"] for r in block}
-            points.append(f"{x(c):.2f},{y(average):.2f}")
             for r in block:
                 reading = float(r["input_mm2_s"])
+                paths.setdefault(r["profile"], []).append(
+                    f"{x(c):.2f},{y(reading):.2f}"
+                )
                 if not 65 < reading < 104:
                     raise ValueError("GRCop reading outside chart")
                 name = r["condition_id"].removeprefix("tm-lpbf-")
@@ -750,9 +747,12 @@ def copper_diffusivity(rows):
                         compact=grade == 42,
                     )
                 )
-        mid = y(average)
+        mid = y(max(float(r["input_mm2_s"]) for r in block))
+        for points in paths.values():
+            fig.append(
+                f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="1.9" stroke-linejoin="round"/>'
+            )
         fig += [
-            f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}" stroke-width="3.7" stroke-linejoin="round"/>',
             *symbols,
             line(x(700) + 11, mid, 773, mid, color, 3.5),
             label(786, mid - 1, f"GRCop-{grade}", 23, color=color, weight=730),
@@ -760,7 +760,7 @@ def copper_diffusivity(rows):
         ]
     return plate(
         "Thermal diffusivity of five LPBF copper build groups after HIP",
-        "Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Lines interpolate each grade’s equal-weight means from 25 to 700 °C. "
+        "Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Each line follows a single block from 25 to 700 °C. "
         "Marker reading allowance ±0.4 mm²/s. Adapted from Chen et al., Fig. 3, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.",
         fig,
         561,
@@ -775,7 +775,7 @@ def steel_diffusivity(rows):
         marker(210, 114, TEAL, "Individual reading"),
         label(228, 122, "Table entry", 21, color=MUTED),
         line(459, 101, 459, 127, RUST, 5),
-        label(478, 122, "Profile mean", 21, color=MUTED),
+        label(478, 122, "Setpoint mean", 21, color=MUTED),
         label(921, 122, "Mean", 21, "end", weight=720),
     ]
 
@@ -801,7 +801,7 @@ def steel_diffusivity(rows):
         block = [r for r in rows if r["T_C"] == c]
         if [r["table_row"] for r in block] != list(range(3 * i + 1, 3 * i + 4)):
             raise ValueError("Check the individual 316L entries")
-        (avg,) = {r["profile_mean_mm2_s"] for r in block}
+        (avg,) = {r["profile_value_mm2_s"] for r in block}
         fig += [
             line(x(avg), y - 35, x(avg), y + 35, RUST, 5),
             label(921, y + 8, f"{avg:.3f}", 24, "end", RUST, 720),
@@ -1271,7 +1271,7 @@ def printed_nickel(rows):
             line(723, 139, 723, 616),
         ]
     )
-    metal = osl.get("IN718 LPBF aged")
+    metal = osl.get("obs:in718-lpbf-aged-weiss")
     for i, (key, name, color, lo, hi, ticks, unit) in enumerate(
         (
             ("k", "Thermal conductivity", TEAL, 0, 9, (0, 4, 8), "W/(m·K)"),
@@ -1367,8 +1367,1212 @@ def printed_nickel(rows):
     return plate(title, desc, g, 774)
 
 
+def _trace_row(m, r, t):
+    (e,) = r.evidence
+    return {
+        "version": osl.__version__,
+        "condition_id": m.id,
+        "revision": m.revision,
+        "property": r.property_key,
+        "temperature_C": t,
+        "T_K": r.temperature_K,
+        "value": format(r.value, ".10g"),
+        "unit": r.units,
+        "basis": e.basis,
+        "statistic": e.statistic,
+        "n": e.n,
+        "reported_pm": e.uncertainty_SI,
+        "uncertainty_kind": e.uncertainty_kind,
+        "allowance": e.reading_allowance,
+        "test_setting": dict(m.identity.parameters).get("strain_label", ""),
+        "definition": e.yield_definition or m.identity.details,
+        "source": r.source.identifier,
+        "locator": r.source.locator,
+        "url": r.source.url,
+        "dataset_sha256": r.dataset_hash,
+    }
+
+
+def copper_strength():
+    """Show source vertices without a curve or interpolation across them."""
+    title = "GRCop · yield strength"
+    body = header(title, "SLM   /   0.2% offset")
+    body.append(label(37, 121, "MPa", 20, color=MUTED))
+    for x, grade, color in [(546, "GRCop-42", TEAL), (737, "GRCop-84", RUST)]:
+        body.extend(
+            [
+                marker(x, 114, color, grade, grade.endswith("84")),
+                label(x + 19, 121, grade, 21, color=color, weight=680),
+            ]
+        )
+    y = lambda v: 462 - 1.3 * v
+    for v in (0, 50, 100, 150, 200):
+        body.extend(
+            [line(99, y(v), 917, y(v)), label(84, y(v) + 6, str(v), 18, "end", MUTED)]
+        )
+    rows = []
+    for t in (20, 200, 400, 600, 800):
+        x = 144 + (t - 20) * 0.93
+        body.append(label(x, 491, str(t), 19, "middle"))
+        for grade, color, offset in [(42, TEAL, -13), (84, RUST, 13)]:
+            m = osl.get(f"study:gradl-iac19-{grade}-tensile")
+            r = m.estimate("sigma_y", (t * 100 + 27315) / 100, units="MPa")
+            rows.append(_trace_row(m, r, t))
+            value = round(r.value)
+            body.extend(
+                [
+                    marker(
+                        x + offset,
+                        y(value),
+                        color,
+                        f"GRCop-{grade}, {t} °C, approximately {value} MPa",
+                        grade == 84,
+                    ),
+                    label(
+                        x + offset * 2.12,
+                        y(value) + 6,
+                        str(value),
+                        18,
+                        "end" if grade == 42 else "start",
+                        color,
+                        690,
+                    ).replace(
+                        "<text ",
+                        f'<text stroke="{PAPER}" stroke-width="4" paint-order="stroke" ',
+                    ),
+                ]
+            )
+    body.extend(
+        [
+            label(508, 527, "Test temperature (°C)", 20, "middle", MUTED),
+            line(35, 550, 925, 550),
+            label(
+                35, 583, "Gradl et al. · IAC 2019 · Fig. 9", 19, color=INK, weight=700
+            ),
+            label(
+                35,
+                612,
+                "Approximate chart readings. Heat treatment and HIP status are unresolved.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Five isolated yield readings per grade. No trend line or extrapolation.",
+        body,
+        640,
+    ), table(rows)
+
+
+def copper_lcf():
+    title = "GRCop-42 · low-cycle fatigue"
+    body = header(title, "LPBF   /   HIP")
+    body.extend(
+        [
+            label(37, 120, "Mean cycles to failure", 21, weight=680),
+            label(427, 120, "Strain label", 18, color=MUTED),
+        ]
+    )
+    colors = (TEAL, RUST, "#585590")
+
+    def shape(x, y, i, tip):
+        color = colors[i]
+        if i < 2:
+            return marker(x, y, color, tip, i == 1)
+        return f'<path d="M{x:.2f} {y - 8:.2f}l7 14h-14Z" fill="{PAPER}" stroke="{color}" stroke-width="3"><title>{escape(tip)}</title></path>'
+
+    tags = ("0.7", "1.0", "2.0")
+    for i, tag in enumerate(tags):
+        x = 576 + 122 * i
+        body.extend(
+            [
+                shape(x, 113, i, tag + "%"),
+                label(x + 18, 120, tag + "%", 20, color=colors[i], weight=670),
+            ]
+        )
+    y = lambda v: 462 - 144 * math.log10(v / 100)
+    for v in (100, 200, 500, 1000, 2000, 5000, 10000):
+        body.extend(
+            [
+                line(108, y(v), 917, y(v)),
+                label(95, y(v) + 6, f"{v:,}", 18, "end", MUTED),
+            ]
+        )
+    rows = []
+    for t in (-195, 20, 200, 400, 600, 800):
+        x = 160 + (t + 195) * 0.71
+        body.append(label(x, 505, str(t).replace("-", "−"), 19, "middle"))
+        for i, tag in enumerate(tags):
+            m = osl.get("study:demeneghi24-42-lcf-" + tag.replace(".", "p"))
+            r = m.estimate("fatigue_cycles", (t * 100 + 27315) / 100)
+            rows.append(_trace_row(m, r, t))
+            v = r.value
+            u = r.evidence[0].uncertainty_SI
+            a = x + 18 * (i - 1)
+            color = colors[i]
+            for h in (v - u, v + u):
+                body.append(line(a - 5, y(h), a + 5, y(h), color, 2))
+            body.extend(
+                [
+                    line(a, y(v - u), a, y(v + u), color, 2),
+                    shape(
+                        a, y(v), i, f"{t} °C, label {tag}%, {v:g} ± {u:g} cycles, n=3"
+                    ),
+                ]
+            )
+    body.extend(
+        [
+            label(512, 541, "Test temperature (°C)", 20, "middle", MUTED),
+            line(35, 561, 925, 561),
+            label(35, 593, "Demeneghi et al. · TMS 2024 · slide 17", 19, weight=700),
+            label(
+                35,
+                623,
+                "Log scale · three tests per mean · whiskers show the authors’ unspecified ± term.",
+                18,
+                color=MUTED,
+            ),
+            label(
+                35,
+                650,
+                "Strain range versus amplitude is unresolved. Horizontal offsets separate symbols.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Isothermal low-cycle fatigue averages at three strain labels and six temperatures. No life model.",
+        body,
+        680,
+    ), table(rows)
+
+
+def _whisker(g, x, y, lo, hi, color):
+    g.append(line(x, y(lo), x, y(hi), color, 2.4))
+    for n in (lo, hi):
+        g.append(line(x - 5, y(n), x + 5, y(n), color, 2.4))
+
+
+def sand_cast():
+    """Five distinct plate sections, no assumed interpolation in thickness."""
+    rows = []
+    g = header("AlSi10Mg · Sand-cast sections", "F   /   T6")
+    g.extend(
+        [
+            label(34, 119, "Separate steps of a single casting study", 21, weight=630),
+            marker(646, 111, TEAL, "As-cast · F"),
+            label(665, 118, "As-cast", 20, color=TEAL),
+            marker(805, 111, RUST, "T6 heat treatment", True),
+            label(825, 118, "T6", 20, color=RUST),
+        ]
+    )
+    for j, (tag, style, color) in enumerate(
+        (("F", "As-cast", TEAL), ("T6", "T6", RUST))
+    ):
+        for i, thickness in enumerate(("2.0", "2.5", "3.0", "3.5", "4.0")):
+            m = osl.get(
+                "AlSi10Mg",
+                source="neuser22",
+                temper=tag,
+                parameters={"section_mm": thickness},
+            )
+            for panel, (key, unit, title, lo, hi, step) in enumerate(
+                (
+                    ("sigma_uts", "MPa", "Ultimate strength · MPa", 100, 350, 50),
+                    ("elongation", "%", "Elongation at fracture · %", 0, 10, 2),
+                )
+            ):
+                left = 84 + panel * 465
+                if not i and not j:
+                    g.append(label(left, 172, title, 20, weight=680))
+                    for tick in range(lo, hi + 1, step):
+                        yy = 486 - 280 * (tick - lo) / (hi - lo)
+                        g.append(line(left - 5, yy, left + 364, yy))
+                        g.append(label(left - 15, yy + 6, tick, 17, "end", MUTED))
+                    g.append(
+                        label(
+                            left + 179,
+                            554,
+                            "Section thickness · mm",
+                            19,
+                            "middle",
+                            weight=670,
+                        )
+                    )
+                x = left + 22 + i * 78
+                if not j:
+                    g.append(label(x, 518, thickness, 18, "middle", MUTED))
+                x += 12 if j else -12
+                r = m.nominal(key, units=unit)
+                stats = m.statistics(key, None, units=unit)
+                v = r["value"]
+                u = stats["uncertainty"]
+
+                def y(a, minimum=lo, maximum=hi):
+                    if not minimum <= a <= maximum:
+                        raise ValueError("Casting result outside figure scale")
+                    return 486 - 280 * (a - minimum) / (maximum - minimum)
+
+                if u is not None:
+                    _whisker(g, x, y, v - u, v + u, color)
+                text = f"{style} · {thickness} mm · {v:g}" + (
+                    f" ± {u:g}" if u is not None else ""
+                )
+                g.append(marker(x, y(v), color, text + " " + unit, bool(j)))
+                rows.append(
+                    {
+                        "version": osl.__version__,
+                        "condition_id": m.id,
+                        "temper": tag,
+                        "section_mm": thickness,
+                        "solidification_rate_K_per_s": dict(m.identity.parameters)[
+                            "solidification_rate_K_per_s"
+                        ],
+                        "property": key,
+                        "value": round(v, 5),
+                        "units": unit,
+                        "reported_spread": None if u is None else round(u, 5),
+                        "spread_kind": stats["uncertainty_kind"],
+                        "test_temperature": r["evidence"][0]["original_temperature"],
+                        "source": r["url"],
+                        "locator": r["locator"],
+                        "dataset_hash": r["dataset_hash"],
+                        "source_sha256": r["source_sha256"],
+                        "condition_revision": r["condition_revision"],
+                    }
+                )
+    g.extend(
+        [
+            line(32, 580, 927, 580),
+            label(
+                33,
+                612,
+                "Bars show the reported ± term. Its statistical meaning is unspecified.",
+                20,
+            ),
+            label(
+                33,
+                645,
+                "Neuser et al. (2022) · Table 5 · Test temperature unreported",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        "AlSi10Mg tensile properties across five cast sections",
+        "As-cast and T6 results at five section thicknesses from two through four millimeters. "
+        "At 2 mm, ultimate strengths are 223 and 286 MPa. Each symbol describes a different section and temper.",
+        g,
+        673,
+    ), table(rows)
+
+
+def aluminum_hot():
+    title = "Aluminum · tensile strength"
+    g = header(title, "Wrought   /   25–500 °C")
+    g.append(label(37, 124, "Ultimate strength (MPa)", 21, weight=680))
+    groups = (("5083-h116", TEAL, "5083-H116"), ("6061-t651", RUST, "6061-T651"))
+    for j, (_, color, name) in enumerate(groups):
+        x = 504 + 212 * j
+        g.extend(
+            [
+                marker(x, 116, color, name, j == 1),
+                label(x + 19, 124, name, 21, color=color, weight=700),
+            ]
+        )
+    y = lambda z: 482 - 0.896 * z
+    for value in range(0, 351, 50):
+        g.extend(
+            [
+                label(86, y(value) + 6, value, 18, "end", MUTED),
+                line(100, y(value), 925, y(value)),
+            ]
+        )
+    rows = []
+    for i, t in enumerate((25, *range(50, 501, 50))):
+        x = 137 + 74.6 * i
+        g.append(label(x, 517, str(t), 18, "middle"))
+        for j, (code, color, name) in enumerate(groups):
+            m = osl.get("obs:allen12-" + code)
+            tk = (t * 100 + 27315) / 100
+            r = m.estimate("sigma_uts", tk, units="MPa")
+            stats = m.statistics("sigma_uts", tk, units="MPa")
+            a = x + (j - 0.5) * 27
+            g.append(
+                marker(
+                    a, y(r.value), color, f"{name} · {t} °C · {r.value:g} MPa", j == 1
+                )
+            )
+            _whisker(g, a, y, stats["minimum"], stats["maximum"], color)
+            rows.append(
+                {
+                    "version": osl.__version__,
+                    "condition_id": m.id,
+                    "revision": m.revision,
+                    "property": "sigma_uts",
+                    "T_K": tk,
+                    "temperature_C": t,
+                    "mean_MPa": format(r.value, ".9g"),
+                    "min_MPa": format(stats["minimum"], ".9g"),
+                    "max_MPa": format(stats["maximum"], ".9g"),
+                    "sample_sd_MPa": format(stats["sample_sd"], ".9g"),
+                    "n": stats["n"],
+                    "observations_MPa": "|".join(
+                        z.original["value"] for z in r.records()
+                    ),
+                    "row_ids": "|".join(z.row_id for z in r.records()),
+                    "locators": "|".join(z.locator for z in r.records()),
+                    "source": r.source.identifier,
+                    "url": r.source.url,
+                    "dataset_sha256": r.dataset_hash,
+                }
+            )
+    g.extend(
+        [
+            label(
+                511,
+                551,
+                "Temperature (°C)  ·  test settings spaced equally",
+                19,
+                "middle",
+                MUTED,
+            ),
+            line(35, 573, 925, 573),
+            label(
+                35,
+                608,
+                "Allen · Virginia Tech · 2012 · Tables A-1 and A-2",
+                19,
+                weight=700,
+            ),
+            label(
+                35,
+                638,
+                "Mean and range of four tests per symbol. Each temper describes the starting material.",
+                18,
+                color=MUTED,
+            ),
+            label(
+                35,
+                667,
+                "Elevated tests used a 50 °C/min ramp, a 10 minute hold and a strain rate of 0.001/s.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Ultimate tensile strength of two wrought alloys. Independent test groups, no interpolation.",
+        g,
+        697,
+    ), table(rows)
+
+
+def pulse_enthalpy():
+    title = "SRM 1155a · enthalpy"
+    m = osl.get("study:pichler20-srm1155a-pulse")
+    g = header(title, "Steel   /   pulse heating")
+    g.extend(
+        [
+            label(36, 122, "Relative to 298 K  ·  kJ/kg", 21, weight=680),
+            label(915, 122, "Phase interval excluded", 19, "end", MUTED),
+        ]
+    )
+    x = lambda t: 109 + (t - 1350) * 1.04
+    y = lambda v: 470 - 0.332 * (v - 500)
+    left = x(1675)
+    right = x(1708)
+    g.append(
+        f'<rect x="{left:.2f}" width="{right - left:.2f}" y="145" height="333" fill="#e7dfcb"/>'
+    )
+    for v in (600, 800, 1000, 1200, 1400):
+        g.extend(
+            [
+                label(96, y(v) + 6, f"{v:,}", 18, "end", MUTED),
+                line(109, y(v), x(2100), y(v)),
+            ]
+        )
+    for t in (1350, 1500, 1900, 2100):
+        g.append(label(x(t), 512, str(t), 18, "middle", MUTED))
+    for t, anchor, offset in ((1675, "end", -5), (1708, "start", 5)):
+        g.extend(
+            [
+                line(x(t), 144, x(t), 488, INK, 1.4),
+                label(x(t) + offset, 512, t, 18, anchor, INK, 700),
+            ]
+        )
+    rows = []
+    for phase, start, end, color in (
+        ("Solid", 1350, 1675, TEAL),
+        ("Liquid", 1708, 2100, RUST),
+    ):
+        points = []
+        for t in (start, end):
+            r = m.estimate("enthalpy", t, units="kJ/kg")
+            h = r.value
+            u = r.relative_uncertainty
+            points.append((x(t), h, u * h))
+            rows.append(
+                {
+                    "version": osl.__version__,
+                    "condition_id": m.id,
+                    "revision": m.revision,
+                    "property": "enthalpy",
+                    "phase": phase,
+                    "T_K": t,
+                    "reference_K": 298,
+                    "fit_kJ_kg": format(h, ".9g"),
+                    "relative_expanded_uncertainty": u,
+                    "uncertainty_kind": r.relative_uncertainty_kind,
+                    "basis": "linear fit endpoints of displayed window",
+                    "locator": r.source.locator,
+                    "url": r.source.url,
+                    "dataset_sha256": r.dataset_hash,
+                }
+            )
+        edges = [(a, y(b + c)) for a, b, c in points] + [
+            (a, y(b - c)) for a, b, c in reversed(points)
+        ]
+        polygon = " ".join(f"{i:.2f},{j:.2f}" for i, j in edges)
+        g.append(f'<polygon points="{polygon}" fill="{color}" fill-opacity=".2"/>')
+        g.append(
+            line(
+                points[0][0], y(points[0][1]), points[1][0], y(points[1][1]), color, 3.7
+            )
+        )
+    g.extend(
+        [
+            label(130, 285, "Solid  ·  ±2.5%", 20, color=TEAL, weight=700),
+            label(707, 347, "Liquid  ·  ±2.9%", 20, color=RUST, weight=700),
+            label(498, 550, "Temperature (K)", 19, "middle", MUTED),
+            line(35, 570, 925, 570),
+            label(
+                35,
+                604,
+                "Pichler et al. · Tables 2–4 · 1,350–2,100 K detail",
+                19,
+                weight=700,
+            ),
+            label(
+                35,
+                635,
+                "Bands show expanded method uncertainty (k = 2). Each line is a separate published fit.",
+                18,
+                color=MUTED,
+            ),
+            label(
+                35,
+                664,
+                "Fusion spans 1,675–1,708 K. The reported latent heat for the interval is 290 kJ/kg.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Pulse-heating equations and their method uncertainties, with a visible blank interval through fusion.",
+        g,
+        696,
+    ), table(rows)
+
+
+def printed_steel_tension():
+    title = "316L · tension in the cold"
+    body = header(title, "LPBF   /   4.2–298 K")
+    body.extend(
+        [
+            marker(47, 118, TEAL, "As-built"),
+            label(65, 125, "As-built", 21, color=TEAL, weight=700),
+            marker(257, 118, RUST, "Stress relieved", True),
+            label(
+                275,
+                125,
+                "Stress relieved  ·  400 °C for 1 h",
+                21,
+                color=RUST,
+                weight=700,
+            ),
+            label(918, 124, "Reported ±", 18, "end", MUTED),
+        ]
+    )
+    rows = []
+    xs = (212, 493, 780)
+    for xx, (key, text, unit, minimum, maximum) in zip(
+        xs,
+        (
+            ("sigma_y", "Yield (MPa)", "MPa", 400, 900),
+            ("sigma_uts", "Ultimate (MPa)", "MPa", 400, 1400),
+            ("elongation", "Elongation (%)", "%", 0, 70),
+        ),
+        strict=True,
+    ):
+        body.append(label(xx, 178, text, 20, "middle", INK, 700))
+        for v in (minimum, maximum):
+            body.append(
+                label(
+                    xx + (0.5 if v == maximum else -0.5) * 211,
+                    212,
+                    v,
+                    16,
+                    "middle",
+                    MUTED,
+                )
+            )
+
+        def pos(v, left=xx, low=minimum, high=maximum):
+            return left + 211 * ((v - low) / (high - low) - 0.5)
+
+        for j, t in enumerate((4.2, 77, 298)):
+            y = 270 + 115 * j
+            if xx == xs[0]:
+                body.append(label(79, y + 7, f"{t:g} K", 18, "end", INK, 700))
+            for i, (code, color) in enumerate((("ab", TEAL), ("sr", RUST))):
+                m = osl.get("study:bidulsky20-316l-" + code)
+                r = m.estimate(key, t, units=unit)
+                err = r.evidence[0].uncertainty_SI * (100 if unit == "%" else 1e-6)
+                a = y + 21 * (2 * i - 1)
+                lo, hi = pos(r.value - err), pos(r.value + err)
+                body.append(line(pos(minimum), a, pos(maximum), a))
+                body.append(
+                    marker(
+                        pos(r.value),
+                        a,
+                        color,
+                        f"{m.identity.treatment} · {t:g} K · {r.value:g} ± {err:g} {unit}",
+                        i == 1,
+                    )
+                )
+                body.append(line(lo, a, hi, a, color, 2.5))
+                for x in (lo, hi):
+                    body.append(line(x, a - 5, x, a + 5, color, 2.5))
+                left = r.value > (minimum + maximum) / 2
+                body.append(
+                    label(
+                        lo - 14 if left else hi + 14,
+                        a + 6,
+                        f"{r.value:g}",
+                        18,
+                        "end" if left else "start",
+                        color,
+                        700,
+                    )
+                )
+                rows.append(
+                    {
+                        "version": osl.__version__,
+                        "condition_id": m.id,
+                        "revision": m.revision,
+                        "property": key,
+                        "T_K": t,
+                        "value": format(r.value, ".9g"),
+                        "reported_pm": format(err, ".9g"),
+                        "units": unit,
+                        "uncertainty_kind": r.evidence[0].uncertainty_kind,
+                        "source": r.source.identifier,
+                        "locator": r.source.locator,
+                        "url": r.source.url,
+                        "dataset_sha256": r.dataset_hash,
+                    }
+                )
+    body.extend(
+        [
+            line(35, 568, 925, 568),
+            label(
+                35,
+                603,
+                "Bidulský et al. · 2020 · Table 3  /  CC BY 4.0",
+                19,
+                weight=700,
+            ),
+            label(
+                35,
+                634,
+                "At least three tests per condition. The paper leaves the yield offset and ± term unspecified.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Three independent tensile setpoints. Paired rows compare as-built and stress-relieved 316L.",
+        body,
+        666,
+    ), table(rows)
+
+
+def copper_creep():
+    """Plot a constant-load rate and its fitted segment on log-log axes."""
+    title = "CuCrZr · creep under constant load"
+    body = header(title, "NASA   /   vacuum")
+    rows = []
+    for i, (tag, color, name) in enumerate(
+        (("ar", TEAL, "Hard-drawn rod"), ("935", RUST, "After simulated braze"))
+    ):
+        x = 46 + i * 249
+        body.extend(
+            (
+                marker(x, 117, color, name, bool(i)),
+                label(x + 18, 124, name, 20, color=color, weight=670),
+            )
+        )
+    body.append(label(923, 124, "Rate in s⁻¹", 20, "end", MUTED))
+
+    def y(r):
+        return 485 - (math.log10(r) + 8) * 90
+
+    for offset, c, span, ticks in (
+        (101, 500, (53, 230), (60, 80, 120, 160, 210)),
+        (555, 650, (24, 35), (25, 27, 30, 32, 34)),
+    ):
+
+        def x(s, _start=offset, _lo=span[0], _hi=span[1]):
+            return _start + 355 * math.log(s / _lo) / math.log(_hi / _lo)
+
+        body.append(label(offset + 177, 172, f"{c} °C", 23, "middle", INK, 740))
+        for k, exp in enumerate(("⁻⁸", "⁻⁷", "⁻⁶", "⁻⁵")):
+            level = 485 - 90 * k
+            body.extend(
+                (
+                    line(offset, level, offset + 355, level),
+                    label(offset - 12, level + 6, "10" + exp, 18, "end", MUTED),
+                )
+            )
+        for s in ticks:
+            body.extend(
+                (
+                    line(x(s), 205, x(s), 485, width=0.8),
+                    label(x(s), 514, s, 18, "middle", MUTED),
+                )
+            )
+        for tag, color in (("ar", TEAL), ("935", RUST)):
+            m = osl.get("obs:degroh07-cucrzr-" + tag)
+            fit = m.creep_rate_fit(c + 273.15)
+            lo, hi = fit.stress_range_Pa
+            body.append(
+                line(
+                    x(lo / 1e6), y(fit.rate(lo)), x(hi / 1e6), y(fit.rate(hi)), color, 3
+                )
+            )
+            cases = {
+                test.initial_stress_Pa: test
+                for test in m.creep_tests(fit.temperature_K)
+            }
+            for r in fit.records():
+                stress = float(r.loading["stress_MPa"])
+                case = cases[stress * 1e6]
+                life = next(
+                    a for a in case.records() if a.property == "creep_rupture_time"
+                )
+                body.append(
+                    marker(
+                        x(stress),
+                        y(r.value_SI),
+                        color,
+                        f"{m.name}, {c} °C, {stress:g} MPa, {r.value_SI:.3g} per second",
+                        tag == "935",
+                    )
+                )
+                rows.append(
+                    {
+                        "version": osl.__version__,
+                        "condition_id": m.id,
+                        "revision": m.revision,
+                        "T_K": fit.temperature_K,
+                        "case_id": case.case_id,
+                        "initial_stress_Pa": case.initial_stress_Pa,
+                        "observed_rate_per_s": r.value_SI,
+                        "observed_life_s": case.rupture_s,
+                        "rate_row_id": r.row_id,
+                        "life_row_id": life.row_id,
+                        "observation_revision": case.revision,
+                        "fitted_rate_per_s": format(fit.rate(stress * 1e6), ".12g"),
+                        "coefficient_per_s_MPa_to_minus_n": fit.A_per_s_MPa_to_minus_n,
+                        "exponent": fit.exponent,
+                        "fit_min_Pa": lo,
+                        "fit_max_Pa": hi,
+                        "fit_sha256": fit.snapshot()["sha256"],
+                        "url": fit.source,
+                        "locator": r.locator,
+                        "fit_locator": fit.locator,
+                    }
+                )
+    body.extend(
+        (
+            label(
+                497,
+                553,
+                "Initial engineering stress (MPa) · logarithmic axes",
+                20,
+                "middle",
+                INK,
+            ),
+            line(35, 573, 925, 573),
+            label(
+                35,
+                604,
+                "Symbols show tests. Each line spans one published fit within the tested range.",
+                19,
+            ),
+            label(
+                35,
+                635,
+                "de Groh et al. · NASA/TM–2007-214663 · Tables 10–11",
+                18,
+                color=MUTED,
+            ),
+        )
+    )
+    return plate(
+        title,
+        "Eighteen tests. The stress ranges for the two conditions do not overlap at 500 °C. Both run from 25 to 34 MPa at 650 °C.",
+        body,
+        660,
+    ), table(rows)
+
+
+def cold_fatigue():
+    """Keep the two publications independent and plot observed endpoints only."""
+    title = "IN718 · forged fatigue specimens"
+    body = header(title, "Axial   /   R = 0.01")
+    rows = []
+
+    def y(amp):
+        return 490 - (amp - 300) * 0.5
+
+    for left, right, source, caption, groups in (
+        (
+            94,
+            506,
+            "ono04",
+            "Ono 2004 · double aged",
+            ((4, TEAL), (77, RUST), (293, INK)),
+        ),
+        (596, 918, "ono06", "Ono 2006 · AMS 5663", ((20, TEAL),)),
+    ):
+
+        def x(n, a=left, b=right):
+            return a + (b - a) * (math.log10(n) - 4) / 3.55
+
+        body.append(label((left + right) / 2, 119, caption, 22, "middle", INK, 715))
+        for i, (T, color) in enumerate(groups):
+            start = (left + right) / 2 + (i - 0.5 * (len(groups) - 1)) * 116
+            body.append(marker(start - 27, 153, color, f"{T} K", T == 77))
+            body.append(label(start - 11, 159, f"{T} K", 18, color=color))
+        for amp in range(300, 901, 100):
+            body.extend(
+                [
+                    line(left, y(amp), right, y(amp)),
+                    label(left - 11, y(amp) + 6, amp, 17, "end", MUTED),
+                ]
+            )
+        for i, text in enumerate(("10⁴", "10⁵", "10⁶", "10⁷"), 4):
+            xx = x(10**i)
+            body.extend(
+                [
+                    line(xx, y(300), xx, y(900), width=0.9),
+                    label(xx, 517, text, 18, "middle", MUTED),
+                ]
+            )
+        m = osl.get("obs:" + source + "-hcf-718")
+        for t in m.fatigue_tests():
+            T = int(t.temperature_K)
+            color = dict(groups)[T]
+            amp = t.stress_amplitude_Pa / 1e6
+            a, b = x(t.cycles), y(amp)
+            rr = t.record()
+            text = (
+                f"{T} K · "
+                + ("chart reading · " if t.approximate else "caption · ")
+                + f"{amp:g} MPa · {t.cycles:,.0f} cycles"
+                + (" or more" if t.right_censored else "")
+            )
+            if t.right_censored:
+                body.extend(
+                    [
+                        line(a, b, a + 24, b, color, 2.5),
+                        line(a + 17, b - 5, a + 24, b, color, 2.5),
+                        line(a + 17, b + 5, a + 24, b, color, 2.5),
+                    ]
+                )
+            body.append(marker(a, b, color, text, T == 77, compact=True))
+            if not t.approximate:
+                body.append(
+                    f'<circle cx="{a:.2f}" cy="{b:.2f}" r="2.7" fill="{color}"><title>{escape(text)}</title></circle>'
+                )
+            rows.append(
+                {
+                    "version": osl.__version__,
+                    "condition_id": m.id,
+                    "source": t.source_id,
+                    "case_id": t.case_id,
+                    "temperature_K": T,
+                    "amplitude_Pa": t.stress_amplitude_Pa,
+                    "derived_mean_stress_Pa": t.mean_stress_Pa,
+                    "stress_ratio": t.ratio,
+                    "frequency_Hz": rr.loading["nominal_loading_frequency_Hz"],
+                    "frequency_options_Hz": "|".join(
+                        map(str, rr.loading.get("frequency_options_Hz", ()))
+                    ),
+                    "cycles": t.count,
+                    "right_censored": t.right_censored,
+                    "approximate": t.approximate,
+                    "log10_cycles_reading_allowance": t.log10_count_reading_allowance,
+                    "amplitude_reading_allowance_Pa": t.stress_amplitude_reading_allowance_Pa,
+                    "row_id": t.row_id,
+                    "observation_revision": t.revision,
+                    "url": rr.source.url,
+                    "locator": rr.locator,
+                }
+            )
+    body.extend(
+        [
+            label(
+                482,
+                554,
+                "Stress amplitude (MPa) vs. cycles · logarithmic cycle axis",
+                20,
+                "middle",
+                INK,
+            ),
+            line(35, 575, 925, 575),
+            label(
+                35,
+                609,
+                "Open symbols are chart readings. Two filled centres mark values from captions.",
+                19,
+            ),
+            label(
+                35,
+                638,
+                "The arrow marks a lower bound at 293 K. No fitted life or endurance limit.",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Tension–tension tests. The 4, 77 and 293 K points belong to the 2004 study. Only 20 K is taken from the 2006 study. The last 293 K specimen did not break.",
+        body,
+        663,
+    ), table(rows)
+
+
+def dlr_traces():
+    """Independent test temperatures and prior exposures. No implicit path."""
+    title = "CuCrZr · hot tensile tests"
+    body = header(title, "DLR   /   rolled plate")
+    rows = []
+    legend = ((0, TEAL), (10, RUST), (20, "#524d99"))
+
+    def symbol(x, y, hours, color, text, large=False):
+        r = 5.5 if large else 2.8
+        shape = {
+            0: f'<circle r="{r}"/>',
+            10: f'<rect x="{-r}" y="{-r}" width="{2 * r}" height="{2 * r}"/>',
+            20: f'<path d="M0 {-r - 1}L{r + 0.8} {r}H{-r - 0.8}Z"/>',
+        }[hours]
+        return (
+            f'<g transform="translate({x:.2f} {y:.2f})" stroke="{color}" stroke-width="1.7" '
+            f'fill="{color}" fill-opacity="0.14"><title>{escape(text)}</title>{shape}</g>'
+        )
+
+    body.append(label(38, 122, "Prior exposure", 20))
+    for j, (hours, color) in enumerate(legend):
+        x = 225 + j * 108
+        body.append(symbol(x, 116, hours, color, f"{hours} h", True))
+        body.append(label(x + 16, 122, f"{hours} h", 20, color=color, weight=710))
+    body.append(label(924, 122, "True stress (MPa)", 20, "end", MUTED))
+    for origin, temp, top in ((88, 800, 300), (552, 1000, 100)):
+        body.append(label(origin + 176, 172, f"{temp} K", 25, "middle", INK, 740))
+        for j in range(6):
+            y = 482 - 56 * j
+            body.extend(
+                [
+                    line(origin, y, origin + 355, y),
+                    label(origin - 12, y + 6, j * top // 5, 17, "end", MUTED),
+                ]
+            )
+        for j in range(5):
+            x = origin + 355 * j / 4
+            body.append(line(x, 482, x, 488, MUTED))
+            body.append(label(x, 512, f"{j / 2:g}", 17, "middle", MUTED))
+        for hours, color in legend:
+            m = osl.get(f"obs:dlr19-cucrzr-{temp}k-{hours}h")
+            (test,) = m.stress_strain(temp)
+            url = test.records()[0].source.url
+            for strain, stress, row_id in zip(
+                test.strain, test.stress_Pa, test.row_ids, strict=True
+            ):
+                x = origin + 355 * strain / 0.02
+                y = 482 - 280 * (stress / 1e6) / top
+                if not (origin <= x <= origin + 355 and 202 <= y <= 482):
+                    raise ValueError("Off-chart DLR reading")
+                text = f"{temp} K · {hours} h · {strain:.4%} · {stress * 1e-6:.1f} MPa"
+                body.append(symbol(x, y, hours, color, text))
+                rows.append(
+                    {
+                        "version": osl.__version__,
+                        "condition_id": m.id,
+                        "temperature_K": temp,
+                        "prior_exposure_h": hours,
+                        "strain": strain,
+                        "true_stress_Pa": stress,
+                        "series": test.specimen_id,
+                        "source_id": test.source_id,
+                        "source_url": url,
+                        "figure": "4.7",
+                        "basis": test.basis,
+                        "strain_reading_allowance": test.strain_reading_allowance,
+                        "stress_reading_allowance_Pa": test.stress_reading_allowance_Pa,
+                        "row_id": row_id,
+                        "numerical_hash": test.numerical_hash,
+                    }
+                )
+    body.extend(
+        [
+            label(480, 551, "Mechanical strain (%)", 20, "middle", MUTED),
+            line(37, 570, 923, 570),
+            label(
+                38,
+                603,
+                "The stress scales differ. Each exposure was at the test temperature.",
+                20,
+                weight=675,
+            ),
+            label(
+                38,
+                634,
+                "Thiede (2019), Fig. 4.7   ·   Experimental markers only   ·   Approximate readings",
+                18,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        title,
+        "Cold-worked plate after 0, 10 or 20 hours at 800 or 1000 K. The plotted marks do not establish a continuous flow law.",
+        body,
+        660,
+    ), table(rows)
+
+
+def build_variation(rows, stats):
+    """Show a build as a row, without joining successive powder histories."""
+    g = header("GRCop-42 · Twelve LPBF builds", "M2   /   ROOM TEMP")
+    g += [
+        label(
+            34,
+            116,
+            "Four machined coupons per build  ·  One reported value per property",
+            21,
+        ),
+        label(61, 168, "Build", 18, "middle", MUTED, 650),
+    ]
+    panels = (
+        ("Yield · MPa", 200, 210, RUST),
+        ("Ultimate · MPa", 366, 372, TEAL),
+        ("Elongation · %", 29.5, 30.7, INK),
+    )
+    for i in range(12):
+        y = 230 + 29 * i
+        if i % 2 == 0:
+            g.append(
+                f'<rect x="25" y="{y - 14}" width="910" height="28" fill="#ecece2"/>'
+            )
+        g.append(label(61, y + 6, i + 1, 18, "middle"))
+    for panel, ((title, lo, hi, color), stats_row) in enumerate(
+        zip(panels, stats, strict=True)
+    ):
+        left = 133 + panel * 280
+        center = left + 106
+        g.append(label(center, 168, title, 21, "middle", color, 720))
+        for tick in range(3):
+            x = left + 106 * tick
+            g.append(line(x, 214, x, 565))
+            g.append(
+                label(x, 201, f"{lo + tick * (hi - lo) / 2:g}", 18, "middle", MUTED)
+            )
+        for row in rows:
+            if row["property"] != stats_row["property"]:
+                continue
+            v, b = row["value"], row["build"]
+            if not lo <= v <= hi:
+                raise ValueError("Build summary outside chart axis")
+            x = left + 212 * (v - lo) / (hi - lo)
+            tip = f"Build {b} · {v:.2f} {row['units']} · {row['condition_id']}"
+            g.append(marker(x, 230 + 29 * (b - 1), color, tip, square=panel == 1))
+        g.append(
+            label(
+                center,
+                600,
+                f"Median  {stats_row['median']:.2f}",
+                20,
+                "middle",
+                color,
+                690,
+            )
+        )
+        g.append(
+            label(center, 627, f"SD  {stats_row['sample_sd']:.2f}", 18, "middle", MUTED)
+        )
+    g += [
+        line(32, 648, 928, 648),
+        label(
+            34,
+            678,
+            "SD measures spread across builds. Recycled powder was topped up between builds.",
+            19,
+        ),
+        label(
+            34,
+            709,
+            "NASA MPFR-22-008 · pp. 3, 8 · ASTM E8 · Yield offset unspecified",
+            18,
+            color=MUTED,
+        ),
+    ]
+    return plate(
+        "GRCop-42 tensile properties across twelve M2 builds",
+        "The twelve build summaries span 201 to 209 MPa in yield, 367 to 372 MPa in ultimate strength "
+        "and 29.7 to 30.5 percent in elongation. The historical M2 baseline is excluded.",
+        g,
+        733,
+    )
+
+
+def transient_support(reports, window):
+    """Show input intersections without joining isolated tests or crossing a jump."""
+    entries = {
+        "ref:in718-lpbf-as-deposited": "IN718 · LPBF as-deposited",
+        "study:thiede19-cucrzr-plate": "CuCrZr · cold-worked plate",
+        "study:pintsuk10-ic": "CuCrZr · aged forged bar",
+        "table:cda-c10100": "C10100 · CDA",
+        "table:cda-c11000": "C11000 · CDA",
+        "table:snp-718": "IN718 · NASA handbook",
+        "table:failla-718": "IN718 · Failla",
+        "table:snp-84": "GRCop-84 · NASA handbook",
+        "table:malmelov-625": "IN625 · Malmelöv",
+        "table:moose-316": "SS316 · MOOSE",
+        "study:thiede19-cucrzr-tmf": "CuCrZr · DLR panel",
+        "table:ferraiuolo-c18150": "CuCrZr · Ferraiuolo",
+        "table:su-etp": "Cu-ETP · Su",
+        "table:wu-alsi10mg": "AlSi10Mg · Wu",
+        "table:rong-6061": "Al6061 · Rong",
+    }
+    rows = {
+        cid: r["analyses"]["transient_thermal"]
+        for cid, r in reports.items()
+        if r["analyses"]["transient_thermal"]["status"] != "unavailable"
+    }
+    if set(rows) != set(entries) or window != (80, 900):
+        raise ValueError("Review thermal coverage chart labels and axes")
+
+    def axis(k):
+        return 318 + 446 * (k - window[0]) / (window[1] - window[0])
+
+    g = header("Shared inputs for transient conduction", "80–900 K")
+    g.append(
+        label(
+            32,
+            116,
+            "Each row keeps one condition. Bars require conductivity, heat capacity and density together.",
+            19,
+        )
+    )
+    y = 156
+    for modeled, caption, color in (
+        (False, "TESTS, FITS & DATA SHEETS", TEAL),
+        (True, "INCLUDES MODEL INPUTS", RUST),
+    ):
+        block = [
+            (cid, text)
+            for cid, text in entries.items()
+            if bool(rows[cid]["model_inputs"]) == modeled
+        ]
+        g.append(label(32, y, caption, 16, color=color, weight=750))
+        for k in (80, 200, 300, 400, 500, 600, 700, 800, 900):
+            g.append(label(axis(k), y, k, 15, "middle", MUTED, 650))
+            g.append(line(axis(k), y + 12, axis(k), y + 36 * len(block) + 11))
+        g.append(label(928, y, "SUPPORT  /  K", 15, "end", MUTED, 700))
+        for cid, text in block:
+            y += 36
+            row = rows[cid]
+            jumps = row["discontinuities_K"]
+            g.extend(
+                [
+                    f'<g data-condition="{escape(cid)}"><title>{escape(cid)}</title>',
+                    label(32, y + 1, text, 18),
+                ]
+            )
+            spans = []
+            for start, end in row["intervals_K"]:
+                cuts = [start, *[t for t in jumps if start < t < end], end]
+                for a, b in pairwise(cuts):
+                    x0 = axis(a) + (3 if a in jumps else 0)
+                    x1 = axis(b) - (3 if b in jumps else 0)
+                    if x1 <= x0:
+                        raise ValueError(f"Segment too small to draw for {cid}")
+                    g.append(
+                        f'<rect x="{x0:.3f}" y="{y - 12}" width="{x1 - x0:.3f}" height="13" rx="2" fill="{color}" data-low="{a}" data-high="{b}">'
+                        f"<title>{escape(cid)} · {a:g}–{b:g} K</title></rect>"
+                    )
+                spans.append(f"{start:g}–{end:g}")
+            for t in row["points_K"]:
+                g.append(
+                    f'<circle cx="{axis(t):.3f}" cy="{y - 6}" r="7" fill="{color}" data-point="{t}"><title>{escape(cid)} · {t:g} K only</title></circle>'
+                )
+                spans.append(f"{t:g} only")
+            for t in jumps:
+                g.append(
+                    f'<path d="M{axis(t):.2f} {y - 16}v21" stroke="{INK}" stroke-width="1.6" data-jump="{t}"><title>Discontinuity at {t:g} K</title></path>'
+                )
+            g.extend([label(928, y, " · ".join(spans), 16, "end", color, 650), "</g>"])
+        y += 52
+    g.extend(
+        [
+            line(32, y - 22, 928, y - 22),
+            label(
+                32,
+                y + 7,
+                "A dot marks one temperature. The IN718 handbook has a gap from 100 to 150 K and a jump at 294 K.",
+                17,
+                color=MUTED,
+            ),
+            label(
+                32,
+                y + 34,
+                "Intervals stop at the chart limits. Check phase, treatment, loading and source assumptions before use.",
+                17,
+                color=MUTED,
+            ),
+        ]
+    )
+    return plate(
+        "Shared inputs for transient conduction",
+        "Joint temperature support for k, cp and density by condition. Three study series have intervals, two CDA records have a single point and ten conditions include model inputs. None spans 80 to 900 K continuously.",
+        g,
+        y + 60,
+    )
+
+
 def files(root):
     assets = root / "docs/assets"
+    example = runpy.run_path(str(root / "examples/23_build_variation.py"))
+    summaries = list(example["builds"]())
+    yield (
+        assets / "plots/grcop-builds.svg",
+        build_variation(summaries, example["summarize"](summaries)),
+    )
+    yield assets / "tables/grcop-builds.csv", table(summaries)
     cold = runpy.run_path(str(root / "examples/19_cryogenic_properties.py"))
     for name, draw, inputs in (
         ("cucrzr-lpbf-cold", printed_cold, cold["printed"]()),
@@ -1390,7 +2594,16 @@ def files(root):
         yield assets / "tables" / f"{name}.csv", table(rows)
     for name, generate in (
         ("grcop-42-gap", grcop),
+        ("grcop-yield", copper_strength),
+        ("cucrzr-creep", copper_creep),
+        ("cucrzr-tension", dlr_traces),
+        ("in718-cold-fatigue", cold_fatigue),
+        ("wrought-aluminum-hot", aluminum_hot),
+        ("srm1155a-fusion", pulse_enthalpy),
+        ("316l-cold-tension", printed_steel_tension),
+        ("grcop-lcf", copper_lcf),
         ("alsi10mg-yield", strength),
+        ("alsi10mg-cast", sand_cast),
         ("in625-routes", routes),
         ("grcop-expansion", expansion),
         ("am-500k", snapshot),

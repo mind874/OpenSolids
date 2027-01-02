@@ -1,67 +1,41 @@
 # OpenSolids
 
-> Offline Python library for metal properties by material, process and temperature. Use the installed package or its JSON CLI for calculations. The repository includes source records and preliminary profiles. Neither supplies design allowables.
+> Offline Python library for metal properties and traceable test data. This checkout targets 0.9.0 and Python 3.11+. Use the installed version and its matching snapshots.
 
-## Python quick start
-
-Install `opensolids` from PyPI with `python -m pip install opensolids` on Python 3.11 or later. Plain temperatures use kelvin. Use this pattern when the task needs a property with provenance.
+## Select one condition
 
 ```python
 import opensolids as osl
 
-wall = osl.get("Inconel 718 as-deposited")
-point = wall.estimate("k", 473.15)
-assert point.value == 13.965 and point.units == "W/(m*K)"
-print(point.as_dict())
+for c in osl.conditions("CuCrZr", process="LPBF"):
+    print(c.id, c.state, c.properties, c.nominal_properties)
+part = osl.get("obs:lt-cucrzr-lpbf-da")
+report = part.check_coverage((20, 293), ["k", "cp", "sigma_y"])
+assert report["analyses"]["steady_thermal"]["supported"]
+print(part.estimate("k", 77).as_dict())
+print(part.sweep("k", [293, 293.01], missing="none"))
 ```
 
-[Plot gallery](examples/plots.md) · [Temperature sweep](examples/15_temperature_sweep.py) · [Exact condition lookup](docs/lookups.md#check-an-exact-condition) · [Coverage and gaps](docs/coverage.md) · [Numerical policies](docs/numerics.md)
+- [Selection](docs/profiles.md) uses manufacturing history, product, orientation and source. `osl.get` raises `AmbiguousMaterialError` with candidate IDs on ambiguity. Present these choices. Never choose the first result based on position, coverage or a preferred number. Temperatures are kelvin unless passed as absolute Pint quantities.
+- Keep 316 and 316L, C10100 and C11000, conventional and additive products, baseline Al6061 and modified A6061-RAM2, T6 and T6511 distinct. Preserve build, surface, loading direction, prior exposure and ordered heat treatments. Use [migration](docs/migration/conditions.md) for old composite names.
+- [Material index](materials/profiles/README.md) · [Snapshot JSON](materials/profiles.json) · [Source CSV](materials/profile_sources.csv) · [Condition coverage](materials/condition_coverage.csv). Check the full range with `check_coverage`. Points, open gaps and changes of formula matter. The 80–900 K matrix is one example window.
+- Report the ID, route, treatment, property, unit, temperature, method, input basis, source locator, uncertainty meaning, limitations, revision and dataset hash. Save `part.snapshot()` alongside the exact environment. Check `part.estimate(...).records()` for individual rows. Some fits and chart readings have no row IDs.
+- [Numerics](docs/solver.md) covers arrays, derivatives, integrals and explicit assumptions. No extrapolation or implicit substitution. Missing means unavailable. Nominal values without temperatures cannot enter a sweep. Experimental composites require explicit approval from the analyst and are separate models. No design allowables.
+- [Strict references](docs/lookups.md) use `osl.evaluate(..., purpose="reference")`. [Observations](docs/observations.md) preserve individual tests including holds. Exclude held or unresolved data from calculations. `osl.coverage` describes this evidence inventory. It does not check a simulation interval.
+- [Cryogenic notes](docs/low_temperature.md) · [Transport and expansion](docs/thermomechanical_observations.md) · [New sources and gaps](docs/studies.md) · [Mechanical tests and constitutive assumptions](docs/mechanics.md) · [Offline plots](docs/explorer.md) · [Source terms](NOTICE.md).
 
-## Choose the lookup
-
-- [Material gallery](materials/profiles/README.md) groups profiles by process. The [property index](materials/profiles/properties.md) compares display values at 298.15 K. A dash marks a gap. Any alternate preview temperature applies only to its own source. For calculations use the API at the requested temperature.
-- [Profiles](docs/profiles.md) give preliminary estimates. `osl.get("6061 AM").at(300)` returns available properties at 300 K. `.estimate("k", 300)` retains the source, assumptions and contributing coordinates.
-- Use `osl.profiles(process="conventional")` or `process="AM"`. Conventional retains `process="stock"` in machine output. Read `source.route` for actual source provenance. Use `osl.search("IN625", route="wrought")` for route-specific references.
-- `osl.get("GRCop-42").sweep("k", [200, 250, 400], missing="none")` returns per-temperature traces in order with `None` at 250 K. A gap raises by default. Never fill gaps or draw a line across a source change. The [series CSV](materials/profile_sources.csv) lists properties, methods, source URLs, proxy reasons, support and revisions by profile and series number.
-- [Offline explorer](materials/explorer.html) opens with `osl.explore()`. Use `opensolids explore "6061 AM" --url-only` for a file URL without launching an app. Use JSON for full-precision inputs and results.
-- The [recipe index](materials/profiles.json) lists profile names, aliases, variants, source priority, temperature support, native units and review revisions. Use `opensolids get "6061 AM" --describe` for the installed copy. The first series in a recipe has `series_number=1`. To keep one dataset through a sweep, pass its exact `source.identifier` to `.estimate(..., source=...)` or use `--source` with `--property`. A missing match fails without substitution. See [NASA fits](docs/decisions/handbook.md) for the restricted domains of `method="handbook"`.
-- The [reference catalog](materials/material_sources.md) lists exact conditions and equation domains. Use `osl.search`, `osl.describe` and `osl.evaluate(..., purpose="reference")` for condition-specific results. The `reference_only` list in the recipe index covers families with individual references and no estimate profile. Search these by name, then use the matching record ID.
-- [Observations](docs/observations.md) retain the original definition, method, individual specimen and holds. `osl.observations.bundled().get(row_id)` returns an observation. `osl.point(row_id, purpose="reference")` retrieves a discrete reference.
-- [Coverage](materials/priority_coverage.csv) counts strict evidence only. `osl.coverage` can restrict by route, property and temperature. `reference_grid` lists all distinct reference temperatures and counts fits, even with a temperature filter. Check `reference_ids` for matches and keep `unheld_temperatures_K` distinct from `held_only_temperatures_K` under `observations`. A match in one cell gives no assurance that other properties share the same condition.
-
-- [Low-temperature CSV](materials/low_temperature.csv) and [SQLite export](docs/low_temperature.md#csv-and-sqlite) preserve source precision, test conditions and holds. Use `held=0` or the `unheld` view and retain `basis`, `method`, `row_id` and `revision`.
-- The four [printed CuCrZr profiles](docs/low_temperature.md#printed-cucrzr) are `CuCrZr as-built`, `CuCrZr direct aged`, `CuCrZr solution annealed` and `CuCrZr solution + aged`. `CuCrZr AM` defaults to the direct-aged thermal block from 8–293 K. Powder specification CW106C does not establish C18150 certification. Pin a treatment by name. Test bars and thermal blocks have distinct IDs. The 77 K LPBF steel strength results belong only to 316L.
-- [IN718 LPBF aged](docs/low_temperature.md#printed-inconel-718) pins `lt-weiss`. Its digitized thermal conductivity and strain are in-plane. Specific heat has no assigned direction. `IN718 AM` uses this build when possible. Check `reference_K` before comparing free strains. The SLM zero is 290 K, the NIST equation uses 293 K. Use `estimate` for interpolations, `observations.low_temperature()` for recorded coordinates.
-- [Cryogenic CuCrZr and IN718](docs/low_temperature.md) use `osl.observations.low_temperature()`. Keep `digitized`, `digitized_fit`, `published_fit` and `derived` distinct from measured tests. The standalone `vonka-x`, `vonka-a` and `vonka-h` sheet curves are chart estimates. For 718 distinguish `E_dynamic` and `nu_dynamic` from static properties. Keep the 20 K `lt-ono-2006`, 76 K `lt-tobler` and 77 K `lt-ono` forging results separate from the 78.15 K `lt-ahmad` LP-DED result. The 2006 paper repeats the 2004 stresses at 4, 77 and 293 K. Never transfer strength across routes. Specimen fracture results are observation-only, with geometry holds. Query `held=False` to exclude all review holds.
-- [AM transport and expansion](docs/thermomechanical_observations.md) includes digitized diffusivity and derived GRCop strain. Use `estimate.records()` for the inputs. For a derived strain record, `history["parent_row_id"]` identifies the original mean coefficient. A `secant` estimate interpolates that coefficient and multiplies by the interval from `reference_K`. Never count both records as independent tests.
-- Optional local PDF readers `obs.oliveira(path)` for [CuCrZr true stress](docs/low_temperature.md#read-the-optional-cucrzr-thesis) and `obs.pereira(path)` for [IN718](docs/low_temperature.md#read-the-optional-lpbf-thesis) require the pdf extra. Their observations stay outside the installed packs and profiles. Distinguish true stress and engineering strength.
-- [Local report input](docs/thermomechanical_observations.md#read-local-reports) requires the PDF extra and two user-supplied files. It returns a separate research catalog. Respect holds, exact orientation, source scope and distribution limits.
-
-## JSON examples
+## JSON commands
 
 ```sh
-opensolids profiles --process AM
-opensolids get "CuCrZr direct aged" --property k --temperature 77
-opensolids observations --low-temperature --condition-id lt-cucrzr-21017 --temperature 77 --unheld
-opensolids observations --thermomechanical --condition-id tm-lens-316l --unheld
-opensolids sweep "GRCop-42" k 200 250 400 --missing none
-opensolids get "6061 AM" --property k --temperature 300 --source rong-6061
-opensolids get "CuCrZr AM" --temperature 200 --temperature-unit degC --property cp
-opensolids get "A6061-RAM2 HIP T62" --temperature 298.15
-opensolids coverage "SS316L AM" --property k --temperature 298.15
-opensolids coverage "RAM2" --property E --temperature 20
-opensolids search IN718 --route LPBF --property k
-opensolids search "Haynes 230" --route LPBF
-opensolids explore haynes-230-lpbf-bhandari --url-only
+opensolids conditions IN718 --process LPBF
+opensolids get obs:lt-cucrzr-lpbf-da --property k --temperature 77
+opensolids sweep obs:lt-cucrzr-lpbf-da k 293 293.01 293.15 --missing none
+opensolids conditions IN718 --analysis transient_thermal --range 400 700
+opensolids check-coverage ref:in718-lpbf-as-deposited --range 400 900 --properties k cp rho
+opensolids snapshot ref:in718-lpbf-as-deposited
+opensolids migration "6061 AM"
 opensolids evaluate cucrzr-lpbf-dat-zheng k 298.15 --purpose reference
+opensolids observations --low-temperature --condition-id lt-cucrzr-21017 --temperature 77 --unheld
 ```
 
-Successful queries write JSON to stdout. Check the exit code before parsing. Keep the query, code version and revisions with results. Use `opensolids verify` to record the installed inventory.
-
-## Reporting a result
-
-- Bare temperatures mean kelvin. The profile default is 298.15 K. Keep the original numeric coordinate and unit. A nominal or nearby ambient estimate has a separate 293.15–303.15 K assumption. The observation labels `RT` and `unknown` cannot be converted to numeric test temperatures.
-- Preserve profile name, process, actual source material, condition, route, URL and locator. Quote value, unit, method, input basis, endpoints, any proxy reason and applicable reference temperature. The process on the profile is a request. The source process can differ.
-- Treat absent keys and unsupported temperatures as missing. Never substitute zero. Check all holds. Do not extrapolate across a missing interval, join two studies into one measured curve, convert a dynamic modulus to static, or infer a design strength.
-- Keep 316 and 316L, C10100 and C11000, baseline 6061 and modified RAM2, and T6 and T6511 distinct. Specify the alloy with a temper. A bare 6061 profile defaults to T6. A bare copper profile defaults to C11000.
-- [Numerical conventions](docs/numerics.md) cover exact support, units and errors. [Notices](NOTICE.md) cover attribution and source terms.
+Check the exit code before parsing standard output. Keep standard error separate. Use `python -m opensolids verify` for an installation receipt.

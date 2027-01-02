@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="636" viewBox="0 0 960 636" role="img" aria-labelledby="title desc">
 <title id="title">AM profile estimates and gaps at 500 K</title>
-<desc id="desc">Nine profiles and five properties. Stars mark proxies. Each other number uses an AM source, including interpolation. ≈ flags one or more inputs read from a chart. A row can combine conditions. See the companion CSV for provenance and the original sources in NOTICE.md.</desc>
+<desc id="desc">Nine separate conditions and five properties. Includes interpolation within each record. ≈ flags one or more inputs read from a chart. See the companion CSV for provenance and the original sources in NOTICE.md.</desc>
 <rect width="960" height="636" rx="16" fill="#f8f4e9"/>
 <g font-family="system-ui, sans-serif" fill="#0c283e">
 <path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
 <g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
-<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">AM profiles at 500 K</text>
-<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">Preliminary estimates</text>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">AM conditions at 500 K</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">One history per row</text>
 <text x="26.00" y="125.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">Material</text>
 <text x="284.00" y="113.00" text-anchor="middle" font-size="19" font-weight="680" fill="#0c283e">Conductivity</text>
 <text x="284.00" y="139.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">W/(m·K)</text>
@@ -18,42 +18,42 @@
 <text x="719.00" y="139.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">mm²/s</text>
 <text x="864.00" y="113.00" text-anchor="middle" font-size="19" font-weight="680" fill="#0c283e">Modulus</text>
 <text x="864.00" y="139.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">GPa</text>
-<text x="25.00" y="181.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">CuCrZr</text>
+<text x="25.00" y="181.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">IN718 · LPBF</text>
 <rect x="215" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">299.8</text>
+<text x="284.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">14.41</text>
 <rect x="360" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="429.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 386</text>
-<rect x="505" y="152" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="574.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">8933 *</text>
+<text x="429.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">494.1</text>
+<rect x="505" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="574.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">8132</text>
 <rect x="650" y="152" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 94.2</text>
-<rect x="795" y="152" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="864.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">106 *</text>
-<text x="25.00" y="228.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">Inconel 718</text>
+<text x="719.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">3.584</text>
+<rect x="795" y="152" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="181.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="228.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">CuCrZr · LPBF</text>
 <rect x="215" y="199" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">14.41</text>
-<rect x="360" y="199" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="429.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">494.1</text>
-<rect x="505" y="199" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="574.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">8132</text>
-<rect x="650" y="199" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">3.584</text>
-<rect x="795" y="199" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="864.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">192.1 *</text>
-<text x="25.00" y="275.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">6061</text>
-<rect x="215" y="246" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="284.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">195.6 *</text>
-<rect x="360" y="246" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="429.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">1021 *</text>
-<rect x="505" y="246" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="574.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">2657 *</text>
+<text x="284.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">299.8</text>
+<rect x="360" y="199" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="429.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="505" y="199" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="574.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="650" y="199" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="719.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="795" y="199" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="228.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="275.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">GRCop-42 · 1</text>
+<rect x="215" y="246" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="284.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">317.3</text>
+<rect x="360" y="246" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="429.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="505" y="246" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="574.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="650" y="246" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="719.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<rect x="795" y="246" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="864.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">51.37 *</text>
-<text x="25.00" y="322.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">A6061-RAM2</text>
-<rect x="215" y="293" width="138" height="41" rx="6" fill="#eae9e1"/>
-<text x="284.00" y="322.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="795" y="246" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="275.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="322.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">GRCop-84 · 1</text>
+<rect x="215" y="293" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="284.00" y="322.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">302.5</text>
 <rect x="360" y="293" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="429.00" y="322.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="505" y="293" width="138" height="41" rx="6" fill="#eae9e1"/>
@@ -62,63 +62,63 @@
 <text x="719.00" y="322.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="795" y="293" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="864.00" y="322.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<text x="25.00" y="369.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">GRCop-42</text>
+<text x="25.00" y="369.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">AlSi10Mg · 4</text>
 <rect x="215" y="340" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">324.5</text>
-<rect x="360" y="340" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="429.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">408.7 *</text>
+<text x="284.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 136</text>
+<rect x="360" y="340" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="429.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 822</text>
 <rect x="505" y="340" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="574.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="650" y="340" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 93.4</text>
+<text x="719.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 62.1</text>
 <rect x="795" y="340" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="864.00" y="369.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<text x="25.00" y="416.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">AlSi10Mg</text>
-<rect x="215" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 150</text>
+<text x="25.00" y="416.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">AlSi10Mg · 5</text>
+<rect x="215" y="387" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="284.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="360" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="429.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 854</text>
+<text x="429.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 846</text>
 <rect x="505" y="387" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="574.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="650" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 64.9</text>
-<rect x="795" y="387" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="864.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">58.46</text>
-<text x="25.00" y="463.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">SS316L</text>
-<rect x="215" y="434" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">17.82</text>
-<rect x="360" y="434" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="429.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">528.2 *</text>
-<rect x="505" y="434" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="574.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">7857 *</text>
-<rect x="650" y="434" width="138" height="41" rx="6" fill="#eae9e1"/>
-<text x="719.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<rect x="795" y="434" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="864.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">175.9 *</text>
-<text x="25.00" y="510.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">Inconel 625</text>
+<text x="719.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 64.5</text>
+<rect x="795" y="387" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="416.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="463.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">GRCop-42 · 6</text>
+<rect x="215" y="434" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="284.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="360" y="434" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="429.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="505" y="434" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="574.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="650" y="434" width="138" height="41" rx="6" fill="#c6e8df"/>
+<text x="719.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 90.1</text>
+<rect x="795" y="434" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="463.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="510.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">IN625 · DED</text>
 <rect x="215" y="481" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">14.62</text>
-<rect x="360" y="481" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="429.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">461.1 *</text>
+<text x="284.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">15.15</text>
+<rect x="360" y="481" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="429.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="505" y="481" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="574.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="650" y="481" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="719.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
-<rect x="795" y="481" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="864.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">197.1 *</text>
-<text x="25.00" y="557.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">GRCop-84</text>
+<rect x="795" y="481" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="864.00" y="510.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<text x="25.00" y="557.00" text-anchor="start" font-size="22" font-weight="640" fill="#0c283e">316L · DED</text>
 <rect x="215" y="528" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="284.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">294.7</text>
-<rect x="360" y="528" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="429.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">407.7 *</text>
-<rect x="505" y="528" width="138" height="41" rx="6" fill="#ffe1b7"/>
-<text x="574.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#79370d">8533 *</text>
-<rect x="650" y="528" width="138" height="41" rx="6" fill="#c6e8df"/>
-<text x="719.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">≈ 84.3</text>
+<text x="284.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#0b554f">17.82</text>
+<rect x="360" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="429.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="505" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="574.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
+<rect x="650" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
+<text x="719.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <rect x="795" y="528" width="138" height="41" rx="6" fill="#eae9e1"/>
 <text x="864.00" y="557.00" text-anchor="middle" font-size="23" font-weight="670" fill="#667883">—</text>
 <text x="28.00" y="610.00" text-anchor="start" font-size="20" font-weight="700" fill="#00736d">AM source</text>
 <text x="187.00" y="610.00" text-anchor="start" font-size="20" font-weight="660" fill="#00736d">≈  Chart input</text>
-<text x="385.00" y="610.00" text-anchor="start" font-size="20" font-weight="660" fill="#79370d">*  Other condition or model</text>
+<text x="385.00" y="610.00" text-anchor="start" font-size="20" font-weight="660" fill="#79370d">One source per row</text>
 <text x="926.00" y="610.00" text-anchor="end" font-size="21" font-weight="550" fill="#405d69">—  No estimate</text>
 </g></svg>

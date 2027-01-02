@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="663" viewBox="0 0 960 663" role="img" aria-labelledby="title desc">
+<title id="title">IN718 · forged fatigue specimens</title>
+<desc id="desc">Tension–tension tests. The 4, 77 and 293 K points belong to the 2004 study. Only 20 K is taken from the 2006 study. The last 293 K specimen did not break.</desc>
+<rect width="960" height="663" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">IN718 · forged fatigue specimens</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">Axial   /   R = 0.01</text>
+<text x="300.00" y="119.00" text-anchor="middle" font-size="22" font-weight="715" fill="#0c283e">Ono 2004 · double aged</text>
+<circle cx="157.00" cy="153.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>4 K</title></circle>
+<text x="173.00" y="159.00" text-anchor="start" font-size="18" font-weight="550" fill="#00736d">4 K</text>
+<rect x="267.00" y="147.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>77 K</title></rect>
+<text x="289.00" y="159.00" text-anchor="start" font-size="18" font-weight="550" fill="#c54b15">77 K</text>
+<circle cx="389.00" cy="153.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>293 K</title></circle>
+<text x="405.00" y="159.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">293 K</text>
+<path d="M94.00 490.00L506.00 490.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="496.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">300</text>
+<path d="M94.00 440.00L506.00 440.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="446.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">400</text>
+<path d="M94.00 390.00L506.00 390.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="396.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">500</text>
+<path d="M94.00 340.00L506.00 340.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="346.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">600</text>
+<path d="M94.00 290.00L506.00 290.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="296.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">700</text>
+<path d="M94.00 240.00L506.00 240.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="246.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">800</text>
+<path d="M94.00 190.00L506.00 190.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="83.00" y="196.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">900</text>
+<path d="M94.00 490.00L94.00 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="94.00" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁴</text>
+<path d="M210.06 490.00L210.06 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="210.06" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁵</text>
+<path d="M326.11 490.00L326.11 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="326.11" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁶</text>
+<path d="M442.17 490.00L442.17 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="442.17" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁷</text>
+<circle cx="135.10" cy="232.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · chart reading · 816 MPa · 22,600 cycles</title></circle>
+<circle cx="214.40" cy="274.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · chart reading · 732 MPa · 109,000 cycles</title></circle>
+<circle cx="299.43" cy="323.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · chart reading · 634 MPa · 589,000 cycles</title></circle>
+<circle cx="384.90" cy="365.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · chart reading · 550 MPa · 3,210,000 cycles</title></circle>
+<circle cx="433.70" cy="388.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>4 K · caption · 504 MPa · 8,452,770 cycles</title></circle>
+<circle cx="433.70" cy="388.00" r="2.7" fill="#00736d"><title>4 K · caption · 504 MPa · 8,452,770 cycles</title></circle>
+<rect x="149.38" y="250.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 768 MPa · 33,800 cycles</title></rect>
+<rect x="163.81" y="335.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 597 MPa · 45,000 cycles</title></rect>
+<rect x="173.46" y="315.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 637 MPa · 54,500 cycles</title></rect>
+<rect x="231.39" y="395.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 478 MPa · 172,000 cycles</title></rect>
+<rect x="231.39" y="358.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 551 MPa · 172,000 cycles</title></rect>
+<rect x="345.96" y="384.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 500 MPa · 1,670,000 cycles</title></rect>
+<rect x="373.48" y="420.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · caption · 427 MPa · 2,883,070 cycles</title></rect>
+<circle cx="379.48" cy="426.50" r="2.7" fill="#c54b15"><title>77 K · caption · 427 MPa · 2,883,070 cycles</title></circle>
+<rect x="400.73" y="406.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="2.5"><title>77 K · chart reading · 455 MPa · 4,950,000 cycles</title></rect>
+<circle cx="166.57" cy="390.00" r="4" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.5"><title>293 K · chart reading · 500 MPa · 42,200 cycles</title></circle>
+<circle cx="277.61" cy="440.50" r="4" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.5"><title>293 K · chart reading · 399 MPa · 382,000 cycles</title></circle>
+<circle cx="354.89" cy="454.50" r="4" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.5"><title>293 K · chart reading · 371 MPa · 1,770,000 cycles</title></circle>
+<path d="M455.00 469.50L479.00 469.50" stroke="#0c283e" stroke-width="2.5"/>
+<path d="M472.00 464.50L479.00 469.50" stroke="#0c283e" stroke-width="2.5"/>
+<path d="M472.00 474.50L479.00 469.50" stroke="#0c283e" stroke-width="2.5"/>
+<circle cx="455.00" cy="469.50" r="4" fill="#f8f4e9" stroke="#0c283e" stroke-width="2.5"><title>293 K · chart reading · 341 MPa · 12,900,000 cycles or more</title></circle>
+<text x="757.00" y="119.00" text-anchor="middle" font-size="22" font-weight="715" fill="#0c283e">Ono 2006 · AMS 5663</text>
+<circle cx="730.00" cy="153.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>20 K</title></circle>
+<text x="746.00" y="159.00" text-anchor="start" font-size="18" font-weight="550" fill="#00736d">20 K</text>
+<path d="M596.00 490.00L918.00 490.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="496.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">300</text>
+<path d="M596.00 440.00L918.00 440.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="446.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">400</text>
+<path d="M596.00 390.00L918.00 390.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="396.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">500</text>
+<path d="M596.00 340.00L918.00 340.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="346.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">600</text>
+<path d="M596.00 290.00L918.00 290.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="296.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">700</text>
+<path d="M596.00 240.00L918.00 240.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="246.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">800</text>
+<path d="M596.00 190.00L918.00 190.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="585.00" y="196.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">900</text>
+<path d="M596.00 490.00L596.00 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="596.00" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁴</text>
+<path d="M686.70 490.00L686.70 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="686.70" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁵</text>
+<path d="M777.41 490.00L777.41 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="777.41" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁶</text>
+<path d="M868.11 490.00L868.11 190.00" stroke="#c9d1ca" stroke-width="0.9"/>
+<text x="868.11" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">10⁷</text>
+<circle cx="642.19" cy="264.50" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 751 MPa · 32,300 cycles</title></circle>
+<circle cx="673.87" cy="301.50" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 677 MPa · 72,200 cycles</title></circle>
+<circle cx="718.12" cy="364.50" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 551 MPa · 222,000 cycles</title></circle>
+<circle cx="730.76" cy="351.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 578 MPa · 306,000 cycles</title></circle>
+<circle cx="737.38" cy="326.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 628 MPa · 362,000 cycles</title></circle>
+<circle cx="755.88" cy="369.50" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 541 MPa · 579,000 cycles</title></circle>
+<circle cx="815.95" cy="390.50" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 499 MPa · 2,660,000 cycles</title></circle>
+<circle cx="821.34" cy="377.00" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>20 K · chart reading · 526 MPa · 3,050,000 cycles</title></circle>
+<text x="482.00" y="554.00" text-anchor="middle" font-size="20" font-weight="550" fill="#0c283e">Stress amplitude (MPa) vs. cycles · logarithmic cycle axis</text>
+<path d="M35.00 575.00L925.00 575.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="609.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Open symbols are chart readings. Two filled centres mark values from captions.</text>
+<text x="35.00" y="638.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">The arrow marks a lower bound at 293 K. No fitted life or endurance limit.</text>
+</g></svg>

@@ -14,13 +14,13 @@
     return (series.line_points||series.points).map(([t,v],i)=>
         (!i||series.breaks.includes(i)?"M":"L")+X(t).toFixed(2)+" "+Y(v).toFixed(2)).join(" ");
   }
-  function plotGrid(host,points,scale,scaled,label,compact=false) {
+  function plotGrid(host,points,scale,scaled,label,compact=false,xLabel=null) {
     const width=Math.max(210,host.clientWidth), height=compact?204:width<440?222:265;
     const small=width<460, font=small?11:12;
     const ys=ticks(points.map(p=>p[1]),4.5);
     const left=14+Math.max(...ys.map(t=>shortNumber(t).length))*font*.6;
     const xs=ticks(points.map(p=>scaled(p[0])),Math.max(2,Math.floor((width-left-29)/75)));
-    const floor={K:0,degC:-273.15,degF:-459.67}[scale];
+    const floor=xLabel===null?{K:0,degC:-273.15,degF:-459.67}[scale]:-Infinity;
     const right=width-Math.max(21,shortNumber(xs.at(-1)).length*font*.34+4);
     const top=24, bottom=height-49;
     const X=t=>left+(scaled(t)-xs[0])/(xs.at(-1)-xs[0])*(right-left);
@@ -34,8 +34,9 @@
     ys.forEach(t=>{
       svg.push(`<path d="M${left} ${Y(t)}H${right}" stroke="#dae6e7"/><text x="${left-9}" y="${Y(t)+4}" text-anchor="end">${shortNumber(t)}</text>`);
     });
-    svg.push(`<text x="${(left+right)/2}" y="${height-7}" text-anchor="middle">Temperature (${unit(scale)})</text>`);
-    return {svg,X,Y,width,top,bottom,left,right};
+    svg.push(`<text x="${(left+right)/2}" y="${height-7}" text-anchor="middle">${xLabel===null?"Temperature ("+unit(scale)+")":escape(xLabel)}</text>`);
+    const inverse=x=>xs[0]+(x-left)*(xs.at(-1)-xs[0])/(right-left);
+    return {svg,X,Y,width,top,bottom,left,right,inverse};
   }
 
   // Exact records stay discrete, including when all the rows are unheld.

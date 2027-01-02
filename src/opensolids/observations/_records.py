@@ -76,6 +76,13 @@ class _Result(_Record):
             None
             if self.pack_id
             in {
+                "elevated-aluminum",
+                "surface-tests",
+                "copper-fatigue",
+                "nasa-rods",
+                "dlr-tension",
+                "cold-fatigue",
+                "nasa-nickel",
                 "thermomechanical",
                 "low-temperature",
                 "local-graham-king",

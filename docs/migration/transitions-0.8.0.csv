@@ -1,0 +1,75 @@
+profile,property,left_K,right_K,left_series,right_series,left_value,right_value,units,left_source,right_source,left_condition,right_condition,left_proxy,right_proxy
+CuCrZr AM,k,4.999999999999999,5,8,5,29.55,27.6,W/(m*K),lt-umezawa,vonka-x,"Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%","CuCrZr-X, as received from supplier",True,True
+CuCrZr AM,k,7.999999999999999,8,5,2,44,51.7,W/(m*K),vonka-x,lt-kim,"CuCrZr-X, as received from supplier","CuCr1Zr, direct aged at 500 °C for 120 min, 25 × 25 × 50 mm block",True,False
+CuCrZr AM,k,293.0,293.00000000000006,2,5,347.8,317.97520661,W/(m*K),lt-kim,vonka-x,"CuCr1Zr, direct aged at 500 °C for 120 min, 25 × 25 × 50 mm block","CuCrZr-X, as received from supplier",False,True
+CuCrZr AM,k,293.1499999999999,293.15,5,1,318,271.2,W/(m*K),vonka-x,curated-public-src:bhandari,"CuCrZr-X, as received from supplier","solution 1000 °C 9 h, cooling unspecified",True,False
+CuCrZr AM,cp,299.99999999999994,300.0,11,15,383,390,J/(kg*K),aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,True,True
+CuCrZr AM,cp,373.1499999999999,373.15,15,9,390,380,J/(kg*K),ferraiuolo-c18150,lc-xie,Precipitation-hardened C18150 liner model,"Direct aged at 500 °C for 1 h under nitrogen, furnace cooled",True,False
+CuCrZr AM,rho,299.99999999999994,300.0,12,16,8940,8933,kg/m^3,aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,True,True
+CuCrZr AM,E,299.99999999999994,300.0,13,18,1.17e+11,1.3e+11,Pa,aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,True,True
+Inconel 718 AM,k,181.0,181.00000000000003,5,15,8.41,8.5214084008,W/(m*K),lt-weiss,nist-cryo-src:inconel-718,"SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, x direction",Inconel 718 (NIST),False,True
+Inconel 718 AM,k,275.0,275.00000000000006,15,17,9.4681484372,10.8,W/(m*K),nist-cryo-src:inconel-718,lt-hust,Inconel 718 (NIST),"Age hardened, Rockwell C39",True,True
+Inconel 718 AM,k,280.0,280.00000000000006,17,20,10.9,10.689508817,W/(m*K),lt-hust,snp-718,"Age hardened, Rockwell C39","Handbook fit at 100% theoretical density, product and treatment unresolved",True,True
+Inconel 718 AM,k,293.1499999999999,293.15,20,8,10.911655329,10.3,W/(m*K),snp-718,curated-public-src:bhandari,"Handbook fit at 100% theoretical density, product and treatment unresolved","stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",True,False
+Inconel 718 AM,k,323.1499999999999,323.15,8,1,10.766666667,11.666,W/(m*K),curated-public-src:bhandari,curated-public-src:ni-718-thermal,"stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",as-deposited,False,False
+Inconel 718 AM,k,1173.15,1173.1500000000003,1,8,22.502,24,W/(m*K),curated-public-src:ni-718-thermal,curated-public-src:bhandari,as-deposited,"stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h",False,False
+Inconel 718 AM,k,1273.15,1273.1500000000003,8,20,25.2,27.033855074,W/(m*K),curated-public-src:bhandari,snp-718,"stress relief 1066 °C 90 min, HIP, solution 1066 °C 1 h, quench, age 760 °C 10 h, cool to 649 °C to total 20 h","Handbook fit at 100% theoretical density, product and treatment unresolved",False,True
+Inconel 718 AM,cp,270.0,270.00000000000006,6,21,422,413.89440624,J/(kg*K),lt-weiss,snp-718,"SLM, 980 °C for 1 h, 720 °C for 8 h, cooled at 55 °C/h to 620 °C for 8 h, calorimetry cube","Handbook fit at 100% theoretical density, product and treatment unresolved",False,True
+Inconel 718 AM,cp,323.1499999999999,323.15,21,2,426.20059596,462.345,J/(kg*K),snp-718,curated-public-src:ni-718-thermal,"Handbook fit at 100% theoretical density, product and treatment unresolved",as-deposited,True,False
+Inconel 718 AM,rho,293.1499999999999,293.15,22,9,8220.624596,8237,kg/m^3,snp-718,bam-718-geometry,"Handbook fit at 100% theoretical density, product and treatment unresolved","Vertical tower bars, solution treated and aged",True,False
+Inconel 718 AM,rho,303.15,303.15000000000003,9,22,8237,8217.7476317,kg/m^3,bam-718-geometry,snp-718,"Vertical tower bars, solution treated and aged","Handbook fit at 100% theoretical density, product and treatment unresolved",False,True
+Inconel 718 AM,rho,323.1499999999999,323.15,22,3,8212.1258679,8200,kg/m^3,snp-718,curated-public-src:ni-718-thermal,"Handbook fit at 100% theoretical density, product and treatment unresolved",as-deposited,True,False
+Inconel 718 AM,rho,1173.15,1173.1500000000003,3,22,7880,7865.6838664,kg/m^3,curated-public-src:ni-718-thermal,snp-718,as-deposited,"Handbook fit at 100% theoretical density, product and treatment unresolved",False,True
+Inconel 718 AM,E_dynamic,293.1499999999999,293.15,18,10,1.99411e+11,1.94e+11,Pa,lt-weston,el-bam-in718,"As-received hot-rolled rod, 10 MHz pulse-echo","Vertical LPBF tower, 1065 °C and 965 °C treatments, aged at 720 and 620 °C",True,False
+6061 AM,rho,303.15,303.15000000000003,1,11,2600,2697.9536153,kg/m^3,yilmaz-6061,rong-6061,"T6, 530 °C for 1 h, water quench, 170 °C for 6 h, air cooled","6061 plate model, temper unspecified",False,True
+6061 AM,k,300.0,300.00000000000006,2,10,155.31878979,163.40177353,W/(m*K),nist-cryo-src:aluminum-6061-t6,rong-6061,T6,"6061 plate model, temper unspecified",True,True
+6061 AM,cp,300.0,300.00000000000006,3,7,953.86436007,901.798125,J/(kg*K),nist-cryo-src:aluminum-6061-t6,hu-6061-t6,T6,T6 aluminum frame model,True,True
+6061 AM,E,295.0,295.00000000000006,4,6,70284041446,66563562500,Pa,nist-cryo-src:aluminum-6061-t6,hu-6061-t6,T6,T6 aluminum frame model,True,True
+A6061-RAM2,k,298.1499999999999,298.15,4,1,162,188,W/(m*K),e3d-ram2-t6,wsu-ram2-t62,"Elementum 3D A6061-RAM2, T6","EOS M290, HIP + T62, one specimen",False,False
+AlSi10Mg AM,k,303.15,303.15000000000003,6,13,100,148,W/(m*K),eos-alsi10mg,wu-alsi10mg,EOS AlSi10Mg product data,AlSi10Mg model for selective laser melting,False,True
+AlSi10Mg AM,k,373.1499999999999,373.15,13,1,155,118,W/(m*K),wu-alsi10mg,lc-akwaboa,AlSi10Mg model for selective laser melting,"As fabricated, 100 W, 0.2 m/s, 30 µm layers, direction unknown",True,False
+AlSi10Mg AM,cp,373.1499999999999,373.15,14,2,755,803,J/(kg*K),wu-alsi10mg,lc-akwaboa,AlSi10Mg model for selective laser melting,"As fabricated, 100 W, 0.2 m/s, 30 µm layers, direction unknown",True,False
+AlSi10Mg AM,E,303.15,303.15000000000003,9,15,71860000000,68750000000,Pa,lc-lehmhus,wu-alsi10mg,"Stress relieved, 0° polar from Z",AlSi10Mg model for selective laser melting,False,True
+AlSi10Mg AM,E,398.1499999999999,398.15,15,10,65750000000,70410000000,Pa,wu-alsi10mg,curated-public-src:lc-lehmhus,AlSi10Mg model for selective laser melting,"stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface, 0° polar from Z, azimuth 10°",True,False
+AlSi10Mg AM,E,523.15,523.1500000000001,10,15,55740000000,57500000000,Pa,curated-public-src:lc-lehmhus,wu-alsi10mg,"stress relieved on plate at 350 °C for 2 h, furnace cooled, as-built surface, 0° polar from Z, azimuth 10°",AlSi10Mg model for selective laser melting,False,True
+SS316L AM,rho,303.15,303.15000000000003,3,7,7936,7933.7631579,kg/m^3,ss-bam,bam-316l-geometry,"Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled","Vertical tower bars, 30 µm layers, 450 °C for 4 h, furnace cooled",False,True
+SS316L AM,nu,303.15,303.15000000000003,6,11,0.261,0.3,1,hayward-316l,nain-316l,"100 W, 1200 mm/s, 60 µm hatch, 25 µm layers",SS316L model for directed energy deposition,False,True
+Inconel 625 AM,E,303.15,303.15000000000003,2,7,1.4945187529e+11,2.075e+11,Pa,ni-nist-2588,malmelov-625,"As-built vertical miniature tensile bars, alternating XY scan",Alloy 625 process simulation,False,True
+GRCop-84 AM,k,293.1499999999999,293.15,4,1,283.95377284,299.95,W/(m*K),snp-84,curated-public-src:bhandari,"Handbook fit at 100% theoretical density, product and treatment unresolved","LPBF series 1–2, general HIP procedure",True,False
+GRCop-84 AM,k,973.15,973.1500000000001,1,4,268.7,292.77302835,W/(m*K),curated-public-src:bhandari,snp-84,"LPBF series 1–2, general HIP procedure","Handbook fit at 100% theoretical density, product and treatment unresolved",False,True
+GRCop-84 AM,cp,298.1499999999999,298.15,5,2,381.80936487,383,J/(kg*K),snp-84,chen-84,"Handbook fit at 100% theoretical density, product and treatment unresolved",Alloy composition mixture rule,True,True
+GRCop-84 AM,cp,973.15,973.1500000000001,2,5,449,444.99350958,J/(kg*K),chen-84,snp-84,Alloy composition mixture rule,"Handbook fit at 100% theoretical density, product and treatment unresolved",True,True
+6061-T6,k,300.0,300.00000000000006,1,9,155.31878979,163.40177353,W/(m*K),nist-cryo-src:aluminum-6061-t6,rong-6061,T6,"6061 plate model, temper unspecified",False,True
+6061-T6,cp,300.0,300.00000000000006,2,6,953.86436007,901.798125,J/(kg*K),nist-cryo-src:aluminum-6061-t6,hu-6061-t6,T6,T6 aluminum frame model,False,False
+6061-T6,E,295.0,295.00000000000006,3,5,70284041446,66563562500,Pa,nist-cryo-src:aluminum-6061-t6,hu-6061-t6,T6,T6 aluminum frame model,False,False
+6061-T6511,E,303.15,303.15000000000003,1,7,66800000000,68219399727,Pa,dao-t6511,rong-6061,6061-T6511 compression and indentation study,"6061 plate model, temper unspecified",False,True
+C11000,k,303.15,303.15000000000003,1,5,391.1460346,389,W/(m*K),cda-c11000,su-etp,"Electrolytic tough pitch (ETP) copper, temper unspecified",Electrolytic tough pitch copper model for ultrasonic welding,False,True
+C11000,cp,303.15,303.15000000000003,2,6,385.1856,387.8,J/(kg*K),cda-c11000,su-etp,"Electrolytic tough pitch (ETP) copper, temper unspecified",Electrolytic tough pitch copper model for ultrasonic welding,False,True
+C11000,rho,303.15,303.15000000000003,3,7,8912.9293167,8969,kg/m^3,cda-c11000,su-etp,"Electrolytic tough pitch (ETP) copper, temper unspecified",Electrolytic tough pitch copper model for ultrasonic welding,False,True
+C11000,E,303.15,303.15000000000003,4,8,1.1721087398e+11,1.085e+11,Pa,cda-c11000,su-etp,"Electrolytic tough pitch (ETP) copper, temper unspecified",Electrolytic tough pitch copper model for ultrasonic welding,False,True
+C10100,k,299.99999999999994,300.0,1,6,391.1460346,397,W/(m*K),cda-c10100,curated-public-src:krishna-2012,"Oxygen-free electronic (OFE) copper, temper unspecified",annealed,False,False
+C10100,cp,293.1499999999999,293.15,9,2,389.09579297,385.1856,J/(kg*K),nist-cryo-src:oxygen-free-copper,cda-c10100,OFHC,"Oxygen-free electronic (OFE) copper, temper unspecified",True,False
+SS316,k,300.0,300.00000000000006,1,5,15.308653824,13.524132183,W/(m*K),nist-cryo-src:stainless-steel-316,ss-nasa65,Stainless Steel 316,"3A, heat 38514, hot rolled, annealed and pickled",False,False
+SS316,k,1185.9277777777777,1185.927777777778,5,12,27.691754662,28.249491753,W/(m*K),ss-nasa65,moose-316,"3A, heat 38514, hot rolled, annealed and pickled",Grade-level 316 fits without a specified heat or product form,False,True
+SS316,cp,300.0,300.00000000000006,2,6,490.2133823,500,J/(kg*K),nist-cryo-src:stainless-steel-316,outokumpu-ss316,Stainless Steel 316,Supra 316/4401 (S31600),False,False
+SS316,cp,303.15,303.15000000000003,6,13,500,483.51204,J/(kg*K),outokumpu-ss316,moose-316,Supra 316/4401 (S31600),Grade-level 316 fits without a specified heat or product form,False,True
+SS316,E,294.0,294.00000000000006,3,8,1.9457348999e+11,2e+11,Pa,nist-cryo-src:stainless-steel-316,outokumpu-ss316,Stainless Steel 316,Supra 316/4401 (S31600),False,False
+SS316,E,297.03888888888883,297.0388888888889,8,10,2e+11,1.951216314e+11,Pa,outokumpu-ss316,inco-2980-316,Supra 316/4401 (S31600),"Type 316, conventional grade compilation, unspecified heat",False,False
+SS316,rho,303.15,303.15000000000003,7,14,8000,7955.0432225,kg/m^3,outokumpu-ss316,moose-316,Supra 316/4401 (S31600),Grade-level 316 fits without a specified heat or product form,False,True
+SS316L,k,303.15,303.15000000000003,4,9,15,14.1375,W/(m*K),outokumpu-ss316l,nain-316l,Supra 316L/4404 (S31603),SS316L model for directed energy deposition,False,True
+SS316L,k,323.1499999999999,323.15,9,1,14.4125,16,W/(m*K),nain-316l,curated-public-src:eichler-2024,SS316L model for directed energy deposition,cold rolled,True,False
+SS316L,k,323.15,323.15000000000003,1,9,16,14.4125,W/(m*K),curated-public-src:eichler-2024,nain-316l,cold rolled,SS316L model for directed energy deposition,False,True
+SS316L,rho,303.15,303.15000000000003,3,8,7958,7955.7105263,kg/m^3,ss-bam,bam-316l-sheet,"Hot-rolled 20 mm sheet, 1100 °C, water quenched, parallel to rolling","Hot-rolled 20 mm sheet, 1100 °C, water quenched, parallel to rolling",False,True
+SS316L,cp,303.15,303.15000000000003,5,10,500,455,J/(kg*K),outokumpu-ss316l,nain-316l,Supra 316L/4404 (S31603),SS316L model for directed energy deposition,False,True
+SS316L,E,303.15,303.15000000000003,6,11,2e+11,1.9125e+11,Pa,outokumpu-ss316l,nain-316l,Supra 316L/4404 (S31603),SS316L model for directed energy deposition,False,True
+CuCrZr,k,4.999999999999999,5,9,6,29.55,27.6,W/(m*K),lt-umezawa,vonka-x,"Cu-0.3Cr-0.1Zr plate, aged then cold rolled 20%","CuCrZr-X, as received from supplier",False,False
+CuCrZr,k,293.15,293.15000000000003,6,1,318,323,W/(m*K),vonka-x,aurubis-c18150,"CuCrZr-X, as received from supplier","PNA 372 / C18150, rolled stock",False,False
+CuCrZr,k,303.15,303.15000000000003,1,15,323,319.685,W/(m*K),aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,False,True
+CuCrZr,cp,303.15,303.15000000000003,2,16,383,390,J/(kg*K),aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,False,True
+CuCrZr,rho,303.15,303.15000000000003,3,17,8940,8933,kg/m^3,aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,False,True
+CuCrZr,E,294.99999999999994,295.0,4,10,1.17e+11,1.17e+11,Pa,aurubis-c18150,lt-han,"PNA 372 / C18150, rolled stock","CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor",False,False
+CuCrZr,E,295.0,295.00000000000006,10,4,1.17e+11,1.17e+11,Pa,lt-han,aurubis-c18150,"CuCrZr_21017, forged, extruded, deformed and formed into rectangular conductor","PNA 372 / C18150, rolled stock",False,False
+CuCrZr,E,303.15,303.15000000000003,4,19,1.17e+11,1.29622e+11,Pa,aurubis-c18150,ferraiuolo-c18150,"PNA 372 / C18150, rolled stock",Precipitation-hardened C18150 liner model,False,True
+Inconel 718,k,275.0,275.00000000000006,1,3,9.4681484372,10.8,W/(m*K),nist-cryo-src:inconel-718,lt-hust,Inconel 718 (NIST),"Age hardened, Rockwell C39",False,False
+Inconel 718,k,280.0,280.00000000000006,3,12,10.9,10.689508817,W/(m*K),lt-hust,snp-718,"Age hardened, Rockwell C39","Handbook fit at 100% theoretical density, product and treatment unresolved",False,False
+Inconel 718,cp,1100.0,1100.0000000000002,13,18,657.00319676,587.37,J/(kg*K),snp-718,failla-718,"Handbook fit at 100% theoretical density, product and treatment unresolved",IN718 model for residual stress during LPBF,False,False

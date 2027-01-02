@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="697" viewBox="0 0 960 697" role="img" aria-labelledby="title desc">
+<title id="title">Aluminum · tensile strength</title>
+<desc id="desc">Ultimate tensile strength of two wrought alloys. Independent test groups, no interpolation.</desc>
+<rect width="960" height="697" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Aluminum · tensile strength</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">Wrought   /   25–500 °C</text>
+<text x="37.00" y="124.00" text-anchor="start" font-size="21" font-weight="680" fill="#0c283e">Ultimate strength (MPa)</text>
+<circle cx="504.00" cy="116.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116</title></circle>
+<text x="523.00" y="124.00" text-anchor="start" font-size="21" font-weight="700" fill="#00736d">5083-H116</text>
+<rect x="710.00" y="110.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651</title></rect>
+<text x="735.00" y="124.00" text-anchor="start" font-size="21" font-weight="700" fill="#c54b15">6061-T651</text>
+<text x="86.00" y="488.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">0</text>
+<path d="M100.00 482.00L925.00 482.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="443.20" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">50</text>
+<path d="M100.00 437.20L925.00 437.20" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="398.40" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">100</text>
+<path d="M100.00 392.40L925.00 392.40" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="353.60" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">150</text>
+<path d="M100.00 347.60L925.00 347.60" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="308.80" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">200</text>
+<path d="M100.00 302.80L925.00 302.80" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="264.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">250</text>
+<path d="M100.00 258.00L925.00 258.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="219.20" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">300</text>
+<path d="M100.00 213.20L925.00 213.20" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="86.00" y="174.40" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">350</text>
+<path d="M100.00 168.40L925.00 168.40" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="137.00" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">25</text>
+<circle cx="123.50" cy="172.43" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 25 °C · 345.5 MPa</title></circle>
+<path d="M123.50 174.67L123.50 170.19" stroke="#00736d" stroke-width="2.4"/>
+<path d="M118.50 174.67L128.50 174.67" stroke="#00736d" stroke-width="2.4"/>
+<path d="M118.50 170.19L128.50 170.19" stroke="#00736d" stroke-width="2.4"/>
+<rect x="144.50" y="178.30" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 25 °C · 332.25 MPa</title></rect>
+<path d="M150.50 186.32L150.50 180.94" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M145.50 186.32L155.50 186.32" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M145.50 180.94L155.50 180.94" stroke="#c54b15" stroke-width="2.4"/>
+<text x="211.60" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">50</text>
+<circle cx="198.10" cy="172.88" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 50 °C · 345 MPa</title></circle>
+<path d="M198.10 174.67L198.10 171.09" stroke="#00736d" stroke-width="2.4"/>
+<path d="M193.10 174.67L203.10 174.67" stroke="#00736d" stroke-width="2.4"/>
+<path d="M193.10 171.09L203.10 171.09" stroke="#00736d" stroke-width="2.4"/>
+<rect x="219.10" y="185.02" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 50 °C · 324.75 MPa</title></rect>
+<path d="M225.10 194.38L225.10 187.22" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M220.10 194.38L230.10 194.38" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M220.10 187.22L230.10 187.22" stroke="#c54b15" stroke-width="2.4"/>
+<text x="286.20" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">100</text>
+<circle cx="272.70" cy="184.30" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 100 °C · 332.25 MPa</title></circle>
+<path d="M272.70 188.11L272.70 181.84" stroke="#00736d" stroke-width="2.4"/>
+<path d="M267.70 188.11L277.70 188.11" stroke="#00736d" stroke-width="2.4"/>
+<path d="M267.70 181.84L277.70 181.84" stroke="#00736d" stroke-width="2.4"/>
+<rect x="293.70" y="203.62" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 100 °C · 304 MPa</title></rect>
+<path d="M299.70 212.30L299.70 206.93" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M294.70 212.30L304.70 212.30" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M294.70 206.93L304.70 206.93" stroke="#c54b15" stroke-width="2.4"/>
+<text x="360.80" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">150</text>
+<circle cx="347.30" cy="227.98" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 150 °C · 283.5 MPa</title></circle>
+<path d="M347.30 230.22L347.30 225.74" stroke="#00736d" stroke-width="2.4"/>
+<path d="M342.30 230.22L352.30 230.22" stroke="#00736d" stroke-width="2.4"/>
+<path d="M342.30 225.74L352.30 225.74" stroke="#00736d" stroke-width="2.4"/>
+<rect x="368.30" y="225.12" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 150 °C · 280 MPa</title></rect>
+<path d="M374.30 233.81L374.30 229.33" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M369.30 233.81L379.30 233.81" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M369.30 229.33L379.30 229.33" stroke="#c54b15" stroke-width="2.4"/>
+<text x="435.40" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">200</text>
+<circle cx="421.90" cy="277.71" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 200 °C · 228 MPa</title></circle>
+<path d="M421.90 278.61L421.90 275.92" stroke="#00736d" stroke-width="2.4"/>
+<path d="M416.90 278.61L426.90 278.61" stroke="#00736d" stroke-width="2.4"/>
+<path d="M416.90 275.92L426.90 275.92" stroke="#00736d" stroke-width="2.4"/>
+<rect x="442.90" y="259.39" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 200 °C · 241.75 MPa</title></rect>
+<path d="M448.90 272.34L448.90 255.31" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M443.90 272.34L453.90 272.34" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M443.90 255.31L453.90 255.31" stroke="#c54b15" stroke-width="2.4"/>
+<text x="510.00" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">250</text>
+<circle cx="496.50" cy="339.98" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 250 °C · 158.5 MPa</title></circle>
+<path d="M496.50 342.22L496.50 337.74" stroke="#00736d" stroke-width="2.4"/>
+<path d="M491.50 342.22L501.50 342.22" stroke="#00736d" stroke-width="2.4"/>
+<path d="M491.50 337.74L501.50 337.74" stroke="#00736d" stroke-width="2.4"/>
+<rect x="517.50" y="316.74" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 250 °C · 177.75 MPa</title></rect>
+<path d="M523.50 325.20L523.50 319.82" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M518.50 325.20L528.50 325.20" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M518.50 319.82L528.50 319.82" stroke="#c54b15" stroke-width="2.4"/>
+<text x="584.60" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">300</text>
+<circle cx="571.10" cy="401.36" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 300 °C · 90 MPa</title></circle>
+<path d="M571.10 402.26L571.10 400.46" stroke="#00736d" stroke-width="2.4"/>
+<path d="M566.10 402.26L576.10 402.26" stroke="#00736d" stroke-width="2.4"/>
+<path d="M566.10 400.46L576.10 400.46" stroke="#00736d" stroke-width="2.4"/>
+<rect x="592.10" y="383.04" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 300 °C · 103.75 MPa</title></rect>
+<path d="M598.10 392.40L598.10 387.02" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M593.10 392.40L603.10 392.40" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M593.10 387.02L603.10 387.02" stroke="#c54b15" stroke-width="2.4"/>
+<text x="659.20" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">350</text>
+<circle cx="645.70" cy="419.50" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 350 °C · 69.75 MPa</title></circle>
+<path d="M645.70 420.18L645.70 419.28" stroke="#00736d" stroke-width="2.4"/>
+<path d="M640.70 420.18L650.70 420.18" stroke="#00736d" stroke-width="2.4"/>
+<path d="M640.70 419.28L650.70 419.28" stroke="#00736d" stroke-width="2.4"/>
+<rect x="666.70" y="416.19" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 350 °C · 66.75 MPa</title></rect>
+<path d="M672.70 424.66L672.70 418.38" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M667.70 424.66L677.70 424.66" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M667.70 418.38L677.70 418.38" stroke="#c54b15" stroke-width="2.4"/>
+<text x="733.80" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">400</text>
+<circle cx="720.30" cy="438.99" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 400 °C · 48 MPa</title></circle>
+<path d="M720.30 439.89L720.30 438.10" stroke="#00736d" stroke-width="2.4"/>
+<path d="M715.30 439.89L725.30 439.89" stroke="#00736d" stroke-width="2.4"/>
+<path d="M715.30 438.10L725.30 438.10" stroke="#00736d" stroke-width="2.4"/>
+<rect x="741.30" y="445.98" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 400 °C · 33.5 MPa</title></rect>
+<path d="M747.30 455.12L747.30 448.85" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M742.30 455.12L752.30 455.12" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M742.30 448.85L752.30 448.85" stroke="#c54b15" stroke-width="2.4"/>
+<text x="808.40" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">450</text>
+<circle cx="794.90" cy="455.12" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 450 °C · 30 MPa</title></circle>
+<path d="M794.90 456.91L794.90 454.22" stroke="#00736d" stroke-width="2.4"/>
+<path d="M789.90 456.91L799.90 456.91" stroke="#00736d" stroke-width="2.4"/>
+<path d="M789.90 454.22L799.90 454.22" stroke="#00736d" stroke-width="2.4"/>
+<rect x="815.90" y="462.56" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 450 °C · 15 MPa</title></rect>
+<path d="M821.90 469.46L821.90 466.77" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M816.90 469.46L826.90 469.46" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M816.90 466.77L826.90 466.77" stroke="#c54b15" stroke-width="2.4"/>
+<text x="883.00" y="517.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">500</text>
+<circle cx="869.50" cy="466.54" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>5083-H116 · 500 °C · 17.25 MPa</title></circle>
+<path d="M869.50 468.56L869.50 465.87" stroke="#00736d" stroke-width="2.4"/>
+<path d="M864.50 468.56L874.50 468.56" stroke="#00736d" stroke-width="2.4"/>
+<path d="M864.50 465.87L874.50 465.87" stroke="#00736d" stroke-width="2.4"/>
+<rect x="890.50" y="466.37" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>6061-T651 · 500 °C · 10.75 MPa</title></rect>
+<path d="M896.50 473.04L896.50 471.25" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M891.50 473.04L901.50 473.04" stroke="#c54b15" stroke-width="2.4"/>
+<path d="M891.50 471.25L901.50 471.25" stroke="#c54b15" stroke-width="2.4"/>
+<text x="511.00" y="551.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">Temperature (°C)  ·  test settings spaced equally</text>
+<path d="M35.00 573.00L925.00 573.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="608.00" text-anchor="start" font-size="19" font-weight="700" fill="#0c283e">Allen · Virginia Tech · 2012 · Tables A-1 and A-2</text>
+<text x="35.00" y="638.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Mean and range of four tests per symbol. Each temper describes the starting material.</text>
+<text x="35.00" y="667.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Elevated tests used a 50 °C/min ramp, a 10 minute hold and a strain rate of 0.001/s.</text>
+</g></svg>

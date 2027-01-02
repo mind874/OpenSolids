@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="494" viewBox="0 0 960 494" role="img" aria-labelledby="title desc">
 <title id="title">GRCop-42 conductivity across two LPBF studies</title>
-<desc id="desc">Unconnected temperature domains. The first covers 40–200 K. The second shows the mean and range of seven series over 298.15–973.15 K. The shaded range is not a confidence interval. Adapted from Cortis et al., doi:10.3390/met15060604 and Bhandari et al., doi:10.3390/jmmp7050160, CC BY 4.0.</desc>
+<desc id="desc">Unconnected temperature domains. The first covers 40–200 K. The second shows only build 1 over 298.15–973.15 K. Adapted from Cortis et al., doi:10.3390/met15060604 and Bhandari et al., doi:10.3390/jmmp7050160, CC BY 4.0.</desc>
 <rect width="960" height="494" rx="16" fill="#f8f4e9"/>
 <g font-family="system-ui, sans-serif" fill="#0c283e">
 <path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
@@ -10,9 +10,8 @@
 <circle cx="38.00" cy="112.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Cortis et al.</title></circle>
 <text x="56.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Cryogenic tests</text>
 <rect x="287.00" y="106.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Bhandari et al.</title></rect>
-<text x="312.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Seven-series mean</text>
-<rect x="595" y="101" width="28" height="21" rx="3" fill="#f6c6a7"/>
-<text x="636.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Series min–max</text>
+<text x="312.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#0c283e">Bhandari · build 1</text>
+<text x="668.00" y="120.00" text-anchor="start" font-size="22" font-weight="550" fill="#405d69">Separate conditions</text>
 <rect x="245.40" y="142" width="82.64" height="264" fill="#f6e6b9"/>
 <path d="M77.00 406.00L919.00 406.00" stroke="#c9d1ca" stroke-width="1.5"/>
 <text x="64.00" y="413.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">240</text>
@@ -49,16 +48,15 @@
 <circle cx="211.72" cy="296.32" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>160 K · 285.70 W/(m·K)</title></circle>
 <circle cx="228.56" cy="295.36" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>180 K · 286.10 W/(m·K)</title></circle>
 <circle cx="245.40" cy="282.16" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>200 K · 291.60 W/(m·K)</title></circle>
-<polygon points="328.04,222.88 391.19,232.00 475.39,220.72 559.59,226.72 643.79,237.28 727.99,248.80 812.19,267.04 896.39,289.60 896.39,236.80 812.19,210.64 727.99,196.48 643.79,184.24 559.59,172.96 475.39,165.52 391.19,162.16 328.04,159.76" fill="#f6c6a7" fill-opacity=".83"/>
-<polyline points="328.04,197.54 391.19,199.09 475.39,201.18 559.59,208.27 643.79,219.11 727.99,231.66 812.19,246.95 896.39,271.43" fill="none" stroke="#c54b15" stroke-width="4" stroke-linejoin="round"/>
-<rect x="322.04" y="191.54" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>298.15 K · 326.86 W/(m·K)</title></rect>
-<rect x="385.19" y="193.09" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>373.15 K · 326.21 W/(m·K)</title></rect>
-<rect x="469.39" y="195.18" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>473.15 K · 325.34 W/(m·K)</title></rect>
-<rect x="553.59" y="202.27" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>573.15 K · 322.39 W/(m·K)</title></rect>
-<rect x="637.79" y="213.11" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>673.15 K · 317.87 W/(m·K)</title></rect>
-<rect x="721.99" y="225.66" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>773.15 K · 312.64 W/(m·K)</title></rect>
-<rect x="806.19" y="240.95" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>873.15 K · 306.27 W/(m·K)</title></rect>
-<rect x="890.39" y="265.43" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>973.15 K · 296.07 W/(m·K)</title></rect>
+<polyline points="328.04,222.88 391.19,232.00 475.39,218.80 559.59,225.04 643.79,235.84 727.99,248.32 812.19,264.88 896.39,289.60" fill="none" stroke="#c54b15" stroke-width="4" stroke-linejoin="round"/>
+<rect x="322.04" y="216.88" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>298.15 K · 316.30 W/(m·K)</title></rect>
+<rect x="385.19" y="226.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>373.15 K · 312.50 W/(m·K)</title></rect>
+<rect x="469.39" y="212.80" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>473.15 K · 318.00 W/(m·K)</title></rect>
+<rect x="553.59" y="219.04" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>573.15 K · 315.40 W/(m·K)</title></rect>
+<rect x="637.79" y="229.84" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>673.15 K · 310.90 W/(m·K)</title></rect>
+<rect x="721.99" y="242.32" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>773.15 K · 305.70 W/(m·K)</title></rect>
+<rect x="806.19" y="258.88" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>873.15 K · 298.80 W/(m·K)</title></rect>
+<rect x="890.39" y="283.60" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>973.15 K · 288.50 W/(m·K)</title></rect>
 <path d="M253.40 337v9H320.04v-9" fill="none" stroke="#0c283e" stroke-width="2.5"/>
 <path d="M320.04 346.00L354.00 346.00" stroke="#0c283e" stroke-width="2.5"/>
 <rect x="355" y="319" width="412" height="64" fill="#f8f4e9"/>

@@ -1,0 +1,9 @@
+powder,method,n,value_1,value_2,value_3,T1_C,T2_C,T3_C,reported_lower_1,reported_lower_2,reported_lower_3
+Praxair TruForm CU42-N30,tension,148,389,192,33.3,,,,378,187,28.9
+Praxair TruForm CU42-P55,tension,366,391,194,33.4,,,,383,185,29.4
+Carpenter CT-GRCop42-AAAA,tension,43,365,176,36.6,,,,,,
+KBM GRCU42015063ROC,tension,22,364,181,35.6,,,,,,
+Praxair TruForm CU42-N30,k,6,323,317,303,25,260,537.8,,,
+Carpenter CT-GRCop42-AAAA,k,2,347,322,306,25,260,537.8,,,
+KBM GRCU42015063ROC,k,3,351,327,321,25,260,540,,,
+unspecified,rho,,8.79,,,,,,,,

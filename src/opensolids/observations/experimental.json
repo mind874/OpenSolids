@@ -584,6 +584,15 @@
         "rule": "lehmhus-conflict",
         "source_id": "lc-lehmhus",
         "temperature": "RT"
+      },
+      {
+        "condition_id": "ss-bam-st-c-3",
+        "locator_contains": "",
+        "property": "",
+        "reason": "St_C_3!C5:F13 repeat the 24 °C dimensions and density despite nonzero expansion inputs in G. Verify the geometry used for the hot resonance moduli before use.",
+        "rule": "bam-sheet-dimensions",
+        "source_id": "ss-bam",
+        "temperature": ""
       }
     ],
     "loading": [],
@@ -2269,7 +2278,7 @@
         "csv_row": 374,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N6",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -3025,7 +3034,7 @@
         "csv_row": 378,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N8",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -3862,7 +3871,7 @@
         "csv_row": 377,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L8",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -4618,7 +4627,7 @@
         "csv_row": 386,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N12",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -5320,7 +5329,7 @@
         "csv_row": 380,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N9",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -5374,7 +5383,7 @@
         "csv_row": 372,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N5",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -6400,7 +6409,7 @@
         "csv_row": 384,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N11",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -7048,7 +7057,7 @@
         "csv_row": 379,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L9",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -7426,7 +7435,7 @@
         "csv_row": 383,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L11",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -7831,7 +7840,7 @@
         "csv_row": 376,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N7",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -9235,7 +9244,7 @@
         "csv_row": 375,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L7",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -9937,7 +9946,7 @@
         "csv_row": 385,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L12",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -10315,7 +10324,7 @@
         "csv_row": 388,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N13",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -10963,7 +10972,7 @@
         "csv_row": 382,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!N10",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -11152,7 +11161,7 @@
         "csv_row": 371,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L5",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -11638,7 +11647,7 @@
         "csv_row": 373,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L6",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -12151,7 +12160,7 @@
         "csv_row": 381,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L10",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -12421,7 +12430,7 @@
         "csv_row": 387,
         "expansion_kind": "",
         "flags": "dynamic modulus",
-        "hold_ids": "",
+        "hold_ids": "bam-sheet-dimensions",
         "locator": "St_C_3!L13",
         "n": "1",
         "notes": "Dynamic modulus for one specimen. Relative uncertainty bounds are given in the methods paper.",
@@ -12938,6 +12947,78 @@
       {
         "row_id": "fca5059f127cab6578ccab86",
         "rule": "bam-wall-v1"
+      },
+      {
+        "row_id": "221fbfdd4682248fbd68fe4f",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "3113544460eaee3b115386ad",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "3dc577f9a976a9f7a276ad4b",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "4c4c142e6e25a7821de61683",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "5f3add7a8ab900cfec2f948f",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "61328f314cf62bb2729b61a4",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "78988edbc7643320ee466c60",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "8848bea3bba0b3f3306ba917",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "91513236e4dc453f02a31516",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "9cbe472b0d114c6d932e019e",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "b8d7cfafa571339c4f9cd226",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "c667a905e3227372209f44b5",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "cdbc5a943cd19d6ee611a215",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "db14ec7929a5603706618db0",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "de624cb72db0f391214df514",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "e87578b7a044a9d9a64fd3dc",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "f3689cccd938069e688244f8",
+        "rule": "bam-sheet-dimensions"
+      },
+      {
+        "row_id": "f88d0c2f226087df7123a30f",
+        "rule": "bam-sheet-dimensions"
       }
     ],
     "screening": [

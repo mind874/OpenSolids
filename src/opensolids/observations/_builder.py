@@ -100,9 +100,16 @@ class ObservationRows:
         disputed = "unit disputed" in flags
         require(not disputed or bool(hold), "Unresolved units require a hold")
         numeric = temp not in ("", "RT")
-        require(temp_unit in ("degC", "K"), locator)
-        offset = D("273.15") if temp_unit == "degC" else D(0)
-        if not numeric:
+        require(temp_unit in ("degC", "degF", "K"), locator)
+        kelvin = None
+        if numeric:
+            temperature = D(temp)
+            if temp_unit == "degF":
+                temperature = round((temperature - 32) * 5 / 9, 12)
+            kelvin = float(
+                temperature if temp_unit == "K" else temperature + D("273.15")
+            )
+        if not numeric and "nonisothermal" not in flags:
             flags = (
                 *flags,
                 "room temperature label" if temp else "temperature unknown",
@@ -122,7 +129,7 @@ class ObservationRows:
             "basis": basis,
             "temperature": temp,
             "temperature_unit": temp_unit if numeric else "",
-            "T_K": float(D(temp) + offset) if numeric else None,
+            "T_K": kelvin,
             "value_SI": None if disputed else float(D(value) * scale),
             "unit_SI": target,
             "uncertainty_SI": float(D(spread) * scale)

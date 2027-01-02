@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "opensolids-data-mil-hdbk-5"
-version = "0.8.0"
+version = "0.9.0"
 description = "Compatibility package. OpenSolids provides the bundled data."
 requires-python = ">=3.11"
-dependencies = ["opensolids==0.8.0"]
+dependencies = ["opensolids==0.9.0"]
 
 # Source checkouts have a src/ tree. The metadata-only sdist does not.
 [tool.hatch.build.targets.wheel]

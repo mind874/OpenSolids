@@ -30,96 +30,160 @@
 </header>
 <main class="shell">
 <noscript>Enable JavaScript to use this local catalog. All data is embedded in the file.</noscript>
-<section id="galleryView" aria-label="Material library">
+<section id="galleryView" aria-label="Materials field guide">
   <div id="shelf">
     <div class="opening collection">
       <div>
+        <button type="button" class="link" id="backGrades" hidden>← All alloys</button>
         <h1 id="shelfHeading" tabindex="-1">Materials field guide</h1>
-        <p>Choose a metal for plots and sources, or compare one property across profiles.</p>
+        <p id="shelfCaption">Choose a metal, then select a treatment to see its properties.</p>
       </div>
-      <label class="profile-search"><span class="sr">Search materials and exact records</span>
+      <label class="profile-search"><span class="sr">Find an alloy, condition or source</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        <input id="profileSearch" type="search" placeholder="Search alloys and tempers" aria-keyshortcuts="/" maxlength="128" autocomplete="off">
+        <input id="profileSearch" type="search" placeholder="Find an alloy, condition or source" aria-keyshortcuts="/" maxlength="128" autocomplete="off">
         <kbd aria-hidden="true">/</kbd>
       </label>
     </div>
     <div class="gallery-toolbar">
-      <div id="branches" role="group" aria-label="Manufacturing process">
+      <div id="branches" role="group" aria-label="Manufacturing group">
         <button data-branch="AM" aria-pressed="true" type="button">Additive</button>
-        <button data-branch="stock" aria-pressed="false" type="button">Conventional</button>
-        <button data-branch="all" aria-pressed="false" type="button">All metals</button>
+        <button data-branch="conventional" aria-pressed="false" type="button">Conventional</button>
+        <button data-branch="all" aria-pressed="false" type="button">All routes</button>
       </div>
-      <label class="property-filter"><span class="sr">Filter and compare by property</span>
-        <select id="shelfProperty"></select>
-      </label>
-      <label id="comparisonPicker" class="property-filter" hidden><span class="sr">Comparison temperature</span>
-        <select id="shelfTemperature"></select>
-      </label>
+      <label class="property-filter"><span class="sr">Material family</span><select id="shelfFamily"></select></label>
+      <label class="property-filter"><span class="sr">Filter by analysis, property at a temperature, nominal value or test type</span><select id="shelfProperty"></select></label>
+      <button type="button" class="border" id="refine" aria-expanded="false" aria-controls="fineFilters">More filters</button>
       <p id="cardCount" aria-live="polite"></p>
     </div>
+    <div id="fineFilters" class="panel" hidden>
+      <label>Process<select id="shelfProcess"></select></label>
+      <label>Treatment<select id="shelfState"></select></label>
+      <label>Continuous from (K)<input type="text" inputmode="decimal" id="shelfMin" maxlength="40" placeholder="Any"></label>
+      <label>Through (K)<input type="text" inputmode="decimal" id="shelfMax" maxlength="40" placeholder="Any"></label>
+      <button type="button" class="link" id="clearShelf">Clear filters</button>
+    </div>
     <p id="shelfChange" role="status"></p>
-    <p id="comparisonNote" hidden><strong id="comparisonCount" aria-live="polite"></strong> <button class="link" type="button" id="nearestComparison" hidden></button> A proxy borrows a condition or model. Open a profile to check the source.</p>
     <div id="metalCards"></div>
-    <details id="moreMetals" class="panel" hidden>
-      <summary></summary>
-      <p>These metals have individual tests or equations. Links show all available test temperatures for the selected property.</p>
-      <div id="referenceLinks"></div>
-    </details>
-    <p class="surface-note">Surface illustrations are for navigation. Estimates can combine conditions. <button id="exactBrowse" type="button" class="link">Browse exact records →</button></p>
+    <div id="conditionList"></div>
+    <div id="compareTray" hidden>
+      <div id="chosenNames"></div>
+      <button type="button" id="compareClear" class="link">Clear</button>
+      <button type="button" id="compareNow" class="primary">Compare</button>
+    </div>
+    <p class="surface-note">Textures are illustrations. Each value belongs to a selected condition.
+      <button id="exactBrowse" type="button" class="link">Browse original records →</button></p>
   </div>
-  <article id="profileDetail" hidden aria-label="Material profile">
+  <article id="profileDetail" hidden aria-label="Material properties">
     <div class="profile-trail">
-      <button class="link" id="backShelf" type="button">← Material library</button><span id="branchName"></span>
-      <div id="profileSteps" role="group" aria-label="Browse matching materials">
-        <button type="button" id="prevProfile" class="border" aria-label="Previous material">←</button>
-        <span id="profilePosition"></span>
-        <button type="button" id="nextProfile" class="border" aria-label="Next material">→</button>
-      </div>
+      <button class="link" id="backShelf" type="button">← Material library</button>
+      <span id="branchName"></span>
+      <button type="button" class="border" id="checkCondition">Check coverage</button>
     </div>
     <div class="profile-heading">
       <div class="swatch" id="chosenTexture" aria-hidden="true"></div>
-      <div><div class="eyebrow">Preliminary estimates</div><h1 id="profileName" tabindex="-1"></h1><p id="profileSummary"></p></div>
-      <label id="relatedLabel">Related profiles<select id="relatedProfile"></select></label>
+      <div><div class="eyebrow" id="profileLabel"></div><h1 id="profileName" tabindex="-1"></h1><p id="profileSummary"></p></div>
+      <label id="relatedLabel">Compare with<select id="relatedProfile"></select></label>
     </div>
-    <div class="panel preview-controls">
-      <label class="property-picker">Property<select id="smallProperty"></select></label>
-      <label>Preview temperature<select id="sampleT"></select></label>
-      <label>Scale<select id="profileScale"><option value="degC">°C</option><option value="K">K</option><option value="degF">°F</option></select></label>
-      <p>Choose a sampled temperature. Use Python for other values inside the source ranges.</p>
-      <button class="border" type="button" id="familyBrowser">All family records →</button>
-    </div>
-    <p id="previewChange" role="status"></p>
+    <div id="comparisonList"></div>
     <div class="profile-layout">
       <aside class="panel" id="propertyRail">
         <div class="selector-head"><h2>Properties</h2><span id="railTemp"></span></div>
         <div id="propertyChoices" role="group" aria-label="Choose a property"></div>
-        <p class="note">A proxy borrows a value from another condition or model. A dash means no estimate at this temperature.</p>
+        <p class="note" id="railHelp"></p>
       </aside>
       <div class="profile-analysis">
-        <div class="panel profile-plot">
+        <section class="panel profile-plot" id="rateSection" hidden aria-label="Strain-rate sensitivity">
+          <div class="line"><h2>Tensile response by strain rate</h2>
+            <button type="button" class="link" id="rateCSV">Fit CSV ↓</button></div>
+          <div class="line controls">
+            <label>Property<select id="rateKey"><option value="sigma_y_02">0.2% yield (MPa)</option><option value="sigma_uts">UTS (MPa)</option><option value="elongation">Elongation (%)</option></select></label>
+            <label>Test temperature<select id="rateTemp"><option value="hot">400 °C</option><option value="room">Room temperature</option></select></label>
+            <label>Strain rate (1/s)<input type="text" maxlength="48" id="rateProbe" inputmode="decimal" value="0.000083"></label>
+          </div>
+          <div id="rateResults" aria-live="polite"></div>
+          <div id="ratePlot"></div>
+          <p class="note" id="rateNote"></p>
+          <details><summary>Source and Python</summary>
+            <p id="rateCitation"></p>
+            <div class="lookup-code profile-code">
+              <div class="line"><span>Python</span><button type="button" id="copyRate">Copy Python</button></div>
+              <pre id="rateSnippet"></pre>
+            </div>
+          </details>
+        </section>
+        <section class="panel profile-plot" id="stressSection" hidden aria-label="True stress and strain">
+          <div class="line"><h2>True stress and strain</h2>
+            <button type="button" class="link" id="saveStress">Stress–strain CSV ↓</button>
+          </div>
+          <div id="testPickers"></div>
+          <div class="plot-label">True stress (MPa)</div>
+          <div id="stressPlot"></div>
+          <div class="note" id="stressNote"></div>
+          <details><summary>Python and source details</summary>
+            <div id="stressSources"></div>
+            <div class="lookup-code profile-code">
+              <div class="line"><span>Python</span><button type="button" id="copyStress">Copy Python</button></div>
+              <pre id="stressSnippet"></pre>
+            </div>
+          </details>
+        </section>
+        <div class="panel profile-plot" id="scalarPanel">
+          <div class="line controls">
+            <label>Property<select id="smallProperty"></select></label>
+            <label>Probe temperature<input type="text" id="sampleT" inputmode="decimal" autocomplete="off" maxlength="48" list="knots"></label>
+            <datalist id="knots"></datalist>
+            <label>Scale<select id="profileScale"><option value="K">K</option><option value="degC">°C</option><option value="degF">°F</option></select></label>
+            <label>Units<select id="unitScale"><option value="readable">Display</option><option value="si">SI</option></select></label>
+          </div>
+          <p id="previewChange" role="status"></p>
           <div id="propertyHeading" aria-live="polite"></div>
           <div id="graph"></div>
           <div id="graphKey"></div>
-          <div id="traceCard"></div>
+          <div class="line downloads">
+            <label><input id="showPoints" type="checkbox" checked> Source points</label>
+            <label><input id="showUncertainty" type="checkbox" checked> Reported spread</label>
+            <button type="button" class="link" id="saveCSV">Property CSV ↓</button>
+            <button type="button" class="link" id="saveSnapshot">Snapshot JSON ↓</button>
+          </div>
         </div>
-        <details id="profileCompare" class="panel" hidden>
-          <summary></summary>
-          <div id="compareRows"></div>
-        </details>
         <div class="lookup-code profile-code">
           <div class="line"><span>Python</span><button type="button" id="copyQuick">Copy Python</button></div>
           <pre id="quickSnippet"></pre>
         </div>
-        <div class="panel" id="datasets"></div>
+        <section id="testCases" aria-label="Test histories" hidden></section>
+        <section id="datasets" aria-label="Source and processing details"></section>
       </div>
     </div>
-    <p class="surface-note">Estimates may combine different tests, heat treatments or models. No result establishes a design allowable.</p>
+    <p class="surface-note">Numerical coverage cannot establish a design allowable or the stability of a treatment.</p>
   </article>
 </section>
 <section id="matrixView" aria-labelledby="overview" hidden>
   <div class="opening">
-    <div><div class="eyebrow">Offline catalog</div><h1 id="overview">Material coverage</h1>
-    <p>Choose a cell to see the exact conditions, temperatures and sources.</p></div>
+    <div><div class="eyebrow">Before a simulation</div><h1 id="overview">Check coverage</h1>
+    <p>Check one material history over the full temperature range. Each analysis uses only the inputs it needs.</p></div>
+  </div>
+  <div id="coverageControls" class="panel">
+    <div class="check-grid">
+      <label>Alloy<select id="checkGrade"></select></label>
+      <label>Material condition<select id="checkMaterial"></select></label>
+      <label>From (K)<input id="rangeMin" type="text" inputmode="decimal" value="80" maxlength="48"></label>
+      <label>Through (K)<input id="rangeMax" type="text" inputmode="decimal" value="900" maxlength="48"></label>
+    </div>
+    <div id="checkKeys" role="group" aria-label="Properties to check"></div>
+    <div class="line coverageActions">
+      <button type="button" class="link" id="moreKeys" aria-expanded="false">More properties</button>
+      <label><input type="checkbox" id="checkContinuous" checked> Require continuous support</label>
+      <button type="button" class="primary" id="openChecked">Open condition →</button>
+    </div>
+  </div>
+  <div id="coverageOutput" aria-live="polite"></div>
+  <div class="line downloads" id="coverageDownloads">
+    <button class="link" type="button" id="saveCoverage">Coverage JSON ↓</button>
+    <button class="link" type="button" id="coverageCSV">Coverage CSV ↓</button>
+  </div>
+  <div class="opening small">
+    <div><h2>Reference and observation inventory</h2>
+    <p>Choose a cell to browse original records. This inventory excludes the additional study profiles.</p></div>
     <div class="totals" id="totals" aria-label="Catalog totals across all routes"></div>
   </div>
   <div class="panel">

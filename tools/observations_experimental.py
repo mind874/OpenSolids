@@ -221,6 +221,37 @@ def check_bam(path, rows):
     print("Verified all 387 BAM workbook cells and duplicate wall histories")
 
 
+def _hold_constant_geometry(data):
+    """Apply the workbook review to the shipped copy without editing the ledger."""
+    cid = "ss-bam-st-c-3"
+    rule = "bam-sheet-dimensions"
+    held = [
+        r
+        for r in data["observations"]
+        if r["condition_id"] == cid and r["temperature"] != "24"
+    ]
+    require(
+        {r["locator"] for r in held}
+        == {f"St_C_3!{col}{i}" for col in "LN" for i in range(5, 14)}
+        and all(not r["hold_ids"] for r in held),
+        "Review St_C_3 hot rows",
+    )
+    data["holds"].append(
+        {
+            "source_id": "ss-bam",
+            "condition_id": cid,
+            "rule": rule,
+            "temperature": "",
+            "property": "",
+            "locator_contains": "",
+            "reason": "St_C_3!C5:F13 repeat the 24 °C dimensions and density despite nonzero expansion inputs in G. Verify the geometry used for the hot resonance moduli before use.",
+        }
+    )
+    for r in held:
+        r["hold_ids"] = rule
+        data["row_holds"].append({"rule": rule, "row_id": checked_id(r)})
+
+
 def build(path, raw=None):
     tables, digest = snapshot(path)
     require(digest == RESEARCH_SHA256, "Review research database revision")
@@ -255,6 +286,7 @@ def build(path, raw=None):
     data["row_holds"] = [h for h in tables["row_holds"] if h["row_id"] in ids]
     data["holds"] = [h for h in tables["holds"] if h["rule"] in LIMITS]
     require(Counter(h["rule"] for h in data["row_holds"]) == LIMITS, "Unexpected holds")
+    _hold_constant_geometry(data)
     archive = {row["reference"]: row for row in read_csv("archive.csv")}
     credits = {}
     for s in data["sources"]:
@@ -327,7 +359,7 @@ def main():
     if args.write:
         path.write_bytes(data)
     require(path.read_bytes() == data, "Pack differs from source")
-    print("Verified 451 observations from 41 conditions, 6 sources and 43 held rows")
+    print("Verified 451 observations from 41 conditions, 6 sources and 61 held rows")
 
 
 if __name__ == "__main__":

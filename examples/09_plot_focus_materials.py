@@ -28,6 +28,9 @@ COLUMNS = {
     "compressive_yield": "Comp.",
     "compressive_flow_stress": "Flow",
     "vickers_hardness": "Indent.",
+    "emissivity_ir": "IR ε",
+    "tmf_cycles": "TMF",
+    "stress_true": "True σ",
 }
 
 # Selecting by exact ID keeps product forms, methods and routes separate.
@@ -48,6 +51,14 @@ REFERENCES = {
     "ss316l-ded-bhandari": "SS316L   ·   DED, HIP + solution",
 }
 OBSERVATIONS = {
+    "dlr19-cucrzr-800k-20h": "CuCrZr   ·   800 K, 20 h tension",
+    "singh05-cucrzr-pa": "CuCrZr   ·   prime aged, fatigue",
+    "degroh07-cucrzr-ar": "CuCrZr   ·   hard-drawn rod",
+    "degroh07-cucrzr-935": "CuCrZr   ·   braze simulation",
+    "song26-cucrzr-beam1": "CuCrZr   ·   polished, IR camera",
+    "kringe23-cucrzr": "CuCrZr   ·   coated panel",
+    "allen12-5083-h116": "5083-H116   ·   wrought",
+    "allen12-6061-t651": "6061-T651   ·   plate",
     "aa-hosseini-1": "6061   ·   LPBF, specimen 1",
     "sup-6061-unnotched": "6061-T6511   ·   bare flat bar",
     "lc-akwaboa-7": "AlSi10Mg   ·   LPBF, 100 W, 0.2 m/s",
@@ -75,6 +86,10 @@ OBSERVATIONS = {
     "tm-dld-625": "IN625   ·   laser deposition",
     "ni-625-b3-bd": "IN625   ·   LPBF, build Z, compression",
     "ni-625-b2-xy-90": "IN625   ·   LPBF, XY scan, 90°",
+    "bast95-718-rupture": "IN718   ·   rupture bars",
+    "bast95-718-tmf": "IN718   ·   in-phase TMF",
+    "ono04-hcf-718": "IN718   ·   forged fatigue, 4–293 K",
+    "ono06-hcf-718": "IN718   ·   AMS 5663 fatigue, 20 K",
     "lt-in718-hot-forged": "IN718   ·   hot forged, double aged",
     "lt-in718-ams5663-20k": "IN718   ·   AMS 5663 forging, 20 K",
     "lt-in718-forged-transverse": "IN718   ·   transverse forging",
@@ -356,7 +371,7 @@ def coverage(cells):
         "Selected conditions only. Fit = continuous model. M = measured points. D = derived points. A dash marks missing data.",
         height=24.4,
     )
-    fig.set_figwidth(16.8)
+    fig.set_figwidth(18.4)
     ax = fig.add_axes((0.047, 0.099, 0.906, 0.813))
     ax.set(
         xlim=(0, GRID_START + len(COLUMNS) - 0.5),
@@ -388,9 +403,17 @@ def coverage(cells):
 
 
 SOURCES = {
+    "degroh07": "de Groh 2007",
+    "dlr19-dic": "Thiede 2019",
+    "song26": "Song",
+    "kringe23": "Kringe",
+    "allen12": "Allen",
     "lt-kim": "Kim",
     "lt-weiss": "Weiss",
     "lt-ono": "Ono 2004",
+    "bast95": "Bast & Boyce",
+    "ono04-hcf": "Ono 2004 · HCF",
+    "ono06-hcf": "Ono 2006 · HCF",
     "lt-ono-2006": "Ono 2006",
     "lt-niu": "Niu",
     "lt-umezawa": "Umezawa",
@@ -433,9 +456,17 @@ SOURCES = {
     "lc-biffi": "Biffi",
     "as-di": "Di Egidio",
     "ns-718-sonntag": "Sonntag",
+    "singh05": "Singh 2005",
     "gc-mahtabi": "Mahtabi",
 }
 METHODS = {
+    "compression_offset": "Compression · 0.2% offset",
+    "in_phase_thermomechanical_fatigue": "Fatigue · in-phase TMF",
+    "uniaxial_cyclic": "Fatigue · axial stress",
+    "load_controlled_cyclic": "Fatigue · load control",
+    "strain_controlled_cyclic": "Fatigue · strain control",
+    "infrared_thermocouple": "IR camera · effective ε",
+    "panel_thermomechanical_fatigue": "Coated panel · thermal fatigue",
     "four_probe_electrical": "Four-probe electrical",
     "four_probe_thermal": "Four-probe thermal",
     "heat_pulse": "Heat-pulse calorimetry",
@@ -455,6 +486,7 @@ METHODS = {
     "total_strain_fatigue": "Fatigue · stress criterion",
     "dynamic_flexural": "Flexural resonance",
     "dynamic_torsional": "Torsional resonance",
+    "tensile_dic": "Tension · optical strain",
     "uniaxial_tensile": "Uniaxial tension",
     "uniaxial_compression": "Compression · flow stress",
     "tensile_curve_integral": "Tensile curve integral",
@@ -475,7 +507,7 @@ METHODS = {
     "transverse_longitudinal_elastic_strain": "Poisson’s ratio",
     "diffusivity_density_heat_capacity": "Derived conductivity",
     "apparent_tensile_slope": "Apparent tensile slope",
-    "tensile_creep": "Creep · constant force",
+    "tensile_creep": "Tensile creep / rupture",
     "push_rod_dilatometry": "Push-rod dilatometry",
     "differential_scanning_calorimetry": "DSC · specific heat",
     "guarded_comparative_longitudinal_heat_flow": "Comparative heat flow",

@@ -231,7 +231,13 @@ def exercise(page, browser_log, network_log, shots):
                     "Disputed heat capacity must retain the printed value and suppress SI",
                 )
             loading = row.get("loading", {})
-            if "stress_MPa" in loading:
+            if "stress_psi" in loading:
+                require(
+                    loading["stress_psi"] + " psi rupture strength" in reading
+                    and "MPa initial" not in reading,
+                    uid,
+                )
+            elif "stress_MPa" in loading:
                 require(loading["stress_MPa"] + " MPa initial" in reading, uid)
             if "max_stress_MPa" in loading:
                 suffix = (
@@ -246,7 +252,90 @@ def exercise(page, browser_log, network_log, shots):
             if row.get("life_unit") == "cycle":
                 require("cycles" in button, f"Lost cycle units {uid}")
                 hist = row["history"]
-                if row["loading"]["endpoint"] == "load_drop_50pct":
+                if loading["mode"] == "panel_thermomechanical_fatigue":
+                    require(
+                        "Panel cracking during cyclic laser heating" in record
+                        and "800 K surface target" in reading
+                        and "strain amplitude" not in reading
+                        and "T_K" not in row
+                        and row["event_observed"] is True,
+                        uid,
+                    )
+                elif loading["mode"] == "in_phase_thermomechanical_fatigue":
+                    require(
+                        "In-phase triangular temperature and strain" in record
+                        and "600–1200 °F in phase" in reading
+                        and "0.0056 Hz" in reading
+                        and loading["plastic_strain_amplitude"]
+                        + " plastic strain amplitude"
+                        in reading
+                        and "Calculated stress amplitude "
+                        + loading["calculated_stress_amplitude_psi"]
+                        + " psi"
+                        in record
+                        and "T_K" not in row
+                        and row["event_observed"] is True,
+                        uid,
+                    )
+                elif loading["mode"] == "uniaxial tension–tension":
+                    frequency = loading.get("nominal_loading_frequency_Hz") or "4 or 5"
+                    require(
+                        loading["stress_amplitude_MPa"] + " MPa amplitude" in reading
+                        and frequency + " Hz" in reading
+                        and "R = 0.01" in reading,
+                        uid,
+                    )
+                    require(
+                        (
+                            "Cycles to failure."
+                            if row["event_observed"]
+                            else "Unbroken specimen."
+                        )
+                        in record,
+                        uid,
+                    )
+                    require(
+                        ("≈" in button) == loading["approximate"]
+                        and (
+                            "±10 MPa in amplitude"
+                            if loading["approximate"]
+                            else "from the caption"
+                        )
+                        in record,
+                        uid,
+                    )
+                elif "hold_per_extreme_s" in loading:
+                    amplitude = (
+                        loading["stress_amplitude_MPa"] + " MPa amplitude"
+                        if loading["control"] == "load"
+                        else loading["strain_amplitude_pct"] + "% strain amplitude"
+                    )
+                    require(
+                        amplitude in reading
+                        and loading["hold_per_extreme_s"] + " s at each extreme"
+                        in reading,
+                        uid,
+                    )
+                    require(
+                        (
+                            "Separation under fully reversed loading"
+                            if row["event_observed"]
+                            else "Lower bound."
+                        )
+                        in record,
+                        uid,
+                    )
+                    require(
+                        ("Possible duplicate" in reading)
+                        == ("possible duplicate" in row.get("flags", [])),
+                        uid,
+                    )
+                    require(
+                        ("Check reported strain components" in reading)
+                        == ("component conflict" in row.get("flags", [])),
+                        uid,
+                    )
+                elif row["loading"]["endpoint"] == "load_drop_50pct":
                     if row["event_observed"]:
                         require(
                             "50% load drop criterion" in record
@@ -278,7 +367,7 @@ def exercise(page, browser_log, network_log, shots):
                     )
             checked += 1
             held += warning
-    require(checked == 460 + 3161 and held == 276, "Unexpected explorer inventory")
+    require(checked == 460 + 4566 and held == 294, "Unexpected explorer inventory")
     page.fill("#term", "in718-lpbf-as-deposited")
     page.select_option("#property", "k")
     page.locator("#testGraph [data-test]").nth(4).click()

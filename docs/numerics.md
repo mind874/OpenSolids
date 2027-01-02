@@ -1,6 +1,6 @@
 # Numerical reference evaluations
 
-This page describes exact conditions and reference equations. For preliminary estimates that can include multiple sources, start with [`opensolids.get`](profiles.md). Its interpolation, proxy and ambient rules apply only to profiles.
+This page describes exact conditions and reference equations. See [`opensolids.get`](profiles.md) for condition profiles and [solver methods](solver.md) for interpolation, derivatives and integrals.
 
 Use `opensolids.evaluate` or `Material.evaluate` to retain a trace. The required purpose is `"reference"`. A design allowable request raises `ValueError`. For original experimental observations, see the [observation API](observations.md).
 

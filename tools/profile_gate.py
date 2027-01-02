@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids._profiles import ENTRIES, _build, _handbook
 from opensolids.units import conversion_factor, convert_values
 
@@ -365,8 +366,8 @@ def check():
     curves = 0
     points = 0
     probes = refusals = 0
-    for name in osl.profiles():
-        profile = osl.get(name)
+    for name in historical.profiles():
+        profile = historical.get(name)
         recipe = profile.describe()
         tested, refused = decisions(profile, recipe)
         probes += tested
@@ -493,8 +494,8 @@ def check():
         "linked_equations": len(fit_ids),
         "handbook_fits": len(HANDBOOK_DOMAINS),
         "handbook_checks": handbook_checks(),
-        "profiles": len(osl.profiles()),
-        "am_profiles": len(osl.profiles(process="AM")),
+        "profiles": len(historical.profiles()),
+        "am_profiles": len(historical.profiles(process="AM")),
         "series_uses": curves,
         "replayed_knots": points,
         "distinct_input_rows": len(consumed),

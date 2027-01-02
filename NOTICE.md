@@ -118,11 +118,23 @@ M Shenton, L Reising, J Leachman. [Thermal conductivity measurements for additiv
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenSolids, 2026-12-29 (AlSi10Mg) and 2026-12-30 (Al6061-RAM2). Separated axial strain from fitted conductivity and added holds for geometry, conflicting directional order and a disputed 20 K value. No fits recomputed.
 
+### allen12
+
+Benjamin William Allen. [Creep and Elevated Temperature Mechanical Properties of 5083 and 6061 Aluminum](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/b96b3a87-5286-449f-a4ab-2c2e9e57fefa/content). Virginia Tech MS thesis, 2012.
+
+[No open license identified for the thesis](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/b96b3a87-5286-449f-a4ab-2c2e9e57fefa/content). Transcribed numerical test results in Tables A-1, A-2, B-1 and B-3. Preserved both creep reductions, computed setpoint means and converted units.
+
 ### as-di
 
 Gianluca Di Egidio, Alessandro Morri and Lorella Ceschini. [Evaluation of High-Temperature Tensile Properties of Heat-Treated AlSi10Mg Alloy Produced by Laser-Based Powder Bed Fusion](https://doi.org/10.37904/metal.2022.4433). METAL 2022, pp. 580–586.
 
 [© the authors. CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected the 200 °C labels only. Converted units. Digitized five approximate standard deviations from [Di Egidio, Ceschini, Morri and Zanni, Metals 13, 263 (2023), Fig. 8](https://doi.org/10.3390/met13020263), also CC BY 4.0. Counted the repeated series once.
+
+### bast95
+
+Callie C. Bast and Lola Boyce. [Probabilistic Material Strength Degradation Model for Inconel 718 Components Subjected to High Temperature, High-Cycle and Low-Cycle Mechanical Fatigue, Creep and Thermal Fatigue Effects](https://ntrs.nasa.gov/citations/19960008692). NASA CR-198426.
+
+[Public Use Permitted (NTRS)](https://ntrs.nasa.gov/citations/19960008692). Transcribed individual test results with heat treatments. Converted stress, temperature and time to SI. Checked reported regression coefficients.
 
 ### cp-pacheco
 
@@ -135,6 +147,18 @@ Matías Pacheco, Claudio García-Herrera, Diego Celentano and Jean-Philippe Pont
 Aerojet-General Corporation, Rocket Engine Operations – Nuclear. [Cryogenic tensile properties of selected materials, NASA CR-71751](https://ntrs.nasa.gov/citations/19660013527). Report 2712, 1 January 1964, NASA CR-71751.
 
 [NASA NTRS GOV_PUBLIC_USE_PERMITTED. No third-party content flagged](https://ntrs.nasa.gov/citations/19660013527). Selected individual unnotched strengths in Tables 22–23. Added SI conversions, source-row context and holds on estimated strain.
+
+### degroh07
+
+Henry C. de Groh III, David L. Ellis and William S. Loewenthal. [Comparison of GRCop-84 to Other High Thermal Conductive Cu Alloys](https://ntrs.nasa.gov/citations/20070017311). NASA/TM–2007-214663.
+
+[Public Use Permitted (NTRS)](https://ntrs.nasa.gov/citations/20070017311). Indexed individual property and test data by processing history. No report, image or endorsement included.
+
+### dlr19-dic
+
+R. G. Thiede. [Validation of Damage Parameter Based Finite Element Fatigue Life Analysis Results to Combustion Chamber Type Thermomechanical Fatigue Panel Tests](https://elib.dlr.de/131273/). DLR-FB 2019-23.
+
+[Selected numerical readings with attribution. No license to redistribute the original DLR report is asserted](https://elib.dlr.de/131273/). Selected experimental marker readings in SI, split by exposure and temperature. No artwork supplied.
 
 ### dur-al-life
 
@@ -189,6 +213,12 @@ Mohammadbagher Mahtabi, Mojtaba Roshan, Gabriel Demeneghi, Paul Gradl, Wiktor Be
 Luis Ávila Calderón, Birgit Rehmer, Sina Schriever, Alexander Ulbricht, Leonardo Agudo Jácome, Konstantin Sommer, Gunther Mohr, Birgit Skrotzki and Alexander Evans. [Creep and creep damage behavior of stainless steel 316L manufactured by laser powder bed fusion](https://doi.org/10.1016/j.msea.2021.142223). Materials Science and Engineering A 830 (2022), 142223. Published online 27 October 2021..
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reorganized individual results and source summaries. Linked composition and loading, added SI values and specimen keys, and verified the original table layout and methods.
+
+### kringe23
+
+Pascal H. Kringe, Jörg R. Riccius, Justin Hardi, Michael Oschwald and Stefanie Reese. [Comparison of Experimental Fatigue Life Study for two Inner Liner Materials for Liquid Rocket Engines](https://doi.org/10.13009/EUCASS2023-922). Aerospace Europe Conference 2023.
+
+[© 2023 first author. EUCASS publication by permission](https://www.eucass.eu/component/docindexer/?id=7158&task=download). OpenSolids recorded two panel endpoints with their distinct test conditions. The paper and its figures are excluded.
 
 ### lc-akwaboa
 
@@ -334,6 +364,30 @@ Nadja Sonntag, Benjamin Piesker, Luis Alexander Ávila Calderón, Gunther Mohr, 
 
 [© the authors. CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Transcribed the four printed LPBF rows from the publisher HTML, separated the specimens, converted units and preserved the limits on powder and bulk chemistry.
 
+### ono04-hcf
+
+Yoshinori Ono, Tetsumi Yuri, Hideshi Sumiyoshi, Etsuo Takeuchi, Saburo Matsuoka and Toshio Ogata. [High-Cycle Fatigue Properties at Cryogenic Temperatures in INCONEL 718 Nickel-based Superalloy](https://doi.org/10.2320/matertrans.45.342). Materials Transactions 45(2), 342–345, §2, Figs. 3–7.
+
+[© 2004 The Japan Institute of Metals and Materials. Selected numerical facts only. No open license asserted](https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_article). Read individual endpoints and the conditions of axial sinusoidal high-cycle tests. No source figures or fitted lines distributed. Frequency 4 Hz at 4 K, 10 Hz at 77 and 293 K. The 2006 paper states 30 Hz at 293 K. Do not merge the room-temperature series. The rightmost 293 K triangle has a runout arrow.
+
+### ono06-hcf
+
+Yoshinori Ono, Toshio Ogata, Saburo Matsuoka and Koichi Okita. [High-Cycle Fatigue Properties at Cryogenic Temperatures of Materials for H-IIA Launch Vehicle Engines](https://doi.org/10.14822/kjsass.54.632_259). Aeronautical and Space Sciences Japan 54(632), 259–265, §§2–4.2, Fig. 4.
+
+[© 2006 The Japan Society for Aeronautical and Space Sciences. Selected numerical facts only. No open license asserted](https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_article/-char/ja). Read individual endpoints and the conditions of axial sinusoidal high-cycle tests. No source figures or fitted lines distributed. Only 20 K. Frequency 4 or 5 Hz, unresolved by point. Excludes temperatures common with the 2004 plot. No mapping to the earlier specimens.
+
+### singh05
+
+B. N. Singh, M. Li, J. F. Stubbins and B. S. Johansen. [Creep-Fatigue Deformation Behaviour of OFHC-Copper and CuCrZr Alloy with Different Heat Treatments and with and without Neutron Irradiation](https://backend.orbit.dtu.dk/ws/portalfiles/portal/7710886/ris_r_1528.pdf). Risø-R-1528(EN).
+
+[DTU Orbit general rights. Copyright retained by authors or rights holders](https://backend.orbit.dtu.dk/ws/portalfiles/portal/7710886/ris_r_1528.pdf). Indexed numerical fatigue endpoints by control, stress or total strain amplitude, temperature, dwell and treatment. No report or figures bundled.
+
+### song26
+
+J. Song, N. Bultman, M. Reaume, S. I. Eom, W. Franklin, M. Patil, R. Quispe-Abad, E. Wakai and M. Vargas Vallejo. [Emissivity measurements of CuCrZr alloy](https://doi.org/10.1088/1748-0221/21/07/T07004). 2026 JINST 21 T07004.
+
+[Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). OpenSolids digitized 56 points and visible error bars in Fig. 8. Separated the three heating histories, rounded and converted coordinates.
+
 ### ss-bam
 
 Birgit Rehmer, Faruk Bayram, Luis Alexander Ávila Calderón, Gunther Mohr and Birgit Skrotzki. [BAM reference data: Temperature-dependent Young's and shear modulus data for additively and conventionally manufactured variants of austenitic stainless steel AISI 316L](https://doi.org/10.5281/zenodo.14616480). 1.1.
@@ -400,11 +454,11 @@ C. Tosto, L. Saitta, R. Barbagallo, G. Mirone, I. Blanco and G. Cicala. [Correla
 
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Transcribed three filament settings, sintered results and reported spreads. Flagged unit and tensile summary conflicts.
 
-For sx-chen, OpenSolids also reconstructed free strain from the selected Appendix A secants and the 20 °C reference. Each derived endpoint links to its original coefficient. For tm-chen and tm-adamczyk, the preliminary profiles average selected chart series or same-temperature measurements and linearly interpolate within their ranges.
+For sx-chen, OpenSolids also reconstructed free strain from the selected Appendix A secants and the 20 °C reference. Each derived endpoint links to its original coefficient. For tm-chen, individual blocks remain separate. For tm-adamczyk, OpenSolids computes means of same-temperature measurements for one condition and interpolates within the measured range.
 
 No MIL-HDBK-5 numerical data are distributed. Source access or public hosting alone does not establish permission to redistribute another work.
 
-## Preliminary material profiles
+## Source tables and historical recipes
 
 OpenSolids selected numerical facts, converted units, preserved source conditions and added explicit temperature assumptions, fixed-group means, linear interpolations and proxy rules on 2026-12-30. One value was read from Fig. 4 of Rosito et al. for the RAM2 density approximation. On 2027-01-01 OpenSolids computed separate CuCrZr sheet estimates from Fig. 3.4 in J. Voňka, Materials and their application in low temperature parts of STM microscope (Brno, 2011). The new grids use the measured markers, excluding predictions based on resistance ratios. The original material descriptions, artwork and test reports are excluded. The reference and observation notices above also apply when a profile uses these records.
 
@@ -428,7 +482,7 @@ These articles and datasets use [CC BY 4.0](https://creativecommons.org/licenses
 - Rehmer et al. (full attribution under ss-bam). [Rehmer et al., 316_final.xlsx v1.1, St_T_30_v_1 through St_T_30_v_3, A and F](https://zenodo.org/records/14616480).
 - Rehmer et al. (full attribution under el-bam-in718). [Rehmer et al., IN718_final.xlsx v1.1, IN_A_V_1 and IN_A_V_2, A4 and F4](https://zenodo.org/records/14617176).
 
-The expansion proxy for C10100 uses [NIST SRM 736](https://tsapps.nist.gov/srmext/certificates/archives/736.pdf) with a grade assignment from [NIST Monograph 177, Table 7.8, reference 71](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph177.pdf#page=290). The tabulated fit columns were transcribed and linearly interpolated on 2026-12-30. The NIST acknowledgment and terms above apply.
+The expansion record historically offered as a proxy for C10100 uses [NIST SRM 736](https://tsapps.nist.gov/srmext/certificates/archives/736.pdf) with a grade assignment from [NIST Monograph 177, Table 7.8, reference 71](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph177.pdf#page=290). The tabulated fit columns were transcribed and linearly interpolated on 2026-12-30. The NIST acknowledgment and terms above apply.
 
 ### NASA material handbook
 
@@ -458,3 +512,391 @@ These publications and manufacturer documents remain subject to their own terms.
 - [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-H](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29).
 - [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4, CuCrZr-X](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29).
 - [Washington State University, HuLC 2025, Appendix B, p. 21, Table 1 reproducing Elementum 3D Table 11.1](https://hulc.nianet.org/wp-content/uploads/2025-HuLC-Washington-State-University-Technical-Paper.pdf#page=21).
+
+## Condition-specific additions
+
+On 2027-01-01 OpenSolids transcribed selected numerical facts, separately identified production histories, read chart markers, implemented bounded equations and converted units. Charts, text and full tables from the publications are excluded. See each data record for the precise locator, original units, method and limitations. Third-party works cited within the documents retain their own terms.
+
+### aconity20
+
+[Aconity3D GmbH. CuCr1Zr/K150 data sheet, 03.20, pp. 1–2.](https://aconity3d.com/documents/materials/Data%20Sheet_CuCr1Zr_0320.pdf)
+
+Selected numeric supplier facts. Aconity3D GmbH. Redistribution rights to the sheet are not established. [Source terms and context](https://aconity3d.com/documents/materials/Data%20Sheet_CuCr1Zr_0320.pdf)
+
+### alcoa
+
+[Alcoa inspection report, June 2000. Grunthaner & Austin, GALCIT FM2003-003, Fig. 61.](https://shepherd.caltech.edu/EDL/publications/reprints/galcit_fm2003-003.pdf)
+
+Selected numerical facts only. No license for redistribution of the original document is asserted. [Source terms and context](https://shepherd.caltech.edu/EDL/publications/reprints/galcit_fm2003-003.pdf)
+
+### barnes22
+
+[Barnes et al. (2022). M2 Selective Laser Melting GRCop-42 Recycling Study. MPFR-22-008.](https://ntrs.nasa.gov/api/citations/20220008611/downloads/MPFR-22-008%20GRCop-42%20Recycling%20Study.pdf)
+
+NASA NTRS, public use permitted. Selected facts and unit conversions. [Source terms and context](https://ntrs.nasa.gov/citations/20220008611)
+
+### benzing23
+
+[J. Benzing, N. Derimow, E. Lucon and T. Weeks (2023). Fracture Toughness Tests at 77 K and 4 K on 316L Stainless Steel Welded Plates. NIST Technical Note 2230 Update 1.](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2230-upd1.pdf)
+
+NIST-authored federal publication. Numeric facts extracted with attribution. Third-party material excluded. [Source terms and context](https://www.nist.gov/open/license)
+
+### bidulsky20
+
+[R. Bidulský et al. (2020). Case Study of the Tensile Fracture Investigation of Additive Manufactured Austenitic Stainless Steels Treated at Cryogenic Conditions. Materials 13, 3328.](https://www.mdpi.com/1996-1944/13/15/3328)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### biffi24
+
+[C. A. Biffi, J. Fiocchi, S. Boldrini & A. Tuissi (2024). CuCrZr Alloy Manufactured by LPBF Process: Correlation Between Microstructure, Mechanical and Thermal Properties. Lasers in Manufacturing and Materials Processing 11, 143–153.](https://d-nb.info/1330136861/34)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### billings24
+
+[Amelia Billings (2024). Understanding and Modelling the Damage Evolution in CuCrZr via Mechanical Testing, Electron Microscopy, X-ray Tomography and Finite Element Simulation Techniques. University of Bristol doctoral dissertation, Chapter 3.](https://research-information.bris.ac.uk/ws/portalfiles/portal/437587943/PGR_submission_Billings_Amelia_1520569_Final.pdf#page=98)
+
+The thesis is CC BY-NC-ND 4.0. Selected numerical facts and independent summaries only. No thesis content or figures distributed. [Source terms and context](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
+### bon26
+
+[D. Bon et al. (2026). Process–Structure–Property Mapping of Inconel 625 Processed by Laser Beam Directed Energy Deposition (DED-LB). Journal of Materials Engineering and Performance 35, 45264–45278.](https://link.springer.com/article/10.1007/s11665-026-14887-8)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### cooper18
+
+[Cooper et al. (2018). Three-Dimensional Printing GRCop-42. NASA/TM-2018-220129.](https://ntrs.nasa.gov/api/citations/20190001243/downloads/20190001243.pdf)
+
+NASA NTRS, public use permitted. Selected facts and unit conversions. [Source terms and context](https://ntrs.nasa.gov/citations/20190001243)
+
+### demeneghi24
+
+[Demeneghi, Gradl, Diaz & Hazeli (2024). Low Cycle Fatigue Behavior of GRCop-42 at Cryogenic, Ambient, and Elevated Temperatures. TMS presentation.](https://ntrs.nasa.gov/api/citations/20240002513/downloads/LCF%20GRCop-42_TMS2024-Gabriel%20Demeneghi_final.pdf)
+
+Source may contain protected material. Selected numerical facts only. Original text, artwork and layout excluded. [Source terms and context](https://ntrs.nasa.gov/citations/20240002513)
+
+### diegidio22-hot
+
+[G. Di Egidio, A. Morri and L. Ceschini (2022). Evaluation of high-temperature tensile properties of heat-treated AlSi10Mg alloy produced by laser-based powder bed fusion. METAL 2022, pp. 580–586.](https://www.confer.cz/metal/2022/4433-evaluation-of-high-temperature-tensile-properties-of-heat-treated-alsi10mg-alloy-produced-by-laser-based-powder-bed-fusion)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### diegidio23-dlc
+
+[G. Di Egidio, C. Martini, L. Ceschini and A. Morri (2023). Influence of Electroless Nickel—DLC (Diamond-like Carbon) Multilayer Coating on the Mechanical Performance of the Heat-Treated AlSi10Mg Alloy Produced by Powder Bed Fusion—Laser Beam. Materials 16, 3313.](https://www.mdpi.com/1996-1944/16/9/3313)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### diegidio23-hcf
+
+[G. Di Egidio, L. Ceschini, A. Morri and M. Zanni (2023). Room- and High-Temperature Fatigue Strength of the T5 and Rapid T6 Heat-Treated AlSi10Mg Alloy Produced by Laser-Based Powder Bed Fusion. Metals 13, 263.](https://www.mdpi.com/2075-4701/13/2/263)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### diegidio23-oa
+
+[G. Di Egidio, A. Morri, L. Ceschini and L. Tonelli (2023). High-Temperature Behavior of the Heat-Treated and Overaged AlSi10Mg Alloy Produced by Laser-Based Powder Bed Fusion and Comparison with Conventional Al–Si–Mg-Casting Alloys. Advanced Engineering Materials, 2201238.](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adem.202201238)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### diegidio23-tension
+
+[G. Di Egidio, C. Martini, J. Börjesson, E. Ghassemali, L. Ceschini and A. Morri (2023). Influence of Microstructure on Fracture Mechanisms of the Heat-Treated AlSi10Mg Alloy Produced by Laser-Based Powder Bed Fusion. Materials 16, 2006.](https://www.mdpi.com/1996-1944/16/5/2006)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### e3d-ram2-t6
+
+[Elementum 3D, A6061-RAM2, MKT-EXT-00466 Rev A, pp. 1–2.](https://www.elementum3d.com/wp-content/uploads/2024/10/MKT-EXT-00466-A6061-RAM2-Web-Data-Sheet.pdf)
+
+Selected numerical facts, converted and reorganized. Original manufacturer terms apply. No permission to redistribute the document is asserted. [Source terms and context](https://www.elementum3d.com/wp-content/uploads/2024/10/MKT-EXT-00466-A6061-RAM2-Web-Data-Sheet.pdf)
+
+### ellis00
+
+[D. L. Ellis and D. J. Keller (2000). Thermophysical Properties of GRCop-84. NASA/CR-2000-210055.](https://ntrs.nasa.gov/api/citations/20000064095/downloads/20000064095.pdf)
+
+Public NASA technical report. Selected numerical facts and independently implemented correlations. No permission to redistribute the source document is implied. [Source terms and context](https://ntrs.nasa.gov/citations/20000064095)
+
+### ellis05
+
+[D. L. Ellis (2005). GRCop-84: A High-Temperature Copper Alloy for High-Heat-Flux Applications. NASA/TM-2005-213566.](https://ntrs.nasa.gov/api/citations/20050123582/downloads/20050123582.pdf)
+
+NASA technical report. Selected numerical facts with attribution. No third-party images or text included. [Source terms and context](https://ntrs.nasa.gov/citations/20050123582)
+
+### ellis12
+
+[D. L. Ellis, W. S. Loewenthal and H. M. Yun (2012). Tensile Properties of GRCop-84. NASA/TM-2012-217108.](https://ntrs.nasa.gov/api/citations/20120008551/downloads/20120008551.pdf)
+
+Public NASA technical report. Selected numerical facts and independently implemented correlations. No permission to redistribute the source document is implied. [Source terms and context](https://ntrs.nasa.gov/citations/20120008551)
+
+### eos-alsi10mg
+
+[EOS GmbH, EOS Aluminium AlSi10Mg material data sheet, January 2022. Process and typical property tables.](https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/aluminium/material_datasheet_eos_aluminium-alsi10mg_en_web.pdf)
+
+Selected numerical facts, regrouped by process. No license to redistribute the EOS original is asserted. [Source terms and context](https://www.eos.info/)
+
+### gabirondo25
+
+[J. Gabirondo-López, T. Echániz, I. López-Ferreño, J. Lambarri & G. A. López (2025). Experimental Analysis of Emissivity in Inconel 718 for Directed Energy Deposition Temperature Monitoring with Thermal Imaging. Int. J. Thermophys. 46, 104.](https://link.springer.com/article/10.1007/s10765-025-03577-7)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### gen3csp
+
+[Georgia Tech, Thermophysical Properties Database of Gen3 CSP Materials. Inconel 625, Inconel625.xlsx. See also S. A. Brankovic (2024), Thermophysical and Molten Salt Corrosion Behavior of Structural Materials for Next-Generation Clean Energy Systems, pp. 64–65, Fig. 4.13.](https://gen3csp.gatech.edu/inconel-alloy-625/)
+
+Georgia Institute of Technology. Numerical facts in converted form. No open license for the workbook or database has been established. [Source terms and context](https://gen3csp.gatech.edu/)
+
+### gradl-aiaa19
+
+[Gradl, Protz, Cooper, Garcia, Ellis & Evans (2019). GRCop-42 Development and Hot-fire Testing Using Additive Manufacturing Powder Bed Fusion for Channel-Cooled Combustion Chambers. AIAA 2019-4228.](https://ntrs.nasa.gov/api/citations/20190030433/downloads/20190030433.pdf)
+
+NASA NTRS, public use permitted. Numerical facts and unit conversions. [Source terms and context](https://ntrs.nasa.gov/citations/20190030433)
+
+### gradl-iac19
+
+[Gradl, Protz, Ellis & Greene (2019). Progress in Additively Manufactured Copper-Alloy GRCop-84, GRCop-42, and Bimetallic Combustion Chambers for Liquid Rocket Engines. IAC-19-C4.3.5x52514.](https://ntrs.nasa.gov/api/citations/20190033311/downloads/20190033311.pdf)
+
+NASA NTRS, US Government work. Public use permitted. Plot readings by OpenSolids. [Source terms and context](https://ntrs.nasa.gov/citations/20190033311)
+
+### hayward-316l
+
+[M. D. Hayward et al. Variability in elastic and corrosion properties with laser scan speed in selective-laser-melted 316L SS. Materials Today Communications, 114583.](https://doi.org/10.1016/j.mtcomm.2025.114583)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### hust70
+
+[J. G. Hust and L. L. Sparks (1970). Thermal Conductivity, Electrical Resistivity, and Thermopower of Aerospace Alloys from 4 to 300 K, III. Annealed Inconel 718. NBS Report 9775.](https://ntrs.nasa.gov/api/citations/19710024976/downloads/19710024976.pdf#page=6)
+
+US National Bureau of Standards report, public NASA record. Transcribed numerical facts only. No endorsement. [Source terms and context](https://ntrs.nasa.gov/citations/19710024976)
+
+### hydro19
+
+[Hydro Extrusion North America. Alloy 6061, rev. 2019/01, pp. 1–2.](https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf)
+
+Selected numerical facts only. No license for redistribution of the original document is asserted. [Source terms and context](https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf)
+
+### inco-2980-316
+
+[INCO 2980, Nickel Institute reprint, p. 17, Table 5, Type 316, after Fredericks and Garofalo](https://nickelinstitute.org/media/8da00e0d350e3e1/2980_nickelpubincoausteniticchromiumnickel.pdf#page=17)
+
+Selected numerical facts only. No license to redistribute the original document is asserted. See NOTICE.md. [Source terms and context](https://nickelinstitute.org/media/8da00e0d350e3e1/2980_nickelpubincoausteniticchromiumnickel.pdf#page=17)
+
+### kaiser-sheet
+
+[Kaiser Aluminum. Sheet Coil & Plate Alloy 6061 Technical Data, rev. 05/06.](https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1015/Kaiser_Aluminum_6061_Sheet_Coil_and_Plate.pdf)
+
+Selected numerical facts only. No license for redistribution of the original document is asserted. [Source terms and context](https://online.kaiseraluminum.com/depot/PublicProductInformation/Document/1015/Kaiser_Aluminum_6061_Sheet_Coil_and_Plate.pdf)
+
+### kasperovich25
+
+[G. Kasperovich, J. Gussone, G. Requena, N. Schell, A. Stark & J. Haubrich (2025). Tailoring the strength of inconel 718: Insights into LPBF parameters and heat treatment synergy. Materials & Design 250, 113627.](https://elib.dlr.de/212193/1/Kas25_M%26D_Tailoring%20the%20strength%20of%20IN718%2BSupplementaryMaterials.pdf)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### landes20
+
+[Landes et al. (2020). Investigation of Additive Manufactured GRCop-42 Alloy Developed by Directed Energy Deposition Methods. IMECE2020-24400.](https://ntrs.nasa.gov/api/citations/20205008272/downloads/Investigation%20of%20AM%20GR-Cop%2042%20Alloy-REVISED2.pdf)
+
+ASME 2020. US Government rights stated in the report. Selected summary statistics only. No redistribution of the report or figures. [Source terms and context](https://ntrs.nasa.gov/citations/20205008272)
+
+### li24
+
+[N. Li, C. Wang & C. Li (2024). Microstructures and High-Temperature Mechanical Properties of Inconel 718 Superalloy Fabricated via Laser Powder Bed Fusion. Materials 17, 3735.](https://www.mdpi.com/1996-1944/17/15/3735)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### liang19
+
+[X. B. Liang et al. (2019). An experimental study on thermal contact conductance across the SS316L/CuCrZr interface. IOP Conf. Ser. Mater. Sci. Eng. 474, 012030. IOP Publishing.](https://iopscience.iop.org/article/10.1088/1757-899X/474/1/012030)
+
+CC BY 3.0. Numerical readings reorganized and converted by OpenSolids. See attribution in NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/3.0/)
+
+### lim25
+
+[Y. Lim, C. Jeon, Y.-S. Lee & I. Jo (2025). Influence of Build Orientation and Heat Treatment on the Microstructure and Mechanical Properties of SUS316L Fabricated by Selective Laser Melting. Metals 15, 971.](https://www.mdpi.com/2075-4701/15/9/971)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### naeem25
+
+[M. Naeem et al. (2025). Enhanced strength and ductility in an additively manufactured Al10SiMg alloy at cryogenic temperatures. Communications Materials 6, 65.](https://www.nature.com/articles/s43246-025-00793-4)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### neuser22
+
+[M. Neuser, O. Grydin, Y. Frolov and M. Schaper (2022). Influence of solidification rates and heat treatment on the mechanical performance and joinability of the cast aluminium alloy AlSi10Mg. Production Engineering 16, 193–202.](https://link.springer.com/content/pdf/10.1007/s11740-022-01106-1.pdf)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### neuser23
+
+[M. Neuser, M. Schaper and O. Grydin (2023). Mechanical and Microstructure Characterisation of the Hypoeutectic Cast Aluminium Alloy AlSi10Mg Manufactured by the Twin-Roll Casting Process. J. Manuf. Mater. Process. 7, 132.](https://www.mdpi.com/2504-4494/7/4/132)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### onuike19
+
+[B. Onuike and A. Bandyopadhyay (2019). Bond strength measurement for additively manufactured Inconel 718–GRCop84 copper alloy bimetallic joints. Additive Manufacturing. Author manuscript NIHMS1527537, PMC6675028.1.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6675028/)
+
+Factual test results with attribution. NIH author manuscript for text mining, no redistribution license assumed for the article, tables or images. [Source terms and context](https://pmc.ncbi.nlm.nih.gov/articles/PMC6675028/)
+
+### oschwald
+
+[M. Oschwald, D. Suslov & A. Woschnak. Temperature Dependence of Material Properties and its Influence on the Thermal Distribution in Regeneratively Cooled Combustion Chamber Walls. EUCASS.](https://elib.dlr.de/53352/1/EUCASS_Osch_paper.pdf)
+
+Selected numerical facts and independently implemented formulas only. No license to redistribute the original publication is asserted. [Source terms and context](https://elib.dlr.de/53352/)
+
+### pawel85
+
+[R. E. Pawel and R. K. Williams. Survey of Physical Property Data for Several Alloys. Oak Ridge National Laboratory, ORNL/TM-9616, August 1985.](https://www.osti.gov/servlets/purl/5337885)
+
+Public US DOE technical report, unrestricted distribution. Numerical survey data only. No rights asserted in underlying publications. [Source terms and context](https://www.osti.gov/biblio/5337885)
+
+### pepato23
+
+[A. Pepato, G. Favero, M. Bonesso, M. Romanato, P. Rebesan, R. Dima, V. Candela, S. Candela, F. Veronese and P. Agostinetti. Implementation of the additive manufacturing for metals approach: the production of the acceleration grids for DTT NBI project. IPAC 2023, TUPM018, 2230–2233. JACoW Publishing.](https://proceedings.jacow.org/ipac2023/pdf/TUPM018.pdf)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### pianese21
+
+[S. Pianese et al. (2021). Hot isostatic pressing assisted diffusion bonding for application to the Super Proton Synchrotron internal beam dump at CERN. Phys. Rev. Accel. Beams 24, 043001.](https://journals.aps.org/prab/abstract/10.1103/PhysRevAccelBeams.24.043001)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### pichler20
+
+[P. Pichler, B. J. Simonds, J. W. Sowards & G. Pottlacher (2020). Measurements of thermophysical properties of solid and liquid NIST SRM 316L stainless steel. J. Mater. Sci. 55.](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=928362)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### pintsuk10
+
+[G. Pintsuk et al. (2010), Interlaboratory Test on Thermophysical Properties of the ITER Grade Heat Sink Material Copper-Chromium-Zirconium. Int. J. Thermophys. 31, 2147–2158. Figure order and pages refer to the Max Planck repository manuscript.](https://pure.mpg.de/rest/items/item_2140974/component/file_2140973/content)
+
+Rounded numerical readings by OpenSolids. No right to redistribute the figures or manuscript is asserted. [Source terms and context](https://doi.org/10.1007/s10765-010-0857-y)
+
+### poudel24
+
+[A. Poudel, P. R. Gradl, S. Shao & N. Shamsaei (2024). Tensile deformation behavior of laser powder direct energy deposited Inconel 625: Cryogenic to elevated temperatures. Materials Science and Engineering A 889, 145826.](https://doi.org/10.1016/j.msea.2023.145826)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### ruzickova22
+
+[L. Růžičková, J. Sobotová, L. Beránek, L. Pelikán & J. Šimota (2022). Influence of Stress Relief Annealing Parameters on Mechanical Properties and Decomposition of Eutectic Si Network of L-PBF Additive Manufactured Alloy AlSi10Mg. Metals 12, 1497.](https://www.mdpi.com/2075-4701/12/9/1497)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### sadek26
+
+[A. Sadek (2026). Microstructural Evolution and Mechanical Properties of Post-Processed IN 625 Fabricated by Laser Powder Bed Fusion. High-Temp. Mater. 3, 10007.](https://www.sciepublish.com/article/pii/978)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### sapa
+
+[Sapa Profiles. Extrusion tests in WSDOT RAM-0009-3, PDF pp. 10 and 12.](https://data.wsdot.wa.gov/accountability/ssb5806/Repository/7_Project%20Delivery/C-8078%20-%20Temp%20Test%20Pile/2-0%20Materials/RAM-0009-3.pdf)
+
+Selected numerical facts only. No license for redistribution of the original document is asserted. [Source terms and context](https://data.wsdot.wa.gov/accountability/ssb5806/Repository/7_Project%20Delivery/C-8078%20-%20Temp%20Test%20Pile/2-0%20Materials/RAM-0009-3.pdf)
+
+### scherman22
+
+[E. Scherman et al. (2022). Microstructure and Mechanical Properties of Steel and Ni-Based Superalloy Joints for Rotors of High-Speed Electric Motors. Materials 15, 6906.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9572894/)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### singh04
+
+[B.N. Singh, D.J. Edwards and S. Tähtinen (2004). Effect of Heat Treatments on Precipitate Microstructure and Mechanical Properties of CuCrZr Alloy. Risø-R-1436(EN).](https://backend.orbit.dtu.dk/ws/portalfiles/portal/7711231/ris_r_1436.pdf)
+
+Selected numerical facts with attribution. DTU Orbit general rights apply to the report. No distribution license assumed. [Source terms and context](https://backend.orbit.dtu.dk/ws/portalfiles/portal/7711231/ris_r_1436.pdf)
+
+### song23-arc
+
+[J. Song, X. A. Jimenez, C. Russell, A. C. To & Y. Fu (2023). Unusually high room and elevated-temperature tensile properties observed in direct aged wire-arc directed energy deposited Inconel 718. Scientific Reports 13, 19235.](https://www.nature.com/articles/s41598-023-46674-z)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### song25-waam
+
+[R.-H. Song et al. (2025). High-Temperature Mechanical Properties and the Portevin-Le Chatelier Effect for Wire Arc Additively Manufactured Inconel 718 Superalloy. Metals 15, 949.](https://www.mdpi.com/2075-4701/15/9/949)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### special-metals-625
+
+[Special Metals Corporation (August 2013). INCONEL alloy 625. Tables 1–4 and 6.](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf)
+
+Selected numerical facts from a manufacturer bulletin. No grant to redistribute the document. Typical data only, subject to revision. [Source terms and context](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf#page=1)
+
+### special-metals-718
+
+[Special Metals Corporation (September 2007). INCONEL alloy 718. SMC-045.](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf)
+
+Selected numerical facts from a manufacturer bulletin. No grant to redistribute the document. Typical data only, subject to revision. [Source terms and context](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf#page=1)
+
+### tahtinen98
+
+[S. Tähtinen, M. Pyykkönen, B. N. Singh and P. Toft (1998). Tensile and Fracture Toughness Properties of Copper Alloys and Their HIP Joints with Austenitic Stainless Steel in Unirradiated and Neutron Irradiated Condition. VTT VALB282.](https://www.osti.gov/etdeweb/servlets/purl/348540)
+
+Public VTT report. Selected facts with attribution. No license to redistribute the publication is asserted. [Source terms and context](https://www.osti.gov/etdeweb/biblio/348540)
+
+### thiede19
+
+[R. G. Thiede. DLR Forschungsbericht 2019-23, Validation of Damage Parameter Based Finite Element Fatigue Life Analysis Results to Combustion Chamber Type Thermomechanical Fatigue Panel Tests, §§2.1.2, 4.1.](https://elib.dlr.de/131273/1/DLR-FB-2019-23_GordanThiede.pdf)
+
+Selected numerical facts and independently implemented formulas only. No license to redistribute the original publication is asserted. [Source terms and context](https://elib.dlr.de/131273/)
+
+### traver23
+
+[O. Traver et al. (2023). ALBA Experimental Set Up for the Evaluation of Thermal Contact Conductance Under Cryogenic and Vacuum Conditions. MEDSI2023, WEPPP034. JACoW Publishing.](https://proceedings.jacow.org/medsi2023/papers/weppp034.pdf)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### van-cauwenbergh21
+
+[Van Cauwenbergh et al. (2021). Unravelling the multi-scale structure–property relationship of laser powder bed fusion processed and heat-treated AlSi10Mg. Scientific Reports 11, 6423.](https://www.nature.com/articles/s41598-021-85047-2)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### velo3d-42
+
+[Velo3D, GRCop-42 Copper, DS-GRCop42.EN.2024-03-25, Praxair and Carpenter/KBM panels.](https://velo3d.com/wp-content/uploads/2024/04/Velo3D-GRCop-42-Material-Datasheet.pdf)
+
+Selected numerical facts, converted and reorganized. Original manufacturer terms apply. No permission to redistribute the document is asserted. [Source terms and context](https://velo3d.com/wp-content/uploads/2024/04/Velo3D-GRCop-42-Material-Datasheet.pdf)
+
+### wang23
+
+[Y. Wang et al. (2023). Vacuum Brazing and Performance Evaluation of T2 Copper Block and 316L Stainless Steel Tube. Metals 13, 1349.](https://www.mdpi.com/2075-4701/13/8/1349)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### weeks22
+
+[T. Weeks, N. Derimow & J. Benzing (2022). Tensile Tests at 77 K and 4 K on 316L Stainless Steel Welded Plates. NIST Technical Note 2229.](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2229.pdf)
+
+NIST-authored federal publication. Numeric facts extracted with attribution. Third-party material excluded. [Source terms and context](https://www.nist.gov/open/license)
+
+### yilmaz-6061
+
+[B. Yilmaz, H. Li, F. Hosseini, M. Yakout and J. D. Hogan. Mechanical behavior of Al6061 produced by laser powder bed fusion. Materials Science and Engineering A, 149574.](https://doi.org/10.1016/j.msea.2025.149574)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)
+
+### zeng21
+
+[C. Zeng et al. (2021). Effect of temperature history on thermal properties of additively manufactured C-18150 alloy samples. Manufacturing Letters 28, 25–29. See also NASA NTRS 20210010991.](https://par.nsf.gov/servlets/purl/10319325)
+
+Selected numeric readings by OpenSolids. Society of Manufacturing Engineers, Elsevier. No redistribution license assumed for the article or figures. [Source terms and context](https://doi.org/10.1016/j.mfglet.2021.02.002)
+
+### zhang26
+
+[Xinhao Zhang et al. (2026). Microstructural evolution and mechanical response of CuCrZr heat-sink tubes under high heat flux loading. Nuclear Fusion 66, 096051.](https://iopscience.iop.org/article/10.1088/1741-4326/ae9535)
+
+CC BY 4.0. Numeric facts reorganized and converted by OpenSolids. See citation and NOTICE.md. [Source terms and context](https://creativecommons.org/licenses/by/4.0/)

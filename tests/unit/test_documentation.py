@@ -25,6 +25,7 @@ GUIDES = sorted(
         "materials/profiles/**/*.md",
         "packages/README.md",
         "tests/fixtures/verification/README.md",
+        f"verification/opensolids-{osl.__version__}.md",
     )
     for path in ROOT.glob(glob)
 )
@@ -68,7 +69,7 @@ def test_documented_lookups_and_links(filename, capsys):
             continue
         exec(compiled, scope)  # noqa: S102 - repository-owned samples tested like doctest
         if intro and index == 0:
-            assert scope["wall"].name == "Inconel 718 as-deposited"
+            assert scope["wall"].id == "ref:in718-lpbf-as-deposited"
             assert scope["T"] == 473.15
             assert capsys.readouterr().out.splitlines() == [
                 "13.965",
@@ -78,7 +79,7 @@ def test_documented_lookups_and_links(filename, capsys):
             assert scope["wall"].estimate("k", scope["T"]).source.url in markdown
     capsys.readouterr()
     for command in re.findall(
-        r"^opensolids ((?:(?:get|sweep|profiles|coverage|describe|evaluate|observations|point|search) .+|explore .*--url-only))$",
+        r"^opensolids ((?:(?:get|sweep|profiles|conditions|check-coverage|migration|snapshot|coverage|describe|evaluate|observations|point|search) .+|explore .*--url-only))$",
         markdown,
         re.MULTILINE,
     ):

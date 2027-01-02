@@ -2,49 +2,51 @@
 
 [OpenSolids](../README.md) · [Data (CSV)](../materials/low_temperature.csv) · [SQLite](#csv-and-sqlite) · [Plots and CSV files](../examples/plots.md#printed-cucrzr) · [Python example](../examples/19_cryogenic_properties.py) · [All observations](observations.md)
 
-**Start with the alloy and the temperature.** A profile picks one applicable source per property. Use `source=` to follow a single treatment. Use the observation catalog to inspect the individual results, their methods and review status. All temperatures below are in kelvin unless marked otherwise.
+**Choose the product and treatment before the temperature.** Use `osl.conditions("CuCrZr")` to list alternatives. A selection keeps its identity across all calls. Use the observation catalog to inspect individual results, methods and holds. Temperatures are in kelvin unless marked otherwise.
 
 ```python
 import opensolids as osl
 
-sheet = osl.get("CuCrZr")
-print(sheet.estimate("k", 77))                     # ≈ 246 W/(m·K)
-print(sheet.estimate("k", 77, source="vonka-h"))    # ≈ 268 W/(m·K)
-print(osl.get("IN718").estimate("k", 77))         # ≈ 6.43 W/(m·K)
+sheet = osl.get("table:vonka-x")
+print(sheet.estimate("k", 77))                         # ≈ 246 W/(m·K)
+print(osl.get("table:vonka-h").estimate("k", 77))     # ≈ 268 W/(m·K)
+print(osl.get("ref:in718-nist").estimate("k", 77))    # ≈ 6.43 W/(m·K)
 
-printed = osl.get("CuCrZr AM").estimate("k", 77)
+part = osl.get("obs:lt-cucrzr-lpbf-da")
+printed = part.estimate("k", 77)
 assert printed.value == 258.3 and printed.source.route == "LPBF"
-print(printed.source.condition, printed.input_basis)  # direct aged, derived
-
-colder = osl.get("CuCrZr AM").estimate("k", 5)
-assert colder.proxy and colder.source.route == "wrought"
+print(printed.source.condition, printed.input_basis)
+assert part.sweep("k", [5], missing="none") == (None,)
 ```
 
-A conventional 77 K CuCrZr snapshot can pair conductivity from a sheet with strength from a conductor. Those values describe different products. Check `source.condition`, `proxy`, `input_basis` and `records()` before combining properties. A chart estimate can look precise in a CSV. Its displayed digits help reproduce the reading. They give no assurance about an actual part. **No result here is a design allowable.**
+The conductivity of a sheet and the strength of a conductor describe different products. Check the condition ID, `source.condition`, `input_basis` and `records()`. Displayed digits help reproduce a chart reading. **No result here is a design allowable.**
+
+The [Oak Ridge survey](studies.md#oak-ridge-nickel-survey) also reports estimated and compiled values for IN625 and IN718. They have separate IDs from the experiments below.
 
 ## What can I call?
 
-| Profile and property | Source to pin | Support in K | What it represents |
+| Property | Source within a condition | Support in K | What it represents |
 | --- | --- | --- | --- |
-| [CuCrZr AM](../materials/profiles/cucrzr-am.md) `k` | `lt-kim` | 8–293 | Direct-aged LPBF block. Three other treatments have separate profiles covering 20–90 K |
+| [CuCrZr AM](../materials/profiles/cucrzr.md#obs-lt-cucrzr-lpbf-da) `k` | `lt-kim` | 8–293 | Direct-aged LPBF block. Three other treatments have separate profiles covering 20–90 K |
 | Four [LPBF CuCrZr treatments](#printed-cucrzr) `sigma_y`, `sigma_uts` | `lt-kim` | 77 only | Means of three tests on bars per treatment |
-| [SS316L AM](../materials/profiles/ss316l-am.md) `sigma_y`, `sigma_uts` | `lt-kim` | 77 only | As-built LPBF, separate from Type 316 |
+| [SS316L AM](../materials/profiles/ss316l.md#obs-lt-316l-lpbf-ab) `sigma_y`, `sigma_uts` | `lt-kim` | 77 only | As-built LPBF, separate from Type 316 |
 | [CuCrZr](../materials/profiles/cucrzr.md) `k` | `vonka-x`, `vonka-h`, `vonka-a` | 5–293.15, 6–285, 6–293.15 | Estimated sheet curves, as received, hardened and solution annealed respectively |
 | CuCrZr `k` | `lt-umezawa` | ≈4.47–55.2 | Steady-state markers for a plate with 20% final cold reduction |
 | CuCrZr `E`, `sigma_y`, `sigma_uts` | `lt-han` | 77 and ≈295 only | Formed conductor, unload/reload modulus and tensile strengths |
 | CuCrZr `sigma_y`, `sigma_uts` | `lt-umezawa` | 4, 77 and 293 only | Tension along the rolling direction for the 20% plate |
-| [IN718 LPBF aged](../materials/profiles/inconel-718-lpbf-aged.md) and [IN718 AM](../materials/profiles/inconel-718-am.md) `k`, `cp`, `eps_th` | `lt-weiss` | ≈3.38–181, ≈3.55–270 and 4–300 respectively | Digitized SLM inputs. Conductivity and strain in x, strain reference 290 K |
-| [IN718](../materials/profiles/inconel-718.md) `k` | `nist-cryo-src:inconel-718` | 6–275 | Existing NIST equation, manufacturing route unspecified |
+| [IN718 LPBF aged](../materials/profiles/in718.md#obs-in718-lpbf-aged-weiss) `k`, `cp`, `eps_th` | `lt-weiss` | ≈3.38–181, ≈3.55–270 and 4–300 respectively | Digitized SLM inputs. Conductivity and strain in x, strain reference 290 K |
+| [IN718](../materials/profiles/in718.md#ref-in718-nist) `k` | `nist-cryo-src:inconel-718` | 6–275 | Existing NIST equation, manufacturing route unspecified |
+| IN718 `k`, `electrical_resistivity` | `hust70` | 6–280 | Vacuum annealed. A separate density point applies at 293.15 K |
 | IN718 `k` | `lt-hust` | 7–280 | Smoothed table for an age-hardened specimen |
 | IN718 `E_dynamic`, `nu_dynamic` | `lt-weston` | 4–295 | Pulse-echo dynamic modulus and Poisson ratio of hot-rolled rod |
 | IN718 `sigma_y`, `sigma_uts` | `lt-tobler` | 4, 76 and 295 only | Means of the individual transverse tensile results for one forging |
 | IN718 `sigma_y`, `sigma_uts` | `lt-ono` | 4, 77 and 293 only | Second hot forging, double aged. Reported 0.2% proof stress and UTS |
 | IN718 `sigma_y`, `sigma_uts` | `lt-ono-2006` | 20 only | AMS 5663 forging. Mean 0.2% proof stress and UTS at liquid hydrogen temperature |
-| [IN718 AM](../materials/profiles/inconel-718-am.md) `sigma_y`, `sigma_uts` | `lt-ahmad` | 78.15 and 298.15 only | Heat-treated laser powder directed energy deposition (LP-DED), approximate chart readings |
+| [IN718 AM](../materials/profiles/in718.md#obs-lt-in718-lp-ded) `sigma_y`, `sigma_uts` | `lt-ahmad` | 78.15 and 298.15 only | Heat-treated laser powder directed energy deposition (LP-DED), approximate chart readings |
 
-The [existing NIST strain equation](nist.md) for IN718 covers 4–300 K. The [NASA handbook profiles](decisions/handbook.md) offer separate estimates of specific heat and density from 5 K and static elastic properties from 100 K. Ultrasonic results never fill static `E` or `nu`. A strength request between test temperatures fails. The 77 K conductor result has no interpolation to room temperature.
+The [existing NIST strain equation](nist.md) for IN718 covers 4–300 K. The [NASA handbook profiles](decisions/handbook.md) offer separate estimates of specific heat, density and electrical resistivity from 5 K, plus `E_unspecified`, `G_unspecified` and `nu_unspecified` from 100 K. Their conductivity spans 5–100 K and 150–1350 K with one point at 1367 K. Neither those handbook fits nor ultrasonic results fill static `E` or `nu`. A strength request between test temperatures fails. The 77 K conductor result has no interpolation to room temperature.
 
-**What is missing?** For CuCrZr AM, rolled plate and sheet conductivity carry a proxy warning. For IN718 AM the printed thermal data cover the ranges above. The NIST, NBS transport, handbook and ultrasonic alternatives remain explicit proxies. Neither AM profile borrows conventional strengths. Cryogenic CuCrZr heat capacity and expansion remain open gaps. We make no substitution from pure copper, another grade or an electrical conductivity measurement.
+**What is missing?** Printed CuCrZr lacks cryogenic heat capacity and expansion here. The [conventional forged bar](studies.md) has separate low-temperature expansion data. Conventional IN718 results and handbook estimates remain independent of printed products. No lookup uses pure copper, substitutes another grade or infers thermal conductivity from electrical conductivity.
 
 ## Printed CuCrZr
 
@@ -54,15 +56,15 @@ The [existing NIST strain equation](nist.md) for IN718 covers 4–300 K. The [NA
 
 | Call `osl.get(...)` with | Treatment | Temperature range of `k` (K) |
 | --- | --- | --- |
-| [`"CuCrZr as-built"`](../materials/profiles/cucrzr-as-built.md) | No post-build treatment | 20–90 |
-| [`"CuCrZr direct aged"`](../materials/profiles/cucrzr-direct-aged.md) | 500 °C for 2 h | 8–293 |
-| [`"CuCrZr solution annealed"`](../materials/profiles/cucrzr-solution-annealed.md) | 950 °C for 30 min, furnace cooled | 20–90 |
-| [`"CuCrZr solution + aged"`](../materials/profiles/cucrzr-solution-aged.md) | Same solution treatment and cooling, then 500 °C for 2 h | 20–90 |
+| [`"obs:lt-cucrzr-lpbf-ab"`](../materials/profiles/cucrzr.md#obs-lt-cucrzr-lpbf-ab) | No post-build treatment | 20–90 |
+| [`"obs:lt-cucrzr-lpbf-da"`](../materials/profiles/cucrzr.md#obs-lt-cucrzr-lpbf-da) | 500 °C for 2 h | 8–293 |
+| [`"obs:lt-cucrzr-lpbf-sa"`](../materials/profiles/cucrzr.md#obs-lt-cucrzr-lpbf-sa) | 950 °C for 30 min, furnace cooled | 20–90 |
+| [`"obs:lt-cucrzr-lpbf-saa"`](../materials/profiles/cucrzr.md#obs-lt-cucrzr-lpbf-saa) | Same solution treatment and cooling, then 500 °C for 2 h | 20–90 |
 
 ```python
 import opensolids as osl
 
-part = osl.get("CuCrZr as-built")
+part = osl.get("obs:lt-cucrzr-lpbf-ab")
 samples = part.sweep("k", [8, 20, 40, 77, 90, 111], missing="none")
 print([r.value if r else None for r in samples])
 # [None, 20.7, 38.1, 53.3, 58.2, None]
@@ -72,7 +74,7 @@ for key, result in part.at(77).items():
     print(key, result.value, result.units, row.condition_id, row.locator)
 ```
 
-**Choosing the profile.** The general `CuCrZr AM` profile takes direct-aged values because they cover the widest selected temperature range. Request `source="lt-kim"` to keep this dataset through a sweep. To change treatment choose the profile name. The four treatment profiles never borrow from the other treatments, sheet or plate. Expect changes of source near the endpoints. For example, at 293 K the AM profile uses the direct-aged block, just above 293 K it can briefly use a sheet proxy, and at 293.15 K it uses a different LPBF study with a room-temperature assumption. Use the named profile for continuous calculations.
+**Choose a treatment.** The block and bar results share the study's stated manufacturing and treatment group. Tests use distinct specimens. A single selected treatment has a fixed conductivity domain. A request above 293 K on the direct-aged block fails even if another condition has data there.
 
 The CW106C powder specification alone cannot establish a C18150 grade or an individual build’s composition. Average porosities were 5.3% for the copper alloy and 2.8% for 316L, each from six randomly selected specimens. Individual coupon porosities, printing orientation and scan parameters remain unknown.
 
@@ -84,16 +86,15 @@ The CW106C powder specification alone cannot establish a C18150 grade or an indi
 
 [![CuCrZr sheet conductivity by treatment and steady-state readings for a cold-rolled plate.](assets/plots/cucrzr-cryogenic.svg)](assets/tables/cucrzr-cryogenic.csv)
 
-At 77 K the three sheet estimates run from about **70 to 268 W/(m·K)**. Heat treatment matters even within one sheet study. The profile defaults to the as-received sheet across its range, then uses the 20% plate below 5 K. This can introduce a step. Pin a source for a continuous calculation. Missing entries are explicit in this example.
+At 77 K the three sheet estimates run from about **70 to 268 W/(m·K)**. Compare the 20% plate and the three sheets separately. The plate has measurements below 5 K and no estimate at 77 K.
 
 ```python
 import opensolids as osl
 
-copper = osl.get("CuCrZr")
 temperatures = [4, 5, 20, 77, 100]
-for source in ("lt-umezawa", "vonka-x", "vonka-h", "vonka-a"):
-    points = copper.sweep("k", temperatures, source=source, missing="none")
-    print(source, [p.value if p is not None else None for p in points])
+for name in ("obs:lt-cucrzr-cr20", "table:vonka-x", "table:vonka-h", "table:vonka-a"):
+    points = osl.get(name).sweep("k", temperatures, missing="none")
+    print(name, [p.value if p is not None else None for p in points])
 ```
 
 **Sheet.** [J. Voňka, Brno University of Technology (2011), pp. 21–28, Fig. 3.4](https://www.vut.cz/www_base/zav_prace_soubor_verejne.php?file_id=41707#page=29) describes 0.8 mm cold-rolled sheet with 0.71% Cr and 0.23% Zr. X is the supplied condition. A was annealed at 980 °C for 1.5 h and water quenched. H adds 5 h at 480 °C and slow cooling in air. No UNS designation is assumed.
@@ -108,12 +109,12 @@ OpenSolids locates the three measured symbol sets on the two logarithmic axes, e
 
 [Weiss, Bagrets and Schulz (2024)](https://doi.org/10.1088/1757-899X/1302/1/012005) used selective laser melting (SLM) and cut specimens from an approximately 40 mm cube. They describe a 980 °C solution treatment for 1 h and aging for 8 h at 720 °C, cooling at 55 °C/h to 620 °C and holding there for 8 h. Table 5 gives typical composition limits. The powder chemistry, density of individual coupons and statistical scatter remain unknown here. The paper calls the build direction z and the in-plane direction x.
 
-Use [IN718 LPBF aged](../materials/profiles/inconel-718-lpbf-aged.md) to stay with this condition. It has no conventional fallback. The convenience profile `IN718 AM` now prioritizes these three series when they cover the requested temperature. A tensile result for LP-DED, a hot test on a different build or a handbook density belongs to another condition.
+Choose `obs:in718-lpbf-aged-weiss` for this treatment and direction. The z strain has its own ID, `obs:lt-in718-slm-z-strain`. LP-DED tension, tests on other builds and handbook density belong to separate entries.
 
 ```python
 import opensolids as osl
 
-aged = osl.get("IN718 LPBF aged")
+aged = osl.get("obs:in718-lpbf-aged-weiss")
 for key in ("k", "cp", "eps_th"):
     point = aged.estimate(key, 77)
     print(key, point, point.reference_K)
@@ -128,17 +129,17 @@ for key in ("k", "cp", "eps_th"):
 | Free strain, x | ≈ −2,150 µm/m | Chart reading relative to 290 K |
 | Free strain, z | ≈ −2,110 µm/m | Separate chart reading in the observation catalog |
 
-**Using an earlier calculation.** Before 0.8.0, `IN718 AM` used a conventional proxy for low-temperature strain. To keep that equation, pass `source="nist-cryo-src:inconel-718"`. Its reference is 293 K. The SLM result uses the explicit 290 K zero in Fig. 9a. A comparison of free strains needs a common reference. To rebase within one source use the ratio of lengths. Do not treat the strain as a per-kelvin coefficient.
+**Comparing length changes.** The NIST fit uses 293 K. The SLM result uses the explicit 290 K zero in Fig. 9a. For a common reference, rebase the SLM result within its own valid range. Keep the two material identities separate.
 
 ```python
 import opensolids as osl
 
-metal = osl.get("IN718 AM")
+metal = osl.get("obs:in718-lpbf-aged-weiss")
 cold, start = metal.sweep("eps_th", [77, 293], source="lt-weiss")
 assert cold.reference_K == start.reference_K == 290
 strain_from_293 = (cold.value - start.value) / (1 + start.value)
-previous = metal.estimate("eps_th", 77, source="nist-cryo-src:inconel-718")
-assert previous.proxy and previous.reference_K == 293
+previous = osl.get("ref:in718-nist").estimate("eps_th", 77)
+assert previous.reference_K == 293
 print(strain_from_293, previous.value)
 ```
 
@@ -157,12 +158,12 @@ OpenSolids digitization and replot of *Cryogenic thermo-physical properties of a
 
 [![The NIST fit and the age-hardened NBS tabulation with their signed relative differences at shared temperatures.](assets/plots/in718-cryogenic.svg)](assets/tables/in718-cryogenic.csv)
 
-The [NIST cryogenic fit](https://trc.nist.gov/cryogenics/materials/Iconel%20718/Inconel718_rev.htm) keeps priority in its domain. At 20 K the fit gives about **2.96 W/(m·K)**. [Hust, Weitzel and Powell (1971), Table 8](https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5) give **2.40** for their age-hardened specimen. Their 39 published coordinates include 75 and 80 K. A request at 77 K on `lt-hust` interpolates those two entries. The lower panel computes `100 × (table / NIST − 1)` only where both sources have support. The difference cannot establish an uncertainty interval or independent replication.
+The [NIST cryogenic fit](https://trc.nist.gov/cryogenics/materials/Iconel%20718/Inconel718_rev.htm) has its own entry, `ref:in718-nist`. At 20 K the fit gives about **2.96 W/(m·K)**. [Hust, Weitzel and Powell (1971), Table 8](https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=5) give **2.40** for their age-hardened specimen. Their 39 published coordinates include 75 and 80 K. A request at 77 K on `lt-hust` interpolates those two entries. The lower panel computes `100 × (table / NIST − 1)` only where both sources have support. The difference cannot establish an uncertainty interval or independent replication.
 
 ```python
 import opensolids as osl
 
-nickel = osl.get("IN718")
+nickel = osl.get("obs:lt-in718-age-hardened")
 result = nickel.estimate("k", 77, source="lt-hust")
 assert result.basis_K == (75, 80)
 for row in result.records():
@@ -175,35 +176,42 @@ All **39 thermopower entries are held**. The displayed Eq. 3 and coefficients do
 
 **Check on the silver reference.** Page 275 cites [Borelius et al. (1932), Tables II and III](https://dwc.knaw.nl/DL/publications/PU00016184.pdf#page=4) for the normal silver wire. Taking the difference between the Inconel 718 and Hastelloy X columns in Tables 8 and 9 cancels a common additive reference term. We tested the hypothesis that this difference is 0.1 times the difference of the two Eq. 3 evaluations using Tables 4 and 5. Across 39 shared temperatures the largest absolute residual is 0.00826 µV/K. Rounding each column to 0.01 µV/K permits up to 0.01 µV/K in the difference. This comparison constrains the **difference** only. The scale factor and absolute correction remain unverified. The check changes no stored value.
 
+**After vacuum annealing.** [Hust and Sparks, NBS 9775, §§3–5 and Table 7](https://ntrs.nasa.gov/api/citations/19710024976/downloads/19710024976.pdf#page=31) describe a previously tested specimen annealed at 1035 °C for 1 h in vacuum and air cooled. Select `study:hust70-718-annealed`. At 20 K the table gives 2.93 W/(m·K). Its 40 temperatures cover 6–280 K. The authors’ 95% measurement estimates are 0.25% for resistivity and 0.70% for conductivity from 50 to 200 K. No fit or interpolation uncertainty is inferred. Density is available only at 20 °C. The specimen's B85 mark stays in the metadata.
+
+The hashes cover the [specimen facts](../tests/fixtures/nbs9775-specimen.csv) and [normalized numerical columns](../tests/fixtures/nbs9775-table7.csv) checked against the two NASA text renderings. Several Table 3 fit coefficients are unclear. We interpolate Table 7. At eight temperatures the printed Lorenz ratios disagree with the rounding intervals of `k × resistivity / T` at the final decimal place. The ratios are diagnostic only. Thermopower is outside this transcription.
+
 ## Tensile and elastic properties
 
 [![Eight test groups at 4 K, 20 K, 76 K, 77 K and 78.15 K. Yield and ultimate strengths use separate symbols.](assets/plots/tension-cryogenic.svg)](assets/tables/tension-cryogenic.csv)
 
 **CuCrZr.** [Han et al. (2025), Table 1](https://doi.org/10.3390/ma18112648) report 134 GPa unload/reload modulus, 655 MPa yield and 708 MPa ultimate strength at 77 K for CuCrZr_21017. The batch has nominal 0.5% Cr and 0.05% Zr. The table leaves the yield offset unresolved. Its electrical measurement is expressed in % IACS and converted with [100% IACS = 58 MS/m](https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular447.pdf). The Umezawa plate series use 0.2% offset proof stress. The chart reading allowances are ±10 MPa and ±2 percentage points in elongation and area reduction. The small differences among reductions can fall within those limits.
 
-**Drawn wires.** [Niu, Toplosky and Han (2022), Table I](https://doi.org/10.1109/TASC.2022.3152992) report unload/reload modulus and strengths at 77 K. The larger wire (`CCZL`) was age hardened before drawing. The smaller wire (`CCZS`) came from a separate batch and was aged after drawing. The authors give a range for the aging time. The two sections and the 2025 conductor stay separate. The reported ± terms have no stated statistical interpretation. Both wire conditions are available through `obs.low_temperature()`.
+**Drawn wires.** [Niu, Toplosky and Han (2022), Table I](https://doi.org/10.1109/TASC.2022.3152992) report unload/reload modulus and strengths at 77 K. The larger wire (`CCZL`) was age hardened before drawing. The smaller wire (`CCZS`) came from a separate batch and was aged after drawing. The authors give a range for the aging time. The two sections and the 2025 conductor stay separate. The reported ± terms have no stated statistical interpretation. Both wire conditions are available through `obs.low_temperature()`. In the condition catalog, `obs:lt-cucrzr-cczl` and `obs:lt-cucrzr-cczs` also include the 295 K mechanical points and the 77 and 295 K fracture elongations and electrical results from Tables I–II. The two temperatures remain isolated. The original observation rows and their identifiers are unchanged.
 
 **Forged IN718.** [Tobler (1976), Table 1](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir76-839.pdf#page=108) reports 0.2% offset tensile tests transverse to a solution-treated, double-aged forging. The 76 K summary pairs 1.342 GPa with 197.4 ksi. The individual GPa cells give 1.3425 GPa, about 194.7 ksi. The profile averages only individual values. At 295 K one test lacks yield strength, so two tests contribute yield and three contribute ultimate strength. Identical ultimate strengths on two 76 K rows remain separate tests.
 
-[Ono et al. (2004), §2 and Table 2](https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2) report a separate hot forging. They solution treated it at 1,233 K, water quenched it and aged it at 993 K and 898 K for eight hours each. The 77 K proof stress is 1,327 MPa and ultimate strength is 1,640 MPa. The paper leaves the tensile specimen count and orientation unspecified. At 4 K both studies have data. The profile defaults to the transverse tests with individual specimen results. Pin a source to follow one forging.
+[Ono et al. (2004), §2 and Table 2](https://www.jstage.jst.go.jp/article/matertrans/45/2/45_2_342/_pdf#page=2) report a separate hot forging. They solution treated it at 1,233 K, water quenched it and aged it at 993 K and 898 K for eight hours each. The 77 K proof stress is 1,327 MPa and ultimate strength is 1,640 MPa. The paper leaves the tensile specimen count and orientation unspecified. At 4 K both studies have data. Choose the forging explicitly. The current `obs:lt-in718-hot-forged` also supplies elongation and area reduction directly from Table 2. [High-cycle results](studies.md#cryogenic-fatigue-of-in718) have separate IDs.
 
-**At 20 K.** [Ono et al. (2006), §§2–4.1 and Table 1](https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2) report **1,432 MPa** 0.2% proof stress, **1,820 MPa** ultimate strength, **16%** total elongation and **15%** reduction of area for an AMS 5663 forging. The lower panel identifies INCONEL 718. The upper panel concerns a titanium alloy. Section 4.1 describes averages and identifies a 1,233 K solution treatment. The paper leaves the sample count, spread, orientation and aging schedule unresolved. The strength pairs at 4, 77 and 293 K match the 2004 paper exactly. We take only the four 20 K results from 2006, without assuming the two studies used the same specimens or copying the earlier aging schedule. No 20 K strength transfers to printed 718.
+**At 20 K.** [Ono et al. (2006), §§2–4.1 and Table 1](https://www.jstage.jst.go.jp/article/kjsass/54/632/54_259/_pdf#page=2) report **1,432 MPa** 0.2% proof stress, **1,820 MPa** ultimate strength, **16%** total elongation and **15%** reduction of area for an AMS 5663 forging. The lower panel identifies INCONEL 718. The upper panel concerns a titanium alloy. Section 4.1 describes averages and identifies a 1,233 K solution treatment. The paper leaves the sample count, spread, orientation and aging schedule unresolved. The strength pairs at 4, 77 and 293 K match the 2004 paper exactly. The low-temperature tensile pack takes only the four 20 K results from 2006, without assuming the two studies used the same specimens or copying the earlier aging schedule. No 20 K strength transfers to printed 718.
 
 ```python
 import opensolids as osl
 
-nickel = osl.get("IN718")
-for source in ("lt-tobler", "lt-ono", "lt-ono-2006"):
-    points = nickel.sweep("sigma_y", [4, 20, 76, 77], units="MPa", source=source, missing="none")
-    print(source, [p.value if p else None for p in points])
-# lt-tobler [1408.0, None, 1342.5, None]
-# lt-ono [1414.0, None, None, 1327.0]
-# lt-ono-2006 [None, 1432.0, None, None]
+for suffix in ("forged-transverse", "hot-forged", "ams5663-20k"):
+    nickel = osl.get("obs:lt-in718-" + suffix)
+    points = nickel.sweep("sigma_y", [4, 20, 76, 77], units="MPa", missing="none")
+    print(nickel.id,
+          [p.value if p else None for p in points])
+# obs:lt-in718-forged-transverse [1408.0, None, 1342.5, None]
+# obs:lt-in718-hot-forged [1414.0, None, None, 1327.0]
+# obs:lt-in718-ams5663-20k [None, 1432.0, None, None]
 ```
 
 **Printed IN718.** [Ahmad et al. (2022), Fig. 5b](https://doi.org/10.1016/j.msea.2022.143528) report the LP-DED condition at −195 °C and 25 °C. The [related NASA presentation](https://ntrs.nasa.gov/citations/20220016353) helps identify the process. Reading allowances of ±15 MPa and ±2 percentage points are separate from specimen scatter. The build direction, heat-treatment schedule, sample count and yield offset are left unresolved here. Keep laser powder bed fusion (LPBF) separate. At 77 K the ordinary IN718 profile selects Ono. The AM strength profile has a gap.
 
 **Dynamic response.** [Weston and Ledbetter (1975), Figs. 1–5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=193) report 10 MHz pulse-echo measurements on as-received hot-rolled rod. We read only the solid 718 curves at 22 chosen coordinates, excluding X-750. Those coordinates describe fitted curves. They do not identify individual tests. The observation keys `E`, `nu`, `shear_modulus`, `bulk_modulus` and `longitudinal_modulus` all carry `method="dynamic_ultrasonic"` and `basis="digitized_fit"`. The profile exposes the first two as `E_dynamic` and `nu_dynamic`. Each row records the allowance for reading the scan.
+
+**Density and hardness.** [Weston and Ledbetter, Table 1](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-810.pdf#page=198) list 8.229 g/cm³ at 294 K for this rod. `osl.get("obs:lt-in718-hot-rolled").rho(294)` returns 8,229 kg/m³. The 425 DPH measurement at 1 kg has no temperature, so use `.nominal("vickers_hardness", units="kgf/mm^2")`. [Hust et al., Table 1](https://nvlpubs.nist.gov/nistpubs/jres/75A/jresv75An4p269_A1b.pdf#page=2) give 39 HRC for a different age-hardened specimen. Use `osl.get("obs:lt-in718-age-hardened").nominal("rockwell_c")`. The two hardness scales and two product histories remain distinct.
 
 ## Fracture toughness
 
@@ -257,7 +265,7 @@ print(row.original, row.history, row.source.url)
 | `lt-in718-slm-x-strain`, `lt-in718-slm-z-strain` | 19 and 7 | Axial strain with a 290 K reference |
 
 ```sh
-opensolids get "CuCrZr solution + aged" --property k --temperature 77
+opensolids get "obs:lt-cucrzr-lpbf-saa" --property k --temperature 77
 opensolids observations --low-temperature --condition-id lt-cucrzr-cr40 --temperature 77
 opensolids observations --low-temperature --property sigma_y --temperature -195 --temperature-unit degC --unheld
 opensolids get "IN718" --property k --temperature 20 --source lt-hust
@@ -314,7 +322,7 @@ Run `python tools/low_temperature_observations.py` in the checkout for a byte-fo
 ```sh
 python tools/low_temperature_observations.py --raw /path/to/originals
 python tools/observation_gate.py
-python tools/profile_gate.py
+python tools/condition_gate.py
 ```
 
 To test the optional readers with original PDFs, set `OPENSOLIDS_OLIVEIRA_PDF` and `OPENSOLIDS_PEREIRA_PDF` to their respective paths and run `python -m pytest tests/unit/test_oliveira.py tests/unit/test_pereira.py` with the PDF extra installed. The offline tests use invented tables.

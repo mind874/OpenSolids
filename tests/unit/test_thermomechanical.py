@@ -14,7 +14,9 @@ from statistics import mean
 import numpy as np
 import pytest
 
+# Keep the retired recipe behavior under direct regression tests for migration.
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids import observations as obs
 from opensolids.units import UREG
 
@@ -93,7 +95,7 @@ def test_xenon_flash_builds_have_real_coordinates_and_chart_precision(
     db, grade, labels
 ):
     grid = [25, 100, 200, 300, 400, 500, 600, 700]
-    profile = osl.get(f"GRCop-{grade} AM")
+    profile = historical.get(f"GRCop-{grade} AM")
     for t in grid:
         query = UREG.Quantity(t, "degC")
         trace = profile.estimate("diffusivity", query, units="mm^2/s")
@@ -163,7 +165,7 @@ def test_strain_reconstructs_all_secant_parents_without_creating_new_specimens(d
 
 @pytest.mark.parametrize(("name", "count"), [("GRCop-42 AM", 4), ("GRCop-84 AM", 2)])
 def test_free_strain_equals_the_interpolated_mean_times_interval(name, count):
-    metal = osl.get(name)
+    metal = historical.get(name)
     grid = np.linspace(373.15, 1123.15, 3001)
     coeff = metal.alpha_mean(grid, source="sx-chen")
     eps = metal.eps_th(grid, source="sx-chen")
@@ -191,7 +193,7 @@ def test_free_strain_equals_the_interpolated_mean_times_interval(name, count):
 
 
 def test_lens_316l_retains_three_entries_and_never_pools_temperatures(db):
-    profile = osl.get("SS316L AM")
+    profile = historical.get("SS316L AM")
     table = [(4.874, 5.087, 4.873), (4.997, 5.021, 4.851), (5.061, 5.099, 5.101)]
     for i, values in enumerate(table):
         t = UREG.Quantity([40.2, 60.2, 80.2][i], "degC")
@@ -245,7 +247,7 @@ def test_in625_disputed_flash_results_stay_separate_from_deposit_density(db):
     assert {float(r.history["printed_pooled_mean_mm2_s"]) for r in rows} == {3.871}
     assert not db.find(material="IN625", property="diffusivity", held=False)
     with pytest.raises(osl.NoEstimateError):
-        osl.get("IN625 AM").estimate("diffusivity", 333.35)
+        historical.get("IN625 AM").estimate("diffusivity", 333.35)
     rho = db.get(material="IN625", property="rho")
     assert rho.value_SI == 8422 and rho.unit_SI == "kg/m^3"
     assert rho.temperature_kind == "unknown" and rho.condition.route == "LP-DED"
@@ -280,7 +282,7 @@ def test_sintered_filament_keeps_the_published_units_and_discrepancies(db):
         assert d.history["setting"].lower() == setting
     inputs = {
         uid
-        for s in osl.get("SS316L AM").describe()["series"]
+        for s in historical.get("SS316L AM").describe()["series"]
         for ids in s["row_ids"]
         for uid in ids
     }
@@ -342,6 +344,6 @@ def test_profile_estimates_cannot_be_mistaken_for_exact_material_support(
         lpbf = osl.coverage("SS316L", property_key=key, route="LPBF")["properties"][key]
         assert lpbf["status"] == "missing"
     if T is not None and status == "observations_only":
-        trace = osl.get(name).estimate(key, T)
+        trace = historical.get(name).estimate(key, T)
         assert len(trace.records()) == matching and trace.purpose == "estimate"
         assert not trace.material_ids

@@ -63,14 +63,30 @@ def test_coverage_separates_observations_and_held_rows():
     assert held["status"] == "held_only"
     assert held["observations"]["hold_ids"] == ["author-grade-link"]
     assert lookup("SS316L", "fatigue_life_cycles")["status"] == "observations_only"
-    assert lookup("IN718", "fatigue_life_cycles")["observations"]["matching"] == 54
+    assert lookup("IN718", "fatigue_life_cycles")["observations"]["matching"] == 79
+    assert (
+        lookup("IN718", "fatigue_life_cycles", route="AM")["observations"]["matching"]
+        == 54
+    )
     assert lookup("Al6061 AM", "sigma_uts")["observations"]["matching"] == 9
     assert (
         lookup("CuCrZr", "sigma_y", temperature="RT")["status"] == "observations_only"
     )
     ambient = lookup("CuCrZr", "sigma_y", temperature=298.15)
     assert ambient["status"] == "observations_only"
-    assert ambient["observations"]["matching"] == 1
+    assert ambient["observations"]["matching"] == 3
+    assert (
+        lookup("CuCrZr", "sigma_y", temperature=298.15, route="AM")["observations"][
+            "matching"
+        ]
+        == 1
+    )
+    assert (
+        lookup("CuCrZr", "sigma_y", temperature=298.15, route="wrought")[
+            "observations"
+        ]["matching"]
+        == 2
+    )
     assert ambient["observations"]["unknown_temperature"] == 8
     assert (
         lookup("CuCrZr", "sigma_y", temperature=298)["status"]

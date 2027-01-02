@@ -3,22 +3,26 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import html
+import io
 import json
 import math
-import re
 from collections import defaultdict
-from functools import cache, lru_cache
+from functools import cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import numpy as np
 
 import opensolids as osl
+from opensolids._conditions._coverage import _EXTERNAL, ANALYSES, DEFAULT_PROPERTIES
+from opensolids._conditions._select import aliases
 from opensolids._explorer import slug
-from opensolids._profiles import _ROUTES, ENTRIES, _handbook
-from opensolids._profiles._series import DEFAULT_K, ROOM, celsius
-from opensolids.units import convert_values
+from opensolids._profiles import ENTRIES
+from opensolids._profiles._series import UNITS as SI
+from opensolids._temperature import coordinate
+from opensolids.units import conversion_factor
 
 if __package__:
     from . import guide_plots
@@ -31,9 +35,13 @@ UNITS = {
     "k": ("Thermal conductivity", "W/(m*K)", "W/(m·K)"),
     "cp": ("Specific heat", "J/(kg*K)", "J/(kg·K)"),
     "rho": ("Density", "kg/m^3", "kg/m³"),
+    "rho_corrected": ("Density, expansion-corrected", "kg/m^3", "kg/m³"),
     "diffusivity": ("Thermal diffusivity", "mm^2/s", "mm²/s"),
     "E": ("Young’s modulus", "GPa", "GPa"),
     "E_dynamic": ("Dynamic modulus", "GPa", "GPa"),
+    "E_unspecified": ("Young’s modulus, method unknown", "GPa", "GPa"),
+    "G_unspecified": ("Shear modulus, method unknown", "GPa", "GPa"),
+    "nu_unspecified": ("Poisson’s ratio, method unknown", "1", ""),
     "nu": ("Poisson’s ratio", "1", ""),
     "nu_dynamic": ("Dynamic Poisson’s ratio", "1", ""),
     "alpha": ("Expansion derivative", "ppm/K", "ppm/K"),
@@ -43,6 +51,64 @@ UNITS = {
     "sigma_y": ("Yield strength", "MPa", "MPa"),
     "sigma_uts": ("Ultimate tensile strength", "MPa", "MPa"),
 }
+UNITS.update(
+    {
+        "G": ("Shear modulus", "GPa", "GPa"),
+        "K": ("Bulk modulus", "GPa", "GPa"),
+        "G_dynamic": ("Dynamic shear modulus", "GPa", "GPa"),
+        "K_dynamic": ("Dynamic bulk modulus", "GPa", "GPa"),
+        "M_dynamic": ("Dynamic longitudinal modulus", "GPa", "GPa"),
+        "porosity": ("Porosity", "%", "%"),
+        "relative_density": ("Relative density", "%", "%"),
+        **{
+            f"C{ij}_dynamic": (f"Dynamic stiffness C{ij}", "GPa", "GPa")
+            for ij in (11, 13, 33, 44, 66)
+        },
+        "elongation": ("Elongation at fracture", "%", "%"),
+        "reduction_of_area": ("Reduction of area", "%", "%"),
+        "sigma_y_model": ("Initial model yield threshold", "MPa", "MPa"),
+        "sigma_y_02": ("0.2% offset yield strength", "MPa", "MPa"),
+        "stress_at_005": ("Stress at 0.5% total strain", "MPa", "MPa"),
+        "uniform_elongation": ("Uniform elongation", "%", "%"),
+        "fatigue_cycles": ("Reported fatigue count", "1", "cycles"),
+        "fatigue_strength_2e6_50": (
+            "Fatigue strength · 50% failure at 2M cycles",
+            "MPa",
+            "MPa",
+        ),
+        "sigma_y_loss": ("Yield loss vs. room temperature", "%", "%"),
+        "sigma_uts_loss": ("Ultimate strength loss vs. room temperature", "%", "%"),
+        "hollomon_n": ("Hollomon hardening exponent", "1", ""),
+        "brinell_hardness": ("Brinell hardness", "1", "HB"),
+        "rockwell_b": ("Rockwell B hardness", "1", "HRB"),
+        "rockwell_c": ("Rockwell C hardness", "1", "HRC"),
+        "roughness_Ra": ("Surface roughness Ra", "micrometer", "µm"),
+        "vickers_hardness": ("Vickers hardness", "MPa", "MPa"),
+        "compressive_yield": ("Compressive yield strength", "MPa", "MPa"),
+        "shear_strength": ("Shear strength", "MPa", "MPa"),
+        "J_Ic": ("Fracture initiation, J_Ic", "kJ/m^2", "kJ/m²"),
+        "fracture_toughness": ("Fracture toughness", "MPa*m^0.5", "MPa·√m"),
+        "electrical_conductivity": ("Electrical conductivity", "MS/m", "MS/m"),
+        "electrical_resistivity": ("Electrical resistivity", "microohm*m", "µΩ·m"),
+        "lorenz_number": ("Lorenz number", "V^2/K^2", "V²/K²"),
+        "emissivity": ("Total hemispherical emissivity", "1", ""),
+        "emissivity_ir": ("Effective infrared emissivity", "1", ""),
+        "tmf_cycles": ("Thermomechanical fatigue", "1", "cycles"),
+        "latent_heat": ("Latent heat of fusion", "J/kg", "J/kg"),
+        "enthalpy": ("Specific enthalpy", "J/kg", "J/kg"),
+        "joint_k": ("Bonded coupon conductivity", "W/(m*K)", "W/(m·K)"),
+        "E_compression": ("Compressive modulus", "GPa", "GPa"),
+        "joint_E_compression": ("Bonded coupon compressive modulus", "GPa", "GPa"),
+        "joint_compressive_yield": ("Bonded coupon compressive yield", "MPa", "MPa"),
+        "joint_shear": ("Joint shear strength", "MPa", "MPa"),
+        "joint_yield_02": ("Joint 0.2% offset yield strength", "MPa", "MPa"),
+        "joint_elongation": ("Joint elongation at fracture", "%", "%"),
+        "joint_reduction_of_area": ("Joint reduction of area", "%", "%"),
+        "joint_uts": ("Bonded coupon tensile strength", "MPa", "MPa"),
+        "contact_conductance": ("Thermal contact conductance", "W/m^2/K", "W/(m²·K)"),
+        "contact_resistance": ("Thermal contact resistance", "m^2*K/W", "m²·K/W"),
+    }
+)
 TILES = (
     "copper-fins",
     "nickel-lattice",
@@ -63,35 +129,6 @@ TILES = (
     "turned-nickel",
     "nickel-bars",
 )
-GROUPS = {
-    "6061": ("Al6061", "Al6061-modified", "Al6061-T6", "Al6061-T6511"),
-    "copper": ("C101", "C110"),
-    "grade-316": ("SS316", "SS316L"),
-    "grcop": ("GRCop-42", "GRCop-84"),
-}
-SECTIONS = {"AM": "Additive manufacturing", "stock": "Conventional"}
-PROPERTY_GROUPS = {
-    "Heat and mass": ("k", "cp", "rho", "diffusivity"),
-    "Elasticity and strength": (
-        "E",
-        "E_dynamic",
-        "nu",
-        "nu_dynamic",
-        "sigma_y",
-        "sigma_uts",
-    ),
-    "Expansion and strain": ("alpha", "alpha_mean", "alpha_model", "eps_th"),
-}
-METHODS = {
-    "ambient": "nearby room value",
-    "nominal": "nominal room value",
-    "point": "source point",
-    "linear": "linear estimate",
-    "secant": "strain from interpolated mean expansion",
-    "equation": "equation",
-    "polynomial": "published fit",
-    "handbook": "handbook fit",
-}
 BRAND = ROOT / "docs/assets/brand"
 
 
@@ -120,16 +157,15 @@ def stripe_icon():
 
 def conductivity_plate():
     """Illustrate the first Python example using one continuous profile series."""
-    name = "Inconel 718 as-deposited"
-    profile = next(p for p in interactive()["profiles"] if p["name"] == name)
-    (series,) = (s for s in profile["series"] if s["key"] == "k")
-    points = series["points"]
+    name = "ref:in718-lpbf-as-deposited"
+    (series,) = (s for s in osl.get(name).datasets if s.key == "k")
+    points = list(zip(series.temperatures, series.values, strict=True))
     t = 473.15
     sample = osl.get(name).estimate("k", t)
     if (
-        series["method"] != "linear"
-        or series["breaks"]
-        or series["proxy"]
+        series.method != "linear"
+        or series.breakpoints_K
+        or series.proxy
         or sample.method != "point"
         or sample.value != dict(points)[t]
         or not all(300 <= x <= 1200 and 10 <= y <= 30 for x, y in points)
@@ -235,138 +271,6 @@ def treatment_plate():
     )
 
 
-def anchor(title):
-    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
-
-
-def property_link(key, *, here=False):
-    label = UNITS[key][0]
-    return f"[{label}]({'' if here else 'properties.md'}#{anchor(label)})"
-
-
-def displayed(series, value):
-    """Avoid excess digits for preliminary readouts of the SLM charts."""
-    if series["source"]["identifier"] == "lt-weiss" and value:
-        return f"≈ {value:.3g}"
-    return f"{value:.6g}"
-
-
-def basis_for(s, method):
-    proxy = "**Proxy** · " if s["proxy"] else ""
-    model = "model input · " if s["origin"].endswith("model") else ""
-    if s["origin"] == "chart_estimate":
-        return proxy + "resampled chart estimate"
-    if s["source"]["identifier"] == "lt-weston":
-        return proxy + "digitized ultrasonic fit"
-    if s["source"]["identifier"] == "lt-weiss" and s["key"] == "eps_th":
-        return "digitized strain · 290 K reference"
-    if s["source"]["identifier"] in ("lt-umezawa", "lt-weiss"):
-        return proxy + (
-            "digitized marker" if method == "point" else "interpolated chart reading"
-        )
-    if s["source"]["identifier"] == "lt-ono-2006":
-        return "reported tensile mean"
-    if s["source"]["identifier"] == "lt-ahmad":
-        return proxy + "digitized strength"
-    if method == "point":
-        if s["method"] == "secant":
-            return proxy + "strain from mean expansion"
-        if s["origin"] in ("observation_mean", "reference_mean"):
-            return proxy + (
-                "mean of chart readings"
-                if "digitized" in s["input_basis"]
-                else "mean of inputs"
-            )
-    return proxy + model + METHODS[method]
-
-
-def source_link(data, index, *, here=False):
-    src = data["series"][index]["source"]
-    number = f"{index + 1:02d}"
-    path = "" if here else data["slug"] + ".md"
-    return f"[S{number} · {src['material']} · {src['route']}]({path}#s{number})"
-
-
-def summary(data):
-    n = len(data["properties"])
-    sources = len({s["source"]["url"] for s in data["series"]})
-    return f"{n} {'property' if n == 1 else 'properties'} · {sources} source{'s' if sources != 1 else ''}"
-
-
-def library_nav():
-    return (
-        '[<img src="../../docs/assets/brand/stripes.svg" alt="" width="18"> OpenSolids](../../README.md) · [All materials](README.md) · '
-        "[Additive](README.md#additive-manufacturing) · "
-        "[Conventional](README.md#conventional) · "
-        "[By property](properties.md) · [Exact records](../material_sources.md)"
-    )
-
-
-def related(entry):
-    family = next((x for x in GROUPS.values() if entry.family in x), (entry.family,))
-    return [e.name for e in ENTRIES if e.family in family and e != entry]
-
-
-def details(entry):
-    model = osl.get(entry.name)
-    return {
-        **model.describe(),
-        "related": related(entry),
-        "slug": slug(entry.name),
-        "surface": entry.surface,
-    }
-
-
-@cache
-def reference_only():
-    """Families with numerical references that have no preliminary profile."""
-    profiled = {e.family for e in ENTRIES}
-    extra = defaultdict(list)
-    for item in osl.search():
-        if item.family in profiled:
-            continue
-        extra[item.family].append(
-            {
-                "id": item.id,
-                "aliases": list(item.aliases),
-                "grade": item.grade,
-                "route": item.route,
-                "process_variant": item.process_variant,
-                "properties": list(item.property_coverage),
-            }
-        )
-    return [{"family": name, "records": rows} for name, rows in sorted(extra.items())]
-
-
-def export():
-    return {
-        "version": osl.__version__,
-        "purpose": "estimate",
-        "default_K": DEFAULT_K,
-        "temperature_unit": "K",
-        "process_aliases": _ROUTES,
-        "reference_only": reference_only(),
-        "native_values": "Each series uses its own unit. Convert to output_unit for SI.",
-        "resolution": "By property, take the first applicable series in each tier. "
-        "Direct numeric, direct ambient, proxy numeric, then proxy ambient. "
-        "Ambient applies only when room is true, within ambient_window_K. "
-        "For ambient use the knot closest to 298.15 K or the single nominal value.",
-        "support": "Point series require exact setpoints. Linear series interpolate values. "
-        "For secant series, interpolate value/(T-reference_K) linearly, then multiply by "
-        "the requested interval T-reference_K. Stay within the closed setpoint range. "
-        "For equations use the installed fit in material_ids. For polynomial series evaluate "
-        "sum(c[i]*T**i) with coefficients in ascending order and T in K. "
-        "For handbook fits, use the coefficients with the expression in source.notes, or call estimate. "
-        "For all three fit types the two temperatures are closed limits. "
-        "No strength interpolation. An empty temperatures list denotes an assumed room value.",
-        "source_selection": "Pass the exact series source.identifier as source= to a property call or estimate. The property and source must match one dataset. No fallback.",
-        "process_labels": SECTIONS,
-        "profile_names": "When a name has two matches, get(name) chooses Conventional (process token stock). The source route is separate.",
-        "temperature_warning": "Changing temperature can change the source and condition. The profiles are preliminary estimates.",
-        "profiles": [details(e) for e in ENTRIES],
-    }
-
-
 def tidy(v):
     # Keep the browser reproducible across libm implementations.
     return float(format(v, ".9g"))
@@ -400,818 +304,836 @@ def fit_preview(material_id, key):
     }
 
 
-def plotted(s):
-    if not s.temperatures:
-        return [], []
-    breaks = []
-    if s.method == "handbook":
-        lo, hi = s.temperatures
-        xs = np.arange(lo, hi + 1.0)
-        for boundary in s.breakpoints_K:
-            pivot = int(np.searchsorted(xs, boundary, side="right"))
-            xs = np.insert(xs, pivot, math.nextafter(boundary, math.inf))
-            breaks.append(pivot)
-        vals = convert_values(_handbook.evaluate(s, xs), s.unit, UNITS[s.key][1])
-    elif s.coefficients:
-        xs = np.linspace(*s.temperatures, 181)
-        vals = convert_values(
-            np.polynomial.polynomial.polyval(xs, s.coefficients),
-            s.unit,
-            UNITS[s.key][1],
-        )
-    elif s.equation:
-        graph = fit_preview(s.material_ids[0], s.key)
-        return graph["points"], graph["breaks"]
-    else:
-        xs = s.temperatures
-        vals = convert_values(s.values, s.unit, UNITS[s.key][1])
-    return [[float(x), tidy(y)] for x, y in zip(xs, vals, strict=True)], breaks
+ORDER = (
+    "CuCrZr",
+    "IN718",
+    "GRCop-42",
+    "GRCop-84",
+    "SS316L",
+    "IN625",
+    "AlSi10Mg",
+    "Al6061",
+    "A6061-RAM2",
+    "C10100",
+    "C11000",
+    "SS316",
+)
+TILE = {
+    "CuCrZr": (0, 15),
+    "IN718": (1, 16),
+    "Al6061": (2, 8),
+    "Al5083": (2, 8),
+    "A6061-RAM2": (3, 11),
+    "GRCop-42": (4, 9),
+    "AlSi10Mg": (5, 11),
+    "SS316L": (6, 10),
+    "IN625": (7, 17),
+    "GRCop-84": (12, 13),
+    "SS316": (6, 14),
+    "C10100": (4, 9),
+    "C11000": (0, 15),
+    "OFHC": (4, 13),
+    "SRM 736": (0, 9),
+    "Cu-ETP": (0, 15),
+    "Cu-HCP": (4, 15),
+}
+KEYS = (*UNITS, *sorted(_EXTERNAL))
+WINDOW = (80, 900)
 
 
-def _temperatures(entry):
-    # Keep the selected temperature when switching between related profiles
-    # whenever the target has any coverage there. No values are shared.
-    knots = {
-        x
-        for name in [entry.name, *related(entry)]
-        for s in osl.get(name)._series
-        for x in (*s.temperatures, *s.breakpoints_K)
-    }
-    return sorted(knots | shared_temperatures())
+def artwork_index(c):
+    return TILE.get(c.alloy, (6, 10) if c.family == "Steel" else (1, 17))[
+        int(c.process != "AM")
+    ]
 
 
-def shared_temperatures():
-    """Every profile attempts these previews, including those without a value."""
-    special = {
-        *ROOM,
-        DEFAULT_K,
-        8,
-        76,
-        77,
-        78.15,
-        90,
-        111,
-        293,
-        294,
-        295,
-        4,
-        20,
-        40,
-        100,
-        150,
-        200,
-        250,
-        *range(300, 1600, 100),
-    }
-    hot = celsius(0, 24, 40, 50, *range(75, 1100, 25))
-    return special | set(hot)
+def order(grade):
+    return (ORDER.index(grade) if grade in ORDER else len(ORDER), grade)
 
 
-def kelvin_text(t):
-    """Round-trip decimal keys, including Fahrenheit readings that repeat in kelvin."""
-    return str(int(t)) if t == int(t) else repr(float(t))
-
-
-def preview(entry):
-    model = osl.get(entry.name)
-    data = details(entry)
-    # A single-condition page opens on its first reported property.
-    data["display_order"] = (
-        data["properties"]
-        if entry.variant_of
-        else [k for k in UNITS if k in data["properties"]]
+def compact(value):
+    return json.dumps(
+        value,
+        allow_nan=False,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
     )
-    snap = {}
-    for i, (series, record) in enumerate(
-        zip(model._series, data["series"], strict=True)
-    ):
-        record["points"], record["breaks"] = plotted(series)
-        if series.method == "secant":
-            # Preserve the actual inputs as markers. Between them the product of
-            # the interval and the linear mean coefficient is curved.
-            lo, hi = series.temperatures[0], series.temperatures[-1]
-            grid = sorted(set(series.temperatures).union(np.linspace(lo, hi, 151)))
-            strain = model.eps_th(
-                grid, units=UNITS["eps_th"][1], source=series.source.identifier
-            )
-            record["line_points"] = [
-                [float(x), tidy(y)] for x, y in zip(grid, strain, strict=True)
-            ]
-        record["number"] = i
-        record["nominal"] = (
-            tidy(convert_values(series.values[0], series.unit, UNITS[series.key][1]))
-            if not series.temperatures
-            else None
-        )
-    # A browser preview is always backed by a Python lookup, never a JS model.
-    for t in _temperatures(entry):
-        rows = {}
-        for key in data["display_order"]:
-            try:
-                trace = model.estimate(key, t, units=UNITS[key][1])
-            except osl.NoEstimateError:
-                continue
-            hits = [
-                i
-                for i, s in enumerate(model._series)
-                if s.key == key
-                and s.source == trace.source
-                and s.revision == trace.revision
-                and s.proxy == trace.proxy
-            ]
-            if hits != [trace.series_number - 1]:
-                raise ValueError(f"Ambiguous preview source {entry.name} {key} {t}")
-            rows[key] = [tidy(trace.value), hits[0], trace.method, trace.basis_K]
-        if rows:
-            snap[kelvin_text(t)] = rows
-    # Preserve overlapping sources independently, including ones superseded by
-    # direct evidence at the same temperature in the default profile.
-    for i, item in enumerate(data["series"]):
-        key = item["key"]
-        readings = {}
-        for tk, rows in snap.items():
-            if key not in rows:
-                continue
-            value, selected, method, basis = rows[key]
-            if selected != i:
-                try:
-                    other = model.estimate(
-                        key,
-                        float(tk),
-                        units=UNITS[key][1],
-                        source=item["source"]["identifier"],
-                    )
-                except osl.NoEstimateError:
-                    continue
-                if other.series_number != i + 1:
-                    raise ValueError(f"Wrong source preview for {entry.name} / {key}")
-                value, method, basis = tidy(other.value), other.method, other.basis_K
-            readings[tk] = [value, method, basis]
-        if not readings:
-            raise ValueError(f"No source preview for {entry.name} / {key}")
-        item["readings"] = readings
-    data["samples"] = snap
-    if entry.variant_of == "CuCrZr AM" or entry.name == "Inconel 718 LPBF aged":
-        # At 77 K these profiles can show all three of their properties.
-        data["initial_K"] = 77
-    else:
-        data["initial_K"] = DEFAULT_K if "298.15" in snap else float(next(iter(snap)))
-    return data
 
 
-@lru_cache(maxsize=1)
-def interactive():
+@cache
+def reports():
+    return {c.id: osl.get(c.id).check_coverage(WINDOW, KEYS) for c in osl.conditions()}
+
+
+@cache
+def snapshots():
+    return {c.id: osl.get(c.id).snapshot() for c in osl.conditions()}
+
+
+def export():
+    """One entry per material selection, including entries without numerical data."""
+    from opensolids._conditions._pin import CATALOG_SHA256
+
     return {
-        "profiles": [preview(e) for e in ENTRIES],
-        "comparison_K": sorted(shared_temperatures()),
-        "default_K": DEFAULT_K,
-        "units": UNITS,
-        "process_aliases": _ROUTES,
-        "reference_only": reference_only(),
+        "schema": "opensolids.catalog/1",
+        "version": osl.__version__,
+        "catalog_sha256": CATALOG_SHA256,
+        "profiles": list(snapshots().values()),
+        "units": dict(SI),
+        "analyses": dict(ANALYSES),
     }
 
 
-def grid_span(lo, hi):
-    """Readable axis marks that include negative thermal strain."""
-    if hi == lo:
-        radius = max(abs(lo) * 0.05, 1.0e-6)
-        hi, lo = hi + radius, lo - radius
-    raw = (hi - lo) / 3.6
-    factor = 10 ** math.floor(math.log10(raw))
-    step = next(n * factor for n in (1, 2, 2.5, 5, 10) if n * factor >= raw)
-    start, end = math.floor(lo / step), math.ceil(hi / step)
-    return [i * step for i in range(start, end + 1)]
+def search_index():
+    """Whole-grade and compound selectors for the offline browser, from Python's rules."""
+    from opensolids._conditions._select import _index, _matches, _state
 
-
-def figure(data):
-    """A chart per property. Separate traces never join incompatible sources."""
-    groups = defaultdict(list)
-    for s in data["series"]:
-        if s["points"]:
-            groups[s["key"]].append(s)
-    if not groups:
-        return None
-    keys = [k for k in UNITS if k in groups]
-    cols = min(len(keys), 2)
-    width = 560 * cols
-    height = 88 + 296 * math.ceil(len(keys) / cols) + 45
-    esc = html.escape
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="name desc">',
-        f'<title id="name">{esc(data["name"])} · property estimates</title>',
-        '<desc id="desc">Temperature in kelvin. Each line represents a single source or fixed group. Circles mark tabulated values. Dashed traces use proxies. Nominal values without temperatures appear in the accompanying table.</desc>',
-        f'<rect width="{width}" height="{height}" rx="10" fill="#f5f1e8"/>',
-        '<g font-family="system-ui,sans-serif" fill="#0c283e">',
-        f'<rect width="{width}" height="72" fill="#0c283e"/>',
-        f'<text x="26" y="33" fill="#fff5db" font-size="24" font-weight="750">{esc(data["name"])}</text>',
-        '<text x="26" y="56" fill="#fff5db" font-size="15">Temperature in kelvin · See source numbers below</text>',
-        (
-            f'<g transform="translate({width - 67} 0) skewX(-22)">'
-            '<rect width="15" height="72" fill="#ff792e"/>'
-            '<rect x="19" width="15" height="72" fill="#ffcf65"/>'
-            '<rect x="38" width="15" height="72" fill="#80d8c9"/></g>'
-        ),
-    ]
-    for ix, key in enumerate(keys):
-        x0, y0 = ix % cols * 560, (ix // cols) * 296 + 82
-        x, y, w, h = 88, 59, 428, 159
-        group = groups[key]
-        samples = [p for s in group for p in s["points"]]
-        tx, ty = zip(*samples, strict=True)
-        xt = grid_span(min(tx), max(tx))
-        yt = grid_span(min(ty), max(ty))
-
-        def sx(v, x=x, xt=xt, w=w):
-            return x + (v - xt[0]) * w / (xt[-1] - xt[0])
-
-        def sy(v, y=y, yt=yt, h=h):
-            return y + h - (v - yt[0]) * h / (yt[-1] - yt[0])
-
-        title, _, unit = UNITS[key]
-        display = title + ("  ·  " + unit if unit else "")
-        out.extend(
-            [
-                f'<g transform="translate({x0} {y0})">',
-                '<rect x="13" y="1" width="534" height="280" rx="6" fill="#fffefa" stroke="#dbd8cd"/>',
-                f'<text x="32" y="33" font-size="18" font-weight="700">{esc(display)}</text>',
-                '<text x="517" y="33" text-anchor="end" font-size="14" fill="#495b67">T (K)</text>',
-            ]
-        )
-        for t in xt:
-            out.append(
-                f'<path d="M{sx(t):.2f} {y}v{h}" stroke="#edf2f3"/><text x="{sx(t):.2f}" y="240" font-size="13" text-anchor="middle" fill="#466371">{t:g}</text>'
+    exact, grades, routes, states = _index()
+    ids = osl.conditions()
+    return {
+        "exact": {k: sorted(v) for k, v in exact.items()},
+        "grades": grades,
+        "routes": routes,
+        "states": states,
+        "families": {
+            word: [c.id for c in osl.conditions(word)]
+            for word in (
+                "copper",
+                "nickel",
+                "steel",
+                "aluminum",
+                "aluminium",
+                "etp",
+                "etpcopper",
             )
-        for t in yt:
-            out.append(
-                f'<path d="M{x} {sy(t):.2f}h{w}" stroke="#dfe9e9"/><text x="77" y="{sy(t) + 4:.2f}" font-size="13" text-anchor="end" fill="#466371">{t:g}</text>'
-            )
-        for j, s in enumerate(group):
-            color = (
-                ("#ac4514", "#814691", "#9b342b")[j % 3]
-                if s["proxy"]
-                else ("#00756c", "#315999", "#7b5592")[j % 3]
-            )
-            dash = ' stroke-dasharray="7 4"' if s["proxy"] else ""
-            pts = s["points"]
-            if s["method"] in (
-                "linear",
-                "secant",
-                "equation",
-                "polynomial",
-                "handbook",
-            ):
-                path = " ".join(
-                    ("M" if i == 0 or i in s["breaks"] else "L")
-                    + f"{sx(px):.2f} {sy(py):.2f}"
-                    for i, (px, py) in enumerate(s.get("line_points", pts))
-                )
-                out.append(
-                    f'<path d="{path}" fill="none" stroke="{color}" stroke-width="2.6"{dash}/>'
-                )
-            if s["method"] not in ("equation", "polynomial", "handbook"):
-                out.extend(
-                    f'<circle cx="{sx(px):.2f}" cy="{sy(py):.2f}" r="4.2" fill="{color}" stroke="white" stroke-width="1"/>'
-                    for px, py in pts
-                )
-            if len(samples) == 1:
-                px, py = pts[0]
-                out.append(
-                    f'<text x="{sx(px):.2f}" y="{sy(py) - 14:.2f}" fill="{color}" text-anchor="middle" font-size="14" font-weight="600">{py:.6g} at {px:g} K</text>'
-                )
-            lx = 37 + j * 116
-            label = f"S{s['number'] + 1:02d}" + (" proxy" if s["proxy"] else "")
-            out.append(
-                f'<path d="M{lx} 263h24" stroke="{color}" stroke-width="3"{dash}/><text x="{lx + 30}" y="267" font-size="13" fill="{color}" font-weight="600">{label}</text>'
-            )
-        out.append("</g>")
-    out.append(
-        f'<text x="26" y="{height - 18}" font-size="15" fill="#415466">OpenSolids · Preliminary estimates only</text></g></svg>'
-    )
-    return "\n".join(out) + "\n"
-
-
-def cell(v):
-    return str(v).replace("|", "\\|").replace("\n", " ")
-
-
-@lru_cache(maxsize=1)
-def evidence_groups():
-    db = osl.observations.bundled()
-    records = defaultdict(list)
-    for r in db.find():
-        records[
-            (r.condition.material, r.condition.route, r.pack_id, r.source_id)
-        ].append(r)
-    return records
-
-
-def evidence_lines(family):
-    from opensolids.canonical_catalog import AM_ROUTES
-
-    refs = osl.search(family=family)
-    obs = {k: v for k, v in evidence_groups().items() if k[0] == family}
-    if not refs and not obs:
-        return [
-            "This formulation currently has estimate inputs only. No exact reference or specimen pack is assigned to it."
-        ]
-    lines = [
-        (
-            "These records cover the family across **all routes**. Check each condition before using it. "
-            "Observations and review holds stay separate from reference calculations."
-        )
-    ]
-    if refs:
-        lines += [
-            "",
-            "Select a reference ID for temperatures, units and sources.",
-            "",
-            "| Reference ID and properties | Process and condition |",
-            "| --- | --- |",
-        ]
-        for hit in refs:
-            state = hit.state or "Unspecified"
-            if hit.orientation and hit.orientation != "unknown":
-                state += " · " + hit.orientation
-            if hit.route in AM_ROUTES and not hit.state:
-                state = hit.name
-            lines.append(
-                f"| [{hit.id}](../material_sources.md#record-{hit.id})<br>{', '.join(hit.property_coverage)} | "
-                f"**{cell(hit.route)}** · {cell(state)} |"
-            )
-    if obs:
-        lines += [
-            "",
-            "| Specimen source, route and pack | Results |",
-            "| --- | ---: |",
-        ]
-        for (_, r, p, s), rows in sorted(obs.items()):
-            pack = (
-                f"[`{p}`](../../docs/thermomechanical_observations.md)"
-                if p == "thermomechanical"
-                else f"[`{p}`](../../docs/low_temperature.md)"
-                if p == "low-temperature"
-                else f"`{p}`"
-            )
-            lines.append(
-                f"| [{s}]({rows[0].source.url}) · {r} · {pack} | {len(rows)} ({sum(row.held for row in rows)} held) |"
-            )
-    lines += ["", "```python", "import opensolids as osl"]
-    if refs:
-        lines += [
-            "",
-            f'record = "{refs[0].id}"',
-            "data = osl.describe(record)",
-            'print(list(data["properties"]))',
-        ]
-    if obs:
-        lines += [
-            "",
-            "tests = osl.observations.bundled()",
-            "groups = tests.discover(",
-            f'    material="{family}"',
-            ")",
-            "print(len(groups))",
-        ]
-    return [*lines, "```"]
-
-
-def page(data, chart, neighbors):
-    name = data["name"]
-    slug_id = data["slug"]
-    process = SECTIONS[data["process"]]
-    tile = TILES[data["surface"]]
-    previous, following = neighbors
-    jump = "[Plots](#temperature-plots) · " if chart else ""
-    related_links = " · ".join(
-        f"[{other}]({slug(other)}.md)" for other in data["related"]
-    )
-    T = data["initial_K"]
-    sample = data["samples"][kelvin_text(T)]
-    key = next(iter(sample))
-    series = data["series"]
-    value, index, method, _ = sample[key]
-    selected = series[index]
-    label, unit, symbol = UNITS[key]
-    display = (
-        "" if unit == osl.get(name).estimate(key, T).units else f', units="{unit}"'
-    )
-    call = f'metal = osl.get("{name}")'
-    if len(call) > 36:
-        call = f'alloy = "{name}"\nmetal = osl.get(alloy)'
-    lookup = f'reading = metal.estimate("{key}", {kelvin_text(T)}{display})'
-    if len(lookup) > 37:
-        lookup = f'reading = metal.estimate(\n    "{key}", {kelvin_text(T)}{display}\n)'
-    top = [
-        library_nav(),
-        "",
-        f"# {name}",
-        "",
-        f'<img align="right" width="27%" src="../../docs/assets/materials/{tile}.jpg" alt="">',
-        "",
-        f"**[{process}](README.md#{anchor(process)})** · {summary(data)}",
-        "",
-        data["description"],
-        "",
-        f"[Python](#use-in-python) · {jump}[Sources](#sources-and-conditions) · [Exact records and observations](#exact-records-and-observations)",
-        "",
-    ]
-    if related_links:
-        top += [f"**Related profiles**  {related_links}", ""]
-    examples = {
-        "GRCop-42 AM": ("grcop-diffusivity", "Compare five build groups"),
-        "GRCop-84 AM": ("grcop-diffusivity", "Compare five build groups"),
-        "SS316L AM": ("316l-diffusivity", "Inspect all nine flash readings"),
-        "Inconel 625 AM": ("inconel-625-by-process", "Compare deposition routes"),
-        "Inconel 625": ("inconel-625-by-process", "Compare deposition routes"),
-        "AlSi10Mg AM": ("alsi10mg-yield-strength", "Compare build orientations"),
-        "CuCrZr AM": ("printed-cucrzr", "Compare four LPBF conditions"),
-        **{
-            v.name: ("printed-cucrzr", "Compare four LPBF conditions")
-            for v in ENTRIES
-            if v.variant_of == "CuCrZr AM"
         },
-        "CuCrZr": ("cucrzr-in-the-cold", "Compare conventional treatments"),
-        "Inconel 718": (
-            "inconel-718-at-low-temperatures",
-            "Compare cold conductivity sources",
-        ),
-        "Inconel 718 AM": (
-            "printed-inconel-718",
-            "See cold conductivity, heat capacity and strain",
-        ),
-        "Inconel 718 LPBF aged": (
-            "printed-inconel-718",
-            "Compare all three tests at 77 K",
-        ),
-        "Inconel 718 as-deposited": (
-            "inconel-718-thermal-properties",
-            "Plot a temperature sweep",
-        ),
+        "processes": {
+            v: [c.id for c in ids if _matches(v, c)]
+            for v in sorted(set(routes.values()))
+        },
+        "treatments": {
+            v: [c.id for c in ids if _state(c, v)] for v in sorted(set(states.values()))
+        },
     }
-    if name in examples:
-        destination, text = examples[name]
-        top += [f"**Example**  [{text}](../../examples/plots.md#{destination})", ""]
-
-    top += [
-        "## Use in Python",
-        "",
-        f"{label} at {kelvin_text(T)} K · **{displayed(selected, value)} {symbol}** · {basis_for(selected, method)} · {source_link(data, index, here=True)}",
-        "",
-        "```python",
-        "import opensolids as osl",
-        "",
-        call,
-        lookup,
-        "print(reading.value, reading.units)",
-        "print(reading.source.url)",
-        *(["print(reading.proxy)"] if selected["proxy"] else []),
-        "```",
-        "",
-        (
-            f"Use `metal.at({kelvin_text(T)})` for all available estimates in SI units. "
-            "[Install](../../README.md#quick-start) · [Python guide](../../docs/profiles.md) · [Temperature sweep](../../examples/README.md#build-a-temperature-table)"
-        ),
-        "",
-        f"## Estimates at {T - 273.15:g} °C",
-        "",
-        "| Property, basis and source | Value |",
-        "| --- | ---: |",
-    ]
-    for k, (value, i, method, _) in sample.items():
-        s = series[i]
-        unit = UNITS[k][2]
-        reading = f"{displayed(s, value)} {unit}".rstrip()
-        top.append(
-            f"| **{property_link(k)}** `{k}`<br>{basis_for(s, method)} · {source_link(data, i, here=True)} | {reading} |"
-        )
-    top += [
-        "",
-        (
-            "Select a property to compare profiles or a source to check the condition. "
-            "The rows can describe different specimens or treatments. Ambient estimates use a 20 to 30 °C window. "
-            "Values are for preliminary comparison only. No design allowables are provided."
-        ),
-        "",
-    ]
-    if chart:
-        top += [
-            "## Temperature plots",
-            "",
-            f"![{name} property inputs by temperature, with source numbers](plots/{slug_id}.svg)",
-            "",
-            (
-                "Each trace stays within its own dataset. Circles identify tabulated inputs, including model inputs and group means. "
-                "Dashed lines indicate proxies. The plot includes alternatives where sources overlap. "
-                "Use `estimate` to see which one supplies a particular value."
-            ),
-            "",
-        ]
-    else:
-        top += [
-            "This profile only has nominal room values. There are no numerical test temperatures to plot.",
-            "",
-        ]
-    top += [
-        "## Sources and conditions",
-        "",
-        (
-            f'Use the linked source ID to keep one dataset, for example `metal.estimate("{key}", {kelvin_text(T)}, '
-            f'source="{series[sample[key][1]]["source"]["identifier"]}")`. Outside its support the call raises `NoEstimateError`.'
-        ),
-        "",
-        "| Dataset and temperature | Material, process and source |",
-        "| --- | --- |",
-    ]
-    for i, s in enumerate(series):
-        src = s["source"]
-        label = src["identifier"]
-        scope = s["support"]
-        # Show the exact native span in the reader-facing table. Fahrenheit
-        # setpoints can become long repeating decimals on the Kelvin scale.
-        original = s["original_temperatures"]
-        if (
-            original
-            and s["method"] == "linear"
-            and all(u == "degF" for _, u in original)
-        ):
-            _, separator, ambient = scope.partition(", ")
-            scope = f"{original[0][0]:g}–{original[-1][0]:g} °F" + separator + ambient
-        if s["reference_K"] is not None:
-            scope += f" from {s['reference_K']:g} K"
-        prefix = "**Proxy** · " if s["proxy"] else ""
-        top.append(
-            f'| <a name="s{i + 1:02d}"></a>**S{i + 1:02d}** · `{s["key"]}`<br>{scope} | '
-            f"{prefix}{src['material']} · {src['route']} · [{label}]({src['url']})<br>{cell(src['condition'])} |"
-        )
-    top += ["", "### How to read the sources", ""]
-    notes = defaultdict(list)
-    for i, s in enumerate(series):
-        src = s["source"]
-        basis = ", ".join(dict.fromkeys(b.replace("_", " ") for b in s["input_basis"]))
-        method = src["test_method"].replace("_", " ")
-        info = (
-            " · ".join(
-                filter(None, (basis.capitalize(), method, src["locator"]))
-            ).rstrip(".")
-            + "."
-        )
-        notes_text = src["notes"].replace("\n", " ")
-        detail = " ".join(filter(None, (info, notes_text, s["proxy"])))
-        if s["method"] == "handbook":
-            detail += f" The fit returns `{s['unit']}` using coefficients `{list(s['coefficients'])}`."
-        notes[detail].append(f"S{i + 1:02d}")
-    top.extend(f"- **{', '.join(ids)}**  {text}" for text, ids in notes.items())
-    top += [
-        "",
-        "## Exact records and observations",
-        "",
-        *evidence_lines(data["family"]),
-        "",
-        f"[← {previous['name']}]({previous['slug']}.md) · [All materials](README.md) · [{following['name']} →]({following['slug']}.md)",
-        "",
-        f"[↑ Python example](#use-in-python) · [Machine index](../profiles.json) · [Source notices](../../NOTICE.md) · OpenSolids {osl.__version__} · `{data['revision'][:16]}`",
-    ]
-    return "\n".join(top) + "\n"
 
 
-def variants(data):
-    return [p for p in interactive()["profiles"] if p["variant_of"] == data["name"]]
+def interactive():
+    """Use the same snapshot and preserve its exact JSON spelling for offline restoration."""
+    if set(UNITS) != set(SI):
+        raise ValueError("Review units and labels for new properties")
+    identifiers = {}
+    coordinate_map = {}
+    originals = {}
+    routes = {}
+    factors = {}
+    tensors = {}
+    for c in osl.conditions():
+        m = osl.get(c.id)
+        identifiers[c.id] = slug(c.id)
+        routes[c.alloy] = aliases(c.alloy)
+        if "C11_dynamic" in c.nominal_properties:
+            tensor = m.dynamic_stiffness()
+            tensors[c.id] = {
+                "matrix": tensor.matrix.tolist(),
+                "axis": tensor.axis_3,
+                # LAPACK backends can disagree in the last bit of an inverse.
+                # Apply the same precision as other previews. Keep Cij and
+                # the numerical API at their original precision.
+                "young": [
+                    tidy(value)
+                    for value in tensor.young([[0, 0, 1], [1, 0, 1], [1, 0, 0]])
+                ],
+            }
+        for d in m.datasets:
+            factors.setdefault(d.key, {})[d.unit] = conversion_factor(d.unit, SI[d.key])
+            for t in (*d.temperatures, *d.breakpoints_K):
+                coordinate_map[str(float(t))] = [
+                    t,
+                    coordinate(t, "degree_Celsius"),
+                    coordinate(t, "degree_Fahrenheit"),
+                ]
+            if d.original_temperatures:
+                originals[d.dataset_hash] = [
+                    [
+                        t,
+                        coordinate(t, "degree_Celsius", x, u),
+                        coordinate(t, "degree_Fahrenheit", x, u),
+                    ]
+                    for t, (x, u) in zip(
+                        d.temperatures, d.original_temperatures, strict=True
+                    )
+                ]
+    if len(set(identifiers.values())) != len(identifiers):
+        raise ValueError("Ambiguous links in material catalog")
+    return {
+        "search": search_index(),
+        "grades": sorted(routes, key=order),
+        "aliases": routes,
+        "slugs": identifiers,
+        "units": UNITS,
+        "snapshots": [compact(snapshot) for snapshot in snapshots().values()],
+        "textures": {c.id: artwork_index(c) for c in osl.conditions()},
+        "factors": factors,
+        "tensors": tensors,
+        "coordinates": list(coordinate_map.values()),
+        "originals": originals,
+        "legacy": {slug(e.name): e.name for e in ENTRIES},
+        "si": dict(SI),
+        "scale": {
+            k: conversion_factor(SI[k], unit) for k, (_, unit, _) in UNITS.items()
+        },
+        "keys": KEYS,
+        "defaultProperties": DEFAULT_PROPERTIES,
+        "analyses": dict(ANALYSES),
+        "limitations": next(iter(reports().values()))["limitations"],
+    }
 
 
-def cards(entries):
-    """Keep the image strips aligned even when one grade has more treatments."""
-    items = []
-    for p in entries:
-        target = p["slug"] + ".md"
-        tile = TILES[p["surface"]]
-        name = p["name"]
-        count = len({s["key"] for s in p["series"] if s["points"]})
-        charts = (
-            f"[{count}\u00a0{'plot' if count == 1 else 'plots'}]({target}#temperature-plots) · "
-            if count
-            else ""
-        )
-        sources = len({s["source"]["url"] for s in p["series"]})
-        links = [
-            f"[{v['name'].removeprefix(name.removesuffix(' AM') + ' ')}]({v['slug']}.md)"
-            for v in variants(p)
-        ]
-        more = "<br>" + " · ".join(links) if links else ""
-        items.append(
-            (
-                f"[![Open {name} plots and sources](../../docs/assets/materials/{tile}.jpg)]({target})",
-                f"**[{name}]({target})**<br>{charts}[{sources} {'source' if sources == 1 else 'sources'}]({target}#sources-and-conditions){more}",
-            )
-        )
-    rows = []
-    for pos in range(0, len(items), 3):
-        for cells in zip(*items[pos : pos + 3], strict=True):
-            rows.append("| " + " | ".join(cells) + " |")
-    rows.insert(1, "| :---: | :---: | :---: |")
-    return rows
+def matrix():
+    """Full property matrix in long format, with exact holes, point sets and joins."""
+    for c in osl.conditions():
+        report = reports()[c.id]
+        nominal = {
+            k
+            for d in osl.get(c.id).datasets
+            if not d.temperatures
+            for k in d.selection_keys
+        }
+        for key, p in report["properties"].items():
+            yield {
+                "condition_id": c.id,
+                "family": c.family,
+                "alloy": c.alloy,
+                "route": c.route,
+                "treatment": c.treatment,
+                "orientation": c.orientation,
+                "kind": c.kind,
+                "property": key,
+                "unit": p["units"] or "",
+                "min_K": WINDOW[0],
+                "max_K": WINDOW[1],
+                "status": p["status"],
+                "basis": "|".join(p["basis"]),
+                "simulation_input": int(p["simulation_input"]),
+                "reasons": "|".join(p["reasons"]),
+                "full_intervals_K": compact(p["full_domain"]["intervals_K"]),
+                "all_points_K": compact(p["full_domain"]["points_K"]),
+                "missing_K": compact(p["missing_K"]),
+                "internal_gaps_K": compact(p["internal_gaps_K"]),
+                "discontinuities_K": compact(p["discontinuities_K"]),
+                "sources": "|".join(p["sources"]),
+                "nominal": int(key in nominal),
+                "phase_events": compact(report["phase_events"]),
+                "condition_revision": report["revision"],
+            }
+
+
+def sheet(items):
+    data = iter(items)
+    first = next(data)
+    out = io.StringIO()
+    writer = csv.DictWriter(out, list(first), lineterminator="\n")
+    writer.writeheader()
+    writer.writerow(first)
+    writer.writerows(data)
+    return out.getvalue()
+
+
+def grades():
+    rows = defaultdict(list)
+    for c in osl.conditions():
+        rows[c.alloy].append(c)
+    return {grade: rows[grade] for grade in sorted(rows, key=order)}
+
+
+def link(grade):
+    return slug(grade) + ".md"
+
+
+def nav():
+    return "[OpenSolids](../../README.md) / [All materials](README.md) · [By property](properties.md) · [By analysis](analyses.md) · [Coverage matrix](../condition_coverage.csv) · [Python guide](../../docs/profiles.md)"
 
 
 def index():
-    out = [
-        "[![OpenSolids · Materials field guide](../../docs/assets/brand/opensolids.svg)](../../README.md)",
+    lines = [
+        nav(),
         "",
-        "# Material library",
-        "",
-        (
-            "[Additive](#additive-manufacturing) · [Conventional](#conventional) · "
-            "[By property](properties.md) · [More metals](#more-metals-with-exact-records) · "
-            "[Exact records](../material_sources.md)"
-        ),
+        "# Materials field guide",
         "",
         (
-            "Pick a metal to get a Python example, or choose a treatment under its name. "
-            "The counts link to plots and sources. [Install OpenSolids](../../README.md#quick-start) · "
-            "[Python guide](../../docs/profiles.md) · [Worked plots](../../examples/plots.md)"
+            "Choose an alloy, then a specific process and treatment. Each condition keeps its own sources and support. "
+            "The textures are illustrations."
         ),
         "",
-        (
-            "These are preliminary estimates. **Proxy** marks a borrowed input. "
-            "The [surface illustrations](../../docs/assets/materials/README.md) are for navigation only."
-        ),
+        "[Offline explorer](../../docs/explorer.md) · [All snapshots](../profiles.json) · [Dataset sources](../profile_sources.csv) · [Migration from 0.8.0](../../docs/migration/conditions.md)",
         "",
     ]
-    for category, title in SECTIONS.items():
-        if category == "stock":
-            # Preserve incoming links from earlier versions of the field guide.
-            out += ['<a name="stock-and-machined"></a>', ""]
-        out += [
-            f"## {title}",
-            "",
-            *(
-                [
-                    (
-                        'Use `osl.profiles(process="conventional")`. This group includes wrought products, alloy models and records without a stated route. '
-                        "Check each source for the actual manufacturing history. [How to filter](../../docs/profiles.md#pick-the-level-of-detail)"
-                    ),
-                    "",
-                ]
-                if category == "stock"
-                else []
-            ),
-            *cards(
-                [
-                    p
-                    for p in interactive()["profiles"]
-                    if p["process"] == category and not p["variant_of"]
-                ]
-            ),
-            "",
-            "[↑ Material library](#material-library) · [Compare properties](properties.md) · [Coverage by alloy](../../docs/coverage.md)",
-            "",
-        ]
-    out += [
-        "## More metals with exact records",
-        "",
-        (
-            "These materials have individual tests or equations. Open a link for the exact temperatures and units. "
-            "Use `osl.search` to choose a condition."
-        ),
-        "",
-        "| Material | Routes | Keys |",
-        "| --- | --- | --- |",
-    ]
-    for entry in reference_only():
-        name = entry["family"]
-        rows = entry["records"]
-        label = anchor(name)
-        routes = sorted({r["process_variant"] or r["route"] for r in rows})
-        props = sorted({p for r in rows for p in r["properties"]})
-        out.append(
-            f"| [{name}](../material_sources.md#{label}) | {', '.join(routes)} | {', '.join(props)} |"
+    for group in ("AM", "conventional", "other"):
+        heading = {
+            "AM": "Additive manufacturing",
+            "conventional": "Conventional products",
+            "other": "Joints, other routes, models and calculations",
+        }[group]
+        lines += ["## " + heading, ""]
+        cards = []
+        for grade, records in grades().items():
+            typed = [
+                r
+                for r in records
+                if (r.process if r.process in ("AM", "conventional") else "other")
+                == group
+            ]
+            if not typed:
+                continue
+            first = typed[0]
+            picture = f"../../docs/assets/materials/{TILES[artwork_index(first)]}.jpg"
+            label = f"{grade} · {len(typed)} condition" + (
+                "s" if len(typed) != 1 else ""
+            )
+            cards.append(
+                f'<td width="33%" valign="top"><a href="{link(grade)}#{group.lower()}"><img src="{picture}" alt="" width="280"><br><strong>{label}</strong></a><br><sub>{sum(bool(r.properties) for r in typed)} with temperature data</sub></td>'
+            )
+        lines += (
+            ["<table>"]
+            + [
+                "<tr>" + "".join(cards[i : i + 3]) + "</tr>"
+                for i in range(0, len(cards), 3)
+            ]
+            + ["</table>", ""]
         )
-    out += [
+    lines += [
+        "## Use one condition",
         "",
         "```python",
         "import opensolids as osl",
-        "",
-        "matches = osl.search(",
-        '    "Haynes 230", route="LPBF"',
-        ")",
-        "for item in matches:",
-        "    data = osl.describe(item.id)",
-        '    keys = list(data["properties"])',
-        "    print(item.id, keys)",
+        'm = osl.get("obs:lt-cucrzr-lpbf-da")',
+        'print(m.estimate("k", 80))',
+        'print(m.check_coverage((80, 293), ["k"])["status"])',
         "```",
         "",
-    ]
-
-    out += [
-        "## Exact lookups",
-        "",
-        (
-            "Use [the reference index](../material_sources.md) to look up an individual condition. "
-            "The [observation guide](../../docs/observations.md) covers individual specimens, uncertainty and review holds. "
-            "The [priority matrix](../priority_coverage.csv) counts only the separate reference and observation records."
-        ),
+        "A continuous interval supports interpolation or a published formula. A set of points supports only those temperatures. Nominal values have no assigned Kelvin temperature. No record establishes a design allowable.",
         "",
     ]
-    out += [
-        library_nav(),
-        "",
-        "[Profile guide](../../docs/profiles.md) · [JSON](../profiles.json) · [Offline plots](../README.md#browse-the-field-guide)",
-        "",
-    ]
-    return "\n".join(out)
+    return "\n".join(lines)
 
 
-def property_index(profiles):
-    """Compare one temperature only. Other temperatures stay discoverable as gaps."""
-    out = [
-        library_nav(),
+def span(d):
+    if not d.temperatures:
+        return "nominal"
+    x = d.temperatures
+    if d.method == "point":
+        if len(x) > 5:
+            return f"{len(x)} points · {x[0]} to {x[-1]} K · no interpolation"
+        return ", ".join(map(str, x)) + " K"
+    extra = (
+        " · split at " + ", ".join(map(str, d.breakpoints_K)) + " K"
+        if d.breakpoints_K
+        else ""
+    )
+    return f"{x[0]}–{x[-1]} K · {d.method}" + extra
+
+
+def cell(x):
+    return html.escape(x).replace("|", "&#124;").replace("\n", " ")
+
+
+def _sections(subset):
+    """Use a short route index for large families, with separate links to repeated treatments."""
+    if len(subset) < 10:
+        return {"": subset}
+    buckets = defaultdict(list)
+    for c in subset:
+        buckets[c.route].append(c)
+    result = {}
+    for route, rows in sorted(
+        buckets.items(), key=lambda pair: (-len(pair[1]), pair[0])
+    ):
+        label = {
+            "unknown": "Route unknown",
+            "unspecified": "Route unspecified",
+            "stock": "Stock product",
+        }.get(route, route)
+        if len(rows) < 12:
+            result[label] = rows
+            continue
+        states = defaultdict(list)
+        for c in rows:
+            states[c.treatment].append(c)
+        rest = []
+        for state, items in sorted(states.items()):
+            if len(items) < 4:
+                rest.extend(items)
+            else:
+                name = state.replace("_", " ").replace("hip", "HIP")
+                result[f"{label} · {name}"] = items
+        if rest:
+            result[label + (" · other conditions" if len(rest) < len(rows) else "")] = (
+                rest
+            )
+    return result
+
+
+def _record(c):
+    m = osl.get(c.id)
+    urls = defaultdict(list)
+    for s in m.datasets:
+        urls[s.source.identifier, s.source.url].append(s.key)
+    for row in m.observations(include_held=True):
+        if not any(row.source_id == k for k, url in urls):
+            urls[row.source_id, row.source.url] = []
+    for model in snapshots()[c.id].get("published_models", ()):
+        if model["kind"] == "tensile_rate_fit":
+            pub = model["publication"]
+            urls[pub["source"], pub["url"]] = []
+    links = []
+    for (k, url), props in urls.items():
+        label = (
+            k
+            if sum(source == k for source, _ in urls) == 1
+            else f"{k} ({', '.join(props)})"
+        )
+        links.append(f"[{cell(label)}]({url})")
+    src = " · ".join(links)
+    details = " · ".join(
+        dict.fromkeys(
+            t
+            for t in (
+                c.route,
+                c.state,
+                c.orientation
+                if c.orientation not in ("unknown", "unspecified")
+                else "",
+                f"surface {c.surface}"
+                if c.surface and c.surface not in ("unknown", "unspecified")
+                else "",
+                c.form,
+                c.manufacturer,
+            )
+            if t
+        )
+    )
+    if c.kind in ("model", "fit", "calculated", "typical"):
+        details = f"**{c.kind.capitalize()}** · " + details
+    props = [
+        f"`{d.key}` {span(d)}"
+        + (
+            " · simulation input"
+            if d.origin.endswith("model") and c.kind != "model"
+            else ""
+        )
+        + (" (0.2% offset)" if "sigma_y_02" in d.selection_keys else "")
+        for d in m.datasets
+    ]
+    if c.limits:
+        props.append(f"{len(c.limits)} supplier limits")
+    if c.transitions:
+        props.append(", ".join(t.event for t in c.transitions))
+    extra = sorted(
+        set(c.evidence_properties) - set(c.properties) - set(c.nominal_properties)
+    )
+    if extra and not c.id.startswith("study:ellis12-84-sheet-"):
+        props.append("Observations · " + ", ".join(extra))
+    data = snapshots()[c.id]
+    for key, tests in data.get("tests", {}).items():
+        name = {
+            "stress_strain": "stress–strain",
+            "creep": "creep / rupture",
+            "fatigue": "fatigue",
+        }[key]
+        props.append(
+            f"[{len(tests)} {name} test{'s' if len(tests) > 1 else ''}](../../docs/mechanics.md)"
+        )
+    for model in data.get("published_models", ()):
+        if model["kind"] == "creep_rate_fit":
+            t = model["publication"]["temperature_K"]
+            props.append(
+                f"[Rate fit · {t} K](../../docs/mechanics.md#published-cucrzr-rate-fits)"
+            )
+        elif model["kind"] == "tensile_rate_fit":
+            pub = model["publication"]
+            props.append(
+                f"[Tensile rate fit · {pub['temperature_label']}](../../docs/mechanics.md#grcop-84-strain-rate-fits)"
+            )
+        elif model["kind"] == "tmf_fit":
+            props.append(
+                "[In-phase fit](../../docs/mechanics.md#in718-rupture-and-thermal-fatigue)"
+            )
+    if c.held:
+        props.append(f"{c.held} held")
+    anchor = slug(c.id)
+    return f'| <a name="{anchor}"></a>`{c.id}`<br>{src} | {cell(details)} | {"<br>".join(props) or "Evidence only"} |'
+
+
+def page(grade, records):
+    groups = {k: [] for k in ("AM", "conventional", "other")}
+    for c in records:
+        groups[c.process if c.process in groups else "other"].append(c)
+    labels = {"AM": "AM", "conventional": "Conventional", "other": "Other"}
+    links = [
+        f"[{labels[k]} · {len(rows)}](#{k.lower()})"
+        for k, rows in groups.items()
+        if rows
+    ]
+    parts = [
+        nav(),
         "",
-        "# Browse by property",
+        "# " + grade,
         "",
         (
-            "[Python guide](../../docs/profiles.md) · [Units](../../docs/profiles.md#know-the-units) · "
-            "[Source selection](../../docs/profiles.md#how-values-are-selected) · [Coverage by alloy](../../docs/coverage.md)"
-        ),
-        "",
-        (
-            "Pick a property to compare preliminary estimates at **25 °C (298.15 K)**. "
-            "Open a profile for plots or select the source number for the exact inputs. "
-            "A dash leaves the 25 °C value blank and points to the nearest available preview."
-        ),
-        "",
-        (
-            "A **proxy** borrows a condition or model. Nearby and nominal room values use the "
-            "20 to 30 °C window. Grades and methods can differ, and equal values may share an input. "
-            "These estimates provide no design allowables."
+            f"{len(records)} {'distinct conditions' if len(records) != 1 else 'condition'}. Copy an ID into `osl.get(id)` or filter with `osl.conditions({grade!r})`. "
+            "Nominal values have no temperature. Directions are listed when reported."
         ),
         "",
     ]
-    for group, keys in PROPERTY_GROUPS.items():
-        out += [
-            f"**{group}**  " + " · ".join(property_link(k, here=True) for k in keys),
+    featured = {
+        "CuCrZr": "cucrzr-lpbf-cold",
+        "IN718": "in718-lpbf-cold",
+        "GRCop-42": "grcop-42-gap",
+        "IN625": "in625-routes",
+        "AlSi10Mg": "alsi10mg-yield",
+        "SS316L": "316l-diffusivity",
+        "GRCop-84": "grcop-expansion",
+        "SRM 1155a": "srm1155a-fusion",
+        "Al6061": "wrought-aluminum-hot",
+        "Al5083": "wrought-aluminum-hot",
+    }
+    if len(records) > 4:
+        parts += [" · ".join(links), ""]
+    if grade in featured:
+        name = featured[grade]
+        parts += [
+            f"![Selected {grade} conditions](../../docs/assets/plots/{name}.svg)",
+            "",
+            f"[Plot inputs](../../docs/assets/tables/{name}.csv) · [Plot gallery](../../examples/plots.md)",
             "",
         ]
-    for keys in PROPERTY_GROUPS.values():
-        for key in keys:
-            label, _, symbol = UNITS[key]
-            unit = symbol or "dimensionless"
-            out += [
-                f"## {label}",
+    if grade == "AlSi10Mg":
+        parts += [
+            "[Sand-cast sections](../../examples/plots.md#sand-cast-alsi10mg) · [LPBF aging and thermal exposure](../../docs/studies.md#lpbf-aging-and-thermal-exposure)",
+            "",
+        ]
+    if grade == "SS316L":
+        parts += [
+            "[As-built and stress-relieved 316L in the cold](../../examples/plots.md#316l-in-the-cold)",
+            "",
+        ]
+    if grade in ("GRCop-42", "GRCop-84"):
+        links = [
+            "[Yield vs. temperature](../../examples/plots.md#grcop-yield-strength)"
+        ]
+        if grade == "GRCop-42":
+            links.append("[Fatigue tests](../../examples/plots.md#grcop-fatigue-tests)")
+            links.append(
+                "[Build variation](../../examples/plots.md#grcop-build-variation)"
+            )
+        parts += [" · ".join(links), ""]
+    for group, subset in groups.items():
+        if not subset:
+            continue
+        parts += ["## " + labels[group], ""]
+        sections = _sections(subset)
+
+        def anchor(title, group=group):
+            return group.lower() + "-section-" + slug(title)
+
+        if len(sections) > 1:
+            parts += [
+                " · ".join(
+                    f"[{title} ({len(rows)})](#{anchor(title)})"
+                    for title, rows in sections.items()
+                ),
                 "",
-                f"`{key}` · {unit} · [↑ All properties](#browse-by-property)",
-                "",
-                "| 25 °C | Profile, basis and source |",
-                "| ---: | --- |",
             ]
-            for p in profiles:
-                if key not in p["properties"]:
-                    continue
-                row = p["samples"].get(kelvin_text(DEFAULT_K), {}).get(key)
-                name = f"[{p['name']}]({p['slug']}.md)"
-                if row:
-                    value, i, method, _ = row
-                    basis = basis_for(p["series"][i], method)
-                    out.append(
-                        f"| {displayed(p['series'][i], value)} | **{name}** · {basis} · {source_link(p, i)} |"
+        for title, rows in sections.items():
+            if len(sections) > 1:
+                parts += [f'<a name="{anchor(title)}"></a>', "", f"### {title}", ""]
+            parts += [
+                "| Condition ID and source | Process and history | Properties and support |",
+                "| --- | --- | --- |",
+            ]
+            parts.extend(
+                _record(c)
+                for c in sorted(
+                    rows,
+                    key=lambda a: (
+                        not bool(a.properties),
+                        not bool(a.nominal_properties),
+                        a.route,
+                        a.treatment,
+                        a.id,
+                    ),
+                )
+            )
+            parts.append("")
+            if len(sections) > 1:
+                parts += [
+                    f"[↑ {labels[group]}](#{group.lower()}) · [All materials](README.md)",
+                    "",
+                ]
+    parts += [
+        "[Full process parameters, uncertainty and dataset hashes](../profiles.json) · [Source notices](../../NOTICE.md)",
+        "",
+    ]
+    return "\n".join(parts)
+
+
+def model_matrix():
+    """Index published fits separately from temperature-only property support."""
+    for c in osl.conditions():
+        record = snapshots()[c.id]
+        for fit in record.get("published_models", ()):
+            pub = fit["publication"]
+            if "url" in pub:
+                src = pub
+            else:
+                (src,) = (
+                    item
+                    for item in record["observations"]["sources"].values()
+                    if item["sha256"] == pub["source_sha256"]
+                )
+            yield {
+                "condition_id": c.id,
+                "alloy": c.alloy,
+                "route": c.route,
+                "treatment": c.treatment,
+                "kind": fit["kind"],
+                "temperature_K": pub.get("temperature_K"),
+                "temperature_label": pub.get("temperature_label", ""),
+                "cycle_temperatures_K": compact(pub.get("temperature_range_K", [])),
+                "frequency_Hz": pub.get("frequency_Hz"),
+                "cycle_range": compact(pub.get("cycle_range", [])),
+                "plastic_strain_amplitude_range": compact(
+                    pub.get("plastic_strain_range", [])
+                ),
+                "initial_stress_range_Pa": compact(pub.get("stress_range_Pa", [])),
+                "strain_rate_range_per_s": compact(pub.get("rate_range_per_s", [])),
+                "assumptions": compact(pub["assumptions"]),
+                "url": src["url"],
+                "locator": pub["locator"],
+                "rights": src["rights"],
+                "rights_url": src["rights_url"],
+                "source_sha256": pub["source_sha256"],
+                "condition_revision": fit["revision"],
+                "code_version": fit["code_version"],
+                "model_sha256": fit["sha256"],
+                "design_allowable": fit["design_allowable"],
+            }
+
+
+def analysis_matrix():
+    """One row per condition and analysis, no user-supplied calibrations."""
+    for c in osl.conditions():
+        report = reports()[c.id]
+        for analysis, a in report["analyses"].items():
+            yield {
+                "condition_id": c.id,
+                "alloy": c.alloy,
+                "route": c.route,
+                "treatment": c.treatment,
+                "orientation": c.orientation,
+                "kind": c.kind,
+                "analysis": analysis,
+                "min_K": WINDOW[0],
+                "max_K": WINDOW[1],
+                "status": a["status"],
+                "required": "|".join(a["required"]),
+                "missing_properties": "|".join(a["missing_properties"]),
+                "model_inputs": "|".join(a["model_inputs"]),
+                "common_intervals_K": compact(a["intervals_K"]),
+                "common_points_K": compact(a["points_K"]),
+                "missing_K": compact(a["missing_K"]),
+                "internal_gaps_K": compact(a["internal_gaps_K"]),
+                "discontinuities_K": compact(a["discontinuities_K"]),
+                "phase_events": compact(report["phase_events"]),
+                "condition_revision": report["revision"],
+            }
+
+
+def analysis_index():
+    results = reports()
+    lines = [
+        nav(),
+        "",
+        "# Which analyses have the required inputs?",
+        "",
+        (
+            "This page checks each condition separately over **80–900 K**. A single point can be partial. "
+            "Full means all required inputs have continuous numerical support across this interval. "
+            "Model inputs can satisfy that check, so review the source before using them. "
+            "A fatigue or creep test alone cannot establish a life model."
+        ),
+        "",
+        "[All analyses and gaps](../analysis_coverage.csv) · [Published fits and limits](../published_models.csv) · [Browse by property](properties.md) · [Check a different range](../../docs/profiles.md)",
+        "",
+        "| Analysis | Inputs | Full | Partial | Unavailable |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for label, required in ANALYSES.items():
+        counts = [
+            sum(r["analyses"][label]["status"] == status for r in results.values())
+            for status in ("full", "partial", "unavailable")
+        ]
+        lines.append(
+            f"| {label.replace('_', ' ').capitalize()} | {', '.join(required)} | {counts[0]} | {counts[1]} | {counts[2]} |"
+        )
+    lines.extend(
+        [
+            "",
+            "[![Transient thermal inputs across 80–900 K by condition, with model inputs on separate rows.](../../docs/assets/plots/transient-coverage.svg)](../analysis_coverage.csv)",
+            "",
+            "## Shared temperature intervals",
+            "",
+            (
+                "These selections have at least two required inputs or confirmed 0.2% yield. "
+                "A dash means no common temperature in this window. Points are discrete. The CSV includes every temperature and discontinuity. "
+                "Entries with a model label depend on simulation assumptions."
+            ),
+            "",
+            "| Condition | Transient conduction | Linear elasticity | Thermoelastic stress | 0.2% yield |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+    )
+    for c in osl.conditions():
+        row = []
+        for k in ("transient_thermal", "linear_elastic", "thermoelastic", "yield_02"):
+            a = results[c.id]["analyses"][k]
+            text = ", ".join(f"{lo}–{hi} K" for lo, hi in a["intervals_K"])
+            points = a["points_K"]
+            if points:
+                label = (
+                    (", ".join(map(str, points)) + " K only")
+                    if len(points) <= 4
+                    else f"{len(points)} isolated points"
+                )
+                text = " + ".join(filter(None, (text, label)))
+            if text and a["discontinuities_K"]:
+                text += (
+                    " · split at " + ", ".join(map(str, a["discontinuities_K"])) + " K"
+                )
+            if text and a["model_inputs"]:
+                text += " · **model**"
+            row.append(text or "—")
+        if any(v != "—" for v in row):
+            lines.append(
+                f"| [{c.alloy}]({link(c.alloy)}#{slug(c.id)}) · `{c.id}` | "
+                + " | ".join(row)
+                + " |"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def property_index():
+    lines = [
+        nav(),
+        "",
+        "# Properties by condition",
+        "",
+        (
+            "Counts refer to 80–900 K. Partial includes isolated points. An unavailable property may have data outside that window or an unlocated result. "
+            "The [full matrix](../condition_coverage.csv) includes every condition, temperature gap, property and source."
+        ),
+        "",
+        "| Property | SI unit | Full | Partial | Unavailable | Alloys with numerical data at any temperature |",
+        "| --- | --- | ---: | ---: | ---: | --- |",
+    ]
+    for k in KEYS:
+        props = [r["properties"][k] for r in reports().values()]
+        counts = [
+            sum(p["status"] == status for p in props)
+            for status in ("full", "partial", "unavailable")
+        ]
+        alloys = sorted(
+            {c.alloy for c in osl.conditions(property=k)} if k in SI else set(),
+            key=order,
+        )
+        refs = " · ".join(f"[{a}]({link(a)})" for a in alloys) or "—"
+        label = UNITS[k][0] if k in UNITS else k.replace("_", " ").capitalize()
+        lines.append(
+            f"| {label} (`{k}`) | `{SI.get(k, '—')}` | {counts[0]} | {counts[1]} | {counts[2]} | {refs} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def historical_pages():
+    """Keep inbound 0.8 links alive without reproducing mixed curves."""
+    current = {link(grade) for grade in grades()}
+    for e in ENTRIES:
+        dest = link(e.name)
+        if dest in current:
+            continue
+        old = osl.migration(e.name)
+        ids = sorted(
+            {target for row in old["inputs"] for target in row["condition_ids"]}
+        )
+        owners = [osl.get(i).identity for i in ids]
+        pages = sorted({c.alloy for c in owners}, key=order)
+        routes = " · ".join(f"[Browse {g}]({link(g)})" for g in pages)
+        lines = [
+            nav(),
+            "",
+            f"# {e.name} in 0.8.0",
+            "",
+            routes,
+            "",
+            (
+                "This historical name now leads to the individual conditions used by the earlier recipe. "
+                "Choose one condition and check the temperatures it supports. "
+                "The earlier selection order and room-temperature assumptions are available in the [migration guide](../../docs/migration/conditions.md)."
+            ),
+            "",
+            "| Input condition | Process | Reported state | Original role |",
+            "| --- | --- | --- | --- |",
+        ]
+        for c in owners:
+            assignments = list(
+                dict.fromkeys(
+                    "`"
+                    + r["key"]
+                    + "`"
+                    + (
+                        f" → `{r['current_key']}`"
+                        if r["current_key"] != r["key"]
+                        else ""
                     )
-                else:
-                    nearest = min(
-                        (t for t, samples in p["samples"].items() if key in samples),
-                        key=lambda t: abs(float(t) - DEFAULT_K),
-                    )
-                    _, i, _, _ = p["samples"][nearest][key]
-                    proxy = "**Proxy** · " if p["series"][i]["proxy"] else ""
-                    out.append(
-                        f"| — | **{name}** · {proxy}Preview at {float(nearest) - 273.15:g} °C · {source_link(p, i)} · [Plots]({p['slug']}.md#temperature-plots) |"
-                    )
-            out += [""]
-    return "\n".join([*out, library_nav(), ""])
+                    + (" (proxy)" if r["was_proxy"] else "")
+                    for r in old["inputs"]
+                    if c.id in r["condition_ids"]
+                )
+            )
+            lines.append(
+                f"| [`{c.id}`]({link(c.alloy)}#{slug(c.id)}) | {cell(c.route)} | {cell(c.state)} | {', '.join(assignments)} |"
+            )
+        lines += [
+            "",
+            "[Archived 0.8.0 page](https://github.com/mind874/OpenSolids/blob/v0.8.0/materials/profiles/"
+            + dest
+            + ") · "
+            "[Archived numerical inputs](../../docs/migration/profiles-0.8.0.json)",
+            "",
+        ]
+        yield DEST / dest, "\n".join(lines)
 
 
 def files():
-    table = export()
-    yield (
-        DEST.with_suffix(".json"),
-        json.dumps(table, allow_nan=False, ensure_ascii=False, indent=2) + "\n",
-    )
+    yield DEST.with_suffix(".json"), compact(export()) + "\n"
+    yield DEST.parent / "condition_coverage.csv", sheet(matrix())
     yield BRAND / "stripes.svg", stripe_icon()
     yield BRAND.parent / "plots/718-conductivity.svg", conductivity_plate()
     yield BRAND.parent / "plots/cucrzr-treatments.svg", treatment_plate()
-    yield from guide_plots.files(ROOT)
     yield DEST / "README.md", index()
-    # Follow the visible card order and keep each treatment beside its parent.
-    ordered = [
-        p
-        for parent in interactive()["profiles"]
-        if not parent["variant_of"]
-        for p in [parent, *variants(parent)]
-    ]
-    yield DEST / "properties.md", property_index(ordered)
-    for number, data in enumerate(ordered):
-        neighbors = (ordered[number - 1], ordered[(number + 1) % len(ordered)])
-        slug_id = data["slug"]
-        chart = figure(data)
-        if chart:
-            yield DEST / "plots" / f"{slug_id}.svg", chart
-        yield DEST / f"{slug_id}.md", page(data, chart, neighbors)
+    yield DEST / "properties.md", property_index()
+    yield DEST / "analyses.md", analysis_index()
+    yield (
+        BRAND.parent / "plots/transient-coverage.svg",
+        guide_plots.transient_support(reports(), WINDOW),
+    )
+    yield DEST.parent / "analysis_coverage.csv", sheet(analysis_matrix())
+    yield DEST.parent / "published_models.csv", sheet(model_matrix())
+    for grade, records in grades().items():
+        yield DEST / link(grade), page(grade, records)
+    yield from historical_pages()
+    yield from guide_plots.files(ROOT)
 
 
 def main():

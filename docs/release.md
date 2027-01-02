@@ -1,8 +1,8 @@
 # Verifying a release
 
-[OpenSolids](../README.md) · [0.8.0 verification report](../verification/opensolids-0.8.0.json) · [Numerical policies](numerics.md) · [Coverage by alloy](coverage.md)
+[OpenSolids](../README.md) · [0.9.0 local verification](../verification/opensolids-0.9.0.md) · [0.8.0 verification report](../verification/opensolids-0.8.0.json) · [Numerical policies](numerics.md) · [Coverage by alloy](coverage.md)
 
-For an installed copy, run `python -m opensolids verify`. Keep its JSON output with the results. It identifies all 27 profile revisions, four provider snapshots and eighteen observation packs. It also checks the declared files and revisions against the installed pins, including the SHA-256 digest of the bundled offline explorer. A digest detects differences from a reviewed snapshot. It cannot authenticate the publisher, prove that a source is correct or establish a design basis.
+For an installed copy, run `python -m opensolids verify`. Keep its JSON output with the results. It identifies the active condition revisions, frozen legacy revisions, four provider snapshots and twenty-five observation packs. It also checks the declared files and revisions against the installed pins, including the SHA-256 digest of the bundled offline explorer. A digest detects differences from a reviewed snapshot. It cannot authenticate the publisher, prove that a source is correct or establish a design basis.
 
 For a candidate build, start from the repository root. The checks below run offline after installing dependencies. The original research archive, a PDF reader, plotting software and a browser are optional unless a step explicitly requests them.
 
@@ -22,7 +22,17 @@ python tools/nist_rebuild.py
 python tools/point_gate.py
 python tools/low_temperature_observations.py
 python tools/observation_gate.py
+python tools/elevated_aluminum.py
+python tools/surface_tests.py
+python tools/copper_fatigue.py
+python tools/nasa_rods.py
+python tools/dlr_tension.py
+python tools/cold_fatigue.py
+python tools/nasa_nickel.py
 python tools/profile_gate.py
+python tools/audit_profiles.py
+python tools/condition_gate.py
+python tools/front_page.py --check
 python tools/nist_gate.py
 python examples/11_verify_units_and_sanity.py
 python examples/12_export_material_catalog.py --check
@@ -32,18 +42,20 @@ python tools/catalog_explorer.py --check
 
 The normal tests run against the source tree. They exercise aliases, withdrawal, conflicting conditions, vector shapes, input validation, SI conversions, range refusals, fitted branches, observation methods and holds. Tests requiring a matching local research inventory skip in a release checkout. The optional PDF cases require `pypdf`.
 
-| Check | Acceptance condition for 0.8.0 |
+| Check | Acceptance condition for 0.9.0 |
 | --- | --- |
 | [Provider lock](../tools/pack_lock.py) | All source dependencies resolve. Every live source is used. Files, digests, revisions and retired IDs match. No constant density or extrapolation permission is active in the reference providers. |
-| [Plot gallery](../examples/plots.md) | Match the 15 SVGs, twelve comparison tables, [source list](../materials/profile_sources.csv) and [priority matrix](../materials/priority_coverage.csv) to the installed data. Check profile sweeps against scalar estimates including gaps, pinned datasets and source changes. |
+| [Plot gallery](../examples/plots.md) | Match the 26 SVGs, 22 comparison tables, [source list](../materials/profile_sources.csv) and [priority matrix](../materials/priority_coverage.csv) to the installed data. Check profile sweeps against scalar estimates including gaps, pinned datasets and source changes. |
 | [Point controls](../tests/fixtures/verification/README.md) | 454 independently selected table cells, two annealed C10100 points and four [316L series](decisions/ss316l.md) agree with the source transcription, locator, method metadata, temperature, SI conversion and numerical lookup. The checker uses 44-digit decimal arithmetic. |
 | [NIST controls](nist_gate.md) | 21 equations, 28 branches and both lookup paths pass the independent 40-digit calculation. Each path covers 229,651 temperature samples, 347 scalar checks and 68 out-of-domain probes. Nine historical checkpoints must be refused. |
-| [Observation packs](observations.md) | The installed packs reproduce the reviewed hashes, 3,161 row IDs and 276 held rows. Every hold is visible. Observation and released reference IDs are disjoint. |
-| [Observation conversions](../tools/observation_gate.py) | The 3,160 converted values and 540 converted uncertainties reproduce their SI values from the printed fields using exact fractions and one final float conversion. Both SI fields stay empty for the [disputed heat capacity](thermomechanical_observations.md#sintered-filament). The check covers 53 property keys, 24 unit pairs, the 12-place temperature convention, missing temperatures, expansion references, dynamic methods, distinct life units and each row lookup. See [NIST SP 811 Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) for rounded comparison factors. The [Type 316 records](steel_observations.md) identify the IT Btu assumption. |
+| [Observation packs](observations.md) | The installed packs reproduce the reviewed hashes, 4,566 row IDs and 294 held rows. Every hold is visible. Observation and released reference IDs are disjoint. |
+| [Observation conversions](../tools/observation_gate.py) | The 4,565 converted values and 596 converted uncertainties reproduce their SI values from the printed fields using exact fractions and one final float conversion. Both SI fields stay empty for the [disputed heat capacity](thermomechanical_observations.md#sintered-filament). The check covers 58 property keys, 24 unit pairs, the 12-place temperature convention, missing temperatures, expansion references, dynamic methods, distinct life units and each row lookup. See [NIST SP 811 Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8) for rounded comparison factors. The [Type 316 records](steel_observations.md) identify the IT Btu assumption. |
 | [Cryogenic checks](low_temperature.md#reproduce-the-checks) | A deterministic rebuild recovers all 568 records. The optional raw check verifies the original tables, fit residuals, chart calibration and marker selection. |
-| [Profile checks](../tools/profile_gate.py) | All 27 profile revisions resolve. The gate replays 867 distinct input row IDs, checks 11 reference equation domains and 105 [standalone source controls](../tests/fixtures/verification/profile_controls.csv), and verifies 1,685 table values in SI including reuse. An independent selector checks 8,278 profile lookups, including 1,578 expected refusals. Held observations are excluded. Ambient assumptions, explicit proxies and model inputs stay in the estimate interface. |
+| [Current condition checks](../tools/condition_gate.py) | Every identity and dataset matches the catalog digest. The receipt includes checks on physical ranges and strength ordering and a thermal consistency diagnostic where k, diffusivity, density and heat capacity overlap. Supported points, nearest out-of-domain values, property domains, snapshot restoration and scalar/vector agreement pass. [Optional source checks](studies.md#recheck-original-sources) use private hash-named originals. |
+| [Migration audit](../tools/audit_profiles.py) | The 0.8.0 inventory and switch probes match the archived CSVs. The [series map](migration/condition-map-0.8.0.csv) checks each successor against both its source and property key. No frozen recipe is a public numerical selection. |
+| [Historical profile checks](../tools/profile_gate.py) | All 27 profile revisions resolve. The gate replays 867 distinct input row IDs, checks 11 reference equation domains and 105 [standalone source controls](../tests/fixtures/verification/profile_controls.csv), and verifies 1,685 table values in SI including reuse. An independent selector checks 8,278 profile lookups, including 1,578 expected refusals. Held observations are excluded. Replay of historical proxy choices and ambient windows is confined to the archive checks. |
 | [Temperature scale checks](../tests/unit/test_profile_coordinates.py) | At each profile coordinate, room limit and equation breakpoint, the five input scales give the same value and trace or the same refusal. Adjacent representable inputs stay on the correct side and select the same sources. The 61,110 comparisons cover default and source-specific requests in K, °C, °F, °R and mK. |
-| [NASA handbook fits](decisions/handbook.md) | The profile check compares 8 fits with 9,562 independently calculated values using 42-digit decimal arithmetic. With the original PDF, [the table check](../tools/handbook_tables.py) compares all 220 published values inside the reviewed domains. |
+| [NASA handbook fits](decisions/handbook.md) | The [table check](../tools/handbook_tables.py) verifies 305 current cells against the printed NASA columns. Supply the original PDF for re-extraction. The archived check covers 8 earlier fits, 9,562 independent 42-digit calculations and 220 historical table cells. |
 | [Policy replay](migration/README.md) | The original 298 requests and 32 alias controls match their frozen historical behavior and the reviewed 0.5 reference comparison. Run `python tools/replay.py` in a Git checkout containing commit `87d49703`. |
 | [Catalog](../materials/README.md) | The deterministic CSVs, source index, profile JSON, Markdown pages, SVG plots and offline HTML reproduce exactly. The priority matrix counts one cell per family, route and property. A single supported temperature can fill a cell. |
 
@@ -68,7 +80,7 @@ Switch to another clean environment without an editable install. Unset any `PYTH
 python -m pip install dist/*.whl pytest pypdf
 python -m pip check
 python -m opensolids verify
-python tools/release_check.py --dist dist --tag v0.8.0 > verified.json
+python tools/release_check.py --dist dist --tag v0.9.0 > verified.json
 python -m pytest -o pythonpath= -W error -ra
 python tools/replay.py
 python examples/12_export_material_catalog.py --check

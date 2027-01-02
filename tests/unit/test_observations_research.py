@@ -179,10 +179,10 @@ def test_current_local_view_is_a_union_with_reviewed_records(catalog, database):
     archived = {r.row_id for r in catalog.find()}
     assert {r.row_id for r in current.find()} == matched | archived
     assert (
-        len(current) == 6479
-        and len(current.find(held=True)) == 1187
-        and len(current.sources) == 129
-        and len(current.conditions) == 578
+        len(current) == 7884
+        and len(current.find(held=True)) == 1205
+        and len(current.sources) == 138
+        and len(current.conditions) == 608
     )
     assert current.revision not in (catalog.revision, bundled.revision)
     for row in current.find():
@@ -311,7 +311,14 @@ def test_archive_and_later_report_review_are_distinct(catalog):
         else:
             assert old.original == r.original
     revised = [r for r in overlap if by_id[r.row_id].holds != r.holds]
-    assert len(revised) == 143
+    assert len(revised) == 161
+    bars = [r for r in revised if r.pack_id == "experimental"]
+    assert len(bars) == 18 and {r.locator for r in bars} == {
+        f"St_C_3!{col}{i}" for col in "LN" for i in range(5, 14)
+    }
+    for r in bars:
+        assert r.held and "bam-sheet-dimensions" in r.holds
+        assert not by_id[r.row_id].held and r.value_SI == by_id[r.row_id].value_SI
     assert sum(r.pack_id == "tensile" for r in revised) == 2
     assert sum(r.pack_id == "cryogenic" for r in revised) == 20
     assert sum(r.pack_id == "cucrzr" for r in revised) == 9

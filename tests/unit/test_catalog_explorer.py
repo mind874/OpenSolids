@@ -44,7 +44,7 @@ def test_sources_and_payload_identity(explorer):
             link = urlsplit(url)
             assert link.scheme == "https" and link.hostname
     ids = [r["row_id"] for s in explorer["series"] for r in s.get("rows", [])]
-    assert len(ids) == len(set(ids)) == 460 + 3161
+    assert len(ids) == len(set(ids)) == 460 + 4566
 
 
 def test_priority_cells_match_selected_series(explorer):
@@ -207,197 +207,240 @@ def test_aliases_and_exact_fit_filters(explorer):
 MATERIALS = Path(__file__).resolve().parents[2] / "materials"
 
 
-def test_unprofiled_references_are_browsable_from_the_gallery(explorer):
-    index = json.loads((MATERIALS / "profiles.json").read_bytes())
-    extra = index["reference_only"]
-    assert extra == explorer["gallery"]["reference_only"]
-    profiled = {p["family"] for p in index["profiles"]}
-    records = {r.id: r for r in osl.search() if r.family not in profiled}
-    shown = [r["id"] for f in extra for r in f["records"]]
-    assert len(extra) == 10
-    assert len(shown) == len(set(shown)) == 19
-    assert set(shown) == records.keys()
-    for entry in extra:
-        for row in entry["records"]:
-            record = records[row["id"]]
-            assert record.family == entry["family"]
-            assert list(record.aliases) == row["aliases"]
-            assert list(record.property_coverage) == row["properties"]
-            assert record.grade == row["grade"]
-            assert record.route == row["route"]
-            assert record.process_variant == row["process_variant"]
+def test_each_identity_and_source_record_has_one_gallery_owner(explorer):
+    g = explorer["gallery"]
+    current = osl.conditions()
+    assert len(g["grades"]) == len({r.alloy for r in current}) == len(g["aliases"])
+    assert set(g["slugs"]) == {c.id for c in current}
+    assert len(set(g["slugs"].values())) == len(current)
+    registry = osl.default_registry()
+    assert Counter(id for c in current for id in c.references) == Counter(
+        registry.list_canonical_material_ids()
+    )
+    assert Counter(id for c in current for id in c.observations) == Counter(
+        osl.observations.bundled().conditions.keys()
+    )
+    for grade, words in g["aliases"].items():
+        expected = {r.id for r in current if r.alloy == grade}
+        for alias in words:
+            assert {r.id for r in osl.conditions(alias)} == expected, (grade, alias)
 
 
-def test_profile_recipes_match_the_api_and_embed_without_changes(explorer):
-    index = json.loads((MATERIALS / "profiles.json").read_bytes())
-    assert index["version"] == osl.__version__
-    assert index["purpose"] == "estimate" and index["default_K"] == 298.15
-    gallery = explorer["gallery"]
-    assert index["process_aliases"] == gallery["process_aliases"]
-    pages = index["profiles"]
-    assert [p["name"] for p in pages] == osl.profiles()
-    assert len({p["slug"] for p in pages}) == len(pages)
-    references = {
-        r["row_id"]
-        for s in explorer["series"]
-        for r in s.get("rows", [])
-        if not r.get("holds")
-    }
-    available = {p["name"]: p for p in pages}
-    for p, view in zip(pages, gallery["profiles"], strict=True):
-        name = p["name"]
-        profile = osl.get(name)
-        assert p["revision"] == explorer["receipt"]["profiles"][name]
-        for field, value in json.loads(json.dumps(profile.describe())).items():
-            assert p[field] == value
-        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"])
-        page = MATERIALS / "profiles" / (p["slug"] + ".md")
-        assert page.is_file() and p["revision"][:16] in page.read_text(encoding="utf8")
-        for key in p.keys() - {"series"}:
-            assert p[key] == view[key]
-        assert set(p["properties"]) == set(profile.available_properties())
-        assert isinstance(p["surface"], int) and 0 <= p["surface"] < 18
-        if p["variant_of"]:
-            assert p["variant_of"] in p["related"]
-        for other in p["related"]:
-            assert name != other and name in available[other]["related"]
-        for alias in p["aliases"]:
-            assert osl.get(alias, process=p["process"]) is profile
-        for i, (s, graphic) in enumerate(zip(p["series"], view["series"], strict=True)):
-            assert all(graphic[k] == v for k, v in s.items()) and graphic["number"] == i
-            assert all(set(group) <= references for group in s["row_ids"])
-            assert s["key"] in p["properties"]
-            assert s["input_basis"] and s["support"]
-            link = urlsplit(s["source"]["url"])
-            assert link.scheme == "https" and link.hostname and not link.username
-            if s["original_temperatures"]:
-                assert len(s["original_temperatures"]) == len(s["temperatures"])
-                assert str(s["temperatures"][-1]) in s["support"]
-                pairs = s["original_temperatures"]
-                if s["method"] == "linear" and all(u == "degF" for _, u in pairs):
-                    span = f"{pairs[0][0]:g}–{pairs[-1][0]:g} °F"
-                    assert span in page.read_text(encoding="utf8")
+def test_frozen_json_and_gallery_snapshots_are_restorable(explorer):
+    bundle = json.loads((MATERIALS / "profiles.json").read_bytes())
+    g = explorer["gallery"]
+    receipt = explorer["receipt"]
+    assert bundle["schema"] == "opensolids.catalog/1"
+    assert bundle["version"] == osl.__version__
+    assert bundle["catalog_sha256"] == receipt["conditions"]["sha256"]
+    assert bundle["units"] == g["si"] and bundle["analyses"] == g["analyses"]
+    assert set(receipt["profiles"]) == set(osl.profiles())
+    assert set(g["legacy"].values()) == set(receipt["historical_profiles"])
+    for c, snapshot, text in zip(
+        osl.conditions(), bundle["profiles"], g["snapshots"], strict=True
+    ):
+        m = osl.get(c.id)
+        assert snapshot == json.loads(text) == m.snapshot()
+        assert osl.restore(snapshot) == m
+        assert snapshot["identity"] == c.as_dict()
+        assert snapshot["revision"] == receipt["conditions"]["revisions"][c.id]
+        if c.properties:
+            assert receipt["profiles"][c.id] == m.revision
+        assert not snapshot["design_allowable"] and "ambient_window_K" not in snapshot
+        assert set(snapshot["properties"]) == set(c.properties)
+        assert all(
+            s["owner"] == c.id and not s["proxy"] and not s["room"]
+            for s in snapshot["series"]
+        )
 
 
-def test_every_preview_has_the_selected_property_source_and_exact_basis(explorer):
-    """A new preview can never present an unavailable property or the wrong donor."""
-    from opensolids.units import convert_values
+def test_displayed_units_and_native_axes_follow_each_dataset(explorer):
+    from opensolids.units import UREG, conversion_factor
 
-    gallery = explorer["gallery"]
-    for p in gallery["profiles"]:
-        profile = osl.get(p["name"])
-        snap = p["samples"]
-        coords = {float(t) for t in snap}
-        assert p["initial_K"] in coords and len(coords) == len(snap)
-        assert all(set(s["temperatures"]) <= coords for s in p["series"])
-        assert {k for sample in snap.values() for k in sample} == set(p["properties"])
-        for t, sample in snap.items():
-            estimates = profile.at(float(t))
-            assert set(sample) == set(estimates) and estimates
-            for key, (value, i, method, basis) in sample.items():
-                trace = estimates[key]
-                s = p["series"][i]
-                assert (
-                    s["key"] == key
-                    and trace.source.identifier == s["source"]["identifier"]
-                )
-                assert trace.source.condition == s["source"]["condition"]
-                assert trace.proxy == s["proxy"] and trace.revision == s["revision"]
-                assert trace.method == method and list(trace.basis_K) == basis
-                target_unit = gallery["units"][key][1]
-                expected = convert_values(trace.value, trace.units, target_unit)
-                # Browser previews round to nine significant digits.
-                assert value == pytest.approx(float(expected), rel=5.1e-9, abs=0)
-
-
-def test_related_profiles_keep_the_same_preview_temperature_where_supported(explorer):
-    gallery = explorer["gallery"]
-    profiles = {p["name"]: p for p in gallery["profiles"]}
-    for p in profiles.values():
-        model = osl.get(p["name"])
-        for other in p["related"]:
-            for t in profiles[other]["samples"].keys() - p["samples"].keys():
-                assert not model.at(float(t)), (p["name"], other, t)
-
-
-def test_profile_charts_mark_points_without_joining_isolated_tests(explorer):
-    from xml.etree import ElementTree as ET
-
-    from opensolids.units import convert_values
-
-    charts = MATERIALS / "profiles/plots"
-    expected = set()
-    gallery = explorer["gallery"]
-    for p in gallery["profiles"]:
-        count = 0
-        lines = 0
-        for s in p["series"]:
-            points = s["points"]
-            table = s["temperatures"]
-            target = gallery["units"][s["key"]][1]
-            if not table:
-                assert s["method"] == "nominal" and not points
-                assert s["nominal"] == pytest.approx(
-                    float(convert_values(s["values"][0], s["unit"], target)),
-                    rel=5.1e-9,
-                    abs=0,
-                )
-                continue
-            assert s["nominal"] is None
-            temperatures = [t for t, _ in points]
-            assert temperatures == sorted(set(temperatures))
-            assert (temperatures[0], temperatures[-1]) == (table[0], table[-1])
-            if s["method"] in ("linear", "point", "secant"):
-                assert temperatures == table
-                assert [v for _, v in points] == pytest.approx(
-                    convert_values(s["values"], s["unit"], target), rel=5.1e-9, abs=0
-                )
-                count += len(table)
-            if s["method"] == "secant":
-                # The displayed curve follows the interpolated CTE, with
-                # separate symbols only at the original 16 endpoints.
-                series = s["line_points"]
-                coords = [point[0] for point in series]
-                assert set(table) < set(coords) and coords == sorted(set(coords))
-                profile = osl.get(p["name"])
-                expected_strain = profile.eps_th(
-                    coords, units=target, source=s["source"]["identifier"]
-                )
-                assert [point[1] for point in series] == pytest.approx(
-                    expected_strain, rel=5.1e-9
-                )
-            else:
-                assert "line_points" not in s
-            if s["method"] != "point":
-                lines += 1
-            if s["key"] in ("sigma_y", "sigma_uts"):
-                assert s["method"] == "point"
-        if not count and not lines:
-            continue
-        file = charts / (p["slug"] + ".svg")
-        expected.add(file)
-        svg = ET.fromstring(file.read_bytes())
-        assert svg.tag == "{http://www.w3.org/2000/svg}svg"
-        assert p["name"] in svg.find("{*}title").text
-        assert len(svg.findall(".//{*}circle")) == count
-        assert len(svg.findall('.//{*}path[@fill="none"]')) == lines
-        for node in svg.iter():
-            assert node.tag.rsplit("}", 1)[-1] in {
-                "svg",
-                "title",
-                "desc",
-                "rect",
-                "g",
-                "text",
-                "path",
-                "circle",
-            }
-            assert all(
-                not k.lower().startswith("on") and "href" not in k and "url(" not in v
-                for k, v in node.attrib.items()
+    g = explorer["gallery"]
+    expected = {c.id for c in osl.conditions(property="C11_dynamic", nominal=True)}
+    assert expected and set(g["tensors"]) == expected
+    for cid, view in g["tensors"].items():
+        tensor = osl.get(cid).dynamic_stiffness()
+        assert view["axis"] == tensor.axis_3
+        assert view["matrix"] == tensor.matrix.tolist()
+        values = tensor.young([[0, 0, 1], [1, 0, 1], [1, 0, 0]])
+        assert view["young"] == [float(format(v, ".9g")) for v in values]
+        assert view["young"] == pytest.approx(values.tolist(), rel=5e-9)
+    for key, (_, unit, _) in g["units"].items():
+        assert g["scale"][key] == conversion_factor(g["si"][key], unit)
+    for text in g["snapshots"]:
+        payload = json.loads(text)
+        for d in payload["series"]:
+            key = d["key"]
+            assert g["factors"][key][d["unit"]] == conversion_factor(
+                d["unit"], d["output_unit"]
             )
-            assert not re.search(r"\b(?:NaN|Infinity)\b", node.get("d", ""))
-    assert set(charts.glob("*.svg")) == expected
+            if d["original_temperatures"]:
+                original = g["originals"][d["dataset_hash"]]
+                for k, (t, u), triple in zip(
+                    d["temperatures"], d["original_temperatures"], original, strict=True
+                ):
+                    assert k == triple[0]
+                    for actual, unit in zip(triple[1:], ["degC", "degF"], strict=True):
+                        assert actual == pytest.approx(
+                            UREG.Quantity(t, u).to(unit).magnitude, abs=1e-10
+                        )
+
+
+def test_visible_sources_and_holds_are_bound_to_real_records(explorer):
+    published = {r["row_id"] for s in explorer["series"] for r in s.get("rows", [])}
+    for raw in explorer["gallery"]["snapshots"]:
+        snapshot = json.loads(raw)
+        m = osl.get(snapshot["condition_id"])
+        if m.identity.observations:
+            assert (
+                len(m.observations(include_held=True)) - len(m.observations())
+                == m.identity.held
+            )
+        for s in snapshot["series"]:
+            assert s["rights"] and s["source"]["url"].startswith("https://")
+            assert s["source"]["identifier"] in m.identity.sources
+            assert s["source"]["locator"] and s["numerical_hash"] and s["dataset_hash"]
+            for group in s["row_ids"]:
+                assert set(group) <= published
+            if s["method"] == "nominal":
+                assert (
+                    not s["temperatures"] and s["key"] in m.identity.nominal_properties
+                )
+                assert m.nominal(s["key"])["temperature_K"] is None
+            if s["method"] == "point" and len(s["temperatures"]) >= 2:
+                a, b = s["temperatures"][:2]
+                with pytest.raises(osl.NoEstimateError):
+                    m.estimate(s["key"], (a + b) / 2)
+
+
+def test_csv_coverage_matches_every_requested_condition_and_gap(explorer):
+    with (MATERIALS / "condition_coverage.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        records = list(csv.DictReader(stream))
+    keys = explorer["gallery"]["keys"]
+    rows = {(r["condition_id"], r["property"]): r for r in records}
+    assert len(rows) == len(records) == len(osl.conditions()) * len(keys)
+    statuses = Counter()
+    for c in osl.conditions():
+        report = osl.get(c.id).check_coverage((80, 900), keys)
+        for key, p in report["properties"].items():
+            r = rows[c.id, key]
+            assert (r["route"], r["treatment"], r["orientation"]) == (
+                c.route,
+                c.treatment,
+                c.orientation,
+            )
+            assert (r["min_K"], r["max_K"]) == ("80", "900")
+            assert r["condition_revision"] == report["revision"]
+            assert r["status"] == p["status"] and r["reasons"] == "|".join(p["reasons"])
+            assert r["sources"] == "|".join(p["sources"])
+            assert r["basis"] == "|".join(p["basis"])
+            assert int(r["simulation_input"]) == p["simulation_input"]
+            # Catalog property lists count each reported quantity once. The
+            # stricter offset view additionally requires a definition for every point.
+            nominal = key in c.nominal_properties
+            if key == "sigma_y_02":
+                nominal = any(
+                    d.key == "sigma_y"
+                    and not d.temperatures
+                    and d.evidence
+                    and all(
+                        panel
+                        and all(
+                            e.yield_definition in {"0.2% offset", "0.2% proof strength"}
+                            for e in panel
+                        )
+                        for panel in d.evidence
+                    )
+                    for d in osl.get(c.id).datasets
+                )
+            assert int(r["nominal"]) == nominal
+            for field in ("missing_K", "internal_gaps_K", "discontinuities_K"):
+                assert json.loads(r[field]) == p[field]
+            assert json.loads(r["full_intervals_K"]) == p["full_domain"]["intervals_K"]
+            assert json.loads(r["all_points_K"]) == p["full_domain"]["points_K"]
+            statuses[r["status"]] += 1
+    assert set(statuses) == {"full", "partial", "unavailable"}
+
+
+def test_gallery_surface_links_and_field_guide(explorer):
+    g = explorer["gallery"]
+    guide = MATERIALS / "profiles"
+    index = (guide / "README.md").read_text(encoding="utf-8")
+    cards = re.findall(
+        r'<a href="([^"]+)#([^"]+)"><img src="([^"]+)".*?<strong>([^·]+) · (\d+) condition',
+        index,
+    )
+    assert len(cards) == len({(grade, group) for _, group, _, grade, _ in cards})
+    assert {grade for _, _, _, grade, _ in cards} == set(g["grades"])
+    pages = {}
+    for href, group, texture, alloy, n in cards:
+        assert href.endswith(".md") and group in ("am", "conventional", "other")
+        assert (guide / texture).read_bytes().startswith(b"\xff\xd8")
+        page = pages.setdefault(alloy, (guide / href).read_text(encoding="utf-8"))
+        selected = [
+            c
+            for c in osl.conditions(alloy)
+            if (c.process.lower() if c.process in ("AM", "conventional") else "other")
+            == group
+        ]
+        assert len(selected) == int(n)
+        for c in selected:
+            assert page.count("`" + c.id + "`") == 1
+            assert page.count(f'<a name="{g["slugs"][c.id]}"></a>') == 1
+            assert 0 <= g["textures"][c.id] < 18
+            for d in osl.get(c.id).datasets:
+                assert d.source.url in page
+    for page in pages.values():
+        anchors = re.findall(r'<a name="([^"]+)"></a>', page)
+        assert len(anchors) == len(set(anchors))
+        assert set(re.findall(r"\]\(#([^)]*-section-[^)]*)\)", page)) <= set(anchors)
+    for slug, name in g["legacy"].items():
+        page = (guide / (slug + ".md")).read_text(encoding="utf-8")
+        if " in 0.8.0" in page:
+            owners = {
+                i for d in osl.migration(name)["inputs"] for i in d["condition_ids"]
+            }
+            assert all("`" + i + "`" in page for i in owners)
+            assert "osl.get(" not in page
+
+
+def test_explorer_queries_route_to_fixed_conditions_or_filtered_lists(explorer):
+    from urllib.parse import parse_qs
+
+    from opensolids._explorer import _fragment
+
+    assert _fragment("17-4") == _fragment("17-4, H1150")
+    assert _fragment("OFHC RRR50") == "#material/ref-ofhc-rrr50"
+    assert _fragment("Oxygen-free copper RRR 500") == "#material/ref-ofhc-rrr500"
+    assert _fragment("cucrzr-lpbf-dat-zheng") == "#material/ref-cucrzr-lpbf-dat-zheng"
+    assert _fragment("Inconel 718 AM") == "#AM?alloy=IN718"
+    assert _fragment("Copper") == "#all?family=Copper"
+    for name in (
+        "Al6061-T6",
+        "AlSi10Mg LPBF stress relieved",
+        "IN718 LPBF aged",
+        "CuCrZr AM",
+        "SS316",
+        "SS316L",
+        "C101",
+        "C110",
+    ):
+        target, query = _fragment(name).split("?")
+        args = parse_qs(query, strict_parsing=True)
+        selected = osl.conditions(name)
+        assert args["alloy"] == [selected[0].alloy]
+        assert target in ("#all", "#AM", "#conventional")
+        if "ids" in args:
+            assert set(args["ids"][0].split(",")) == {
+                explorer["gallery"]["slugs"][c.id] for c in selected
+            }
+    for name in ("Haynes", "OFHC RRR 999", "17-4?term=foo", "X", "316 AM"):
+        with pytest.raises(osl.MaterialUnavailableError):
+            osl.explore(name, open_browser=False)
 
 
 def test_field_guide_artwork_travels_with_offline_explorer():
@@ -421,50 +464,6 @@ def test_field_guide_artwork_travels_with_offline_explorer():
         assert [e.attrib for e in copy.iter()] == [e.attrib for e in original.iter()]
 
 
-def test_gallery_surface_links_are_local_and_distinct():
-    page = (MATERIALS / "profiles/README.md").read_text(encoding="utf8")
-    cards = re.findall(
-        r"\[!\[Open (.*?) plots and sources\]\(([^)]+)\)\]\(([^)]+)\)", page
-    )
-    assert {title for title, _, _ in cards} == {
-        p["name"]
-        for p in json.loads((MATERIALS / "profiles.json").read_bytes())["profiles"]
-        if not p["variant_of"]
-    }
-    hashes = set()
-    for name, path, url in cards:
-        dest = MATERIALS / "profiles" / url
-        assert f"# {name}\n" in dest.read_text(encoding="utf8")
-        tile = (MATERIALS / "profiles" / path).resolve()
-        assert tile.parent == MATERIALS.parent / "docs/assets/materials"
-        raw = tile.read_bytes()
-        assert raw.startswith(b"\xff\xd8") and raw.endswith(b"\xff\xd9")
-        hashes.add(sha256(raw).digest())
-    assert len(hashes) == len(cards) == 18
-
-
-def test_field_guide_connections(explorer):
-    """The home page, gallery and source table agree on each navigation target."""
-    home = (MATERIALS.parent / "README.md").read_text(encoding="utf8")
-    folder = MATERIALS / "profiles"
-    gallery = (folder / "README.md").read_text(encoding="utf8")
-    for p in explorer["gallery"]["profiles"]:
-        path = p["slug"] + ".md"
-        assert f"](materials/profiles/{path})" in home
-        assert f"]({path})" in gallery
-        body = (folder / path).read_text(encoding="utf8")
-        assert ("[Plots](#temperature-plots)" in body) == any(
-            s["points"] for s in p["series"]
-        )
-        for i, s in enumerate(p["series"], 1):
-            target = f'<a name="s{i:02d}"></a>'
-            (row,) = (line for line in body.splitlines() if target in line)
-            assert f"**S{i:02d}** · `{s['key']}`" in row
-            assert f"]({s['source']['url']})" in row
-        for ref in osl.search(family=p["family"]):
-            assert f"[{ref.id}](../material_sources.md#record-{ref.id})" in body
-
-
 def test_reference_directory_preserves_support_and_source():
     guide = (MATERIALS / "material_sources.md").read_text(encoding="utf8")
     with (MATERIALS / "property_coverage.csv").open(encoding="utf8", newline="") as f:
@@ -479,66 +478,6 @@ def test_reference_directory_preserves_support_and_source():
         assert r["support_K"] in line
         assert r["origin"] in line and r["yield_definition"] in line
         assert f"[{r['source_id']}]({r['url']})" in line
-
-
-def test_property_directory_keeps_temperatures_and_basis(explorer):
-    gallery = explorer["gallery"]
-    guide = (MATERIALS / "profiles/properties.md").read_text(encoding="utf8")
-    profiles = {p["slug"]: p for p in gallery["profiles"]}
-    properties = {labels[0]: key for key, labels in gallery["units"].items()}
-    pairs = []
-    for section in guide.split("\n## ")[1:]:
-        heading, _, rows = section.partition("\n")
-        key = properties[heading]
-        unit = gallery["units"][key][2] or "dimensionless"
-        assert f"`{key}` · {unit}" in rows
-        for line in rows.splitlines():
-            if not line.startswith("| ") or "**[" not in line:
-                continue
-            _, value, detail, _ = (col.strip() for col in line.split("|"))
-            slug = re.match(r"\*\*\[.+?\]\(([\w-]+)\.md\)\*\*", detail)[1]
-            p = profiles[slug]
-            pairs.append((slug, key))
-            sample = p["samples"].get("298.15", {}).get(key)
-            if sample is None:
-                assert value == "—"
-                assert f"({slug}.md#temperature-plots)" in detail
-                t = min(
-                    (t for t, v in p["samples"].items() if key in v),
-                    key=lambda t: abs(float(t) - 298.15),
-                )
-                assert f"Preview at {float(t) - 273.15:g} °C" in detail
-                sample = p["samples"][t][key]
-            else:
-                if p["series"][sample[1]]["source"]["identifier"] == "lt-weiss":
-                    assert key == "eps_th" and value == "≈ 97.8"
-                    assert (
-                        sample[0] == pytest.approx(97.8) and "290 K reference" in detail
-                    )
-                else:
-                    assert float(value) == pytest.approx(sample[0], rel=5.01e-6, abs=0)
-                assert "Preview at" not in detail
-            series = p["series"][sample[1]]
-            assert ("**Proxy**" in detail) == bool(series["proxy"])
-            assert f"({slug}.md#s{sample[1] + 1:02d})" in detail
-    assert sorted(pairs) == sorted(
-        (slug, k) for slug, p in profiles.items() for k in p["properties"]
-    )
-
-
-def test_comparison_gaps_match_python(explorer):
-    gallery = explorer["gallery"]
-    grid = gallery["comparison_K"]
-    assert grid == sorted(set(grid))
-    assert gallery["default_K"] == 298.15 and 298.15 in grid
-    for p in gallery["profiles"]:
-        model = osl.get(p["name"])
-        samples = {float(t): set(row) for t, row in p["samples"].items()}
-        for t in grid:
-            assert set(model.available_properties(t)) == samples.get(t, set()), (
-                p["name"],
-                t,
-            )
 
 
 def test_every_fit_plot_matches_its_equation_and_respects_discontinuities(explorer):
@@ -569,21 +508,6 @@ def test_every_fit_plot_matches_its_equation_and_respects_discontinuities(explor
     assert (
         len(rendered) == 21 and sum(bool(g["breaks"]) for g in rendered.values()) == 7
     )
-    for p in explorer["gallery"]["profiles"]:
-        for s in p["series"]:
-            if s["method"] == "equation":
-                plot = rendered[s["material_ids"][0], s["key"]]
-                assert s["points"] == plot["points"] and s["breaks"] == plot["breaks"]
-            elif (
-                s["method"] == "handbook"
-                and s["source"]["identifier"] == "snp-718"
-                and s["key"] == "rho"
-            ):
-                (boundary,) = s["breaks"]
-                assert s["points"][boundary - 1][0] == 294
-                assert s["points"][boundary][0] == math.nextafter(294, math.inf)
-            else:
-                assert not s["breaks"]
 
 
 def test_explorer_links_to_all_profiles_without_opening_a_browser(
@@ -599,39 +523,10 @@ def test_explorer_links_to_all_profiles_without_opening_a_browser(
     assert digest == osl.verify_installation()["explorer_sha256"]
     assert sha256((MATERIALS / "explorer.html").read_bytes()).hexdigest() == digest
     assert osl.explore(open_browser=False) == path.as_uri()
-    for p in explorer["gallery"]["profiles"]:
-        url = osl.explore(p["name"], open_browser=False)
-        assert url == path.as_uri() + "#material/" + p["slug"]
+    for cid, slug in explorer["gallery"]["slugs"].items():
+        url = osl.explore(cid, open_browser=False)
+        assert url == path.as_uri() + "#material/" + slug
     assert not list(tmp_path.iterdir())
-
-
-def test_explorer_opens_bundled_references_by_family_and_record(explorer):
-    from urllib.parse import parse_qsl
-
-    def target(name):
-        url = urlsplit(osl.explore(name, open_browser=False))
-        assert url.scheme == "file" and url.fragment.startswith("data?")
-        return dict(parse_qsl(url.fragment[5:]))
-
-    for group in explorer["gallery"]["reference_only"]:
-        expected = {"family": group["family"], "kind": "reference"}
-        assert target(group["family"]) == expected
-        for record in group["records"]:
-            actual = target(record["id"])
-            if record["id"].lower() == group["family"].lower():
-                assert actual == expected
-            else:
-                assert actual == dict(expected, term=record["id"])
-            for alias in record["aliases"]:
-                assert target(alias) == actual
-    assert target("17-4") == target("17-4, H1150")
-    assert target("ofhc RRR 300")["term"] == "ofhc-rrr300"
-    assert target("OFHC RRR50")["term"] == "ofhc-rrr50"
-    assert target("Oxygen-free copper RRR 500")["term"] == "ofhc-rrr500"
-    assert target("cucrzr-lpbf-dat-zheng")["term"] == "cucrzr-lpbf-dat-zheng"
-    for name in ("Haynes", "OFHC RRR 999", "17-4?term=foo", "X", "316 AM"):
-        with pytest.raises(osl.MaterialUnavailableError):
-            osl.explore(name, open_browser=False)
 
 
 def test_explorer_open_resolves_aliases_and_never_accepts_arbitrary_urls(monkeypatch):
@@ -644,7 +539,7 @@ def test_explorer_open_resolves_aliases_and_never_accepts_arbitrary_urls(monkeyp
     monkeypatch.setattr("webbrowser.open", observe)
     url = osl.explore("3D printed 6061")
     assert launches == [(url, 2)]
-    assert url.startswith("file:") and url.endswith("explorer.html#material/6061-am")
+    assert url.startswith("file:") and url.endswith("explorer.html#AM?alloy=Al6061")
     with pytest.raises(osl.MaterialUnavailableError):
         osl.explore("https://example.org/?profile=6061")
     with pytest.raises(TypeError):
@@ -674,30 +569,76 @@ def test_changed_or_missing_offline_page_is_refused(tmp_path, monkeypatch):
         osl.verify_installation()
 
 
-def test_source_previews_match_individual_lookups(explorer):
-    gallery = explorer["gallery"]
-    total = others = 0
-    for profile in gallery["profiles"]:
-        m = osl.get(profile["name"])
-        for s in profile["series"]:
-            key = s["key"]
-            chosen = s["source"]["identifier"]
-            assert s["readings"].keys() <= profile["samples"].keys()
-            for t, rows in profile["samples"].items():
-                if key not in rows:
-                    assert t not in s["readings"]
-                    continue
-                if t not in s["readings"]:
-                    with pytest.raises(osl.NoEstimateError):
-                        m.estimate(key, float(t), source=chosen)
-                    continue
-                value, method, basis = s["readings"][t]
-                trace = m.estimate(
-                    key, float(t), units=gallery["units"][key][1], source=chosen
+def test_analysis_matrix_reports_joint_inputs_and_missing_contributions():
+    with (MATERIALS / "analysis_coverage.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        records = list(csv.DictReader(stream))
+    rows = {(r["condition_id"], r["analysis"]): r for r in records}
+    total = 0
+    for c in osl.conditions():
+        report = osl.get(c.id).check_coverage((80, 900), ["k"])
+        for k, a in report["analyses"].items():
+            r = rows[c.id, k]
+            assert r["condition_revision"] == report["revision"]
+            assert r["status"] == a["status"]
+            for field in ("required", "missing_properties", "model_inputs"):
+                assert r[field] == "|".join(a[field])
+            for key in (
+                "intervals_K",
+                "points_K",
+                "internal_gaps_K",
+                "missing_K",
+                "discontinuities_K",
+            ):
+                assert (
+                    json.loads(
+                        r[
+                            ("common_" if key in ("intervals_K", "points_K") else "")
+                            + key
+                        ]
+                    )
+                    == a[key]
                 )
-                assert list(trace.basis_K) == basis
-                assert value == pytest.approx(trace.value, rel=5.1e-9, abs=0)
-                assert method == trace.method and trace.series_number == s["number"] + 1
-                total += 1
-                others += rows[key][1] != s["number"]
-    assert (total, others) == (11001, 2176)
+            total += 1
+    assert len(rows) == len(records) == total
+
+
+def test_published_models_preserve_loading_and_limits_outside_temperature_matrix():
+    with (MATERIALS / "published_models.csv").open(
+        encoding="utf-8", newline=""
+    ) as stream:
+        rows = list(csv.DictReader(stream))
+    assert Counter(row["kind"] for row in rows) == {
+        "creep_rate_fit": 4,
+        "tensile_rate_fit": 4,
+        "tmf_fit": 1,
+    }
+    models = {
+        model.snapshot()["sha256"]: model.snapshot()
+        for c in osl.conditions()
+        for model in osl.get(c.id).published_models()
+    }
+    assert len(rows) == len(models) == len({r["model_sha256"] for r in rows})
+    for row in rows:
+        model = models[row["model_sha256"]]
+        pub = model["publication"]
+        assert row["code_version"] == osl.__version__
+        assert row["condition_id"] == model["condition_id"]
+        assert row["condition_revision"] == model["revision"]
+        assert row["source_sha256"] == pub["source_sha256"]
+        assert row["url"].startswith("https://ntrs.nasa.gov/")
+        assert row["rights"] and row["locator"] == pub["locator"]
+        assert row["design_allowable"] == "False"
+        assert json.loads(row["assumptions"]) == pub["assumptions"]
+        assert row["temperature_label"] == pub.get("temperature_label", "")
+        assert row["temperature_K"] == str(pub.get("temperature_K") or "")
+        assert row["frequency_Hz"] == str(pub.get("frequency_Hz") or "")
+        for key, field in (
+            ("cycle_temperatures_K", "temperature_range_K"),
+            ("cycle_range", "cycle_range"),
+            ("plastic_strain_amplitude_range", "plastic_strain_range"),
+            ("initial_stress_range_Pa", "stress_range_Pa"),
+            ("strain_rate_range_per_s", "rate_range_per_s"),
+        ):
+            assert json.loads(row[key]) == pub.get(field, [])

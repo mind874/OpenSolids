@@ -11,8 +11,8 @@ from collections import defaultdict
 from pathlib import Path
 
 import opensolids as osl
+from opensolids._conditions._identity import alloy_name
 from opensolids._explorer import slug
-from opensolids._profiles import ENTRIES
 from opensolids.providers._pack_io import data_lock
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,14 +48,13 @@ def identity(hit):
 
 
 def profile_sources():
-    """One row per source use, in selection order within a priority tier."""
-    for name in osl.profiles():
+    """One row per condition and source segment, including unlocated statements."""
+    for c in osl.conditions():
+        name = c.id
         data = osl.get(name).describe()
         for index, series in enumerate(data["series"], start=1):
             src = series["source"]
             method = series["method"]
-            # A singleton can have an ambient assumption in addition to its
-            # exact coordinate. Keep the two forms of support distinct.
             grid = series["temperatures"]
             interval = method not in ("point", "nominal")
             yield {
@@ -79,13 +78,15 @@ def profile_sources():
                 "table_temperatures_K": "|".join(map(str, grid))
                 if method in ("point", "linear", "secant")
                 else "",
-                "ambient_assumption": series["room"],
-                "ambient_lower_K": data["ambient_window_K"][0]
-                if series["room"]
-                else None,
-                "ambient_upper_K": data["ambient_window_K"][1]
-                if series["room"]
-                else None,
+                "basis": "|".join(dict.fromkeys(series["input_basis"])),
+                "numerical_hash": series["numerical_hash"],
+                "dataset_hash": series["dataset_hash"],
+                "doi": series["doi"],
+                "citation": series["citation"],
+                "source_sha256": series["source_sha256"],
+                "source_hash_basis": series["source_hash_basis"],
+                "license_notes": series["rights"],
+                "terms_url": series["rights_url"],
                 "reference_K": series["reference_K"],
                 "breakpoints_K": "|".join(map(str, series["breakpoints_K"])),
                 "source_url": src["url"],
@@ -271,14 +272,13 @@ def inventory():
         ]
     )
     for family, rows in sorted(entries.items()):
-        profiles = [
-            f"[{e.name}](profiles/{slug(e.name)}.md)"
-            for e in ENTRIES
-            if e.family == family
-        ]
+        grade = alloy_name(family)
+        profiles = (
+            [f"[{grade}](profiles/{slug(grade)}.md)"] if osl.conditions(grade) else []
+        )
         nav = ["[↑ All families](#reference-properties-by-material)"]
         if profiles:
-            nav.append("Estimate profiles — " + " · ".join(profiles))
+            nav.append("Material conditions · " + " · ".join(profiles))
         text.extend(
             [
                 f"## {family}",

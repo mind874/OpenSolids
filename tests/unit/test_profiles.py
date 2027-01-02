@@ -11,6 +11,7 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
+# Keep the retired recipe behavior under direct regression tests for migration.
 import opensolids as osl
 from opensolids import _profiles as library
 from opensolids import registry
@@ -51,28 +52,28 @@ Q = UREG.Quantity
     ],
 )
 def test_lookup_aliases(request_name, expected):
-    assert osl.get(request_name) is osl.get(expected)
-    assert osl.get(request_name).name == expected
+    assert library.get(request_name) is library.get(expected)
+    assert library.get(request_name).name == expected
 
 
 def test_inventory_and_route_do_not_modify_reference_registry():
     before = osl.list_material_ids()
-    additive = osl.profiles(process="AM")
-    stock = osl.profiles(process="machined")
+    additive = library.profiles(process="AM")
+    stock = library.profiles(process="machined")
     assert set(additive).isdisjoint(stock)
-    assert sorted(additive + stock) == sorted(osl.profiles())
+    assert sorted(additive + stock) == sorted(library.profiles())
     assert len(additive) == 18 and len(stock) == 9
     for p in library.ENTRIES:
-        item = osl.get(p.name)
-        assert isinstance(item, osl.Profile)
+        item = library.get(p.name)
+        assert isinstance(item, library.Profile)
         assert item.process == p.process
-        assert all(osl.get(alias, process=p.process) == item for alias in p.aliases)
+        assert all(library.get(alias, process=p.process) == item for alias in p.aliases)
         assert item.revision == _revisions.REVISIONS[p.name]
         assert "estimate" in repr(item)
         assert item.describe()["purpose"] == "estimate"
-    assert osl.get("6061", process="additive").name == "6061 AM"
-    assert osl.get("316L").name == "SS316L"
-    assert osl.get("IN718", process="machined").name == "Inconel 718"
+    assert library.get("6061", process="additive").name == "6061 AM"
+    assert library.get("316L").name == "SS316L"
+    assert library.get("IN718", process="machined").name == "Inconel 718"
     assert osl.list_material_ids() == before
     for name in ("6061 AM", "316L AM", "6061-T6511", "CuCrZr", "IN718"):
         with pytest.raises(osl.MaterialUnavailableError):
@@ -82,23 +83,23 @@ def test_inventory_and_route_do_not_modify_reference_registry():
 def test_ambiguous_unknown_and_conflicting_filters():
     for name in ("T6511", "T6"):
         with pytest.raises(osl.AmbiguousMaterialError, match="Specify the alloy"):
-            osl.get(name)
+            library.get(name)
     for name in ("GRCop", "GRCop AM", "AM GRCop"):
         with pytest.raises(osl.AmbiguousMaterialError, match="GRCop-42 or GRCop-84"):
-            osl.get(name)
+            library.get(name)
     for name in ("17-4", "15-5, H1150"):
         with pytest.raises(osl.MaterialUnavailableError, match="search"):
-            osl.get(name)
+            library.get(name)
         assert osl.search(name)
     for name in ("-316", "AM -316L", "3-16L", "c1 01", "606-1", "6061 T6-511"):
         with pytest.raises(ValueError, match="numeric material"):
-            osl.get(name)
+            library.get(name)
     with pytest.raises(ValueError, match="process"):
-        osl.get("6061", process="casting")
+        library.get("6061", process="casting")
     with pytest.raises(TypeError):
-        osl.get(6061)
+        library.get(6061)
     with pytest.raises(TypeError):
-        osl.get("  ")
+        library.get("  ")
     for name, route in (
         ("316", "AM"),
         ("316L AM", "stock"),
@@ -110,12 +111,12 @@ def test_ambiguous_unknown_and_conflicting_filters():
         ("Al6061-T6511", "AM"),
     ):
         with pytest.raises(osl.MaterialUnavailableError) as error:
-            osl.get(name, process=route)
-        assert set(error.value.candidates) == set(osl.profiles(process=route))
+            library.get(name, process=route)
+        assert set(error.value.candidates) == set(library.profiles(process=route))
 
 
 def test_plain_6061_identifies_each_donor_and_never_imports_ram2():
-    am = osl.get("6061 AM")
+    am = library.get("6061 AM")
     nominal = am.at()
     assert "alpha" not in nominal and "sigma_y" not in nominal
     density = nominal["rho"]
@@ -149,10 +150,10 @@ def test_plain_6061_identifies_each_donor_and_never_imports_ram2():
     assert mean.reference_K == 293.15 and mean.value == pytest.approx(23.6e-6)
     assert (
         nist.source.identifier
-        == osl.get("6061-T6").estimate("k", 300).source.identifier
+        == library.get("6061-T6").estimate("k", 300).source.identifier
     )
-    assert not osl.get("6061-T6").estimate("k", 300).proxy
-    t6511 = osl.get("6061-T6511")
+    assert not library.get("6061-T6").estimate("k", 300).proxy
+    t6511 = library.get("6061-T6511")
     assert t6511.estimate("E", units="GPa").value == pytest.approx(66.8)
     assert t6511.estimate("E").origin == "compression"
     assert t6511.estimate("k", 300).proxy
@@ -162,10 +163,10 @@ def test_plain_6061_identifies_each_donor_and_never_imports_ram2():
 
 
 def test_ram2_conditions_never_leak_into_one_another():
-    ram = osl.get("RAM2")
-    hip = osl.get("RAM2 HIP T62")
-    t6 = osl.get("RAM2 T6")
-    bare = osl.get("RAM2 as built")
+    ram = library.get("RAM2")
+    hip = library.get("RAM2 HIP T62")
+    t6 = library.get("RAM2 T6")
+    bare = library.get("RAM2 as built")
     assert hip.k() == 188 and hip.cp() == pytest.approx(1050)
     assert hip.diffusivity() == pytest.approx(66.2e-6)
     assert hip.k(Q(180, "degC")) == 218
@@ -213,7 +214,7 @@ def test_ram2_conditions_never_leak_into_one_another():
     [("RAM2", 76.12, -0.00475), ("AlSi10Mg", 73.52, -0.00407)],
 )
 def test_printed_cryogenic_observations_are_points_only(name, young, strain):
-    m = osl.get(name)
+    m = library.get(name)
     e = m.estimate("E", 20, units="GPa")
     assert e.value == pytest.approx(young) and len(set(e.row_ids)) == 5
     assert e.source.route == "unknown" and e.proxy and e.method == "point"
@@ -234,14 +235,14 @@ def test_printed_cryogenic_observations_are_points_only(name, young, strain):
 
 
 def test_718_printed_priority_overlap_and_unresolved_boundary():
-    m = osl.get("718 AM")
+    m = library.get("718 AM")
     assert m.estimate("eps_th", 293).source.identifier == "lt-weiss"
     for trace in (
         m.estimate("eps_th", 293, source="nist-cryo-src:inconel-718"),
-        osl.get("UNS N07718").estimate("k", 100),
+        library.get("UNS N07718").estimate("k", 100),
     ):
         assert "N07718" in trace.source.notes and "N107718" in trace.source.notes
-    single = osl.get("IN718 as-deposited")
+    single = library.get("IN718 as-deposited")
     before = m.estimate("k", math.nextafter(323.15, 0))
     first = m.estimate("k", Q(50, "degC"))
     assert before.material_ids == ("in718-lpbf-bhandari",)
@@ -267,8 +268,10 @@ def test_718_printed_priority_overlap_and_unresolved_boundary():
 
 
 def test_cucrzr_physical_inputs_keep_methods_and_temperature_grids():
-    m = osl.get("CuCrZr AM")
-    assert m.k() == 271.2 and m.diffusivity(units="mm^2/s") == pytest.approx(99)
+    m = library.get("CuCrZr AM")
+    assert m.k() == 271.2
+    with pytest.warns(osl.EstimateWarning, match="chart"):
+        assert m.diffusivity(units="mm^2/s") == pytest.approx(99)
     assert m.estimate("cp").source.identifier == "aurubis-c18150"
     assert m.estimate("cp", 310).source.identifier == "ferraiuolo-c18150"
     assert m.estimate("k", 600).source.identifier == "curated-public-src:bhandari"
@@ -287,14 +290,14 @@ def test_cucrzr_physical_inputs_keep_methods_and_temperature_grids():
         m.nu(298.15)
     with pytest.raises(osl.NoEstimateError):
         m.estimate("E", math.nextafter(900, math.inf))
-    stock = osl.get("C18150")
+    stock = library.get("C18150")
     assert stock.estimate("k").value == 323
     assert stock.estimate("k", 600).value == 290 and stock.estimate("k", 600).proxy
 
 
 @pytest.mark.parametrize(("grade", "count", "samples"), [(42, 7, 4), (84, 2, 2)])
 def test_grcop_fixed_panels_and_local_slope_holds(grade, count, samples):
-    m = osl.get(f"GRCop{grade}")
+    m = library.get(f"GRCop{grade}")
     a = m.estimate("k")
     assert len(a.material_ids) == count == len(a.row_ids)
     assert a.origin == "reference_mean" and not a.proxy
@@ -323,8 +326,8 @@ def test_grcop_fixed_panels_and_local_slope_holds(grade, count, samples):
 
 
 def test_copper_codes_and_units_are_independent():
-    pure = osl.get("C101")
-    etp = osl.get("C110")
+    pure = library.get("C101")
+    etp = library.get("C110")
     for m, lbs in [(pure, 0.323), (etp, 0.322)]:
         assert m.estimate("k", 293.15).source.material == m.name
         assert m.k(293.15) == pytest.approx(
@@ -390,7 +393,7 @@ def test_copper_codes_and_units_are_independent():
 
 
 def test_316_bar_preserves_exact_fahrenheit_knots_and_boundaries():
-    m = osl.get("SS316")
+    m = library.get("SS316")
     data = osl.observations.steel()
     for observation in data.find(condition_id="ss-nasa-3a", property="k"):
         f = int(observation.original["temperature"])
@@ -427,8 +430,8 @@ def test_316_bar_preserves_exact_fahrenheit_knots_and_boundaries():
 
 
 def test_low_carbon_and_am_do_not_collapse_into_type_316():
-    stock = osl.get("316L")
-    printed = osl.get("stainless steel 316L AM")
+    stock = library.get("316L")
+    printed = library.get("stainless steel 316L AM")
     for m in (stock, printed):
         assert all(s.source.material == "SS316L" for s in m._series)
         assert "eps_th" not in m.available_properties()
@@ -454,7 +457,7 @@ def test_low_carbon_and_am_do_not_collapse_into_type_316():
 
 
 def test_625_and_alsi_averages_and_interpolation_flags():
-    inc = osl.get("IN625 AM")
+    inc = library.get("IN625 AM")
     young = inc.estimate("E", units="GPa")
     assert len(set(young.row_ids)) == 12 and young.value == pytest.approx(149.451875)
     assert (
@@ -462,7 +465,7 @@ def test_625_and_alsi_averages_and_interpolation_flags():
         and young.origin == "observation_mean"
     )
     assert inc.estimate("E", 310).proxy and not inc.estimate("k", 310).proxy
-    alsi = osl.get("AlSi10Mg")
+    alsi = library.get("AlSi10Mg")
     assert alsi.estimate("k").value == 100 and alsi.estimate("k").method == "nominal"
     assert alsi.estimate("k", 330).source.identifier == "wu-alsi10mg"
     assert alsi.estimate("k", 373.15).input_basis == ("digitized",)
@@ -477,7 +480,7 @@ def test_625_and_alsi_averages_and_interpolation_flags():
 
 
 def test_room_assumption_is_bounded_and_always_explained():
-    m = osl.get("RAM2 T6")
+    m = library.get("RAM2 T6")
     for temperature in [293.15, Q(30, "degC"), Q(68, "degF"), Q(86, "degF")]:
         trace = m.estimate("k", temperature)
         assert trace.method == "nominal" and trace.basis_K == () and trace.value == 162
@@ -490,14 +493,14 @@ def test_room_assumption_is_bounded_and_always_explained():
         with pytest.raises(osl.NoEstimateError):
             m.k(temperature)
         assert m.at(temperature) == {}
-    c110 = osl.get("C110")
+    c110 = library.get("C110")
     assert c110.estimate("cp", 298.15).basis_K == (293.15,)
     assert c110.estimate("cp", 298.15).method == "ambient"
     assert c110.estimate("cp", 293.15).method == "point"
 
 
 def test_array_shape_units_source_switch_and_unsupported_part():
-    m = osl.get("718 AM")
+    m = library.get("718 AM")
     samples = [[298.15, 323.15, 398.15], [573.15, 298.15, 573.15]]
     with pytest.warns(osl.EstimateWarning, match="source changes") as warns:
         result = m.k(samples)
@@ -513,12 +516,12 @@ def test_array_shape_units_source_switch_and_unsupported_part():
     with pytest.raises(ValueError):
         result.setflags(write=True)
     with pytest.warns(osl.EstimateWarning, match="proxy"):
-        values = osl.get("6061 AM").E(Q([20, 100, 200], "degC"), units="GPa")
+        values = library.get("6061 AM").E(Q([20, 100, 200], "degC"), units="GPa")
     np.testing.assert_allclose(values[1:], [60.8, 54.4])
     with pytest.warns(osl.EstimateWarning, match="room-temperature"):
-        osl.get("RAM2 T6").k()
+        library.get("RAM2 T6").k()
     with pytest.warns(osl.EstimateWarning, match="simulation"):
-        osl.get("6061-T6").cp(450)
+        library.get("6061-T6").cp(450)
     with pytest.raises(osl.NoEstimateError, match=r"\(1, 0\)"):
         m.k([[375, 555], [5000, 301]])
     with pytest.raises(ValueError, match="one temperature"):
@@ -552,7 +555,7 @@ def test_array_shape_units_source_switch_and_unsupported_part():
     ],
 )
 def test_invalid_temperatures_are_never_coerced_or_treated_as_gaps(bad):
-    m = osl.get("6061 AM")
+    m = library.get("6061 AM")
     for call in (m.at, m.k):
         with pytest.raises(ValueError) as err:
             call(bad)
@@ -561,14 +564,14 @@ def test_invalid_temperatures_are_never_coerced_or_treated_as_gaps(bad):
 
 @pytest.mark.parametrize("units", ["", " ", "K", "s", "2*W/(m*K)", True, []])
 def test_invalid_units_rejected_on_equation_and_linear_table(units):
-    m = osl.get("6061 AM")
+    m = library.get("6061 AM")
     for t in (298.15, 320):
         with pytest.raises(ValueError):
             m.estimate("k", t, units=units)
 
 
 def test_handles_and_traces_are_immutable_and_json_is_detached():
-    p = osl.get("6061 AM")
+    p = library.get("6061 AM")
     original = p.at()["k"]
     for obj, field in [(p, "name"), (original, "value"), (original.source, "route")]:
         with pytest.raises(FrozenInstanceError):
@@ -594,7 +597,7 @@ def test_handles_and_traces_are_immutable_and_json_is_detached():
 def test_cached_handles_respect_withdrawals_without_silent_substitution(monkeypatch):
     reg = registry.bundled_registry()
     monkeypatch.setattr(registry, "_DEFAULT_REGISTRY", reg)
-    m = osl.get("IN718 AM")
+    m = library.get("IN718 AM")
     assert m.k(400) > 0
     reg.withdraw("in718-lpbf-as-deposited", reason="external review")
     for action in (
@@ -606,11 +609,11 @@ def test_cached_handles_respect_withdrawals_without_silent_substitution(monkeypa
         with pytest.raises(osl.WithdrawnError):
             action()
     assert m.k(298.15) > 0
-    assert osl.verify_installation()["profiles"][m.name] == m.revision
+    assert osl.verify_installation()["historical_profiles"][m.name] == m.revision
 
 
 def test_invalid_series_and_review_changes_fail_closed(monkeypatch):
-    m = osl.get("6061 AM")
+    m = library.get("6061 AM")
     s = m._series[0]
     for changes in (
         {"temperatures": (295, 295), "values": (1, 2)},
@@ -636,10 +639,10 @@ def test_invalid_series_and_review_changes_fail_closed(monkeypatch):
             library._build(
                 replace(library._NAMES["6061 AM"], recipe=lambda s=series: (s,))
             )
-    wrong = osl.get("6061-T6511")._series[0]
+    wrong = library.get("6061-T6511")._series[0]
     with pytest.raises(osl.DataIntegrityError, match="Cross-grade"):
         library._build(replace(library._NAMES["6061-T6"], recipe=lambda: (wrong,)))
-    strength = next(s for s in osl.get("AlSi10Mg")._series if s.key == "sigma_y")
+    strength = next(s for s in library.get("AlSi10Mg")._series if s.key == "sigma_y")
     with pytest.raises(osl.DataIntegrityError):
         proxy("Other treatment", strength)
     with pytest.raises(osl.DataIntegrityError):
@@ -661,8 +664,8 @@ def test_invalid_series_and_review_changes_fail_closed(monkeypatch):
 def test_every_profile_snapshots_all_knots_and_numeric_methods_agree():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", osl.EstimateWarning)
-        for name in osl.profiles():
-            m = osl.get(name)
+        for name in library.profiles():
+            m = library.get(name)
             for k in m.available_properties():
                 ts = sorted(
                     {t for s in m._series if s.key == k for t in s.temperatures}
@@ -697,22 +700,44 @@ def test_preliminary_cli_is_machine_readable(capsys):
     assert data("profiles", "--process", "AM") == osl.profiles(process="AM")
     item = data(
         "get",
-        "6061",
+        "CuCrZr",
         "--process",
-        "AM",
+        "LPBF",
+        "--condition",
+        "direct_aged",
+        "--source",
+        "lt-kim",
         "--temperature",
-        "25",
+        "-196.15",
         "--temperature-unit",
         "degC",
     )
-    assert item["profile"] == "6061 AM" and item["purpose"] == "estimate"
-    assert item["temperature_K"] == 298.15 and item["properties"]["k"]["proxy"]
-    assert "alpha_mean" in item["unavailable"]
-    trace = data("get", "RAM2", "--property", "E", "--units", "GPa")
-    assert trace["value"] == 73 and trace["method"] == "nominal"
-    assert trace["source"]["identifier"] == "rosito-ram2"
-    assert data("get", "6061-T6", "--describe")["series"][0]["output_unit"] == "W/(m*K)"
-    assert data("get", "6061-T6511", "--temperature", "2045")["properties"] == {}
+    assert (
+        item["condition_id"] == "obs:lt-cucrzr-lpbf-da"
+        and item["purpose"] == "estimate"
+    )
+    assert item["temperature_K"] == 77 and not item["properties"]["k"]["proxy"]
+    assert set(item["properties"]) == {"sigma_uts", "sigma_y", "k"}
+    trace = data(
+        "get",
+        "obs:aa-adams-ram-zx",
+        "--property",
+        "E",
+        "--temperature",
+        "20",
+        "--units",
+        "GPa",
+    )
+    assert trace["value"] == pytest.approx(77.82) and trace["method"] == "point"
+    assert trace["source"]["identifier"] == "aa-adams"
+    assert (
+        data("get", "ref:al-6061-t6", "--describe")["series"][0]["output_unit"] == "Pa"
+    )
+    assert (
+        data("get", "study:hydro19-6061-t6511", "--temperature", "2045")["properties"]
+        == {}
+    )
+    assert data("migration", "6061 AM")["legacy_profile"] == "6061 AM"
 
 
 @pytest.mark.parametrize(
@@ -727,7 +752,7 @@ def test_preliminary_cli_is_machine_readable(capsys):
         ["get", "RAM2", "--property", "k", "--temperature", "900"],
         ["get", "6061", "--describe", "--property", "k"],
         ["get", "6061", "--units", "GPa"],
-        ["profiles", "--process", "forged"],
+        ["profiles", "--process", "unknown route"],
     ],
 )
 def test_cli_reports_structured_errors(args, capsys):
@@ -738,12 +763,12 @@ def test_cli_reports_structured_errors(args, capsys):
 
 
 def test_trace_retains_profile_selection_and_actual_inputs():
-    part = osl.get("Al 6061 RAM 2 HIP + T62")
+    part = library.get("Al 6061 RAM 2 HIP + T62")
     assert part.variant_of == "A6061-RAM2"
     assert part.family == "Al6061-modified"
-    assert part is osl.get("RAM2 HIP T62", process="additive manufacturing")
-    for name in osl.profiles():
-        item = osl.get(name)
+    assert part is library.get("RAM2 HIP T62", process="additive manufacturing")
+    for name in library.profiles():
+        item = library.get(name)
         doc = item.describe()
         assert doc["family"] == item.family and doc["process"] == item.process
         assert doc["properties"] == item.available_properties()
@@ -767,27 +792,27 @@ def test_trace_retains_profile_selection_and_actual_inputs():
 
 
 def test_records_follow_each_interpolation_endpoint_and_guard_revisions():
-    hot = osl.get("GRCop-42").estimate("k", 500)
+    hot = library.get("GRCop-42").estimate("k", 500)
     rows = hot.records()
     assert len(rows) == 14
     assert [r.row_ids[0] for r in rows] == list(hot.row_ids)
     for t, value in zip(hot.basis_K, hot.input_values, strict=True):
         group = [r.value for r in rows if r.temperature_K == t]
         assert len(group) == 7 and math.fsum(group) / len(group) == pytest.approx(value)
-    cp = osl.get("CuCrZr AM").estimate("cp", 473.15)
+    cp = library.get("CuCrZr AM").estimate("cp", 473.15)
     assert cp.input_unit == "J/(g*K)" and cp.units == "J/(kg*K)"
     observations = cp.records()
     assert tuple(row.basis for row in observations) == cp.input_basis
     assert tuple(row.value for row in observations) == cp.input_values
     assert all(not row.held for row in observations)
-    assert osl.get("6061 AM").estimate("k", 280).records() == ()
+    assert library.get("6061 AM").estimate("k", 280).records() == ()
     for trace in (cp, hot):
         with pytest.raises(osl.DataIntegrityError):
             replace(trace, revision="a" * 64).records()
 
 
 def test_316_tensile_compilation_uses_original_imperial_column_and_grid():
-    m = osl.get("316")
+    m = library.get("316")
     psi = Fraction("0.45359237") * Fraction("9.80665") / Fraction("0.0254") ** 2
     for f, mpsi in [(75, "28.3"), (400, "26.9"), (1100, "22.2"), (1500, "19.1")]:
         trace = m.estimate("E", Q(f, "degF"))
@@ -818,7 +843,7 @@ def test_316_tensile_compilation_uses_original_imperial_column_and_grid():
     ],
 )
 def test_annealed_expansion_uses_distinct_alloy_rows(name, designation, borrowed):
-    m = osl.get(name)
+    m = library.get(name)
     for deg, value in [(100, 16), (200, 16.5), (300, 17), (500, 18)]:
         r = m.estimate("alpha_mean", Q(deg, "degC"), units="ppm/K")
         assert r.reference_K == 293.15 and r.value == pytest.approx(value)
@@ -830,7 +855,7 @@ def test_annealed_expansion_uses_distinct_alloy_rows(name, designation, borrowed
 
 
 def test_lock_an_estimate_to_one_dataset_without_silent_substitution():
-    p = osl.get("6061 AM")
+    p = library.get("6061 AM")
     default = p.estimate("k", 300)
     other = p.estimate("k", 300, source="rong-6061")
     assert default.source.identifier == "nist-cryo-src:aluminum-6061-t6"
@@ -856,8 +881,8 @@ def test_lock_an_estimate_to_one_dataset_without_silent_substitution():
 
 def test_source_constraint_works_for_every_series_and_property():
     seen = 0
-    for name in osl.profiles():
-        m = osl.get(name)
+    for name in library.profiles():
+        m = library.get(name)
         for number, s in enumerate(m._series, 1):
             selector = s.source.identifier
             at = s.temperatures[0] if s.temperatures else 298.15
@@ -883,7 +908,7 @@ def test_source_constraint_works_for_every_series_and_property():
     ),
 )
 def test_profile_preserves_nist_branch_neighbors(metal, mid, key, unit, magnitude, cut):
-    profile = osl.get(metal)
+    profile = library.get(metal)
     s = next(s for s in profile._series if s.key == key and s.material_ids == (mid,))
     assert s.breakpoints_K == (cut,)
     temperatures = UREG.Quantity(

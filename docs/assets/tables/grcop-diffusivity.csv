@@ -1,41 +1,41 @@
-profile,T_C,T_K,condition_id,table_row,basis,input_mm2_s,profile_mean_mm2_s,chart_allowance_mm2_s,row_id,source,locator,version
-GRCop-42 AM,25,298.15,tm-lpbf-42-6,,digitized,97.0,100.03333333333335,0.4,1715318a80b939f46a591297,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 25 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,25,298.15,tm-lpbf-42-7,,digitized,102.2,100.03333333333335,0.4,1f3ff847dd6b02d536c8b939,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 25 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,25,298.15,tm-lpbf-42-8,,digitized,100.9,100.03333333333335,0.4,0f7c149076d2a24f597995ee,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 25 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,100,373.15,tm-lpbf-42-6,,digitized,94.0,97.16666666666667,0.4,7f08305ed03a07773436ca96,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 100 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,100,373.15,tm-lpbf-42-7,,digitized,99.5,97.16666666666667,0.4,994c6f002767d88201dfe81e,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 100 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,100,373.15,tm-lpbf-42-8,,digitized,98.0,97.16666666666667,0.4,de17f57d41fa9a013522eb25,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 100 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,200,473.15,tm-lpbf-42-6,,digitized,90.9,94.16666666666667,0.4,c07bae16e80bacbb714bd604,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 200 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,200,473.15,tm-lpbf-42-7,,digitized,96.7,94.16666666666667,0.4,f30ca91e181b72de1460ae24,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 200 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,200,473.15,tm-lpbf-42-8,,digitized,94.9,94.16666666666667,0.4,b68ed727692000c116d42fe6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 200 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,300,573.15,tm-lpbf-42-6,,digitized,87.9,91.33333333333333,0.4,84f9f1316ce1ad8b277ac785,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 300 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,300,573.15,tm-lpbf-42-7,,digitized,94.0,91.33333333333333,0.4,1ec84155a1c7a1240ba95840,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 300 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,300,573.15,tm-lpbf-42-8,,digitized,92.1,91.33333333333333,0.4,b88beaf152af0cbe9b145aa1,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 300 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,400,673.15,tm-lpbf-42-6,,digitized,85.5,88.76666666666667,0.4,edb49a3ceeec91160cf5370f,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 400 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,400,673.15,tm-lpbf-42-7,,digitized,91.4,88.76666666666667,0.4,a6932f2c502acca086a08ce2,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 400 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,400,673.15,tm-lpbf-42-8,,digitized,89.4,88.76666666666667,0.4,af927ab5ff48fc91617cb1fe,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 400 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,500,773.15,tm-lpbf-42-6,,digitized,83.0,86.2,0.4,fd1bf0c9c8174d84566ee278,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 500 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,500,773.15,tm-lpbf-42-7,,digitized,88.9,86.2,0.4,eade54e3e09391e390e8c72b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 500 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,500,773.15,tm-lpbf-42-8,,digitized,86.7,86.2,0.4,64579a128a5b0796fa4109b8,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 500 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,600,873.15,tm-lpbf-42-6,,digitized,79.8,83.23333333333333,0.4,aca8249e132eb93bae0be385,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 600 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,600,873.15,tm-lpbf-42-7,,digitized,86.1,83.23333333333333,0.4,853e6fe4038d64f5481abeb3,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 600 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,600,873.15,tm-lpbf-42-8,,digitized,83.8,83.23333333333333,0.4,f99d9bb3296b00258868581d,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 600 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,700,973.15,tm-lpbf-42-6,,digitized,76.1,79.3,0.4,9c394a2dc183cab33a44c5f9,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 700 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,700,973.15,tm-lpbf-42-7,,digitized,82.0,79.3,0.4,fded82adf3ac6068784e99e6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 700 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-42 AM,700,973.15,tm-lpbf-42-8,,digitized,79.8,79.3,0.4,3726daca9b6749946d21b42d,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 700 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,25,298.15,tm-lpbf-84-1,,digitized,93.2,90.6,0.4,0c3aa1bdf55ce94528d9ad71,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 25 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,25,298.15,tm-lpbf-84-2,,digitized,88.0,90.6,0.4,c72d423b1e255a109b9cfa7b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 25 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,100,373.15,tm-lpbf-84-1,,digitized,90.0,87.55,0.4,ad805ac6853748aadf5ee67b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 100 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,100,373.15,tm-lpbf-84-2,,digitized,85.1,87.55,0.4,4baa0ecec440b18a0a4e43f5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 100 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,200,473.15,tm-lpbf-84-1,,digitized,87.2,84.9,0.4,5b3909adfab4c2924d4122ac,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 200 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,200,473.15,tm-lpbf-84-2,,digitized,82.6,84.9,0.4,756aa9b220568f3e80bd2af0,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 200 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,300,573.15,tm-lpbf-84-1,,digitized,84.7,82.55000000000001,0.4,b0c312dc02b148a44f94864a,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 300 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,300,573.15,tm-lpbf-84-2,,digitized,80.4,82.55000000000001,0.4,a9bd7c81adeced00cb553fd3,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 300 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,400,673.15,tm-lpbf-84-1,,digitized,82.3,80.19999999999999,0.4,6781a0a191ced67465c2edc1,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 400 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,400,673.15,tm-lpbf-84-2,,digitized,78.1,80.19999999999999,0.4,bc659846e60d3cf3ff55f0bb,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 400 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,500,773.15,tm-lpbf-84-1,,digitized,80.1,78.05,0.4,900bd9d6dc23abd8ee7e0de5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 500 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,500,773.15,tm-lpbf-84-2,,digitized,76.0,78.05,0.4,42b1218ee301423e8201e5b5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 500 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,600,873.15,tm-lpbf-84-1,,digitized,77.2,75.25,0.4,2348407d984fed2d7a0c3792,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 600 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,600,873.15,tm-lpbf-84-2,,digitized,73.3,75.25,0.4,277c22e3280673fe4cc3d4d6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 600 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,700,973.15,tm-lpbf-84-1,,digitized,73.2,71.45,0.4,7b6c40eb4c71e62ecb3c10f4,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 700 °C. Table 1 and §§2.3–2.4.",0.8.0
-GRCop-84 AM,700,973.15,tm-lpbf-84-2,,digitized,69.7,71.45,0.4,cf0d271ac74d7e2fb538f457,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 700 °C. Table 1 and §§2.3–2.4.",0.8.0
+profile,T_C,T_K,condition_id,table_row,basis,input_mm2_s,profile_value_mm2_s,chart_allowance_mm2_s,row_id,source,locator,version
+obs:tm-lpbf-42-6,25,298.15,tm-lpbf-42-6,,digitized,97.0,97.0,0.4,1715318a80b939f46a591297,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 25 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,100,373.15,tm-lpbf-42-6,,digitized,94.0,94.0,0.4,7f08305ed03a07773436ca96,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 100 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,200,473.15,tm-lpbf-42-6,,digitized,90.9,90.9,0.4,c07bae16e80bacbb714bd604,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 200 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,300,573.15,tm-lpbf-42-6,,digitized,87.9,87.9,0.4,84f9f1316ce1ad8b277ac785,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 300 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,400,673.15,tm-lpbf-42-6,,digitized,85.5,85.5,0.4,edb49a3ceeec91160cf5370f,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 400 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,500,773.15,tm-lpbf-42-6,,digitized,83.0,83.0,0.4,fd1bf0c9c8174d84566ee278,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 500 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,600,873.15,tm-lpbf-42-6,,digitized,79.8,79.8,0.4,aca8249e132eb93bae0be385,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 600 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-6,700,973.15,tm-lpbf-42-6,,digitized,76.1,76.1,0.4,9c394a2dc183cab33a44c5f9,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-6, 700 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,25,298.15,tm-lpbf-42-7,,digitized,102.2,102.2,0.4,1f3ff847dd6b02d536c8b939,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 25 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,100,373.15,tm-lpbf-42-7,,digitized,99.5,99.5,0.4,994c6f002767d88201dfe81e,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 100 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,200,473.15,tm-lpbf-42-7,,digitized,96.7,96.7,0.4,f30ca91e181b72de1460ae24,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 200 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,300,573.15,tm-lpbf-42-7,,digitized,94.0,94.0,0.4,1ec84155a1c7a1240ba95840,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 300 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,400,673.15,tm-lpbf-42-7,,digitized,91.4,91.4,0.4,a6932f2c502acca086a08ce2,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 400 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,500,773.15,tm-lpbf-42-7,,digitized,88.9,88.9,0.4,eade54e3e09391e390e8c72b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 500 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,600,873.15,tm-lpbf-42-7,,digitized,86.1,86.1,0.4,853e6fe4038d64f5481abeb3,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 600 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-7,700,973.15,tm-lpbf-42-7,,digitized,82.0,82.0,0.4,fded82adf3ac6068784e99e6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-7, 700 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,25,298.15,tm-lpbf-42-8,,digitized,100.9,100.9,0.4,0f7c149076d2a24f597995ee,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 25 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,100,373.15,tm-lpbf-42-8,,digitized,98.0,98.0,0.4,de17f57d41fa9a013522eb25,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 100 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,200,473.15,tm-lpbf-42-8,,digitized,94.9,94.9,0.4,b68ed727692000c116d42fe6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 200 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,300,573.15,tm-lpbf-42-8,,digitized,92.1,92.1,0.4,b88beaf152af0cbe9b145aa1,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 300 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,400,673.15,tm-lpbf-42-8,,digitized,89.4,89.4,0.4,af927ab5ff48fc91617cb1fe,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 400 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,500,773.15,tm-lpbf-42-8,,digitized,86.7,86.7,0.4,64579a128a5b0796fa4109b8,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 500 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,600,873.15,tm-lpbf-42-8,,digitized,83.8,83.8,0.4,f99d9bb3296b00258868581d,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 600 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-42-8,700,973.15,tm-lpbf-42-8,,digitized,79.8,79.8,0.4,3726daca9b6749946d21b42d,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3a, GRCop-42-8, 700 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,25,298.15,tm-lpbf-84-1,,digitized,93.2,93.2,0.4,0c3aa1bdf55ce94528d9ad71,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 25 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,100,373.15,tm-lpbf-84-1,,digitized,90.0,90.0,0.4,ad805ac6853748aadf5ee67b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 100 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,200,473.15,tm-lpbf-84-1,,digitized,87.2,87.2,0.4,5b3909adfab4c2924d4122ac,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 200 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,300,573.15,tm-lpbf-84-1,,digitized,84.7,84.7,0.4,b0c312dc02b148a44f94864a,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 300 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,400,673.15,tm-lpbf-84-1,,digitized,82.3,82.3,0.4,6781a0a191ced67465c2edc1,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 400 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,500,773.15,tm-lpbf-84-1,,digitized,80.1,80.1,0.4,900bd9d6dc23abd8ee7e0de5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 500 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,600,873.15,tm-lpbf-84-1,,digitized,77.2,77.2,0.4,2348407d984fed2d7a0c3792,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 600 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-1,700,973.15,tm-lpbf-84-1,,digitized,73.2,73.2,0.4,7b6c40eb4c71e62ecb3c10f4,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-1, 700 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,25,298.15,tm-lpbf-84-2,,digitized,88.0,88.0,0.4,c72d423b1e255a109b9cfa7b,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 25 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,100,373.15,tm-lpbf-84-2,,digitized,85.1,85.1,0.4,4baa0ecec440b18a0a4e43f5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 100 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,200,473.15,tm-lpbf-84-2,,digitized,82.6,82.6,0.4,756aa9b220568f3e80bd2af0,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 200 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,300,573.15,tm-lpbf-84-2,,digitized,80.4,80.4,0.4,a9bd7c81adeced00cb553fd3,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 300 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,400,673.15,tm-lpbf-84-2,,digitized,78.1,78.1,0.4,bc659846e60d3cf3ff55f0bb,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 400 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,500,773.15,tm-lpbf-84-2,,digitized,76.0,76.0,0.4,42b1218ee301423e8201e5b5,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 500 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,600,873.15,tm-lpbf-84-2,,digitized,73.3,73.3,0.4,277c22e3280673fe4cc3d4d6,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 600 °C. Table 1 and §§2.3–2.4.",0.9.0
+obs:tm-lpbf-84-2,700,973.15,tm-lpbf-84-2,,digitized,69.7,69.7,0.4,cf0d271ac74d7e2fb538f457,https://doi.org/10.1016/j.mtcomm.2023.106665,"Fig. 3b, GRCop-84-2, 700 °C. Table 1 and §§2.3–2.4.",0.9.0

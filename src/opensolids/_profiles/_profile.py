@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import warnings
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 
 import numpy as np
 
@@ -21,6 +22,16 @@ from ..units import (
 from ..validation import DataIntegrityError
 from . import _handbook
 from ._series import DEFAULT_K, ROOM, UNITS, Series, Source
+
+CHART_BASES = frozenset(
+    ("digitized", "digitized_derived", "digitized_fit", "chart_estimate")
+)
+
+
+@lru_cache(maxsize=1)
+def _evidence_db():
+    """Retain one validated immutable observation index for repeated trace reads."""
+    return observations.bundled()
 
 
 class EstimateWarning(UserWarning):
@@ -79,7 +90,7 @@ class Estimate:
             ):
                 raise DataIntegrityError("Profile reference inputs have changed")
         else:
-            db = observations.bundled()
+            db = _evidence_db()
             rows = tuple(db.get(uid) for uid in self.row_ids)
             if any(
                 r.held
@@ -98,10 +109,7 @@ class Estimate:
             if self.origin.endswith("model")
             else ""
         )
-        if any(
-            b in ("digitized", "digitized_fit", "chart_estimate")
-            for b in self.input_basis
-        ):
+        if any(b in CHART_BASES for b in self.input_basis):
             flag += "chart estimate, "
         units = "" if self.units == "1" else " " + self.units
         return (
@@ -144,6 +152,14 @@ def _read(s: Series, kelvin: np.ndarray, ambient: bool, units: str):
         return material(s.material_ids[0]).curve(s.key)(kelvin, units=units)
     if s.method == "handbook":
         native = _handbook.evaluate(s, kelvin)
+    elif s.method == "ln_polynomial":
+        native = np.polynomial.polynomial.polyval(np.log(kelvin), s.coefficients)
+    elif s.method == "rebased_power":
+        a, b, n = s.coefficients
+        # L(T)/L(reference) - 1, for a percent length-change fit.
+        ref = s.reference_K**n
+        native = b * (kelvin**n - ref) / (100 + a + b * ref)
+        native = np.where(kelvin == s.reference_K, 0.0, native)
     elif s.coefficients:
         native = np.polynomial.polynomial.polyval(kelvin, s.coefficients)
     elif ambient:
@@ -337,7 +353,7 @@ class Profile:
         target = UNITS[key] if units is None else units
         result = _read(s, k, ambient, target)
         return self._trace(
-            s, self._series.index(s) + 1, k.item(), ambient, result.item(), target
+            s, self._series.index(s) + 1, k.item(), ambient, result.item(), target, key
         )
 
     def sweep(
@@ -372,12 +388,11 @@ class Profile:
             values = _read(s, k[mask], ambient, target)
             for i, value in zip(np.flatnonzero(mask), values, strict=True):
                 traces[i] = self._trace(
-                    s, series_number, float(k[i]), ambient, float(value), target
+                    s, series_number, float(k[i]), ambient, float(value), target, key
                 )
         return tuple(traces)
 
-    def _trace(self, s, series_number, temperature, ambient, value, target):
-        key = s.key
+    def _trace(self, s, series_number, temperature, ambient, value, target, key):
         method, basis, input_basis, inputs, ids = _basis(s, temperature, ambient)
         return Estimate(
             self.name,
@@ -427,19 +442,31 @@ class Profile:
                 notes.append(f"proxy from {s.source.material} ({s.source.route})")
             if ambient:
                 notes.append("assumed room-temperature value")
-            if s.origin == "chart_estimate" or s.source.identifier in (
-                "lt-ahmad",
-                "lt-weston",
-                "lt-umezawa",
-                "lt-weiss",
+            if (
+                any(b in CHART_BASES for b in s.input_basis)
+                or s.origin == "chart_estimate"
+                or s.source.identifier
+                in (
+                    "pintsuk10",
+                    "lt-ahmad",
+                    "lt-weston",
+                    "lt-umezawa",
+                    "lt-weiss",
+                )
             ):
                 notes.append("approximate chart readings")
+            if s.origin == "plate_fit" and key == "cp":
+                notes.append("a cooling fit with R² = 0.14")
             if s.method == "handbook":
                 notes.append("a handbook fit at theoretical density")
-            if s.origin.endswith("model") and not s.proxy:
+            if s.origin == "survey_model":
+                notes.append("a published survey model without a matched specimen")
+            elif s.origin.endswith("model") and not s.proxy:
                 notes.append("published simulation inputs")
-        if len({s for s, _, _ in parts}) > 1:
+        if len({s.source.identifier for s, _, _ in parts}) > 1:
             notes.append("source changes within this array")
+        if getattr(getattr(self, "identity", None), "kind", "") == "composite":
+            notes.append("an experimental composite with explicit assumptions")
         if notes:
             detail = ", ".join(dict.fromkeys(notes))
             warnings.warn(

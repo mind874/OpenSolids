@@ -140,10 +140,25 @@ def vector(values, name: str, *, length: int | None = None) -> np.ndarray:
 
 
 def affected(values: np.ndarray, mask: np.ndarray) -> str:
-    return ", ".join(
-        f"{tuple(idx)}={float(values[tuple(idx)])!r}"
-        for idx in np.argwhere(mask).tolist()
-    )
+    # A bad million-cell mesh must not allocate a million error strings.
+    count = int(np.count_nonzero(mask))
+    if count <= 32:
+        indices = np.argwhere(mask).tolist()
+    else:
+        indices = []
+        flat = mask.ravel()
+        for start in range(0, flat.size, 2048):
+            hits = np.flatnonzero(flat[start : start + 2048])
+            indices.extend(
+                [
+                    list(map(int, np.unravel_index(start + int(i), mask.shape)))
+                    for i in hits[: 32 - len(indices)]
+                ]
+            )
+            if len(indices) >= 32:
+                break
+    text = ", ".join(f"{tuple(idx)}={float(values[tuple(idx)])!r}" for idx in indices)
+    return text if count <= 32 else f"{text}, … ({count} total)"
 
 
 def check_temperatures(values: np.ndarray) -> None:

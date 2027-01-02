@@ -10,11 +10,13 @@ from pathlib import Path
 
 from .. import (
     __version__,
+    conditions,
     coverage,
     describe,
     evaluate,
     explore,
     get,
+    migration,
     observations,
     point,
     profiles,
@@ -24,6 +26,21 @@ from .. import (
 from .._numeric import decimal_float
 from ..units import UREG
 
+_SELECTORS = (
+    "process",
+    "condition",
+    "source",
+    "orientation",
+    "build_direction",
+    "surface",
+    "form",
+    "temper",
+    "manufacturer",
+    "variant",
+    "pressure_Pa",
+    "kind",
+)
+_MODE = (*_SELECTORS, "mode", "interpolation")
 _FIELDS = ("route", "state", "orientation", "form", "condition_id")
 _SEARCH = (*_FIELDS, "surface", "family", "grade")
 _EVIDENCE = (
@@ -99,16 +116,21 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Return the local URL without opening a browser",
     )
-    names = commands.add_parser("profiles", help="List preliminary material profiles")
+    names = commands.add_parser(
+        "profiles", help="List condition IDs with numerical support"
+    )
     names.add_argument("--process", help="AM or conventional (stock is also accepted)")
     quick = commands.add_parser(
         "get",
-        help="Browse a preliminary material profile or estimate at one temperature",
+        help="Inspect one condition or evaluate a property",
     )
     quick.add_argument("material")
-    quick.add_argument("--process", help="AM or conventional (stock is also accepted)")
     quick.add_argument("--property", dest="property_key")
-    quick.add_argument("--source", help="Pin a property to one profile source ID")
+    quick.add_argument(
+        "--nominal",
+        action="store_true",
+        help="Read the selected property without assigning a temperature",
+    )
     quick.add_argument(
         "--temperature", help="One absolute temperature, default 298.15 K"
     )
@@ -125,8 +147,6 @@ def build_parser() -> argparse.ArgumentParser:
     sweep.add_argument(
         "temperature", nargs="+", help="One or more absolute temperatures"
     )
-    sweep.add_argument("--process", help="AM or conventional (stock is also accepted)")
-    sweep.add_argument("--source", help="Use only this source ID")
     sweep.add_argument("--units", help="Output units")
     sweep.add_argument("--temperature-unit", choices=("K", "degC", "degF"))
     sweep.add_argument(
@@ -134,6 +154,71 @@ def build_parser() -> argparse.ArgumentParser:
         choices=("raise", "none"),
         help="Fail at gaps (default) or emit a null result for each gap",
     )
+    listing = commands.add_parser(
+        "conditions", help="Find matching conditions without choosing among them"
+    )
+    listing.add_argument("material", nargs="?")
+    listing.add_argument("--family")
+    listing.add_argument(
+        "--property",
+        action="append",
+        help="Repeat for properties that must overlap on one condition",
+    )
+    listing.add_argument(
+        "--analysis", help="Require all analysis inputs (for example transient_thermal)"
+    )
+    listing.add_argument(
+        "--nominal",
+        action="store_true",
+        help="Find reported values without a temperature",
+    )
+    listing.add_argument(
+        "--range", dest="temperature", nargs=2, metavar=("LOW", "HIGH")
+    )
+    listing.add_argument("--numerical-only", action="store_true")
+    check = commands.add_parser(
+        "check-coverage", help="Check property intervals, gaps and analysis inputs"
+    )
+    check.add_argument("material")
+    check.add_argument(
+        "--range", dest="temperature", nargs=2, required=True, metavar=("LOW", "HIGH")
+    )
+    check.add_argument("--properties", nargs="+")
+    check.add_argument(
+        "--endpoints-only",
+        action="store_true",
+        help="Check both endpoints and still report interior gaps",
+    )
+    check.add_argument(
+        "--allow-proxies",
+        action="store_true",
+        help="Explicit composites only. Never fills gaps.",
+    )
+    export = commands.add_parser(
+        "snapshot", help="Export a versioned material selection as JSON"
+    )
+    export.add_argument("material")
+    migrate = commands.add_parser(
+        "migration", help="Identify source conditions for a 0.8.0 profile"
+    )
+    migrate.add_argument("material")
+    migrate.add_argument("--process")
+    for cmd in (listing, check):
+        cmd.add_argument("--temperature-unit", choices=("K", "degC", "degF"))
+    for cmd in (listing, check, quick, sweep, export):
+        for key in _SELECTORS:
+            if key == "pressure_Pa":
+                cmd.add_argument(
+                    "--pressure-pa",
+                    dest=key,
+                    type=lambda x: decimal_float(x, "pressure in Pa"),
+                    help="Require an exact contact pressure in Pa",
+                )
+            else:
+                _argument(cmd, key)
+        if cmd is not listing:
+            cmd.add_argument("--mode", choices=("easy", "engineering"))
+            cmd.add_argument("--interpolation", choices=("native", "point"))
     availability = commands.add_parser(
         "coverage", help="Find reference support, held observations and gaps by family"
     )
@@ -217,6 +302,13 @@ def build_parser() -> argparse.ArgumentParser:
         ("reversals", "LPBF AlSi10Mg fatigue and runouts in reversals"),
         ("creep", "LPBF and EB-PBF IN718 creep tests"),
         ("expansion", "LPBF GRCop expansion coefficients"),
+        ("cold-fatigue", "Forged IN718 fatigue tests from 4 to 293 K"),
+        ("nasa-nickel", "IN718 rupture lives and in-phase thermomechanical fatigue"),
+        ("dlr-tension", "CuCrZr true stress–strain markers after thermal exposure"),
+        ("nasa-rods", "NASA copper alloy strength, ductility and constant-load creep"),
+        ("copper-fatigue", "CuCrZr fatigue under load and strain control with holds"),
+        ("surface-tests", "CuCrZr infrared and copper alloy thermal fatigue tests"),
+        ("elevated-aluminum", "5083-H116 and 6061-T651 tension and creep rates"),
         ("low-temperature", "CuCrZr, IN718 and 316L cryogenic and companion results"),
         ("thermomechanical", "Thermal transport, free expansion and tensile results"),
         ("cucrzr", "Candela and Xie CuCrZr tensile and thermal tests"),
@@ -343,8 +435,32 @@ def _dispatch(args):
         return {"url": explore(args.material, open_browser=not args.url_only)}
     if args.command == "profiles":
         return profiles(process=args.process)
+    if args.command == "conditions":
+        rows = conditions(
+            args.material,
+            **_filters(args, _SELECTORS),
+            family=args.family,
+            properties=args.property,
+            analysis=args.analysis,
+            temperature_range=_test_temperature(args),
+            numerical_only=args.numerical_only,
+            nominal=args.nominal,
+        )
+        return [r.as_dict() for r in rows]
+    if args.command == "migration":
+        return migration(args.material, process=args.process)
+    if args.command in ("check-coverage", "snapshot"):
+        model = get(args.material, **_filters(args, _MODE))
+        if args.command == "snapshot":
+            return model.snapshot()
+        return model.check_coverage(
+            _test_temperature(args),
+            args.properties,
+            require_continuous=not args.endpoints_only,
+            allow_proxies=args.allow_proxies,
+        )
     if args.command == "sweep":
-        model = get(args.material, process=args.process)
+        model = get(args.material, **_filters(args, _MODE))
         temperatures = _test_temperature(args)
         traces = model.sweep(
             args.property_key,
@@ -356,6 +472,7 @@ def _dispatch(args):
         return {
             "purpose": "estimate",
             "code_version": __version__,
+            "condition_id": model.id,
             "profile": model.name,
             "profile_revision": model.revision,
             "property": args.property_key,
@@ -365,7 +482,18 @@ def _dispatch(args):
             "results": [t.as_dict() if t is not None else None for t in traces],
         }
     if args.command == "get":
-        model = get(args.material, process=args.process)
+        model = get(args.material, **_filters(args, _MODE))
+        if args.nominal:
+            if (
+                not args.property_key
+                or args.describe
+                or args.temperature is not None
+                or args.temperature_unit is not None
+            ):
+                raise ValueError(
+                    "--nominal takes --property and no temperature or --describe"
+                )
+            return model.nominal(args.property_key, units=args.units)
         if args.describe:
             if any(
                 value is not None
@@ -373,12 +501,11 @@ def _dispatch(args):
                     args.temperature,
                     args.temperature_unit,
                     args.property_key,
-                    args.source,
                     args.units,
                 )
             ):
                 raise ValueError(
-                    "--describe shows the whole profile. Omit property, source, temperature and unit filters."
+                    "--describe shows the whole profile. Omit property, temperature and unit filters."
                 )
             return model.describe()
         from .._profiles._series import DEFAULT_K
@@ -395,13 +522,12 @@ def _dispatch(args):
             return model.estimate(
                 args.property_key, temperature, units=args.units, source=args.source
             ).as_dict()
-        if args.source is not None:
-            raise ValueError("--source requires --property")
         if args.units is not None:
             raise ValueError("--units requires --property")
         values = model.at(temperature)
         return {
             "purpose": "estimate",
+            "condition_id": model.id,
             "profile": model.name,
             "family": model.family,
             "process": model.process,

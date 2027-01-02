@@ -8,14 +8,16 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+# Keep the retired recipe behavior under direct regression tests for migration.
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids._profiles import _handbook
 from opensolids.units import UREG
 
 
 def test_handbook_fills_gaps_only_in_its_own_grade():
-    printed = osl.get("Inconel 718 AM")
-    stock = osl.get("718")
+    printed = historical.get("Inconel 718 AM")
+    stock = historical.get("718")
     assert not printed.estimate("cp", 500).proxy
     assert printed.estimate("k", 500).source.route == "LPBF"
     assert stock.estimate("k", 100).method == "equation"
@@ -35,7 +37,7 @@ def test_handbook_fills_gaps_only_in_its_own_grade():
         == "failla-718"
     )
     assert printed.estimate("cp", 1150).method == "linear"
-    assert not osl.get("IN718 as-deposited").at(1300)
+    assert not historical.get("IN718 as-deposited").at(1300)
     assert stock.estimate("E", 100, units="GPa").value == pytest.approx(
         215.19, abs=0.005
     )
@@ -49,14 +51,14 @@ def test_handbook_fills_gaps_only_in_its_own_grade():
         a, [[215.19, 175.03], [138.71, 99.91]], atol=0.005, rtol=0
     )
 
-    gr = osl.get("GRCop-84")
+    gr = historical.get("GRCop-84")
     assert gr.estimate("k", 80).value == pytest.approx(340.53, abs=0.005)
     assert gr.estimate("cp", 500).source.identifier == "chen-84"
     assert gr.estimate("cp", 1000).source.identifier == "snp-84"
     assert gr.estimate("rho", 900).value == pytest.approx(8345, abs=0.5)
     assert gr.estimate("rho", 900).proxy
     with pytest.raises(osl.NoEstimateError):
-        osl.get("GRCop-42").estimate("rho", 900)
+        historical.get("GRCop-42").estimate("rho", 900)
     with pytest.raises(osl.NoEstimateError):
         gr.estimate("k", math.nextafter(80, 0))
     with pytest.raises(osl.NoEstimateError):
@@ -67,7 +69,7 @@ def test_handbook_fills_gaps_only_in_its_own_grade():
 
 
 def test_density_switch_preserves_the_exact_side_under_unit_conversion():
-    metal = osl.get("718")
+    metal = osl.get("table:snp-718")
     at = metal.estimate("rho", 294)
     above = metal.estimate("rho", math.nextafter(294, math.inf))
     assert at.value == pytest.approx(8220.353779245508, abs=2e-11, rel=0)
@@ -98,9 +100,9 @@ def test_only_reviewed_coefficients_support_and_domains():
                 replace(s, room=True)
 
 
-@pytest.mark.parametrize("name", ("718", "718 AM"))
+@pytest.mark.parametrize("name", ("718", "718 AM", "table:snp-718"))
 def test_solid_density_stops_before_the_melting_range(name):
-    m = osl.get(name)
+    m = osl.get(name) if name.startswith("table:") else historical.get(name)
     assert m.estimate("rho", 1500).value == pytest.approx(7699, abs=0.5)
     for t in (math.nextafter(1500, math.inf), 1533, 1560, 1588):
         assert "rho" not in m.at(t)

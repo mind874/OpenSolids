@@ -37,6 +37,13 @@ def test_every_result_retains_its_pack_and_review(catalog):
         obs.reversals(),
         obs.thermomechanical(),
         obs.low_temperature(),
+        obs.elevated_aluminum(),
+        obs.surface_tests(),
+        obs.copper_fatigue(),
+        obs.nasa_rods(),
+        obs.dlr_tension(),
+        obs.cold_fatigue(),
+        obs.nasa_nickel(),
     ):
         rows = catalog.find(pack_id=pack.pack_id)
         groups = catalog.discover(pack_id=pack.pack_id)
@@ -60,8 +67,8 @@ def test_every_result_retains_its_pack_and_review(catalog):
             assert row.revision == pack.revision != catalog.revision
         seen.update(ids)
     assert [r.row_id for r in catalog.find()] == sorted(seen)
-    assert len(seen) == len(catalog) == 3161
-    assert len(catalog.find(held=True)) == 276
+    assert len(seen) == len(catalog) == 4566
+    assert len(catalog.find(held=True)) == 294
 
 
 @pytest.mark.parametrize(
@@ -110,18 +117,23 @@ def test_history_and_event_filters_are_independent_of_holds(catalog):
     )
     assert not catalog.find(row_id=row.row_id, held=False)
     runouts = catalog.find(event_observed=False)
-    assert len(runouts) == 35
-    assert {r.pack_id for r in runouts} == {"bending", "reversals"}
-    assert len(catalog.find(right_censored=True, life_unit="cycle")) == 16
+    assert len(runouts) == 37
+    assert {r.pack_id for r in runouts} == {
+        "bending",
+        "reversals",
+        "copper-fatigue",
+        "cold-fatigue",
+    }
+    assert len(catalog.find(right_censored=True, life_unit="cycle")) == 18
     assert len(catalog.find(right_censored=True, life_unit="reversal")) == 19
     assert [r.row_id for r in runouts] == [
         r.row_id for r in catalog.find(right_censored=True)
     ]
     # Unknown or inapplicable event status matches neither boolean, even on a hold.
-    assert len(catalog.find(held=False, right_censored=False)) == 191
-    assert len(catalog.find(held=False, event_observed=True)) == 191
+    assert len(catalog.find(held=False, right_censored=False)) == 401
+    assert len(catalog.find(held=False, event_observed=True)) == 401
     assert not catalog.find(event_observed=True, pack_id="thermal")
-    assert len(catalog.find(held=False, event_observed=True, life_unit="cycle")) == 50
+    assert len(catalog.find(held=False, event_observed=True, life_unit="cycle")) == 196
     assert len(catalog.find(held=True, hold_id="author-grade-link")) == 3
     assert sum(len(r.holds) == 2 for r in catalog.find(pack_id="reports")) == 2
 

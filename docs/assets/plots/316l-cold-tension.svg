@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="666" viewBox="0 0 960 666" role="img" aria-labelledby="title desc">
+<title id="title">316L · tension in the cold</title>
+<desc id="desc">Three independent tensile setpoints. Paired rows compare as-built and stress-relieved 316L.</desc>
+<rect width="960" height="666" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">316L · tension in the cold</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">LPBF   /   4.2–298 K</text>
+<circle cx="47.00" cy="118.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>As-built</title></circle>
+<text x="65.00" y="125.00" text-anchor="start" font-size="21" font-weight="700" fill="#00736d">As-built</text>
+<rect x="251.00" y="112.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Stress relieved</title></rect>
+<text x="275.00" y="125.00" text-anchor="start" font-size="21" font-weight="700" fill="#c54b15">Stress relieved  ·  400 °C for 1 h</text>
+<text x="918.00" y="124.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">Reported ±</text>
+<text x="212.00" y="178.00" text-anchor="middle" font-size="20" font-weight="700" fill="#0c283e">Yield (MPa)</text>
+<text x="106.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">400</text>
+<text x="317.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">900</text>
+<text x="79.00" y="277.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">4.2 K</text>
+<path d="M106.50 249.00L317.50 249.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="276.14" cy="249.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 4.2 K · 802 ± 23.5 MPa</title></circle>
+<path d="M266.23 249.00L286.06 249.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M266.23 244.00L266.23 254.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M286.06 244.00L286.06 254.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="252.23" y="255.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">802</text>
+<path d="M106.50 291.00L317.50 291.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="271.41" y="285.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 4.2 K · 805 ± 32.4 MPa</title></rect>
+<path d="M263.74 291.00L291.08 291.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M263.74 286.00L263.74 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M291.08 286.00L291.08 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="249.74" y="297.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">805</text>
+<text x="79.00" y="392.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">77 K</text>
+<path d="M106.50 364.00L317.50 364.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="244.07" cy="364.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 77 K · 726 ± 17.7 MPa</title></circle>
+<path d="M236.60 364.00L251.54 364.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M236.60 359.00L236.60 369.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M251.54 359.00L251.54 369.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="222.60" y="370.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">726</text>
+<path d="M106.50 406.00L317.50 406.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="239.76" y="400.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 77 K · 730 ± 17.6 MPa</title></rect>
+<path d="M238.33 406.00L253.19 406.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M238.33 401.00L238.33 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M253.19 401.00L253.19 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="224.33" y="412.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">730</text>
+<text x="79.00" y="507.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">298 K</text>
+<path d="M106.50 479.00L317.50 479.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="148.28" cy="479.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 298 K · 499 ± 12.1 MPa</title></circle>
+<path d="M143.17 479.00L153.38 479.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M143.17 474.00L143.17 484.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M153.38 474.00L153.38 484.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="167.38" y="485.00" text-anchor="start" font-size="18" font-weight="700" fill="#00736d">499</text>
+<path d="M106.50 521.00L317.50 521.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="142.70" y="515.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 298 K · 500 ± 31.2 MPa</title></rect>
+<path d="M135.53 521.00L161.87 521.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M135.53 516.00L135.53 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M161.87 516.00L161.87 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="175.87" y="527.00" text-anchor="start" font-size="18" font-weight="700" fill="#c54b15">500</text>
+<text x="493.00" y="178.00" text-anchor="middle" font-size="20" font-weight="700" fill="#0c283e">Ultimate (MPa)</text>
+<text x="387.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">400</text>
+<text x="598.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">1400</text>
+<path d="M387.50 249.00L598.50 249.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="566.01" cy="249.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 4.2 K · 1246 ± 42.6 MPa</title></circle>
+<path d="M557.02 249.00L574.99 249.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M557.02 244.00L557.02 254.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M574.99 244.00L574.99 254.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="543.02" y="255.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">1246</text>
+<path d="M387.50 291.00L598.50 291.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="550.30" y="285.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 4.2 K · 1200 ± 34.2 MPa</title></rect>
+<path d="M549.08 291.00L563.52 291.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M549.08 286.00L549.08 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M563.52 286.00L563.52 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="535.08" y="297.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">1200</text>
+<path d="M387.50 364.00L598.50 364.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="531.61" cy="364.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 77 K · 1083 ± 36.2 MPa</title></circle>
+<path d="M523.97 364.00L539.25 364.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M523.97 359.00L523.97 369.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M539.25 359.00L539.25 369.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="509.97" y="370.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">1083</text>
+<path d="M387.50 406.00L598.50 406.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="524.98" y="400.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 77 K · 1080 ± 29.3 MPa</title></rect>
+<path d="M524.80 406.00L537.16 406.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M524.80 401.00L524.80 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M537.16 401.00L537.16 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="510.80" y="412.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">1080</text>
+<path d="M387.50 479.00L598.50 479.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="422.10" cy="479.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 298 K · 564 ± 15.4 MPa</title></circle>
+<path d="M418.85 479.00L425.35 479.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M418.85 474.00L418.85 484.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M425.35 474.00L425.35 484.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="439.35" y="485.00" text-anchor="start" font-size="18" font-weight="700" fill="#00736d">564</text>
+<path d="M387.50 521.00L598.50 521.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="416.31" y="515.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 298 K · 565 ± 19.4 MPa</title></rect>
+<path d="M418.22 521.00L426.41 521.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M418.22 516.00L418.22 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M426.41 516.00L426.41 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="440.41" y="527.00" text-anchor="start" font-size="18" font-weight="700" fill="#c54b15">565</text>
+<text x="780.00" y="178.00" text-anchor="middle" font-size="20" font-weight="700" fill="#0c283e">Elongation (%)</text>
+<text x="674.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">0</text>
+<text x="885.50" y="212.00" text-anchor="middle" font-size="16" font-weight="550" fill="#405d69">70</text>
+<path d="M674.50 249.00L885.50 249.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="783.01" cy="249.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 4.2 K · 36 ± 4.1 %</title></circle>
+<path d="M770.66 249.00L795.37 249.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M770.66 244.00L770.66 254.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M795.37 244.00L795.37 254.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="756.66" y="255.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">36</text>
+<path d="M674.50 291.00L885.50 291.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="752.90" y="285.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 4.2 K · 28 ± 3.2 %</title></rect>
+<path d="M749.25 291.00L768.55 291.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M749.25 286.00L749.25 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M768.55 286.00L768.55 296.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="782.55" y="297.00" text-anchor="start" font-size="18" font-weight="700" fill="#c54b15">28</text>
+<path d="M674.50 364.00L885.50 364.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="834.26" cy="364.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 77 K · 53 ± 7.9 %</title></circle>
+<path d="M810.44 364.00L858.07 364.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M810.44 359.00L810.44 369.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M858.07 359.00L858.07 369.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="796.44" y="370.00" text-anchor="end" font-size="18" font-weight="700" fill="#00736d">53</text>
+<path d="M674.50 406.00L885.50 406.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="837.30" y="400.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 77 K · 56 ± 8.5 %</title></rect>
+<path d="M817.68 406.00L868.92 406.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M817.68 401.00L817.68 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M868.92 401.00L868.92 411.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="803.68" y="412.00" text-anchor="end" font-size="18" font-weight="700" fill="#c54b15">56</text>
+<path d="M674.50 479.00L885.50 479.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<circle cx="780.00" cy="479.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>as_built · 298 K · 35 ± 3.4 %</title></circle>
+<path d="M769.75 479.00L790.25 479.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M769.75 474.00L769.75 484.00" stroke="#00736d" stroke-width="2.5"/>
+<path d="M790.25 474.00L790.25 484.00" stroke="#00736d" stroke-width="2.5"/>
+<text x="804.25" y="485.00" text-anchor="start" font-size="18" font-weight="700" fill="#00736d">35</text>
+<path d="M674.50 521.00L885.50 521.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<rect x="722.76" y="515.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>stress_relieved · 298 K · 18 ± 6.2 %</title></rect>
+<path d="M710.07 521.00L747.45 521.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M710.07 516.00L710.07 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<path d="M747.45 516.00L747.45 526.00" stroke="#c54b15" stroke-width="2.5"/>
+<text x="761.45" y="527.00" text-anchor="start" font-size="18" font-weight="700" fill="#c54b15">18</text>
+<path d="M35.00 568.00L925.00 568.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="603.00" text-anchor="start" font-size="19" font-weight="700" fill="#0c283e">Bidulský et al. · 2020 · Table 3  /  CC BY 4.0</text>
+<text x="35.00" y="634.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">At least three tests per condition. The paper leaves the yield offset and ± term unspecified.</text>
+</g></svg>

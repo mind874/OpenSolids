@@ -10,7 +10,7 @@ Use the [square icon](stripes.svg) for browser tabs and small navigation links. 
 
 ## Navigation
 
-| [![Additive](additive.svg)](../../../materials/profiles/README.md#additive-manufacturing) | [![Conventional](stock.svg)](../../../materials/profiles/README.md#conventional) | [![Properties](properties.svg)](../../../materials/profiles/properties.md) |
+| [![Additive](additive.svg)](../../../materials/profiles/README.md#additive-manufacturing) | [![Conventional](stock.svg)](../../../materials/profiles/README.md#conventional-products) | [![Properties](properties.svg)](../../../materials/profiles/properties.md) |
 | --- | --- | --- |
 
 Keep the labels with the colors. The [gallery](../../../materials/profiles/README.md) uses [surface illustrations](../materials/README.md) for navigation. The plot generators draw the curves and points from the library.

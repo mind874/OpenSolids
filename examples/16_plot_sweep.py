@@ -17,9 +17,7 @@ import opensolids as osl
 def make_figure():
     from matplotlib import pyplot as plt
 
-    copper = osl.get("GRCop-42 AM")
     temperatures = np.unique(np.r_[np.arange(40, 974, 2), 298.15, 973.15])
-    traces = copper.sweep("k", temperatures, missing="none")
 
     fig, ax = plt.subplots(figsize=(9, 4.7), layout="constrained")
     fig.set_facecolor("#f8f4e9")
@@ -28,16 +26,17 @@ def make_figure():
     ax.grid(axis="y", color="#c9d1ca")
     # Put every dataset on its own line. A missing point or a point from a
     # different study breaks that line even when the samples are consecutive.
-    for source, label, color in (
-        ("curated-public-src:gc-cortis", "Cortis et al.", "#00736d"),
+    for condition, label, color in (
+        ("ref:grcop-42-lpbf-ht-k", "Cortis et al.", "#00736d"),
         (
-            "curated-public-src:bhandari",
-            "Bhandari et al. · mean of 7 series",
+            "ref:grcop-42-1-lpbf-bhandari",
+            "Bhandari et al. · build 1",
             "#c54b15",
         ),
     ):
+        traces = osl.get(condition).sweep("k", temperatures, missing="none")
         values = [
-            row.value if row is not None and row.source.identifier == source else np.nan
+            row.value if row is not None and row.condition_id == condition else np.nan
             for row in traces
         ]
         ax.plot(temperatures, values, label=label, color=color, linewidth=2.6)
@@ -45,7 +44,7 @@ def make_figure():
     ax.set_xlabel("Temperature (K)")
     ax.set_ylabel("Thermal conductivity (W/(m·K))")
     ax.set_title(
-        "GRCop-42  /  LPBF profile", loc="left", weight="bold", color="#0c283e"
+        "GRCop-42  /  LPBF conditions", loc="left", weight="bold", color="#0c283e"
     )
     ax.legend(frameon=False, loc="lower right")
     fig.supxlabel(

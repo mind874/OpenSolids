@@ -1,0 +1,3 @@
+condition,prior_exposure_C,exposure_h,test_C,comparison,sigma_y_loss_pct,sigma_uts_loss_pct
+T5,210,41,200,T5-RT,42,60
+T6R,210,41,200,T6R-RT,65,70

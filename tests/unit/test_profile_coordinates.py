@@ -8,6 +8,7 @@ from fractions import Fraction
 import pytest
 
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids.units import UREG
 
 # Magnitude = absolute Kelvin * scale + offset. Keep all three exact until
@@ -22,7 +23,8 @@ SCALES = {
 
 
 def _coordinates(series):
-    knots = {293.15, 303.15}
+    # Ambient boundaries were retired. Test them only where the record actually uses them.
+    knots = {293.15, 303.15} if any(s["room"] for s in series) else set()
     originals = {}
     for s in series:
         knots.update(s["temperatures"])
@@ -78,9 +80,9 @@ def _check(metal, key, source, series):
                     assert actual.basis_K == expected.basis_K, context
 
 
-@pytest.mark.parametrize("name", osl.profiles())
+@pytest.mark.parametrize("name", [*osl.profiles(), *historical.profiles()])
 def test_profile_coordinates_preserve_support_and_choice(name):
-    metal = osl.get(name)
+    metal = osl.get(name) if ":" in name else historical.get(name)
     recipe = metal.describe()
     for key in recipe["properties"]:
         series = [s for s in recipe["series"] if s["key"] == key]

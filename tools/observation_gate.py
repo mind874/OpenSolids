@@ -50,12 +50,15 @@ _GROUPS = {
         "sigma_uts",
         "sigma_y_true",
         "sigma_uts_true",
+        "stress_true",
         "stress_true_005",
         "stress_true_010",
         "stress_true_020",
         *(f"stress_compressive_true_{i:02}" for i in (1, 2, 5, 10, 15, 20, 25, 30, 35)),
     ),
     "1": (
+        "emissivity_ir",
+        "tmf_cycles",
         "creep_elongation",
         "creep_reduction_area",
         "creep_strain",
@@ -74,7 +77,12 @@ _GROUPS = {
     "W/(m*K)": ("k",),
     "kg/m^3": ("rho",),
     "s": ("creep_rupture_time", "primary_creep_time"),
-    "1/s": ("minimum_creep_rate", "steady_creep_rate"),
+    "1/s": (
+        "minimum_creep_rate",
+        "steady_creep_rate",
+        "creep_rate_excel",
+        "creep_rate_matlab",
+    ),
     "J/(kg*K)": ("cp",),
     "m^2/s": ("diffusivity",),
     "J/m^3": ("modulus_of_toughness",),
@@ -90,7 +98,11 @@ _EXPANSION = {
     "alpha": ("instantaneous from strain slope", None),
     "eps_th": ("axial strain", 293.0),
 }
-_LIFE = {"fatigue_life_cycles": "cycle", "fatigue_reversals": "reversal"}
+_LIFE = {
+    "tmf_cycles": "cycle",
+    "fatigue_life_cycles": "cycle",
+    "fatigue_reversals": "reversal",
+}
 
 
 def require(ok, label):
@@ -172,7 +184,12 @@ def check_one(row):
             "rho": "mass_and_dimensions",
         }
         require(row.method == method.get(key), f"{uid} resonance method")
-    unit = "h" if row.method == "tensile_creep" else _LIFE.get(key)
+    # Allen reports rates with no event status or terminal time.
+    unit = (
+        "h"
+        if row.method == "tensile_creep" and row.source_id != "allen12"
+        else _LIFE.get(key)
+    )
     require(
         row.life_unit == unit and (row.event_observed is None) == (unit is None),
         f"{uid} endpoint units",
@@ -224,11 +241,11 @@ def check():
             censored[row.life_unit] += 1
     require(keys == set(_EXPECTED), "Review observation property inventory")
     require(
-        kinds == {"numeric": 2062, "RT": 950, "unknown": 149},
+        kinds == {"numeric": 3461, "RT": 950, "unknown": 155},
         "Review temperature inventory",
     )
-    require(censored == {"cycle": 16, "reversal": 19}, "Review right-censored counts")
-    require(uncertainties == 540 and withheld == 1, "Review SI inventory")
+    require(censored == {"cycle": 18, "reversal": 19}, "Review right-censored counts")
+    require(uncertainties == 596 and withheld == 1, "Review SI inventory")
     return {
         "status": "passed",
         "observations": len(db),

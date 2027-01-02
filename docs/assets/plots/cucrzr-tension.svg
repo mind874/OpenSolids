@@ -1,0 +1,481 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="title desc">
+<title id="title">CuCrZr · hot tensile tests</title>
+<desc id="desc">Cold-worked plate after 0, 10 or 20 hours at 800 or 1000 K. The plotted marks do not establish a continuous flow law.</desc>
+<rect width="960" height="660" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">CuCrZr · hot tensile tests</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">DLR   /   rolled plate</text>
+<text x="38.00" y="122.00" text-anchor="start" font-size="20" font-weight="550" fill="#0c283e">Prior exposure</text>
+<g transform="translate(225.00 116.00)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>0 h</title><circle r="5.5"/></g>
+<text x="241.00" y="122.00" text-anchor="start" font-size="20" font-weight="710" fill="#00736d">0 h</text>
+<g transform="translate(333.00 116.00)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>10 h</title><rect x="-5.5" y="-5.5" width="11.0" height="11.0"/></g>
+<text x="349.00" y="122.00" text-anchor="start" font-size="20" font-weight="710" fill="#c54b15">10 h</text>
+<g transform="translate(441.00 116.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>20 h</title><path d="M0 -6.5L6.3 5.5H-6.3Z"/></g>
+<text x="457.00" y="122.00" text-anchor="start" font-size="20" font-weight="710" fill="#524d99">20 h</text>
+<text x="924.00" y="122.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">True stress (MPa)</text>
+<text x="264.00" y="172.00" text-anchor="middle" font-size="25" font-weight="740" fill="#0c283e">800 K</text>
+<path d="M88.00 482.00L443.00 482.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="488.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M88.00 426.00L443.00 426.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="432.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">60</text>
+<path d="M88.00 370.00L443.00 370.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="376.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">120</text>
+<path d="M88.00 314.00L443.00 314.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="320.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">180</text>
+<path d="M88.00 258.00L443.00 258.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="264.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">240</text>
+<path d="M88.00 202.00L443.00 202.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="76.00" y="208.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">300</text>
+<path d="M88.00 482.00L88.00 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="88.00" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M176.75 482.00L176.75 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="176.75" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">0.5</text>
+<path d="M265.50 482.00L265.50 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="265.50" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">1</text>
+<path d="M354.25 482.00L354.25 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="354.25" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">1.5</text>
+<path d="M443.00 482.00L443.00 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="443.00" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">2</text>
+<g transform="translate(92.53 455.49)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0255% · 28.4 MPa</title><circle r="2.8"/></g>
+<g transform="translate(93.31 445.41)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0299% · 39.2 MPa</title><circle r="2.8"/></g>
+<g transform="translate(95.01 438.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0395% · 46.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(96.06 431.13)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0454% · 54.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(97.02 422.73)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0508% · 63.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(98.93 414.99)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0616% · 71.8 MPa</title><circle r="2.8"/></g>
+<g transform="translate(100.18 406.49)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0686% · 80.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(103.90 399.21)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0896% · 88.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(105.52 391.37)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0987% · 97.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(104.28 382.51)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.0917% · 106.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(106.57 376.63)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1046% · 112.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(109.25 368.51)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1197% · 121.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(109.25 362.07)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1197% · 128.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(110.49 354.04)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1267% · 137.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(111.54 344.24)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1326% · 147.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(113.26 338.73)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1423% · 153.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(115.26 331.64)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1536% · 161.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(116.88 324.73)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1627% · 168.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(119.17 317.08)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1756% · 176.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(120.89 307.84)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1853% · 186.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(121.94 304.11)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.1912% · 190.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(123.94 294.12)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.2025% · 201.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(127.48 286.37)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.2224% · 209.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(129.59 281.43)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.2343% · 214.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(133.69 275.27)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.2574% · 221.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(140.95 267.05)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.2983% · 230.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(146.38 264.44)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.3289% · 233.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(151.74 258.75)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.3591% · 239.2 MPa</title><circle r="2.8"/></g>
+<g transform="translate(161.75 257.07)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.4155% · 241.0 MPa</title><circle r="2.8"/></g>
+<g transform="translate(175.03 255.57)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.4903% · 242.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(188.50 254.45)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.5662% · 243.8 MPa</title><circle r="2.8"/></g>
+<g transform="translate(199.38 253.80)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.6275% · 244.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(209.78 252.31)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.6861% · 246.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(222.49 248.95)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.7577% · 249.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(235.86 249.97)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.8330% · 248.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(248.18 248.95)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.9024% · 249.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(259.34 248.76)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 0.9653% · 249.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(271.46 247.92)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.0336% · 250.8 MPa</title><circle r="2.8"/></g>
+<g transform="translate(282.82 247.17)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.0976% · 251.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(292.66 247.17)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.1530% · 251.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(304.41 246.80)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.2192% · 252.0 MPa</title><circle r="2.8"/></g>
+<g transform="translate(317.21 247.08)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.2913% · 251.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(328.76 245.96)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.3564% · 252.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(341.08 244.47)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.4258% · 254.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(351.59 244.19)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.4850% · 254.8 MPa</title><circle r="2.8"/></g>
+<g transform="translate(361.51 243.35)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.5409% · 255.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(371.82 243.16)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.5990% · 255.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(382.81 242.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.6609% · 256.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(402.37 241.76)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>800 K · 0 h · 1.7711% · 257.4 MPa</title><circle r="2.8"/></g>
+<g transform="translate(95.40 434.21)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0417% · 51.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(96.16 427.96)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0460% · 57.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(98.17 416.57)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0573% · 70.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(99.98 409.95)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0675% · 77.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(102.18 401.17)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0799% · 86.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(102.55 390.35)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0820% · 98.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(104.56 384.65)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.0933% · 104.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(106.96 376.53)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1068% · 113.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(108.09 372.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1132% · 117.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(110.68 362.35)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1278% · 128.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(111.06 357.96)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1299% · 132.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(114.20 346.95)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1476% · 144.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(115.74 340.51)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1563% · 151.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(118.41 331.92)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1713% · 160.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(120.89 327.53)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.1853% · 165.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(124.42 321.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.2052% · 172.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(129.96 313.53)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.2364% · 180.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(134.36 309.89)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.2612% · 184.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(139.79 305.60)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.2918% · 189.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(150.78 301.21)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.3537% · 193.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(158.98 300.75)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.3999% · 194.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(167.01 298.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.4451% · 196.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(178.28 296.83)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.5086% · 198.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(188.02 298.51)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.5635% · 196.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(198.81 295.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.6243% · 199.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(209.87 293.19)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.6866% · 202.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(220.68 296.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.7475% · 199.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(227.83 293.00)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.7878% · 202.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(236.62 294.59)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.8373% · 200.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(248.26 292.25)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.9029% · 203.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(255.81 294.68)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 0.9454% · 200.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(267.27 293.09)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.0100% · 202.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(274.34 291.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.0498% · 203.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(283.69 293.47)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.1025% · 202.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(295.25 291.60)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.1676% · 204.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(304.60 291.23)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.2203% · 204.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(312.24 290.95)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.2633% · 204.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(321.59 289.73)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.3160% · 206.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(330.38 290.67)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.3655% · 205.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(339.73 289.55)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.4182% · 206.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(350.43 291.79)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.4785% · 203.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(358.46 287.59)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.5237% · 208.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(368.49 289.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.5802% · 206.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(378.51 289.55)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.6367% · 206.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(387.39 288.71)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.6867% · 207.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(395.59 289.55)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.7329% · 206.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(404.57 292.07)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.7835% · 203.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(413.84 290.48)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>800 K · 10 h · 1.8357% · 205.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(92.44 455.49)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0250% · 28.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(93.48 450.73)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0309% · 33.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(94.64 445.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0374% · 39.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(94.35 440.47)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0358% · 44.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(94.53 435.99)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0368% · 49.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(95.69 431.69)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0433% · 53.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(96.82 425.63)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0497% · 60.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(97.59 423.76)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0540% · 62.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(98.83 418.07)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0610% · 68.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(99.87 412.19)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0669% · 74.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(100.74 409.76)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0718% · 77.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(102.27 401.92)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0804% · 85.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(103.12 399.21)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0852% · 88.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(104.95 394.83)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0955% · 93.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(105.13 389.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0965% · 99.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(105.61 384.84)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.0992% · 104.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(107.15 381.67)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1079% · 107.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(106.85 375.79)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1062% · 113.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(108.77 372.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1170% · 117.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(108.66 366.83)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1164% · 123.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(107.81 361.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1116% · 129.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(116.68 356.37)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1616% · 134.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(112.87 353.76)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1401% · 137.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(114.59 348.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1498% · 143.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(115.44 343.03)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1546% · 148.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(112.50 337.43)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1380% · 154.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(117.27 335.65)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1649% · 156.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(122.61 330.99)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1950% · 161.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(123.27 330.43)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1987% · 162.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(120.98 330.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.1858% · 162.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(127.28 324.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.2213% · 168.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(132.06 321.47)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.2482% · 172.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(135.50 318.29)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.2676% · 175.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(141.23 315.68)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.2999% · 178.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(137.03 315.49)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.2762% · 178.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(151.44 310.17)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.3574% · 184.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(155.36 310.73)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.3795% · 183.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(161.38 312.13)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.4134% · 182.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(168.05 311.85)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.4510% · 182.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(174.07 311.20)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.4849% · 183.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(182.48 308.21)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.5323% · 186.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(188.31 309.61)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.5651% · 184.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(191.64 309.15)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.5839% · 185.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(200.62 307.75)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.6345% · 186.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(204.07 308.21)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.6539% · 186.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(209.41 307.75)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.6840% · 186.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(215.60 307.75)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.7189% · 186.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(221.53 307.19)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.7523% · 187.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(225.07 308.31)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.7722% · 186.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(229.36 308.59)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.7964% · 185.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(236.43 307.37)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.8362% · 187.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(241.87 307.19)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.8669% · 187.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(247.59 305.79)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.8991% · 188.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(252.56 306.91)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.9271% · 187.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(257.33 305.69)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.9540% · 188.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(262.78 305.97)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 0.9847% · 188.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(267.84 307.56)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.0132% · 186.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(272.62 306.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.0401% · 188.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(282.17 304.39)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.0939% · 190.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(284.26 305.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.1057% · 189.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(287.90 306.63)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.1262% · 187.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(295.34 306.25)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.1681% · 188.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(300.22 306.72)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.1956% · 187.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(306.70 305.23)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.2321% · 189.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(313.48 305.41)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.2703% · 189.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(317.29 305.41)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.2918% · 189.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(321.79 304.29)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.3171% · 190.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(328.76 305.88)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.3564% · 188.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(333.54 307.19)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.3833% · 187.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(338.12 305.23)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.4091% · 189.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(344.98 304.29)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.4478% · 190.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(350.52 304.20)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.4790% · 190.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(354.25 305.79)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.5000% · 188.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(358.35 304.29)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.5231% · 190.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(368.09 305.79)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.5780% · 188.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(369.14 305.41)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.5839% · 189.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(373.83 305.97)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.6103% · 188.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(382.51 305.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.6592% · 189.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(385.95 305.97)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.6786% · 188.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(392.06 305.51)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.7130% · 189.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(398.55 305.51)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.7496% · 189.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(402.37 305.69)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>800 K · 20 h · 1.7711% · 188.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<text x="728.00" y="172.00" text-anchor="middle" font-size="25" font-weight="740" fill="#0c283e">1000 K</text>
+<path d="M552.00 482.00L907.00 482.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="488.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M552.00 426.00L907.00 426.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="432.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">20</text>
+<path d="M552.00 370.00L907.00 370.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="376.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">40</text>
+<path d="M552.00 314.00L907.00 314.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="320.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">60</text>
+<path d="M552.00 258.00L907.00 258.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="264.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">80</text>
+<path d="M552.00 202.00L907.00 202.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="540.00" y="208.00" text-anchor="end" font-size="17" font-weight="550" fill="#405d69">100</text>
+<path d="M552.00 482.00L552.00 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="552.00" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">0</text>
+<path d="M640.75 482.00L640.75 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="640.75" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">0.5</text>
+<path d="M729.50 482.00L729.50 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="729.50" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">1</text>
+<path d="M818.25 482.00L818.25 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="818.25" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">1.5</text>
+<path d="M907.00 482.00L907.00 488.00" stroke="#405d69" stroke-width="1.5"/>
+<text x="907.00" y="512.00" text-anchor="middle" font-size="17" font-weight="550" fill="#405d69">2</text>
+<g transform="translate(557.11 403.88)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0288% · 27.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(558.16 389.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0347% · 33.0 MPa</title><circle r="2.8"/></g>
+<g transform="translate(559.40 371.96)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0417% · 39.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(562.06 357.12)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0567% · 44.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(565.42 337.24)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0756% · 51.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(567.51 321.00)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0874% · 57.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(569.71 296.92)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.0998% · 66.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(573.25 280.96)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.1197% · 71.8 MPa</title><circle r="2.8"/></g>
+<g transform="translate(575.91 270.04)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.1347% · 75.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(578.39 253.24)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.1487% · 81.7 MPa</title><circle r="2.8"/></g>
+<g transform="translate(583.17 242.32)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.1756% · 85.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(589.38 228.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.2106% · 90.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(597.49 220.76)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.2563% · 93.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(606.65 214.88)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.3079% · 95.4 MPa</title><circle r="2.8"/></g>
+<g transform="translate(619.27 217.12)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.3790% · 94.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(631.48 214.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.4478% · 95.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(643.13 213.48)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.5134% · 95.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(657.74 216.28)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.5957% · 94.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(672.45 212.92)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.6786% · 96.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(686.30 215.44)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.7566% · 95.2 MPa</title><circle r="2.8"/></g>
+<g transform="translate(700.82 217.96)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.8384% · 94.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(714.18 215.16)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.9137% · 95.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(726.96 218.52)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 0.9857% · 94.1 MPa</title><circle r="2.8"/></g>
+<g transform="translate(743.11 221.60)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.0767% · 93.0 MPa</title><circle r="2.8"/></g>
+<g transform="translate(757.05 221.88)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.1552% · 92.9 MPa</title><circle r="2.8"/></g>
+<g transform="translate(770.33 220.76)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.2300% · 93.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(786.26 220.76)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.3198% · 93.3 MPa</title><circle r="2.8"/></g>
+<g transform="translate(798.78 222.72)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.3903% · 92.6 MPa</title><circle r="2.8"/></g>
+<g transform="translate(811.19 218.24)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.4602% · 94.2 MPa</title><circle r="2.8"/></g>
+<g transform="translate(826.56 225.80)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.5468% · 91.5 MPa</title><circle r="2.8"/></g>
+<g transform="translate(840.69 221.04)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.6264% · 93.2 MPa</title><circle r="2.8"/></g>
+<g transform="translate(854.35 228.88)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.7034% · 90.4 MPa</title><circle r="2.8"/></g>
+<g transform="translate(868.94 223.28)" stroke="#00736d" stroke-width="1.7" fill="#00736d" fill-opacity="0.14"><title>1000 K · 0 h · 1.7856% · 92.4 MPa</title><circle r="2.8"/></g>
+<g transform="translate(568.84 340.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.0949% · 50.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(569.15 326.60)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.0966% · 55.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(570.28 317.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1030% · 58.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(573.14 311.20)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1191% · 61.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(576.50 302.24)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1380% · 64.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(572.96 297.76)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1181% · 65.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(578.02 289.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1466% · 68.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(580.88 283.20)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1627% · 71.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(585.65 274.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1896% · 74.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(586.33 261.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.1934% · 78.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(590.52 262.76)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.2170% · 78.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(596.53 258.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.2509% · 79.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(596.45 258.84)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.2504% · 79.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(605.61 255.48)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3020% · 80.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(606.76 252.96)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3085% · 81.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(610.01 250.72)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3268% · 82.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(614.87 256.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3542% · 80.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(620.69 252.40)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3870% · 82.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(622.04 254.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.3946% · 81.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(627.86 252.40)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.4274% · 82.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(632.82 257.72)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.4553% · 80.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(633.29 254.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.4580% · 81.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(640.27 258.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.4973% · 79.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(642.19 261.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.5081% · 78.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(646.66 263.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.5333% · 77.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(650.10 254.92)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.5527% · 81.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(654.03 262.76)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.5748% · 78.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(658.89 260.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.6022% · 79.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(663.67 259.96)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.6291% · 79.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(665.58 265.56)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.6399% · 77.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(669.20 261.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.6603% · 78.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(670.36 263.60)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.6668% · 78.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(676.46 263.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7012% · 78.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(678.84 266.12)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7146% · 77.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(681.89 261.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7318% · 78.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(688.67 264.16)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7700% · 77.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(690.68 263.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7813% · 77.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(692.40 268.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.7910% · 76.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(696.41 268.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8136% · 76.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(702.15 265.00)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8459% · 77.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(703.11 263.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8513% · 78.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(707.77 263.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8776% · 77.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(710.06 273.12)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8905% · 74.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(711.11 270.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.8964% · 75.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(716.95 268.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.9293% · 76.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(723.54 268.64)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.9664% · 76.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(725.26 271.72)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.9761% · 75.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(728.79 272.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 0.9960% · 74.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(733.17 269.48)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.0207% · 75.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(735.57 268.92)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.0342% · 76.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(739.19 275.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.0546% · 73.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(740.91 272.00)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.0643% · 75.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(743.58 268.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.0793% · 76.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(748.74 274.80)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.1084% · 74.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(751.03 275.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.1213% · 73.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(752.95 269.76)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.1321% · 75.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(758.29 273.68)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.1622% · 74.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(762.78 277.32)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.1875% · 73.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(767.17 269.20)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2122% · 76.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(769.46 269.48)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2251% · 75.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(773.86 278.16)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2499% · 72.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(778.53 277.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2762% · 73.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(781.40 275.92)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2924% · 73.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(782.25 272.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.2972% · 74.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(785.22 272.56)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.3139% · 74.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(787.60 275.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.3273% · 73.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(790.84 272.84)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.3456% · 74.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(792.96 275.08)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.3575% · 73.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(797.34 277.60)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.3822% · 73.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(800.59 273.40)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4005% · 74.5 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(802.03 277.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4086% · 73.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(802.97 275.92)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4139% · 73.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(808.51 280.12)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4451% · 72.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(809.94 279.84)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4532% · 72.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(816.72 279.84)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.4914% · 72.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(825.70 280.68)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5420% · 71.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(829.33 279.28)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5624% · 72.4 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(829.13 278.16)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5613% · 72.8 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(831.24 277.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5732% · 73.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(832.49 281.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5802% · 71.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(834.49 277.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.5915% · 73.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(838.20 281.24)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.6124% · 71.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(842.32 277.88)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.6356% · 72.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(843.37 279.84)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.6415% · 72.2 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(845.66 283.20)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.6544% · 71.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(850.32 284.32)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.6807% · 70.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(853.77 281.52)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7001% · 71.6 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(854.92 280.12)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7066% · 72.1 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(859.31 284.04)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7313% · 70.7 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(863.03 280.68)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7523% · 71.9 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(862.94 288.80)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7518% · 69.0 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(868.77 282.36)" stroke="#c54b15" stroke-width="1.7" fill="#c54b15" fill-opacity="0.14"><title>1000 K · 10 h · 1.7846% · 71.3 MPa</title><rect x="-2.8" y="-2.8" width="5.6" height="5.6"/></g>
+<g transform="translate(556.92 434.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0277% · 17.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(557.11 430.76)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0288% · 18.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(556.63 425.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0261% · 20.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(556.63 416.20)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0261% · 23.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(560.36 411.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0471% · 25.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(557.48 397.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0309% · 30.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(557.01 394.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0282% · 31.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(558.35 396.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0358% · 30.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(557.59 387.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0315% · 33.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(558.64 385.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0374% · 34.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(560.36 380.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0471% · 36.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(557.59 378.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0315% · 37.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(561.12 373.08)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0514% · 38.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(563.41 370.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0643% · 40.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(560.16 372.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0460% · 39.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(562.74 363.28)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0605% · 42.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(563.22 359.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0632% · 43.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(563.02 357.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0621% · 44.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(563.70 351.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0659% · 46.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(565.88 350.96)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0782% · 46.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(566.08 354.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0793% · 45.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(566.36 349.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0809% · 47.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(567.80 339.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0890% · 50.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(562.45 338.08)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0589% · 51.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(565.22 333.88)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0745% · 52.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(560.45 334.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0476% · 52.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(569.32 328.84)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0976% · 54.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(567.23 322.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0858% · 57.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(570.85 326.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1062% · 55.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(569.43 324.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.0982% · 56.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(570.39 321.28)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1036% · 57.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(570.00 315.12)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1014% · 59.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(571.15 312.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1079% · 60.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(571.61 309.52)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1105% · 61.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(573.25 308.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1197% · 62.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(573.25 300.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1197% · 65.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(574.01 295.52)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1240% · 66.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(574.97 298.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1294% · 65.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(578.87 289.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1514% · 68.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(577.54 294.96)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1439% · 66.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(583.17 291.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1756% · 68.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(580.22 288.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1590% · 69.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(581.16 287.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1643% · 69.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(584.41 282.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1826% · 71.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(576.67 285.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1390% · 70.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(583.74 283.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1788% · 70.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(584.61 281.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1837% · 71.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(583.08 278.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1751% · 72.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(583.56 278.72)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1778% · 72.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(589.38 279.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2106% · 72.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(587.38 279.28)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.1993% · 72.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(589.86 277.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2133% · 73.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(589.75 274.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2127% · 74.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(588.71 277.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2068% · 73.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(593.11 269.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2316% · 75.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(591.67 273.68)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2235% · 74.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(594.35 267.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2386% · 76.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(595.40 271.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2445% · 75.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(593.20 268.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2321% · 76.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(597.49 269.76)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2563% · 75.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(601.13 263.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2768% · 78.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(600.07 267.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2708% · 76.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(603.60 266.68)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2907% · 76.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(605.52 263.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3015% · 78.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(604.47 268.36)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2956% · 76.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(604.56 267.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.2961% · 76.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(607.81 268.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3144% · 76.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(609.44 273.12)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3236% · 74.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(612.19 270.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3391% · 75.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(611.62 267.52)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3359% · 76.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(613.82 272.56)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3483% · 74.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(617.16 266.96)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3671% · 76.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(618.40 267.52)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3741% · 76.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(617.64 276.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3698% · 73.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(618.21 264.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3730% · 77.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(616.88 270.32)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3655% · 75.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(618.51 271.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3747% · 75.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(619.08 269.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.3779% · 75.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(628.15 270.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4290% · 75.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(624.42 271.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4080% · 75.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(630.63 270.88)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4430% · 75.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(630.53 275.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4424% · 73.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(632.05 271.72)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4510% · 75.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(634.73 273.40)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4661% · 74.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(631.59 272.28)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4484% · 74.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(634.36 272.84)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4640% · 74.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(636.17 275.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4742% · 73.7 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(635.50 270.88)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4704% · 75.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(637.59 276.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4822% · 73.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(637.41 268.92)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.4812% · 76.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(656.12 278.16)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.5866% · 72.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(672.82 279.56)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.6807% · 72.3 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(687.63 283.20)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.7641% · 71.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(705.00 283.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.8620% · 70.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(717.13 288.80)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 0.9303% · 69.0 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(732.89 288.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.0191% · 69.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(745.78 293.00)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.0917% · 67.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(756.37 291.04)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.1514% · 68.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(769.93 290.48)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.2278% · 68.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(773.66 294.96)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.2488% · 66.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(792.09 295.52)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.3526% · 66.6 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(797.43 294.68)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.3827% · 66.9 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(811.38 296.92)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.4613% · 66.1 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(823.59 298.60)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.5301% · 65.5 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(830.57 300.56)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.5694% · 64.8 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(841.36 299.44)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.6302% · 65.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(850.04 296.64)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.6791% · 66.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(858.63 302.24)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.7275% · 64.2 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<g transform="translate(869.14 301.68)" stroke="#524d99" stroke-width="1.7" fill="#524d99" fill-opacity="0.14"><title>1000 K · 20 h · 1.7867% · 64.4 MPa</title><path d="M0 -3.8L3.5999999999999996 2.8H-3.5999999999999996Z"/></g>
+<text x="480.00" y="551.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">Mechanical strain (%)</text>
+<path d="M37.00 570.00L923.00 570.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="38.00" y="603.00" text-anchor="start" font-size="20" font-weight="675" fill="#0c283e">The stress scales differ. Each exposure was at the test temperature.</text>
+<text x="38.00" y="634.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Thiede (2019), Fig. 4.7   ·   Experimental markers only   ·   Approximate readings</text>
+</g></svg>

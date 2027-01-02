@@ -39,11 +39,18 @@ OBS_COUNTS = {
     "tensile": (92, 2),
     "thermomechanical": (184, 16),
     "low-temperature": (568, 43),
+    "elevated-aluminum": (508, 0),
+    "surface-tests": (58, 0),
+    "copper-fatigue": (117, 0),
+    "nasa-rods": (252, 0),
+    "dlr-tension": (413, 0),
+    "cold-fatigue": (25, 0),
+    "nasa-nickel": (32, 0),
     "reversals": (72, 0),
     "creep": (36, 7),
     "expansion": (192, 96),
     "cucrzr": (75, 9),
-    "experimental": (451, 43),
+    "experimental": (451, 61),
     "reports": (78, 10),
     "ambench": (744, 8),
     "steel": (61, 2),
@@ -107,6 +114,13 @@ def expected_files():
                     "observations/_thermal/thermal.json",
                     "observations/_thermomechanical/thermomechanical.json",
                     "observations/_low_temperature/low_temperature.json",
+                    "observations/_elevated_aluminum/elevated_aluminum.json",
+                    "observations/_surface_tests/surface_tests.json",
+                    "observations/_copper_fatigue/copper_fatigue.json",
+                    "observations/_nasa_rods/nasa_rods.json",
+                    "observations/_dlr_tension/dlr_tension.json",
+                    "observations/_cold_fatigue/cold_fatigue.json",
+                    "observations/_nasa_nickel/nasa_nickel.json",
                     "observations/_service/service.json",
                     "observations/_supplement/supplement.json",
                     "observations/_bending/bending.json",
@@ -326,7 +340,7 @@ def verify_runtime():
     require(
         obs == OBS_COUNTS
         and (receipt["observation_conditions"], receipt["observation_sources"])
-        == (204, 50),
+        == (234, 59),
         f"Review observation inventory {obs}",
     )
     for item in (
@@ -368,6 +382,8 @@ def verify_runtime():
 
 
 def check(directory, tag=None):
+    import condition_gate
+    import handbook_tables
     import nist_gate
     import observation_gate
     import point_gate
@@ -389,11 +405,13 @@ def check(directory, tag=None):
     points = point_gate.check()
     observations = observation_gate.check()
     estimates = profile_gate.check()
+    conditions = condition_gate.check()
     require(
         equations["status"]
         == points["status"]
         == observations["status"]
         == estimates["status"]
+        == conditions["status"]
         == "passed",
         "Failed numerical verification",
     )
@@ -408,6 +426,8 @@ def check(directory, tag=None):
         "points": points,
         "observation_checks": observations,
         "estimate_checks": estimates,
+        "condition_checks": conditions,
+        "handbook_tables": handbook_tables.current_controls(),
         "nist": {
             k: v
             for k, v in equations.items()

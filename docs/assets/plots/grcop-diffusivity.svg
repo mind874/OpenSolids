@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="561" viewBox="0 0 960 561" role="img" aria-labelledby="title desc">
 <title id="title">Thermal diffusivity of five LPBF copper build groups after HIP</title>
-<desc id="desc">Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Lines interpolate each grade’s equal-weight means from 25 to 700 °C. Marker reading allowance ±0.4 mm²/s. Adapted from Chen et al., Fig. 3, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.</desc>
+<desc id="desc">Circles show GRCop-42 blocks 6, 7 and 8. Squares show GRCop-84 blocks 1 and 2. Each line follows a single block from 25 to 700 °C. Marker reading allowance ±0.4 mm²/s. Adapted from Chen et al., Fig. 3, doi:10.1016/j.mtcomm.2023.106665, CC BY 4.0.</desc>
 <rect width="960" height="561" rx="16" fill="#f8f4e9"/>
 <g font-family="system-ui, sans-serif" fill="#0c283e">
 <path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
@@ -12,7 +12,7 @@
 <rect x="295.00" y="109.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84 build group</title></rect>
 <text x="322.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Digitized build groups</text>
 <path d="M679.00 115.00L720.00 115.00" stroke="#0c283e" stroke-width="4"/>
-<text x="736.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Profile mean</text>
+<text x="736.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">One build</text>
 <path d="M76.00 428.25L752.00 428.25" stroke="#c9d1ca" stroke-width="1.5"/>
 <text x="58.00" y="435.25" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">70</text>
 <path d="M76.00 344.75L752.00 344.75" stroke="#c9d1ca" stroke-width="1.5"/>
@@ -39,7 +39,9 @@
 <path d="M737.12 470.00L737.12 478.00" stroke="#0c283e" stroke-width="2"/>
 <text x="737.12" y="501.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">700</text>
 <text x="409.00" y="536.00" text-anchor="middle" font-size="22" font-weight="680" fill="#0c283e">Test temperature (°C)</text>
-<polyline points="79.00,177.47 152.12,201.41 249.62,226.46 347.12,250.12 444.62,271.55 542.12,292.98 639.62,317.75 737.12,350.60" fill="none" stroke="#00736d" stroke-width="3.7" stroke-linejoin="round"/>
+<polyline points="79.00,202.80 152.12,227.85 249.62,253.73 347.12,278.78 444.62,298.83 542.12,319.70 639.62,346.42 737.12,377.32" fill="none" stroke="#00736d" stroke-width="1.9" stroke-linejoin="round"/>
+<polyline points="79.00,159.38 152.12,181.93 249.62,205.31 347.12,227.85 444.62,249.56 542.12,270.43 639.62,293.82 737.12,328.05" fill="none" stroke="#00736d" stroke-width="1.9" stroke-linejoin="round"/>
+<polyline points="79.00,170.23 152.12,194.45 249.62,220.33 347.12,243.72 444.62,266.26 542.12,288.80 639.62,313.02 737.12,346.42" fill="none" stroke="#00736d" stroke-width="1.9" stroke-linejoin="round"/>
 <circle cx="79.00" cy="202.80" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 25 °C · 97.0 mm²/s</title></circle>
 <circle cx="79.00" cy="159.38" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 25 °C · 102.2 mm²/s</title></circle>
 <circle cx="79.00" cy="170.23" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 25 °C · 100.9 mm²/s</title></circle>
@@ -64,10 +66,11 @@
 <circle cx="737.12" cy="377.32" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-6 · 700 °C · 76.1 mm²/s</title></circle>
 <circle cx="737.12" cy="328.05" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-7 · 700 °C · 82.0 mm²/s</title></circle>
 <circle cx="737.12" cy="346.42" r="4" fill="#f8f4e9" stroke="#00736d" stroke-width="2.5"><title>GRCop-42-8 · 700 °C · 79.8 mm²/s</title></circle>
-<path d="M748.12 350.60L773.00 350.60" stroke="#00736d" stroke-width="3.5"/>
-<text x="786.00" y="349.60" text-anchor="start" font-size="23" font-weight="730" fill="#00736d">GRCop-42</text>
-<text x="786.00" y="374.60" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">3 groups</text>
-<polyline points="79.00,256.24 152.12,281.71 249.62,303.83 347.12,323.46 444.62,343.08 542.12,361.03 639.62,384.41 737.12,416.14" fill="none" stroke="#c54b15" stroke-width="3.7" stroke-linejoin="round"/>
+<path d="M748.12 328.05L773.00 328.05" stroke="#00736d" stroke-width="3.5"/>
+<text x="786.00" y="327.05" text-anchor="start" font-size="23" font-weight="730" fill="#00736d">GRCop-42</text>
+<text x="786.00" y="352.05" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">3 groups</text>
+<polyline points="79.00,234.53 152.12,261.25 249.62,284.63 347.12,305.50 444.62,325.55 542.12,343.92 639.62,368.13 737.12,401.53" fill="none" stroke="#c54b15" stroke-width="1.9" stroke-linejoin="round"/>
+<polyline points="79.00,277.95 152.12,302.17 249.62,323.04 347.12,341.41 444.62,360.62 542.12,378.15 639.62,400.70 737.12,430.75" fill="none" stroke="#c54b15" stroke-width="1.9" stroke-linejoin="round"/>
 <rect x="73.00" y="228.53" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 25 °C · 93.2 mm²/s</title></rect>
 <rect x="73.00" y="271.95" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 25 °C · 88.0 mm²/s</title></rect>
 <rect x="146.12" y="255.25" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 100 °C · 90.0 mm²/s</title></rect>
@@ -84,7 +87,7 @@
 <rect x="633.62" y="394.70" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 600 °C · 73.3 mm²/s</title></rect>
 <rect x="731.12" y="395.53" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-1 · 700 °C · 73.2 mm²/s</title></rect>
 <rect x="731.12" y="424.75" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84-2 · 700 °C · 69.7 mm²/s</title></rect>
-<path d="M748.12 416.14L773.00 416.14" stroke="#c54b15" stroke-width="3.5"/>
-<text x="786.00" y="415.14" text-anchor="start" font-size="23" font-weight="730" fill="#c54b15">GRCop-84</text>
-<text x="786.00" y="440.14" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">2 groups</text>
+<path d="M748.12 401.53L773.00 401.53" stroke="#c54b15" stroke-width="3.5"/>
+<text x="786.00" y="400.53" text-anchor="start" font-size="23" font-weight="730" fill="#c54b15">GRCop-84</text>
+<text x="786.00" y="425.53" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">2 groups</text>
 </g></svg>

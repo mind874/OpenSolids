@@ -28,7 +28,7 @@ def test_distinct_curated_experiments(experiments):
     assert {r.row_id for r in db.find()}.isdisjoint(
         r.row_id for r in obs.pilot().find()
     )
-    assert len(db.find(held=True)) == 43
+    assert len(db.find(held=True)) == 61
     assert len(db.find(temperature="unknown")) == 27
     assert len(db.find(temperature="RT")) == 37
     assert all(
@@ -60,7 +60,15 @@ def test_resonance_only_and_missing_modes(experiments):
         bar.pilot_sha256 is None
         and json.loads(json.dumps(bar.as_dict()))["revision"] == db.revision
     )
-    held = db.find(material="SS316L", held=True)
+    sheet = db.find(specimen_id="St_C_3")
+    assert len(sheet) == 21 and sum(r.held for r in sheet) == 18
+    assert all(
+        r.held == (r.T_K > 297.15) and (not r.held or "bam-sheet-dimensions" in r.holds)
+        for r in sheet
+    )
+    held = [
+        r for r in db.find(material="SS316L", held=True) if r.specimen_id != "St_C_3"
+    ]
     assert {r.condition_id for r in held} == {
         "ss-bam-st-w-50-v-1",
         "ss-bam-st-w-50-v-2",

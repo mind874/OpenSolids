@@ -1,0 +1,87 @@
+{
+  "opensolids": "0.9.0",
+  "numpy": "2.4.6",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "python": "3.11.16",
+  "repeats": 5,
+  "scalar_calls_per_run": 10000,
+  "rows": [
+    {
+      "id": "obs:lt-cucrzr-lpbf-da",
+      "key": "k",
+      "temperature_range_K": [
+        8,
+        293
+      ],
+      "method": "linear",
+      "max_sample_relative_difference": 0.0,
+      "direct_scalar_us": 4.5250125,
+      "prepared_repeated_us": 1.5275125,
+      "prepared_scalar_us": 1.5254708000000001,
+      "prepared_vector_ms": 3.953666,
+      "vector_cells": 1000000,
+      "array_bytes_each": 8000000,
+      "dataset_hashes": [
+        "e91b2c1654a1909445d4916a0b3db8217830c3a07370415e8f417d9ced040202"
+      ]
+    },
+    {
+      "id": "study:thiede19-cucrzr-plate",
+      "key": "k",
+      "temperature_range_K": [
+        300.0,
+        1000.0
+      ],
+      "method": "polynomial",
+      "max_sample_relative_difference": 0.0,
+      "direct_scalar_us": 14.0009708,
+      "prepared_repeated_us": 0.35711669999999995,
+      "prepared_scalar_us": 0.34825,
+      "prepared_vector_ms": 2.654875,
+      "vector_cells": 1000000,
+      "array_bytes_each": 8000000,
+      "dataset_hashes": [
+        "0d3b5afec1d58b94d83f7ce6254bb182b6cb630b4e1d3758fbe5097a07348fa3"
+      ]
+    },
+    {
+      "id": "ref:al-6061-t6",
+      "key": "k",
+      "temperature_range_K": [
+        4.0,
+        300.0
+      ],
+      "method": "equation",
+      "max_sample_relative_difference": 0.0,
+      "direct_scalar_us": 35.0689208,
+      "prepared_repeated_us": 3.4374542000000003,
+      "prepared_scalar_us": 3.413475,
+      "prepared_vector_ms": 12.357042,
+      "vector_cells": 1000000,
+      "array_bytes_each": 8000000,
+      "dataset_hashes": [
+        "0744b4903d8ac743a0a3f4ca9dda27baba73b36a9286d9e74bb64a01316d557b"
+      ]
+    },
+    {
+      "id": "ref:ofhc-rrr100",
+      "key": "k",
+      "temperature_range_K": [
+        4.0,
+        300.0
+      ],
+      "method": "equation",
+      "max_sample_relative_difference": 0.0,
+      "direct_scalar_us": 44.0743333,
+      "prepared_repeated_us": 3.4529167000000003,
+      "prepared_scalar_us": 3.4147583,
+      "prepared_vector_ms": 13.421583,
+      "vector_cells": 1000000,
+      "array_bytes_each": 8000000,
+      "dataset_hashes": [
+        "006113f6e9114fd6143d2b75f467e67cb2d1f84022265a606720730073e6fcf7"
+      ]
+    }
+  ]
+}

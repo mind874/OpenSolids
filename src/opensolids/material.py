@@ -255,6 +255,40 @@ class Material:
             self._guard()
         return sorted(self._curve_cache)
 
+    def check_coverage(
+        self,
+        temperature_range,
+        properties=None,
+        *,
+        require_continuous=True,
+        allow_proxies=False,
+        models=(),
+    ):
+        """Inspect the exact bundled reference. A discrete table supports only its reported points."""
+        from ._conditions import get
+        from .registry import bundled_registry
+
+        if self._guard is not None:
+            self._guard()
+        registry = bundled_registry()
+        if self.id not in registry.list_canonical_material_ids():
+            raise ValueError(
+                "Coverage for this provider requires a reviewed condition binding"
+            )
+        original = registry.material(self.id)
+        if (
+            self.data_revision != original.data_revision
+            or self._properties != original._properties
+        ):
+            raise ValueError("Unrecognized reference revision")
+        return get("ref:" + self.id, interpolation="point").check_coverage(
+            temperature_range,
+            properties,
+            require_continuous=require_continuous,
+            allow_proxies=allow_proxies,
+            models=models,
+        )
+
     def _can_compute_diffusivity(self) -> bool:
         return "diffusivity" in self._curve_cache
 

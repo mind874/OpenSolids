@@ -70,7 +70,7 @@ def test_required_runtime_files_and_no_local_database(release):
             if key.startswith("opensolids/observations/") and key.endswith(".json")
         ]
     ) == len(release.OBS_COUNTS)
-    assert release.verify_runtime()["code_version"] == "0.8.0"
+    assert release.verify_runtime()["code_version"] == "0.9.0"
 
 
 def test_do_not_release_with_stale_inventory(release, monkeypatch):
@@ -162,13 +162,13 @@ def test_observation_conversion_and_lookup_inventory():
     result = load_tool("observation_gate").check()
     assert result == {
         "status": "passed",
-        "observations": 3161,
-        "property_keys": 53,
+        "observations": 4566,
+        "property_keys": 58,
         "unit_pairs": 24,
-        "uncertainties": 540,
+        "uncertainties": 596,
         "withheld_SI": 1,
-        "temperature_labels": {"numeric": 2062, "RT": 950, "unknown": 149},
-        "right_censored": {"cycle": 16, "reversal": 19},
+        "temperature_labels": {"numeric": 3461, "RT": 950, "unknown": 155},
+        "right_censored": {"cycle": 18, "reversal": 19},
     }
 
 
@@ -294,7 +294,7 @@ def test_profile_controls_cover_all_sources_and_input_conversions(
 def test_profile_controls_reject_changed_units_source_and_condition(monkeypatch):
     gate = load_tool("profile_gate")
     rows = gate.controls()
-    model = gate.osl.get("6061 AM").describe()
+    model = gate.historical.get("6061 AM").describe()
     s = next(
         a
         for a in model["series"]
@@ -325,7 +325,7 @@ def test_profile_decision_checks_reject_changed_values_sources_and_support():
     from types import SimpleNamespace
 
     gate = load_tool("profile_gate")
-    model = gate.osl.get("6061 AM")
+    model = gate.historical.get("6061 AM")
     recipe = {**model.describe(), "properties": ["k"]}
 
     def bad(tamper):
@@ -355,7 +355,13 @@ def test_profile_decision_checks_reject_changed_values_sources_and_support():
 def test_handbook_checks_reject_conflicting_tables_and_unreviewed_editions(
     tmp_path, monkeypatch
 ):
+    import opensolids as osl
+
     tool = load_tool("handbook_tables")
+    for code in ("snp-718", "snp-84"):
+        for dataset in osl.get("table:" + code).datasets:
+            assert dataset.source_sha256 == tool.DIGEST
+            assert "Rev. 3.1" in dataset.source_hash_basis
     gate = load_tool("profile_gate")
     bad = tmp_path / "other.pdf"
     bad.write_bytes(b"No PDF")
@@ -377,7 +383,7 @@ def test_handbook_checks_reject_conflicting_tables_and_unreviewed_editions(
         gate.handbook_si(("snp-718", "cp"), 1150)
     series = next(
         s
-        for s in gate.osl.get("718").describe()["series"]
+        for s in gate.historical.get("718").describe()["series"]
         if s["method"] == "handbook" and s["key"] == "cp"
     )
     record = gate.controls()["snp-718", "cp"]
@@ -387,3 +393,41 @@ def test_handbook_checks_reject_conflicting_tables_and_unreviewed_editions(
     monkeypatch.setattr(gate._handbook, "evaluate", lambda s, t: evaluate(s, t) * 1.001)
     with pytest.raises(ValueError, match="Handbook calculation changed"):
         gate.handbook_checks()
+
+
+def test_current_handbook_published_column_checks(monkeypatch):
+    tool = load_tool("handbook_tables")
+    controls = tool.current_controls()
+    assert controls["checked_cells"] == 305 and len(controls["by_property"]) == 11
+    assert controls["by_property"]["snp-718/k"] == 30
+    baseline = tool._handbook.evaluate
+    monkeypatch.setattr(tool._handbook, "evaluate", lambda s, t: baseline(s, t) * 1.001)
+    with pytest.raises(ValueError, match="Handbook table check failed"):
+        tool.current_controls()
+
+
+def test_solver_benchmark_matches_the_documented_curves(release):
+    """Check identities and correctness across hosts without prescribing wall times."""
+    tool = load_tool("benchmark_conditions")
+    fresh = tool.benchmark(count=4097, repeat=1, scalar=32)
+    doc = (ROOT / "docs/solver.md").read_text(encoding="utf-8")
+    name = f"decisions/benchmark-{release.osl.__version__}.json"
+    assert f"]({name})" in doc
+    saved = json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
+    assert saved["opensolids"] == fresh["opensolids"] == release.osl.__version__
+    assert (saved["repeats"], saved["scalar_calls_per_run"]) == (5, 10_000)
+    for old, current in zip(saved["rows"], fresh["rows"], strict=True):
+        for field in ("id", "key", "temperature_range_K", "method", "dataset_hashes"):
+            assert old[field] == current[field], (old["id"], field)
+        assert old["vector_cells"] == 1_000_000
+        for row in (old, current):
+            assert row["array_bytes_each"] == row["vector_cells"] * 8
+            assert row["max_sample_relative_difference"] <= 5e-12
+        timings = (
+            old["direct_scalar_us"],
+            old["prepared_scalar_us"],
+            old["prepared_repeated_us"],
+            old["prepared_vector_ms"],
+        )
+        assert all(0 < t < float("inf") for t in timings)
+        assert "| " + " | ".join(f"{v:.2f}" for v in timings) + " |" in doc

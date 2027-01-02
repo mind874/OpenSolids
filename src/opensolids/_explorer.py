@@ -74,22 +74,51 @@ def _reference_targets() -> dict[str, str]:
 
 
 def _fragment(name: str) -> str:
-    from ._profiles import get
+    from ._conditions import conditions
     from .canonical_catalog import normalize_lookup_key
-    from .registry import AmbiguousMaterialError, MaterialUnavailableError
+    from .registry import MaterialUnavailableError
 
     try:
-        return "#material/" + slug(get(name).name)
-    except AmbiguousMaterialError:
-        raise
-    except MaterialUnavailableError:
-        links = _reference_targets()
-        target = links.get(name.strip().casefold()) or links.get(
-            normalize_lookup_key(name)
-        )
-        if target:
-            return target
-        raise
+        selection = conditions(name)
+    except ValueError as exc:
+        raise MaterialUnavailableError(name, "Invalid material designation.") from exc
+    if len(selection) == 1:
+        return "#material/" + slug(selection[0].id)
+    if selection:
+        if len({c.alloy for c in selection}) > 1:
+            family = selection[0].family
+            if selection == conditions(family=family):
+                return "#all?" + urlencode({"family": family})
+            return "#all?" + urlencode({"ids": ",".join(slug(c.id) for c in selection)})
+        grade = selection[0].alloy
+        branch = selection[0].process
+        query = {"alloy": grade}
+        if branch not in ("AM", "conventional") or any(
+            c.process != branch for c in selection
+        ):
+            branch = "all"
+        base = conditions(grade, process=None if branch == "all" else branch)
+        if base != selection:
+            if len({c.route for c in selection}) == 1:
+                query["process"] = selection[0].route
+            if len({c.treatment for c in selection}) == 1:
+                query["state"] = selection[0].treatment
+            matches = tuple(
+                c
+                for c in base
+                if c.route == query.get("process", c.route)
+                and c.treatment == query.get("state", c.treatment)
+            )
+            if matches != selection:
+                query["ids"] = ",".join(slug(c.id) for c in selection)
+        return "#" + branch + "?" + urlencode(query)
+    links = _reference_targets()
+    target = links.get(name.strip().casefold()) or links.get(normalize_lookup_key(name))
+    if target:
+        return target
+    raise MaterialUnavailableError(
+        name, "No material condition or source record matched the name."
+    )
 
 
 def explore(name: str | None = None, *, open_browser: bool = True) -> str:

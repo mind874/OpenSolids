@@ -11,7 +11,7 @@
 <circle cx="210.00" cy="114.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Individual reading</title></circle>
 <text x="228.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Table entry</text>
 <path d="M459.00 101.00L459.00 127.00" stroke="#c54b15" stroke-width="5"/>
-<text x="478.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Profile mean</text>
+<text x="478.00" y="122.00" text-anchor="start" font-size="21" font-weight="550" fill="#405d69">Setpoint mean</text>
 <text x="921.00" y="122.00" text-anchor="end" font-size="21" font-weight="720" fill="#0c283e">Mean</text>
 <rect x="22" y="148" width="916" height="92" rx="8" fill="#e8ede6"/>
 <text x="34.00" y="202.00" text-anchor="start" font-size="22" font-weight="680" fill="#0c283e">40.2 °C</text>

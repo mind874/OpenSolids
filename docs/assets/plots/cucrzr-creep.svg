@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-labelledby="title desc">
+<title id="title">CuCrZr · creep under constant load</title>
+<desc id="desc">Eighteen tests. The stress ranges for the two conditions do not overlap at 500 °C. Both run from 25 to 34 MPa at 650 °C.</desc>
+<rect width="960" height="660" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">CuCrZr · creep under constant load</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">NASA   /   vacuum</text>
+<circle cx="46.00" cy="117.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Hard-drawn rod</title></circle>
+<text x="64.00" y="124.00" text-anchor="start" font-size="20" font-weight="670" fill="#00736d">Hard-drawn rod</text>
+<rect x="289.00" y="111.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>After simulated braze</title></rect>
+<text x="313.00" y="124.00" text-anchor="start" font-size="20" font-weight="670" fill="#c54b15">After simulated braze</text>
+<text x="923.00" y="124.00" text-anchor="end" font-size="20" font-weight="550" fill="#405d69">Rate in s⁻¹</text>
+<text x="278.00" y="172.00" text-anchor="middle" font-size="23" font-weight="740" fill="#0c283e">500 °C</text>
+<path d="M101.00 485.00L456.00 485.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="89.00" y="491.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁸</text>
+<path d="M101.00 395.00L456.00 395.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="89.00" y="401.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁷</text>
+<path d="M101.00 305.00L456.00 305.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="89.00" y="311.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁶</text>
+<path d="M101.00 215.00L456.00 215.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="89.00" y="221.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁵</text>
+<path d="M131.00 205.00L131.00 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="131.00" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">60</text>
+<path d="M200.58 205.00L200.58 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="200.58" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">80</text>
+<path d="M298.65 205.00L298.65 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="298.65" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">120</text>
+<path d="M368.23 205.00L368.23 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="368.23" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">160</text>
+<path d="M434.00 205.00L434.00 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="434.00" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">210</text>
+<path d="M335.93 433.91L434.00 347.28" stroke="#00736d" stroke-width="3"/>
+<circle cx="335.93" cy="449.03" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 140 MPa, 2.51e-08 per second</title></circle>
+<circle cx="362.10" cy="404.21" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 156 MPa, 7.9e-08 per second</title></circle>
+<circle cx="382.89" cy="377.87" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 170 MPa, 1.55e-07 per second</title></circle>
+<circle cx="394.01" cy="363.83" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 178 MPa, 2.22e-07 per second</title></circle>
+<circle cx="403.34" cy="369.10" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 185 MPa, 1.94e-07 per second</title></circle>
+<circle cx="416.07" cy="399.12" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 195 MPa, 9e-08 per second</title></circle>
+<circle cx="434.00" cy="341.31" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 500 °C, 210 MPa, 3.95e-07 per second</title></circle>
+<path d="M157.69 255.93L212.38 216.49" stroke="#c54b15" stroke-width="3"/>
+<rect x="151.69" y="261.65" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 500 °C, 67 MPa, 2.6e-06 per second</title></rect>
+<rect x="172.44" y="215.31" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 500 °C, 73 MPa, 8.51e-06 per second</title></rect>
+<rect x="191.54" y="222.94" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 500 °C, 79 MPa, 7e-06 per second</title></rect>
+<rect x="206.38" y="216.66" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 500 °C, 84 MPa, 8.22e-06 per second</title></rect>
+<text x="732.00" y="172.00" text-anchor="middle" font-size="23" font-weight="740" fill="#0c283e">650 °C</text>
+<path d="M555.00 485.00L910.00 485.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="543.00" y="491.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁸</text>
+<path d="M555.00 395.00L910.00 395.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="543.00" y="401.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁷</text>
+<path d="M555.00 305.00L910.00 305.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="543.00" y="311.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁶</text>
+<path d="M555.00 215.00L910.00 215.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="543.00" y="221.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">10⁻⁵</text>
+<path d="M593.41 205.00L593.41 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="593.41" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">25</text>
+<path d="M665.82 205.00L665.82 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="665.82" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">27</text>
+<path d="M764.96 205.00L764.96 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="764.96" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">30</text>
+<path d="M825.68 205.00L825.68 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="825.68" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">32</text>
+<path d="M882.73 205.00L882.73 485.00" stroke="#c9d1ca" stroke-width="0.8"/>
+<text x="882.73" y="514.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">34</text>
+<path d="M593.41 341.34L882.73 315.64" stroke="#00736d" stroke-width="3"/>
+<circle cx="593.41" cy="344.07" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 650 °C, 25 MPa, 3.68e-07 per second</title></circle>
+<circle cx="764.96" cy="319.39" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 650 °C, 30 MPa, 6.92e-07 per second</title></circle>
+<circle cx="882.73" cy="319.62" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · as received · NASA, 650 °C, 34 MPa, 6.88e-07 per second</title></circle>
+<path d="M593.41 323.79L882.73 238.81" stroke="#c54b15" stroke-width="3"/>
+<rect x="587.41" y="321.32" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 650 °C, 25 MPa, 5.65e-07 per second</title></rect>
+<rect x="758.96" y="251.05" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 650 °C, 30 MPa, 3.41e-06 per second</title></rect>
+<rect x="819.68" y="265.44" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 650 °C, 32 MPa, 2.36e-06 per second</title></rect>
+<rect x="876.73" y="229.76" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>CuCrZr · hard-drawn rod · simulated braze 935 °C · NASA, 650 °C, 34 MPa, 5.88e-06 per second</title></rect>
+<text x="497.00" y="553.00" text-anchor="middle" font-size="20" font-weight="550" fill="#0c283e">Initial engineering stress (MPa) · logarithmic axes</text>
+<path d="M35.00 573.00L925.00 573.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="604.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Symbols show tests. Each line spans one published fit within the tested range.</text>
+<text x="35.00" y="635.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">de Groh et al. · NASA/TM–2007-214663 · Tables 10–11</text>
+</g></svg>

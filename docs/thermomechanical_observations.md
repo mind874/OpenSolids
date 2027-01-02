@@ -4,15 +4,16 @@
 
 The `thermomechanical` pack contains **184 records** across 26 conditions. Of these, 29 are measurements reported in text or tables, 56 are readings from figures and 99 are derived quantities. **16 records are on hold**. The two original-report inputs described [below](#read-local-reports) are optional and separate.
 
-For a preliminary estimate, use a material profile. For individual reported values, use `observations`. For example, at 500 °C the GRCop-42 diffusivity estimate averages three digitized build groups. This call returns all three.
+Choose one condition for an estimate. To compare individual builds, read each build separately. For example, these diffusivity readings at 500 °C refer to three different GRCop-42 blocks.
 
 ```python
 import opensolids as osl
 
-value = osl.get("GRCop-42 AM").estimate("diffusivity", 773.15, units="mm^2/s")
-for row in value.records():
+for block in (6, 7, 8):
+    metal = osl.get(f"obs:tm-lpbf-42-{block}")
+    value = metal.estimate("diffusivity", 773.15, units="mm^2/s")
+    row, = value.records()
     print(row.condition_id, row.value, row.basis, row.locator)
-assert len(value.records()) == 3
 
 pack = osl.observations.thermomechanical()
 assert len(pack.find(held=False)) == 168
@@ -28,14 +29,14 @@ opensolids observations --thermomechanical --held --discover
 
 | Condition | Property and reported units | Test temperature | Profile use |
 | --- | --- | --- | --- |
-| GRCop-42 and GRCop-84, LPBF after HIP | 40 diffusivities, mm²/s | 25 °C, then 100–700 °C by 100 | Two means over fixed groups |
-| GRCop-42 and GRCop-84, cycled LPBF | 96 free strains, mm/mm, calculated from mean expansion | Endpoints 100–850 °C by 50 from 20 °C | Two means over fixed specimen sets |
+| GRCop-42 and GRCop-84, LPBF after HIP | 40 diffusivities, mm²/s | 25 °C, then 100–700 °C by 100 | Five separate blocks |
+| GRCop-42 and GRCop-84, cycled LPBF | 96 free strains, mm/mm, calculated from mean expansion | Endpoints 100–850 °C by 50 from 20 °C | Six separate specimens |
 | 316L and IN625, powder-fed laser deposition | 18 individual diffusivities, mm²/s | 40.2, 60.2 and 80.2 °C | Only the nine 316L readings |
-| Sintered 316L filament, three print settings | 3 densities in g/cm³, 3 diffusivities in mm²/s, 1 heat capacity, 3 conductivities and 3 tensile strengths | Ambient or unspecified | None. Seven held |
-| Unwelded 316L plates | 4 each of modulus in GPa, proof stress and ultimate strength in MPa, and dimensionless Poisson ratio | Unspecified | None |
-| IN625 laser deposit | One density in g/cm³ | Unspecified | None |
+| Sintered 316L filament, three print settings | 3 densities in g/cm³, 3 diffusivities in mm²/s, 1 heat capacity, 3 conductivities and 3 tensile strengths | Ambient or unspecified | Nominal density and diffusivity only. Seven held |
+| Unwelded 316L plates | 4 each of modulus in GPa, proof stress and ultimate strength in MPa, and dimensionless Poisson ratio | Unspecified | Nominal only |
+| IN625 laser deposit | One density in g/cm³ | Unspecified | Nominal only |
 
-These profiles do not extend the strict reference catalog. Each property can use a different specimen group. Do not assume that a row of properties describes one coupon or that `k = diffusivity × rho × cp` closes for independently selected inputs. Never treat the reported spread, a chart-reading allowance or the variation between builds as a design allowable.
+These records remain separate from the reference catalog. Reported spread, chart-reading allowance and variation between builds have different meanings. None establishes a design allowable.
 
 ## Copper diffusivity
 
@@ -43,7 +44,7 @@ These profiles do not extend the strict reference catalog. Each property can use
 
 - The series for GRCop-42 blocks 6, 7 and 8 and GRCop-84 blocks 1 and 2 can be followed across all eight temperatures. Other GRCop-42 traces overlap. Selecting only readable groups can bias the mean.
 - The plotted axes were calibrated independently for the two panels. Test coordinates come from the authors’ schedule. Vertical marker centers were mapped linearly and rounded to 0.1 mm²/s. The ±0.4 mm²/s reading allowance corresponds to roughly four pixels. It is a review choice, separate from measurement uncertainty. A second extraction using three color thresholds disagreed by at most 0.124 mm²/s.
-- Each profile averages the selected groups with equal weights at each setpoint. The profile interpolates only between these means. From 20 °C up to but excluding 25 °C, it flags the nearby 25 °C value as `ambient`. Observation lookup has no such substitution.
+- Each block keeps its own observations and interpolation between markers. The first temperature is 25 °C. The 20 °C reference for expansion belongs to a different experiment.
 - The catalog records the test preparation separately from the printing conditions. Individual HIP schedules and disk orientations remain unresolved. Keep the common `split_block` when dividing related records for validation.
 
 [Inspect all 40 inputs](../docs/assets/tables/grcop-diffusivity.csv) · [Export with Python](../examples/18_diffusivity_inputs.py)
@@ -57,9 +58,9 @@ The GRCop-42 group uses labels 1, 4, 5 and 7. GRCop-84 uses 1 and 2. Prior therm
 ```python
 import opensolids as osl
 
-metal = osl.get("GRCop-42")
+metal = osl.get("obs:sx-42-1")
 result = metal.estimate("eps_th", 773.15)
-print(result.value, result.reference_K)  # 0.0083412, 293.15 K
+print(result.value, result.reference_K)  # 0.0082176, 293.15 K
 db = osl.observations.bundled()
 for strain in result.records():
     parent = db.get(strain.history["parent_row_id"])

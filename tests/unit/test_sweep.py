@@ -10,11 +10,12 @@ import numpy as np
 import pytest
 
 import opensolids as osl
+from opensolids import _profiles as historical
 from opensolids.units import UREG
 
 
-def test_copper_gap_never_joins_two_studies():
-    copper = osl.get("GRCop-42 AM")
+def test_historical_copper_gap_never_joins_two_studies():
+    copper = historical.get("GRCop-42 AM")
     temperatures = [298.15, 250, 200, 250, 200, 298.15]
     with pytest.raises(osl.NoEstimateError, match="250"):
         copper.sweep("k", temperatures)
@@ -31,9 +32,9 @@ def test_copper_gap_never_joins_two_studies():
     json.dumps([x.as_dict() if x else None for x in results], allow_nan=False)
 
 
-def test_trace_arrays_preserve_room_proxy_and_different_fit_methods():
+def test_historical_trace_arrays_preserve_room_proxy_and_different_fit_methods():
     temperatures = UREG.Quantity([20, 25, 50, 55, 1050], "degC")
-    metal = osl.get("IN718 AM")
+    metal = historical.get("IN718 AM")
     traces = metal.sweep("k", temperatures, units="W/(cm*K)")
     assert [v.method for v in traces] == [
         "ambient",
@@ -50,7 +51,7 @@ def test_trace_arrays_preserve_room_proxy_and_different_fit_methods():
 
 
 def test_sweep_rejects_an_adjacent_off_grid_strength_even_if_kelvin_rounds_equal():
-    metal = osl.get("AlSi10Mg AM")
+    metal = osl.get("ref:alsi10mg-lpbf-sr-0deg")
     grid = UREG.Quantity(
         [math.nextafter(125, 0), 125, math.nextafter(125, 126)], "degC"
     )
@@ -66,19 +67,21 @@ def test_sweep_rejects_an_adjacent_off_grid_strength_even_if_kelvin_rounds_equal
 )
 def test_invalid_input_is_not_a_gap(bad):
     with pytest.raises((TypeError, ValueError)):
-        osl.get("GRCop-42").sweep("k", bad, missing="none")
+        osl.get("ref:grcop-42-lpbf-ht-k").sweep("k", bad, missing="none")
 
 
 def test_explicit_missing_policy_does_not_hide_other_errors():
-    copper = osl.get("GRCop-42")
+    copper = osl.get("ref:grcop-42-lpbf-ht-k")
     assert copper.sweep("k", [0, 250], missing="none") == (None, None)
     with pytest.raises(ValueError, match="conversion"):
         copper.sweep("k", [250], units="Pa", missing="none")
-    with pytest.raises(osl.NoEstimateError, match="source"):
+    with pytest.raises(osl.NoEstimateError, match="bogus"):
         copper.sweep("k", [250], source="bogus", missing="none")
-    assert copper.sweep("diffusivity", [250], missing="none") == (None,)
+    assert osl.get("ref:in718-lpbf-as-deposited").sweep(
+        "diffusivity", [250], missing="none"
+    ) == (None,)
     with pytest.raises(osl.NoEstimateError, match="no diffusivity"):
-        osl.get("IN625 AM").sweep("diffusivity", [250], missing="none")
+        osl.get("obs:lt-cucrzr-lpbf-da").sweep("diffusivity", [250], missing="none")
     with pytest.raises(ValueError, match="Unknown property"):
         copper.sweep("bogus", [250], missing="none")
     with pytest.raises(ValueError, match="missing"):

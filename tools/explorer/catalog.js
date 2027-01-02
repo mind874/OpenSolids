@@ -20,6 +20,8 @@
     fracture_toughness:"Fracture toughness", electrical_conductivity:"Electrical conductivity",
     electrical_resistivity:"Electrical resistivity", lorenz_number:"Lorenz number",
     thermopower:"Thermopower",
+    tmf_cycles:"Thermomechanical fatigue · cycles", emissivity_ir:"Effective emissivity · 3–5 μm camera",
+    creep_rate_excel:"Secondary creep rate · Excel", creep_rate_matlab:"Secondary creep rate · MATLAB",
     sigma_y_true:"True stress at yield", sigma_uts_true:"True stress at UTS", strain_at_uts_true:"True strain at UTS",
     stress_true_005:"True stress at 0.05 strain", stress_true_010:"True stress at 0.10 strain",
     stress_true_020:"True stress at 0.20 strain"
@@ -350,12 +352,13 @@
   };
 
   function testTemperature(row) {
+    if (row.loading?.temperature_range_degF) return escape(row.loading.temperature_range_degF.join("–")+" °F waveform");
     if (row.T_K == null) return escape(row.temperature || "unknown");
     const source = escape(row.temperature)+" "+escape(unit(row.temperature_unit));
     return source + (row.temperature_unit === "K" ? "" : `<small>${escape(String(row.T_K))} K</small>`);
   }
   function reading(row) {
-    const value = (row.event_observed === false ? "≥ " : "") + String(row.value) +
+    const value = (row.event_observed === false ? "≥ " : "") + (row.loading?.approximate ? "≈ " : "") + String(row.value) +
       (row.uncertainty != null && row.uncertainty !== "" ? " ± "+row.uncertainty : "") + " " + resultUnit(row.unit,row);
     return escape(value);
   }
@@ -382,8 +385,28 @@
   }
   function loadingLabel(r) {
     const fields = [];
-    if (r.event_observed === false) fields.push(r.history?.status_basis === "inferred_runout" ? "Inferred runout" : "Reported runout");
-    if (r.loading?.stress_MPa) fields.push(r.loading.stress_MPa+" MPa initial");
+    if (r.loading?.hold_per_extreme_s != null) {
+      const l = r.loading;
+      fields.push(l.control === "load" ? l.stress_amplitude_MPa+" MPa amplitude" : l.strain_amplitude_pct+"% strain amplitude",
+        l.hold_per_extreme_s+" s at each extreme");
+      if (r.event_observed === false) fields.push("Lower bound");
+      if (r.flags?.includes("possible duplicate")) fields.push("Possible duplicate");
+      if (r.flags?.includes("component conflict")) fields.push("Check reported strain components");
+    } else if (r.event_observed === false) fields.push(r.history?.status_basis === "inferred_runout" ? "Inferred runout" : "Reported runout");
+    if (r.loading?.mode === "uniaxial tension–tension") {
+      const l = r.loading;
+      fields.push((l.approximate ? "≈ " : "")+l.stress_amplitude_MPa+" MPa amplitude",
+        "R = "+l.ratio, (l.nominal_loading_frequency_Hz ?? l.frequency_options_Hz.join(" or "))+" Hz");
+    }
+    if (r.loading?.mode === "in_phase_thermomechanical_fatigue") {
+      const l=r.loading;
+      fields.push(l.temperature_range_degF.join("–")+" °F in phase",l.nominal_loading_frequency_Hz+" Hz",
+        l.total_strain_amplitude+" total strain amplitude",l.plastic_strain_amplitude+" plastic strain amplitude");
+    }
+    if (r.loading?.surface_target_K) fields.push(r.loading.surface_target_K+" K surface target");
+    if (r.history?.temperature_half_bar_K) fields.push("Temperature bar ±"+r.history.temperature_half_bar_K+" K");
+    if (r.loading?.stress_psi) fields.push(r.loading.stress_psi+" psi rupture strength");
+    else if (r.loading?.stress_MPa) fields.push(r.loading.stress_MPa+" MPa initial");
     if (r.loading?.max_stress_MPa) fields.push(r.loading.max_stress_MPa+
       (r.loading.mode === "rotating_beam_fatigue" ? " MPa amplitude" : " MPa peak"));
     if (r.history?.strain_amplitude_pct != null) fields.push(r.history.strain_amplitude_pct+"% strain amplitude");
@@ -450,6 +473,24 @@ print(result.as_dict())</pre></div>`;
     return `<details><summary>${escape(title)}</summary>${lines.join("")}</details>`;
   }
   function endpoint(r) {
+    if (r.loading?.hold_per_extreme_s != null) {
+      return paragraph("Endpoint",r.event_observed ? "Separation under fully reversed loading." :
+        "Lower bound. The table gives a plus sign and does not identify the termination event.");
+    }
+    if (r.loading?.mode === "uniaxial tension–tension") {
+      const l = r.loading;
+      const event = r.event_observed ? "Cycles to failure." : "Unbroken specimen. Right-censored at the indicated count.";
+      const basis = l.approximate ? "Chart reading. Allow ±"+l.log10_count_reading_allowance+
+        " in log₁₀(cycles) and ±"+l.stress_amplitude_reading_allowance_MPa+" MPa in amplitude for extraction." :
+        "Stress and cycle count from the caption.";
+      return paragraph("Endpoint",event+" "+basis);
+    }
+    if (r.loading?.mode === "in_phase_thermomechanical_fatigue") {
+      return paragraph("Endpoint","Cycles to failure. In-phase triangular temperature and strain. Calculated stress amplitude "+r.loading.calculated_stress_amplitude_psi+" psi. The report states 25 million psi for E, but Table 7 implies 25.3 million. No single test temperature.");
+    }
+    if (r.loading?.mode === "panel_thermomechanical_fatigue") {
+      return paragraph("Endpoint","Panel cracking during cyclic laser heating. The surface target describes a loading condition. No uniform specimen temperature or fatigue law is implied.");
+    }
     if (r.life_unit === "reversal") {
       return paragraph("Endpoint",r.event_observed === false ?
         "Right-censored at the recorded reversal count. Two reversals make one full cycle. No separation observed." :
@@ -470,7 +511,7 @@ print(result.as_dict())</pre></div>`;
   function rowBlock(g,r) {
     const warnings = Object.entries(r.holds || {}).map(([rule,reason]) =>
       `<div class="warning"><strong>Held · ${escape(rule)}</strong><p>${escape(reason)}</p></div>`).join("");
-    const scaled = r.value_SI != null ? (r.event_observed === false ? "≥ " : "") + String(r.value_SI) + " " + resultUnit(r.unit_SI,r) : "Withheld";
+    const scaled = r.value_SI != null ? (r.event_observed === false ? "≥ " : "") + (r.loading?.approximate ? "≈ " : "") + String(r.value_SI) + " " + resultUnit(r.unit_SI,r) : "Withheld";
     const loading = recordDetails("Test and loading history",r.loading);
     const history = recordDetails("Measurement details and checks",r.history);
     return `${warnings}<div class="record">

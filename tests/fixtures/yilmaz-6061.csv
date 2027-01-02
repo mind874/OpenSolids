@@ -1,0 +1,6 @@
+condition,porosity_pct,uXRM,rho_g_cm3,uArch,relative_pct,uRelative
+As-built,3.66,0.64,2.54,0.05,94.1,1.9
+Direct aged,4.92,0.42,2.54,0.07,94.1,2.6
+Annealed,3.74,0.75,2.60,0.03,96.3,1.1
+T6,4.35,0.87,2.60,0.07,96.3,2.6
+HIP,5.16,0.68,2.57,0.08,95.2,3.0

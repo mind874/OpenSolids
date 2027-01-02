@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="696" viewBox="0 0 960 696" role="img" aria-labelledby="title desc">
+<title id="title">SRM 1155a · enthalpy</title>
+<desc id="desc">Pulse-heating equations and their method uncertainties, with a visible blank interval through fusion.</desc>
+<rect width="960" height="696" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">SRM 1155a · enthalpy</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">Steel   /   pulse heating</text>
+<text x="36.00" y="122.00" text-anchor="start" font-size="21" font-weight="680" fill="#0c283e">Relative to 298 K  ·  kJ/kg</text>
+<text x="915.00" y="122.00" text-anchor="end" font-size="19" font-weight="550" fill="#405d69">Phase interval excluded</text>
+<rect x="447.00" width="34.32" y="145" height="333" fill="#e7dfcb"/>
+<text x="96.00" y="442.80" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">600</text>
+<path d="M109.00 436.80L889.00 436.80" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="96.00" y="376.40" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">800</text>
+<path d="M109.00 370.40L889.00 370.40" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="96.00" y="310.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">1,000</text>
+<path d="M109.00 304.00L889.00 304.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="96.00" y="243.60" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">1,200</text>
+<path d="M109.00 237.60L889.00 237.60" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="96.00" y="177.20" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">1,400</text>
+<path d="M109.00 171.20L889.00 171.20" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="109.00" y="512.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">1350</text>
+<text x="265.00" y="512.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">1500</text>
+<text x="681.00" y="512.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">1900</text>
+<text x="889.00" y="512.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">2100</text>
+<path d="M447.00 144.00L447.00 488.00" stroke="#0c283e" stroke-width="1.4"/>
+<text x="442.00" y="512.00" text-anchor="end" font-size="18" font-weight="700" fill="#0c283e">1675</text>
+<path d="M481.32 144.00L481.32 488.00" stroke="#0c283e" stroke-width="1.4"/>
+<text x="486.32" y="512.00" text-anchor="start" font-size="18" font-weight="700" fill="#0c283e">1708</text>
+<polygon points="109.00,435.26 447.00,356.29 447.00,369.93 109.00,445.05" fill="#00736d" fill-opacity=".2"/>
+<path d="M109.00 440.15L447.00 363.11" stroke="#00736d" stroke-width="3.7"/>
+<polygon points="481.32,256.22 889.00,142.79 889.00,170.59 481.32,277.63" fill="#c54b15" fill-opacity=".2"/>
+<path d="M481.32 266.92L889.00 156.69" stroke="#c54b15" stroke-width="3.7"/>
+<text x="130.00" y="285.00" text-anchor="start" font-size="20" font-weight="700" fill="#00736d">Solid  ·  ±2.5%</text>
+<text x="707.00" y="347.00" text-anchor="start" font-size="20" font-weight="700" fill="#c54b15">Liquid  ·  ±2.9%</text>
+<text x="498.00" y="550.00" text-anchor="middle" font-size="19" font-weight="550" fill="#405d69">Temperature (K)</text>
+<path d="M35.00 570.00L925.00 570.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="604.00" text-anchor="start" font-size="19" font-weight="700" fill="#0c283e">Pichler et al. · Tables 2–4 · 1,350–2,100 K detail</text>
+<text x="35.00" y="635.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Bands show expanded method uncertainty (k = 2). Each line is a separate published fit.</text>
+<text x="35.00" y="664.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Fusion spans 1,675–1,708 K. The reported latent heat for the interval is 290 kJ/kg.</text>
+</g></svg>

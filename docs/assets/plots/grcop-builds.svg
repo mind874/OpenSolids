@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="733" viewBox="0 0 960 733" role="img" aria-labelledby="title desc">
+<title id="title">GRCop-42 tensile properties across twelve M2 builds</title>
+<desc id="desc">The twelve build summaries span 201 to 209 MPa in yield, 367 to 372 MPa in ultimate strength and 29.7 to 30.5 percent in elongation. The historical M2 baseline is excluded.</desc>
+<rect width="960" height="733" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">GRCop-42 · Twelve LPBF builds</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">M2   /   ROOM TEMP</text>
+<text x="34.00" y="116.00" text-anchor="start" font-size="21" font-weight="550" fill="#0c283e">Four machined coupons per build  ·  One reported value per property</text>
+<text x="61.00" y="168.00" text-anchor="middle" font-size="18" font-weight="650" fill="#405d69">Build</text>
+<rect x="25" y="216" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="236.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">1</text>
+<text x="61.00" y="265.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">2</text>
+<rect x="25" y="274" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="294.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">3</text>
+<text x="61.00" y="323.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">4</text>
+<rect x="25" y="332" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="352.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">5</text>
+<text x="61.00" y="381.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">6</text>
+<rect x="25" y="390" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="410.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">7</text>
+<text x="61.00" y="439.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">8</text>
+<rect x="25" y="448" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="468.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">9</text>
+<text x="61.00" y="497.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">10</text>
+<rect x="25" y="506" width="910" height="28" fill="#ecece2"/>
+<text x="61.00" y="526.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">11</text>
+<text x="61.00" y="555.00" text-anchor="middle" font-size="18" font-weight="550" fill="#0c283e">12</text>
+<text x="239.00" y="168.00" text-anchor="middle" font-size="21" font-weight="720" fill="#c54b15">Yield · MPa</text>
+<path d="M133.00 214.00L133.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="133.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">200</text>
+<path d="M239.00 214.00L239.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="239.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">205</text>
+<path d="M345.00 214.00L345.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="345.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">210</text>
+<circle cx="204.98" cy="230.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 1 · 203.40 MPa · study:barnes22-42-tension-1</title></circle>
+<circle cx="175.75" cy="259.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 2 · 202.02 MPa · study:barnes22-42-tension-2</title></circle>
+<circle cx="204.98" cy="288.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 3 · 203.40 MPa · study:barnes22-42-tension-3</title></circle>
+<circle cx="204.98" cy="317.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 4 · 203.40 MPa · study:barnes22-42-tension-4</title></circle>
+<circle cx="204.98" cy="346.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 5 · 203.40 MPa · study:barnes22-42-tension-5</title></circle>
+<circle cx="161.13" cy="375.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 6 · 201.33 MPa · study:barnes22-42-tension-6</title></circle>
+<circle cx="190.36" cy="404.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 7 · 202.71 MPa · study:barnes22-42-tension-7</title></circle>
+<circle cx="161.13" cy="433.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 8 · 201.33 MPa · study:barnes22-42-tension-8</title></circle>
+<circle cx="190.36" cy="462.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 9 · 202.71 MPa · study:barnes22-42-tension-9</title></circle>
+<circle cx="234.21" cy="491.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 10 · 204.77 MPa · study:barnes22-42-tension-10</title></circle>
+<circle cx="321.92" cy="520.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 11 · 208.91 MPa · study:barnes22-42-tension-11</title></circle>
+<circle cx="234.21" cy="549.00" r="6" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>Build 12 · 204.77 MPa · study:barnes22-42-tension-12</title></circle>
+<text x="239.00" y="600.00" text-anchor="middle" font-size="20" font-weight="690" fill="#c54b15">Median  203.40</text>
+<text x="239.00" y="627.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">SD  2.03</text>
+<text x="519.00" y="168.00" text-anchor="middle" font-size="21" font-weight="720" fill="#00736d">Ultimate · MPa</text>
+<path d="M413.00 214.00L413.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="413.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">366</text>
+<path d="M519.00 214.00L519.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="519.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">369</text>
+<path d="M625.00 214.00L625.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="625.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">372</text>
+<rect x="557.11" y="224.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 1 · 370.25 MPa · study:barnes22-42-tension-1</title></rect>
+<rect x="459.67" y="253.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 2 · 367.49 MPa · study:barnes22-42-tension-2</title></rect>
+<rect x="508.39" y="282.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 3 · 368.87 MPa · study:barnes22-42-tension-3</title></rect>
+<rect x="484.03" y="311.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 4 · 368.18 MPa · study:barnes22-42-tension-4</title></rect>
+<rect x="508.39" y="340.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 5 · 368.87 MPa · study:barnes22-42-tension-5</title></rect>
+<rect x="459.67" y="369.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 6 · 367.49 MPa · study:barnes22-42-tension-6</title></rect>
+<rect x="508.39" y="398.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 7 · 368.87 MPa · study:barnes22-42-tension-7</title></rect>
+<rect x="532.75" y="427.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 8 · 369.56 MPa · study:barnes22-42-tension-8</title></rect>
+<rect x="508.39" y="456.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 9 · 368.87 MPa · study:barnes22-42-tension-9</title></rect>
+<rect x="581.47" y="485.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 10 · 370.94 MPa · study:barnes22-42-tension-10</title></rect>
+<rect x="605.84" y="514.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 11 · 371.63 MPa · study:barnes22-42-tension-11</title></rect>
+<rect x="557.11" y="543.00" width="12" height="12" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>Build 12 · 370.25 MPa · study:barnes22-42-tension-12</title></rect>
+<text x="519.00" y="600.00" text-anchor="middle" font-size="20" font-weight="690" fill="#00736d">Median  368.87</text>
+<text x="519.00" y="627.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">SD  1.30</text>
+<text x="799.00" y="168.00" text-anchor="middle" font-size="21" font-weight="720" fill="#0c283e">Elongation · %</text>
+<path d="M693.00 214.00L693.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="693.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">29.5</text>
+<path d="M799.00 214.00L799.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="799.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">30.1</text>
+<path d="M905.00 214.00L905.00 565.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="905.00" y="201.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">30.7</text>
+<circle cx="781.33" cy="230.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 1 · 30.00 % · study:barnes22-42-tension-1</title></circle>
+<circle cx="869.67" cy="259.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 2 · 30.50 % · study:barnes22-42-tension-2</title></circle>
+<circle cx="852.00" cy="288.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 3 · 30.40 % · study:barnes22-42-tension-3</title></circle>
+<circle cx="728.33" cy="317.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 4 · 29.70 % · study:barnes22-42-tension-4</title></circle>
+<circle cx="763.67" cy="346.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 5 · 29.90 % · study:barnes22-42-tension-5</title></circle>
+<circle cx="763.67" cy="375.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 6 · 29.90 % · study:barnes22-42-tension-6</title></circle>
+<circle cx="763.67" cy="404.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 7 · 29.90 % · study:barnes22-42-tension-7</title></circle>
+<circle cx="834.33" cy="433.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 8 · 30.30 % · study:barnes22-42-tension-8</title></circle>
+<circle cx="781.33" cy="462.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 9 · 30.00 % · study:barnes22-42-tension-9</title></circle>
+<circle cx="869.67" cy="491.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 10 · 30.50 % · study:barnes22-42-tension-10</title></circle>
+<circle cx="869.67" cy="520.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 11 · 30.50 % · study:barnes22-42-tension-11</title></circle>
+<circle cx="852.00" cy="549.00" r="6" fill="#f8f4e9" stroke="#0c283e" stroke-width="3.5"><title>Build 12 · 30.40 % · study:barnes22-42-tension-12</title></circle>
+<text x="799.00" y="600.00" text-anchor="middle" font-size="20" font-weight="690" fill="#0c283e">Median  30.15</text>
+<text x="799.00" y="627.00" text-anchor="middle" font-size="18" font-weight="550" fill="#405d69">SD  0.29</text>
+<path d="M32.00 648.00L928.00 648.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="34.00" y="678.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">SD measures spread across builds. Recycled powder was topped up between builds.</text>
+<text x="34.00" y="709.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">NASA MPFR-22-008 · pp. 3, 8 · ASTM E8 · Yield offset unspecified</text>
+</g></svg>

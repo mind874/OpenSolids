@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+<title id="title">GRCop · yield strength</title>
+<desc id="desc">Five isolated yield readings per grade. No trend line or extrapolation.</desc>
+<rect width="960" height="640" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">GRCop · yield strength</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">SLM   /   0.2% offset</text>
+<text x="37.00" y="121.00" text-anchor="start" font-size="20" font-weight="550" fill="#405d69">MPa</text>
+<circle cx="546.00" cy="114.00" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42</title></circle>
+<text x="565.00" y="121.00" text-anchor="start" font-size="21" font-weight="680" fill="#00736d">GRCop-42</text>
+<rect x="731.00" y="108.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84</title></rect>
+<text x="756.00" y="121.00" text-anchor="start" font-size="21" font-weight="680" fill="#c54b15">GRCop-84</text>
+<path d="M99.00 462.00L917.00 462.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="84.00" y="468.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">0</text>
+<path d="M99.00 397.00L917.00 397.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="84.00" y="403.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">50</text>
+<path d="M99.00 332.00L917.00 332.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="84.00" y="338.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">100</text>
+<path d="M99.00 267.00L917.00 267.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="84.00" y="273.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">150</text>
+<path d="M99.00 202.00L917.00 202.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="84.00" y="208.00" text-anchor="end" font-size="18" font-weight="550" fill="#405d69">200</text>
+<text x="144.00" y="491.00" text-anchor="middle" font-size="19" font-weight="550" fill="#0c283e">20</text>
+<circle cx="131.00" cy="230.60" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42, 20 °C, approximately 178 MPa</title></circle>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="116.44" y="236.60" text-anchor="end" font-size="18" font-weight="690" fill="#00736d">178</text>
+<rect x="151.00" y="184.30" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84, 20 °C, approximately 209 MPa</title></rect>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="171.56" y="196.30" text-anchor="start" font-size="18" font-weight="690" fill="#c54b15">209</text>
+<text x="311.40" y="491.00" text-anchor="middle" font-size="19" font-weight="550" fill="#0c283e">200</text>
+<circle cx="298.40" cy="246.20" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42, 200 °C, approximately 166 MPa</title></circle>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="283.84" y="252.20" text-anchor="end" font-size="18" font-weight="690" fill="#00736d">166</text>
+<rect x="318.40" y="206.40" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84, 200 °C, approximately 192 MPa</title></rect>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="338.96" y="218.40" text-anchor="start" font-size="18" font-weight="690" fill="#c54b15">192</text>
+<text x="497.40" y="491.00" text-anchor="middle" font-size="19" font-weight="550" fill="#0c283e">400</text>
+<circle cx="484.40" cy="278.70" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42, 400 °C, approximately 141 MPa</title></circle>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="469.84" y="284.70" text-anchor="end" font-size="18" font-weight="690" fill="#00736d">141</text>
+<rect x="504.40" y="242.80" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84, 400 °C, approximately 164 MPa</title></rect>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="524.96" y="254.80" text-anchor="start" font-size="18" font-weight="690" fill="#c54b15">164</text>
+<text x="683.40" y="491.00" text-anchor="middle" font-size="19" font-weight="550" fill="#0c283e">600</text>
+<circle cx="670.40" cy="325.50" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42, 600 °C, approximately 105 MPa</title></circle>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="655.84" y="331.50" text-anchor="end" font-size="18" font-weight="690" fill="#00736d">105</text>
+<rect x="690.40" y="313.00" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84, 600 °C, approximately 110 MPa</title></rect>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="710.96" y="325.00" text-anchor="start" font-size="18" font-weight="690" fill="#c54b15">110</text>
+<text x="869.40" y="491.00" text-anchor="middle" font-size="19" font-weight="550" fill="#0c283e">800</text>
+<circle cx="856.40" cy="395.70" r="6" fill="#f8f4e9" stroke="#00736d" stroke-width="3.5"><title>GRCop-42, 800 °C, approximately 51 MPa</title></circle>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="841.84" y="401.70" text-anchor="end" font-size="18" font-weight="690" fill="#00736d">51</text>
+<rect x="876.40" y="397.50" width="12" height="12" fill="#f8f4e9" stroke="#c54b15" stroke-width="3.5"><title>GRCop-84, 800 °C, approximately 45 MPa</title></rect>
+<text stroke="#f8f4e9" stroke-width="4" paint-order="stroke" x="896.96" y="409.50" text-anchor="start" font-size="18" font-weight="690" fill="#c54b15">45</text>
+<text x="508.00" y="527.00" text-anchor="middle" font-size="20" font-weight="550" fill="#405d69">Test temperature (°C)</text>
+<path d="M35.00 550.00L925.00 550.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="35.00" y="583.00" text-anchor="start" font-size="19" font-weight="700" fill="#0c283e">Gradl et al. · IAC 2019 · Fig. 9</text>
+<text x="35.00" y="612.00" text-anchor="start" font-size="18" font-weight="550" fill="#405d69">Approximate chart readings. Heat treatment and HIP status are unresolved.</text>
+</g></svg>

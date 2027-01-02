@@ -94,6 +94,18 @@ jobs:
           python -m pytest -o pythonpath= -W error -ra
           python tools/pack_lock.py
           python tools/notices.py
+          python tools/front_page.py --check
+          python tools/audit_profiles.py
+          python tools/elevated_aluminum.py
+          python tools/surface_tests.py
+          python tools/copper_fatigue.py
+          python tools/nasa_rods.py
+          python tools/dlr_tension.py
+          python tools/cold_fatigue.py
+          python tools/nasa_nickel.py
+          python examples/21_solver.py
+          python examples/22_mechanical_tests.py
+          python examples/23_build_variation.py
           python tools/nist_rebuild.py
           python tools/replay.py
           python examples/11_verify_units_and_sanity.py

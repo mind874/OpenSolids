@@ -29,7 +29,7 @@ def main():
             "version",
         ]
     )
-    for grade in ("GRCop-42 AM", "GRCop-84 AM"):
+    for grade in ("obs:sx-42-1", "obs:sx-84-1"):
         rows = osl.get(grade).sweep("alpha_mean", endpoints, source="sx-chen")
         for celsius, row in zip(endpoints.magnitude, rows, strict=True):
             if (

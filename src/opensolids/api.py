@@ -185,6 +185,7 @@ def verify_installation() -> dict:
 def _verify_contents() -> dict:
     """Verify the data embedded in the explorer, without depending on its own hash."""
     from . import observations
+    from ._conditions._catalog import build, receipt
     from ._lock_digest import DATA_LOCK_SHA256
     from ._profiles import verify_profiles
     from ._version import __version__
@@ -224,12 +225,20 @@ def _verify_contents() -> dict:
             raise DataIntegrityError(f"Multiple revisions of {row.pack_id}")
         summary["records"] += 1
         summary["held"] += int(row.held)
+    historical = verify_profiles(reg)
+    current = build(reg)
     return {
         "code_version": __version__,
         "data_lock_sha256": DATA_LOCK_SHA256,
         "materials": len(reg.list_canonical_material_ids()),
         "providers": packs,
-        "profiles": verify_profiles(reg),
+        "conditions": receipt(current),
+        "profiles": {
+            key: item.revision
+            for key, item in current.items()
+            if item.identity.properties
+        },
+        "historical_profiles": historical,
         "observations": by_pack,
         "observation_revision": catalog.revision,
         "observation_sources": len(catalog.sources),

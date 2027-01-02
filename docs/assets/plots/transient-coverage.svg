@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="860" viewBox="0 0 960 860" role="img" aria-labelledby="title desc">
+<title id="title">Shared inputs for transient conduction</title>
+<desc id="desc">Joint temperature support for k, cp and density by condition. Three study series have intervals, two CDA records have a single point and ten conditions include model inputs. None spans 80 to 900 K continuously.</desc>
+<rect width="960" height="860" rx="16" fill="#f8f4e9"/>
+<g font-family="system-ui, sans-serif" fill="#0c283e">
+<path fill="#0c283e" d="M0 16Q0 0 16 0H944Q960 0 960 16V78H0Z"/>
+<g transform="translate(35 23) skewX(-23)"><rect width="10" height="32" fill="#ff792e"/><rect x="14" width="10" height="32" fill="#ffcf65"/><rect x="28" width="10" height="32" fill="#80d8c9"/></g>
+<text x="86.00" y="50.00" text-anchor="start" font-size="31" font-weight="740" fill="#fff5db">Shared inputs for transient conduction</text>
+<text x="932.00" y="49.00" text-anchor="end" font-size="23" font-weight="650" fill="#80d8c9">80–900 K</text>
+<text x="32.00" y="116.00" text-anchor="start" font-size="19" font-weight="550" fill="#0c283e">Each row keeps one condition. Bars require conductivity, heat capacity and density together.</text>
+<text x="32.00" y="156.00" text-anchor="start" font-size="16" font-weight="750" fill="#00736d">TESTS, FITS &amp; DATA SHEETS</text>
+<text x="318.00" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">80</text>
+<path d="M318.00 168.00L318.00 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="383.27" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">200</text>
+<path d="M383.27 168.00L383.27 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="437.66" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">300</text>
+<path d="M437.66 168.00L437.66 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="492.05" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">400</text>
+<path d="M492.05 168.00L492.05 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="546.44" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">500</text>
+<path d="M546.44 168.00L546.44 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="600.83" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">600</text>
+<path d="M600.83 168.00L600.83 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="655.22" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">700</text>
+<path d="M655.22 168.00L655.22 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="709.61" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">800</text>
+<path d="M709.61 168.00L709.61 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="764.00" y="156.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">900</text>
+<path d="M764.00 168.00L764.00 347.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="928.00" y="156.00" text-anchor="end" font-size="15" font-weight="700" fill="#405d69">SUPPORT  /  K</text>
+<g data-condition="ref:in718-lpbf-as-deposited"><title>ref:in718-lpbf-as-deposited</title>
+<text x="32.00" y="193.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">IN718 · LPBF as-deposited</text>
+<rect x="450.250" y="180" width="313.750" height="13" rx="2" fill="#00736d" data-low="323.15" data-high="900.0"><title>ref:in718-lpbf-as-deposited · 323.15–900 K</title></rect>
+<text x="928.00" y="192.00" text-anchor="end" font-size="16" font-weight="650" fill="#00736d">323.15–900</text>
+</g>
+<g data-condition="study:thiede19-cucrzr-plate"><title>study:thiede19-cucrzr-plate</title>
+<text x="32.00" y="229.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">CuCrZr · cold-worked plate</text>
+<rect x="437.659" y="216" width="326.341" height="13" rx="2" fill="#00736d" data-low="300.0" data-high="900.0"><title>study:thiede19-cucrzr-plate · 300–900 K</title></rect>
+<text x="928.00" y="228.00" text-anchor="end" font-size="16" font-weight="650" fill="#00736d">300–900</text>
+</g>
+<g data-condition="study:pintsuk10-ic"><title>study:pintsuk10-ic</title>
+<text x="32.00" y="265.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">CuCrZr · aged forged bar</text>
+<rect x="477.445" y="252" width="217.561" height="13" rx="2" fill="#00736d" data-low="373.15" data-high="773.15"><title>study:pintsuk10-ic · 373.15–773.15 K</title></rect>
+<text x="928.00" y="264.00" text-anchor="end" font-size="16" font-weight="650" fill="#00736d">373.15–773.15</text>
+</g>
+<g data-condition="table:cda-c10100"><title>table:cda-c10100</title>
+<text x="32.00" y="301.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">C10100 · CDA</text>
+<circle cx="433.933" cy="294" r="7" fill="#00736d" data-point="293.15"><title>table:cda-c10100 · 293.15 K only</title></circle>
+<text x="928.00" y="300.00" text-anchor="end" font-size="16" font-weight="650" fill="#00736d">293.15 only</text>
+</g>
+<g data-condition="table:cda-c11000"><title>table:cda-c11000</title>
+<text x="32.00" y="337.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">C11000 · CDA</text>
+<circle cx="433.933" cy="330" r="7" fill="#00736d" data-point="293.15"><title>table:cda-c11000 · 293.15 K only</title></circle>
+<text x="928.00" y="336.00" text-anchor="end" font-size="16" font-weight="650" fill="#00736d">293.15 only</text>
+</g>
+<text x="32.00" y="388.00" text-anchor="start" font-size="16" font-weight="750" fill="#c54b15">INCLUDES MODEL INPUTS</text>
+<text x="318.00" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">80</text>
+<path d="M318.00 400.00L318.00 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="383.27" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">200</text>
+<path d="M383.27 400.00L383.27 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="437.66" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">300</text>
+<path d="M437.66 400.00L437.66 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="492.05" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">400</text>
+<path d="M492.05 400.00L492.05 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="546.44" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">500</text>
+<path d="M546.44 400.00L546.44 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="600.83" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">600</text>
+<path d="M600.83 400.00L600.83 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="655.22" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">700</text>
+<path d="M655.22 400.00L655.22 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="709.61" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">800</text>
+<path d="M709.61 400.00L709.61 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="764.00" y="388.00" text-anchor="middle" font-size="15" font-weight="650" fill="#405d69">900</text>
+<path d="M764.00 400.00L764.00 759.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="928.00" y="388.00" text-anchor="end" font-size="15" font-weight="700" fill="#405d69">SUPPORT  /  K</text>
+<g data-condition="table:snp-718"><title>table:snp-718</title>
+<text x="32.00" y="425.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">IN718 · NASA handbook</text>
+<rect x="318.000" y="412" width="10.878" height="13" rx="2" fill="#c54b15" data-low="80.0" data-high="100"><title>table:snp-718 · 80–100 K</title></rect>
+<rect x="356.073" y="412" width="75.322" height="13" rx="2" fill="#c54b15" data-low="150" data-high="294.0"><title>table:snp-718 · 150–294 K</title></rect>
+<rect x="437.395" y="412" width="326.605" height="13" rx="2" fill="#c54b15" data-low="294.0" data-high="900.0"><title>table:snp-718 · 294–900 K</title></rect>
+<path d="M434.40 408v21" stroke="#0c283e" stroke-width="1.6" data-jump="294.0"><title>Discontinuity at 294 K</title></path>
+<text x="928.00" y="424.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">80–100 · 150–900</text>
+</g>
+<g data-condition="table:failla-718"><title>table:failla-718</title>
+<text x="32.00" y="461.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">IN718 · Failla</text>
+<rect x="433.933" y="448" width="330.067" height="13" rx="2" fill="#c54b15" data-low="293.15" data-high="900.0"><title>table:failla-718 · 293.15–900 K</title></rect>
+<text x="928.00" y="460.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293.15–900</text>
+</g>
+<g data-condition="table:snp-84"><title>table:snp-84</title>
+<text x="32.00" y="497.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">GRCop-84 · NASA handbook</text>
+<rect x="433.851" y="484" width="330.149" height="13" rx="2" fill="#c54b15" data-low="293" data-high="900.0"><title>table:snp-84 · 293–900 K</title></rect>
+<text x="928.00" y="496.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293–900</text>
+</g>
+<g data-condition="table:malmelov-625"><title>table:malmelov-625</title>
+<text x="32.00" y="533.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">IN625 · Malmelöv</text>
+<rect x="433.933" y="520" width="330.067" height="13" rx="2" fill="#c54b15" data-low="293.15" data-high="900.0"><title>table:malmelov-625 · 293.15–900 K</title></rect>
+<text x="928.00" y="532.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293.15–900</text>
+</g>
+<g data-condition="table:moose-316"><title>table:moose-316</title>
+<text x="32.00" y="569.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">SS316 · MOOSE</text>
+<rect x="436.652" y="556" width="327.348" height="13" rx="2" fill="#c54b15" data-low="298.15" data-high="900.0"><title>table:moose-316 · 298.15–900 K</title></rect>
+<text x="928.00" y="568.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">298.15–900</text>
+</g>
+<g data-condition="study:thiede19-cucrzr-tmf"><title>study:thiede19-cucrzr-tmf</title>
+<text x="32.00" y="605.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">CuCrZr · DLR panel</text>
+<rect x="437.659" y="592" width="326.341" height="13" rx="2" fill="#c54b15" data-low="300.0" data-high="900.0"><title>study:thiede19-cucrzr-tmf · 300–900 K</title></rect>
+<text x="928.00" y="604.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">300–900</text>
+</g>
+<g data-condition="table:ferraiuolo-c18150"><title>table:ferraiuolo-c18150</title>
+<text x="32.00" y="641.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">CuCrZr · Ferraiuolo</text>
+<rect x="437.659" y="628" width="326.341" height="13" rx="2" fill="#c54b15" data-low="300.0" data-high="900.0"><title>table:ferraiuolo-c18150 · 300–900 K</title></rect>
+<text x="928.00" y="640.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">300–900</text>
+</g>
+<g data-condition="table:su-etp"><title>table:su-etp</title>
+<text x="32.00" y="677.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">Cu-ETP · Su</text>
+<rect x="433.933" y="664" width="315.463" height="13" rx="2" fill="#c54b15" data-low="293.15" data-high="873.15"><title>table:su-etp · 293.15–873.15 K</title></rect>
+<text x="928.00" y="676.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293.15–873.15</text>
+</g>
+<g data-condition="table:wu-alsi10mg"><title>table:wu-alsi10mg</title>
+<text x="32.00" y="713.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">AlSi10Mg · Wu</text>
+<rect x="433.933" y="700" width="206.683" height="13" rx="2" fill="#c54b15" data-low="293.15" data-high="673.15"><title>table:wu-alsi10mg · 293.15–673.15 K</title></rect>
+<text x="928.00" y="712.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293.15–673.15</text>
+</g>
+<g data-condition="table:rong-6061"><title>table:rong-6061</title>
+<text x="32.00" y="749.00" text-anchor="start" font-size="18" font-weight="550" fill="#0c283e">Al6061 · Rong</text>
+<rect x="433.933" y="736" width="251.392" height="13" rx="2" fill="#c54b15" data-low="293.15" data-high="755.35"><title>table:rong-6061 · 293.15–755.35 K</title></rect>
+<text x="928.00" y="748.00" text-anchor="end" font-size="16" font-weight="650" fill="#c54b15">293.15–755.35</text>
+</g>
+<path d="M32.00 778.00L928.00 778.00" stroke="#c9d1ca" stroke-width="1.5"/>
+<text x="32.00" y="807.00" text-anchor="start" font-size="17" font-weight="550" fill="#405d69">A dot marks one temperature. The IN718 handbook has a gap from 100 to 150 K and a jump at 294 K.</text>
+<text x="32.00" y="834.00" text-anchor="start" font-size="17" font-weight="550" fill="#405d69">Intervals stop at the chart limits. Check phase, treatment, loading and source assumptions before use.</text>
+</g></svg>

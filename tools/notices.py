@@ -5,7 +5,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from opensolids import get, observations, profiles
+from opensolids import _profiles as historical
+from opensolids import conditions, get, observations
 from opensolids.providers._pack_io import PACKAGES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,13 +55,13 @@ CREDITS = {
 
 def profile_notices():
     additional = {}
-    for name in profiles():
-        for item in get(name).describe()["series"]:
+    for name in historical.profiles():
+        for item in historical.get(name).describe()["series"]:
             if item["material_ids"] or item["row_ids"]:
                 continue
             source = item["source"]
             additional[source["identifier"]] = source
-    yield "## Preliminary material profiles"
+    yield "## Source tables and historical recipes"
     yield (
         "OpenSolids selected numerical facts, converted units, preserved source conditions and added "
         "explicit temperature assumptions, fixed-group means, linear interpolations and proxy rules on 2026-12-30. "
@@ -83,7 +84,7 @@ def profile_notices():
         )
     )
     yield (
-        "The expansion proxy for C10100 uses [NIST SRM 736](https://tsapps.nist.gov/srmext/certificates/archives/736.pdf) "
+        "The expansion record historically offered as a proxy for C10100 uses [NIST SRM 736](https://tsapps.nist.gov/srmext/certificates/archives/736.pdf) "
         "with a grade assignment from [NIST Monograph 177, Table 7.8, reference 71](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph177.pdf#page=290). "
         "The tabulated fit columns were transcribed and linearly interpolated on 2026-12-30. The NIST acknowledgment and terms above apply."
     )
@@ -150,7 +151,7 @@ def build():
         author = source.attribution
         url = (
             "https://doi.org/" + author["doi"]
-            if "doi" in author
+            if author.get("doi")
             else author["license_url"]
         )
         blocks.append(
@@ -161,13 +162,27 @@ def build():
     blocks.append(
         "For sx-chen, OpenSolids also reconstructed free strain from the selected Appendix A "
         "secants and the 20 °C reference. Each derived endpoint links to its original coefficient. "
-        "For tm-chen and tm-adamczyk, the preliminary profiles average selected chart series "
-        "or same-temperature measurements and linearly interpolate within their ranges."
+        "For tm-chen, individual blocks remain separate. For tm-adamczyk, OpenSolids computes means of "
+        "same-temperature measurements for one condition and interpolates within the measured range."
     )
     blocks.append(
         "No MIL-HDBK-5 numerical data are distributed. Source access or public hosting alone does not establish permission to redistribute another work."
     )
     blocks.extend(profile_notices())
+    blocks.append("## Condition-specific additions")
+    blocks.append(
+        "On 2027-01-01 OpenSolids transcribed selected numerical facts, separately identified production histories, read chart markers, implemented bounded equations and converted units. Charts, text and full tables from the publications are excluded. See each data record for the precise locator, original units, method and limitations. Third-party works cited within the documents retain their own terms."
+    )
+    publications = {}
+    for c in conditions():
+        if c.id.startswith("study:"):
+            for d in get(c.id).datasets:
+                publications[d.source.identifier] = d
+    for key, d in sorted(publications.items()):
+        blocks.append(
+            f"### {key}\n\n[{d.citation}]({d.source.url})\n\n{d.rights} [Source terms and context]({d.rights_url})"
+        )
+
     return ("\n\n".join(blocks) + "\n").encode()
 
 

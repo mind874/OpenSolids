@@ -116,6 +116,102 @@ _FITS = MappingProxyType(
 )
 
 
+# The 0.8.0 archive keeps its original eight domains above. Current condition
+# handles use two nonoverlapping conductivity branches and the printed 1367 K
+# point. Both branch inequalities exclude 115 K. The limiting values disagree.
+_K_DESCRIPTION = (
+    "Two separate fits. P(x) of degree four on 5–100 K. On 150–1350 K, "
+    "P(x) with the first three coefficients, plus the fourth divided by x². "
+    "The 1367 K value is a separate point from the printed table."
+)
+_K_NOTE = "Open 115 K boundary, no bridge between the last cold and first warm table entries. "
+_COLD = _Fit(
+    "81",
+    "W/(m*K)",
+    (5, 100),
+    (-0.4293, 169.9, -1546, 7385, -13900),
+    _K_DESCRIPTION,
+    _K_NOTE,
+)
+_WARM = _Fit(
+    "81",
+    "W/(m*K)",
+    (150, 1350),
+    (6.29, 16.05, 0.1944, -0.008603),
+    _K_DESCRIPTION,
+    _K_NOTE,
+)
+_EXTRA = MappingProxyType(
+    {
+        ("IN718", "G_unspecified"): _Fit(
+            "93",
+            "GPa",
+            (100, 1367),
+            (88.94, -49.19, 56.78, -36.17),
+            "P(x).",
+            "Compilation of references 2, 4, 7, 8 and 13. Static or dynamic test mode unresolved. ",
+        ),
+        ("IN718", "electrical_resistivity"): _Fit(
+            "89",
+            "microohm*m",
+            (5, 1500),
+            (1.048, 0.4527, -0.1735),
+            "P(x).",
+            "Stop before the 1533 K melting temperature given in the handbook summary. ",
+        ),
+        ("GRCop-84", "electrical_resistivity"): _Fit(
+            "238",
+            "microohm*cm",
+            (20, 500),
+            (0.442, -12.7, 326, -2610, 11200, -19800, -0.0717, 8.57),
+            "P(x) with the first six coefficients through 150 K, then P(x) with the remaining two.",
+            "The table is in µΩ·m. The equations use µΩ·cm and have different limits at 150 K. ",
+            (150.0,),
+        ),
+    }
+)
+
+
+def current(grade, original):
+    """Extend the same theoretical-density correlation set without changing replay."""
+    for s in original:
+        if grade != "IN718" or s.key != "k":
+            yield s
+            continue
+        for f in (_COLD, _WARM):
+            yield Series(
+                f.source(grade),
+                "k",
+                f.unit,
+                f.limits,
+                (),
+                "handbook",
+                coefficients=f.coefficients,
+            )
+        yield Series(
+            _WARM.source(grade),
+            "k",
+            _WARM.unit,
+            (1367,),
+            (28.59,),
+            "literature_points",
+            original_temperatures=((1367, "K"),),
+            input_basis=("published_handbook_point",),
+        )
+    for (g, key), fit in _EXTRA.items():
+        if g == grade:
+            yield Series(
+                fit.source(g),
+                key,
+                fit.unit,
+                fit.limits,
+                (),
+                "handbook",
+                coefficients=fit.coefficients,
+                breakpoints_K=fit.breakpoints_K,
+            )
+
+
 def series(grade: str) -> tuple[Series, ...]:
     return tuple(
         Series(
@@ -134,7 +230,16 @@ def series(grade: str) -> tuple[Series, ...]:
 
 
 def validate(s: Series):
-    fit = _FITS.get((s.source.material, s.key))
+    # Current condition profiles distinguish the unresolved test mode. The
+    # archived recipe retains the original E and nu labels and numerical pins.
+    key = {"E_unspecified": "E", "nu_unspecified": "nu"}.get(s.key, s.key)
+    identity = (s.source.material, key)
+    fit = _FITS.get(identity) or _EXTRA.get(identity)
+    if identity == ("IN718", "k"):
+        if s.temperatures == _COLD.limits:
+            fit = _COLD
+        elif s.temperatures == _WARM.limits:
+            fit = _WARM
     if (
         not fit
         or s.source != fit.source(s.source.material)
@@ -163,12 +268,14 @@ def evaluate(s: Series, kelvin: np.ndarray) -> np.ndarray:
     if s.source.material == "GRCop-84":
         if s.key == "k":
             return poly(np.log(kelvin), c)
+        if s.key == "electrical_resistivity":
+            return np.where(kelvin <= 150, poly(x, c[:6]), poly(x, c[6:]))
         if s.key == "rho":
             return c[0] / (1 + (c[1] + c[2] * kelvin ** c[3]) / 100) ** 3
         return poly(x, c)
     if s.key == "cp":
         return poly(x, c[:4]) / (c[4] + x * (c[5] + x))
-    if s.key == "k":
+    if s.key == "k" and len(c) == 4:
         return poly(x, c[:3]) + c[3] / x**2
     if s.key == "rho":
         expansion = np.where(kelvin <= 294, poly(x, c[1:5]), poly(x, c[5:]))

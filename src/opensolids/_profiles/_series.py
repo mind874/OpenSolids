@@ -28,8 +28,59 @@ UNITS = MappingProxyType(
         **CANONICAL_UNITS,
         "alpha_mean": "1/K",
         "alpha_model": "1/K",
+        "rho_corrected": "kg/m^3",
         "E_dynamic": "Pa",
         "nu_dynamic": "1",
+        "brinell_hardness": "1",
+        "rockwell_b": "1",
+        "rockwell_c": "1",
+        "roughness_Ra": "m",
+        "fatigue_cycles": "1",
+        "fatigue_strength_2e6_50": "Pa",
+        "sigma_y_loss": "1",
+        "sigma_uts_loss": "1",
+        "hollomon_n": "1",
+        "sigma_y_02": "Pa",
+        "sigma_y_model": "Pa",
+        "stress_at_005": "Pa",
+        "uniform_elongation": "1",
+        "G": "Pa",
+        "K": "Pa",
+        "G_dynamic": "Pa",
+        "E_unspecified": "Pa",
+        "G_unspecified": "Pa",
+        "nu_unspecified": "1",
+        "K_dynamic": "Pa",
+        "M_dynamic": "Pa",
+        "porosity": "1",
+        "relative_density": "1",
+        **{f"C{ij}_dynamic": "Pa" for ij in (11, 13, 33, 44, 66)},
+        "elongation": "1",
+        "reduction_of_area": "1",
+        "J_Ic": "J/m^2",
+        "fracture_toughness": "Pa*m^0.5",
+        "compressive_yield": "Pa",
+        "shear_strength": "Pa",
+        "vickers_hardness": "Pa",
+        "electrical_conductivity": "S/m",
+        "electrical_resistivity": "ohm*m",
+        "lorenz_number": "V^2/K^2",
+        "emissivity": "1",
+        "emissivity_ir": "1",
+        "tmf_cycles": "1",
+        "latent_heat": "J/kg",
+        "enthalpy": "J/kg",
+        "joint_k": "W/(m*K)",
+        "E_compression": "Pa",
+        "joint_E_compression": "Pa",
+        "joint_compressive_yield": "Pa",
+        "joint_shear": "Pa",
+        "joint_uts": "Pa",
+        "joint_yield_02": "Pa",
+        "joint_elongation": "1",
+        "joint_reduction_of_area": "1",
+        "contact_conductance": "W/(m^2*K)",
+        "contact_resistance": "m^2*K/W",
     }
 )
 STRENGTH = frozenset(("sigma_y", "sigma_uts"))
@@ -74,6 +125,11 @@ class Series:
     def __post_init__(self):
         x = self.temperatures
         url = urlsplit(self.source.url)
+        local = (
+            self.origin in ("user_points", "user_linear")
+            and self.source.url == "urn:opensolids:user:" + self.revision
+            and bool(self.revision)
+        )
         if (
             self.key not in UNITS
             or any(
@@ -88,8 +144,7 @@ class Series:
                     self.origin,
                 )
             )
-            or url.scheme != "https"
-            or not url.hostname
+            or (not local and (url.scheme != "https" or not url.hostname))
             or url.username is not None
             or (self.proxy and not self.proxy.strip())
         ):
@@ -130,6 +185,18 @@ class Series:
             from ._handbook import validate
 
             validate(self)
+        elif self.origin == "ellis_fit":
+            from .._conditions._ellis import validate as validate_ellis
+
+            validate_ellis(self)
+        elif self.origin == "plate_fit":
+            from .._conditions._cucrzr import validate_plate
+
+            validate_plate(self)
+        elif self.origin == "srm_fit":
+            from .._conditions._srm import validate_srm
+
+            validate_srm(self)
         elif self.coefficients:
             if (
                 not 2 <= len(self.coefficients) <= 3
@@ -200,12 +267,24 @@ class Series:
             and self.origin == "observation_mean"
             and counts == (2, 2, 3)
         )
+        reviewed_panel = (
+            self.origin == "replicate_points"
+            and self.source.identifier
+            in (
+                "allen12",
+                "ns-718-sonntag",
+                "ht-avila",
+                "aa-adams",
+                "cv-aerojet",
+                "lt-tobler",
+            )
+        )
         ids = [uid for group in self.row_ids for uid in group]
         if (
             len(ids) != len(set(ids))
             or any(not re.fullmatch("[a-f0-9]{24}", uid) for uid in ids)
             or len(set(self.material_ids)) != len(self.material_ids)
-            or (len(set(counts)) > 1 and not variable_replicates)
+            or (len(set(counts)) > 1 and not (variable_replicates or reviewed_panel))
         ):
             raise DataIntegrityError("Invalid or overlapping profile inputs")
         if self.row_ids and (
@@ -213,41 +292,125 @@ class Series:
             or any(not group or len(group) != len(set(group)) for group in self.row_ids)
         ):
             raise DataIntegrityError("Missing or duplicate profile evidence")
-        if self.key in STRENGTH and (
-            self.proxy
-            or self.room
-            or not self.row_ids
-            or not (
-                self.origin == "reference"
-                and self.material_ids
-                or self.revision == LOW_TEMPERATURE_SHA256
-                and not self.material_ids
-                and self.source.test_method == "uniaxial_tensile"
-                and (
-                    self.origin == "observation"
-                    and self.source.identifier
-                    in (
-                        "lt-han",
-                        "lt-ahmad",
-                        "lt-umezawa",
-                        "lt-kim",
-                        "lt-ono",
-                        "lt-ono-2006",
-                    )
-                    and set(counts) == {1}
-                    or self.origin == "observation_mean"
-                    and self.source.identifier == "lt-tobler"
-                    and self.temperatures == (4, 76, 295)
+        if self.key in STRENGTH and reviewed_panel:
+            if (
+                not x
+                or not self.row_ids
+                or self.room
+                or self.proxy
+                or self.material_ids
+                or self.source.test_method != "uniaxial_tensile"
+            ):
+                raise DataIntegrityError("Invalid tensile replicate group")
+        elif self.key in STRENGTH and self.origin == "reported_nominal":
+            if (
+                x
+                or not self.room
+                or self.proxy
+                or self.coefficients
+                or not self.source.test_method
+            ):
+                raise DataIntegrityError(
+                    "Unlocated tensile evidence cannot be evaluated at any temperature"
+                )
+        elif self.key in STRENGTH and self.origin in (
+            "observation_points",
+            "literature_points",
+            "user_points",
+        ):
+            if (
+                self.proxy
+                or self.room
+                or self.coefficients
+                or (
+                    self.origin == "observation_points"
                     and (
-                        variable_replicates
-                        or self.key == "sigma_y"
-                        and counts == (2, 2, 2)
+                        not self.row_ids
+                        or self.source.test_method != "uniaxial_tensile"
+                    )
+                )
+            ):
+                raise DataIntegrityError("Strength requires explicit test coordinates")
+        elif (
+            self.key in STRENGTH
+            and self.origin != "ellis_fit"
+            and (
+                self.proxy
+                or self.room
+                or not self.row_ids
+                or not (
+                    self.origin == "reference"
+                    and self.material_ids
+                    or self.revision == LOW_TEMPERATURE_SHA256
+                    and not self.material_ids
+                    and self.source.test_method == "uniaxial_tensile"
+                    and (
+                        self.origin == "observation"
+                        and self.source.identifier
+                        in (
+                            "lt-han",
+                            "lt-ahmad",
+                            "lt-umezawa",
+                            "lt-kim",
+                            "lt-ono",
+                            "lt-ono-2006",
+                        )
+                        and set(counts) == {1}
+                        or self.origin == "observation_mean"
+                        and self.source.identifier == "lt-tobler"
+                        and self.temperatures == (4, 76, 295)
+                        and (
+                            variable_replicates
+                            or self.key == "sigma_y"
+                            and counts == (2, 2, 2)
+                        )
                     )
                 )
             )
         ):
             raise DataIntegrityError("Strength cannot use proxy or ambient assumptions")
-        if self.source.test_method == "secant_to_strain" and (
+        if (
+            self.source.test_method == "secant_to_strain"
+            and self.origin == "literature"
+        ):
+            if (
+                (self.source.identifier, self.reference_K)
+                not in {
+                    ("pintsuk10", 293.15),
+                    ("special-metals-625", 294.2611111111111),
+                    ("special-metals-718", 294.2611111111111),
+                }
+                or self.key != "eps_th"
+                or self.unit != "micrometer/m"
+                or not x
+                or x[0] <= self.reference_K <= x[-1]
+                or self.room
+                or self.row_ids
+                or set(self.input_basis) != {"derived"}
+            ):
+                raise DataIntegrityError("Unexpected secant strain table")
+        elif self.source.test_method == "secant_to_strain" and self.origin == "model":
+            from .._conditions._cucrzr import _REFERENCE, _THERMAL_T, _TMF_ALPHA, DLR
+
+            if (
+                self.key != "eps_th"
+                or self.source.identifier != DLR.code
+                or self.revision != DLR.sha256
+                or self.unit != "micrometer/m"
+                or self.reference_K != _REFERENCE
+                or x != _THERMAL_T
+                or self.room
+                or self.row_ids
+                or self.material_ids
+                or set(self.input_basis) != {"derived"}
+                or self.values
+                != tuple(
+                    a * (t - _REFERENCE)
+                    for t, a in zip(_THERMAL_T, _TMF_ALPHA, strict=True)
+                )
+            ):
+                raise DataIntegrityError("Unrecognized DLR panel strain definition")
+        elif self.source.test_method == "secant_to_strain" and (
             self.key != "eps_th"
             or self.origin not in ("observation", "observation_mean")
             or self.reference_K is None
@@ -259,7 +422,11 @@ class Series:
             or set(self.input_basis) != {"derived"}
         ):
             raise DataIntegrityError("Invalid strain derived from mean expansion")
-        if self.key in ("eps_th", "alpha_mean", "alpha"):
+        if self.key in ("eps_th", "alpha_mean", "alpha") and not (
+            self.key == "alpha"
+            and self.reference_K is None
+            and (self.material_ids == ("ofhc",) or self.origin.startswith("user_"))
+        ):
             if (
                 self.reference_K is None
                 or isinstance(self.reference_K, bool)
@@ -268,9 +435,12 @@ class Series:
             ):
                 raise DataIntegrityError("Missing expansion reference")
             if self.key == "alpha_mean" and (
-                not x or x[0] <= self.reference_K or self.room
+                not x or x[0] <= self.reference_K <= x[-1] or self.room
             ):
                 raise DataIntegrityError("Invalid mean expansion interval")
+        elif self.key == "enthalpy" and self.origin == "srm_fit":
+            if self.reference_K != 298:
+                raise DataIntegrityError("SRM enthalpy requires a 298 K reference")
         elif self.reference_K is not None:
             raise DataIntegrityError("Unexpected expansion reference")
         factor = conversion_factor(self.unit, UNITS[self.key])
@@ -279,14 +449,50 @@ class Series:
                 isinstance(y, bool)
                 or not math.isfinite(y)
                 or not math.isfinite(y * factor)
-                or (self.key in ("nu", "nu_dynamic") and not -1 < y * factor < 0.5)
+                or (
+                    self.key in ("nu", "nu_dynamic", "nu_unspecified")
+                    and not -1 < y * factor < 0.5
+                )
                 or (
                     self.key
-                    not in ("nu", "nu_dynamic", "alpha", "alpha_mean", "eps_th")
+                    not in (
+                        "nu",
+                        "nu_dynamic",
+                        "nu_unspecified",
+                        "alpha",
+                        "alpha_mean",
+                        "eps_th",
+                        "enthalpy",
+                        "C13_dynamic",
+                        "porosity",
+                        "emissivity",
+                        "emissivity_ir",
+                        "elongation",
+                        "uniform_elongation",
+                        "reduction_of_area",
+                        "joint_elongation",
+                        "joint_reduction_of_area",
+                    )
                     and y <= 0
                 )
             ):
                 raise DataIntegrityError(f"Invalid profile value for {self.key}")
+            if (
+                self.key
+                in (
+                    "emissivity",
+                    "emissivity_ir",
+                    "porosity",
+                    "relative_density",
+                    "reduction_of_area",
+                    "joint_reduction_of_area",
+                )
+                and not 0 <= y * factor <= 1
+            ) or (
+                self.key in ("elongation", "uniform_elongation", "joint_elongation")
+                and y < 0
+            ):
+                raise DataIntegrityError(f"Invalid fraction for {self.key}")
         if not self.revision:
             content = json.dumps(
                 asdict(self), sort_keys=True, separators=(",", ":"), allow_nan=False
@@ -305,6 +511,11 @@ class Series:
     def method(self):
         if self.origin == "handbook":
             return "handbook"
+        if self.origin == "ellis_fit":
+            if self.key == "k":
+                return "ln_polynomial"
+            if self.key == "eps_th":
+                return "rebased_power"
         if self.coefficients:
             return "polynomial"
         if self.equation:
@@ -313,6 +524,7 @@ class Series:
             return "nominal"
         if (
             self.key in STRENGTH
+            or self.origin.endswith("_points")
             or len(self.temperatures) == 1
             or self.source.test_method == "tensile_unload_reload"
         ):
@@ -345,9 +557,13 @@ def table(
     room=False,
     reference_K=None,
 ) -> Series:
-    return Series(
+    """Build a legacy table. Its mean expansion entries all follow heating runs."""
+    result = Series(
         source, key, unit, temperatures, tuple(values), origin, room, reference_K
     )
+    if key == "alpha_mean" and temperatures[0] < reference_K:
+        raise DataIntegrityError("Invalid mean expansion interval for heating table")
+    return result
 
 
 def nominal(
