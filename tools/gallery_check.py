@@ -11,7 +11,7 @@ from pathlib import Path
 
 from catalog_explorer import OUTPUT, ROOT, render
 from condition_gate import probes
-from explorer_check import require
+from explorer_check import explorer_url, require
 from profile_catalog import KEYS, reports
 
 import opensolids as osl
@@ -107,7 +107,7 @@ def download(page, selector):
 
 
 def route(page, ident, query=""):
-    page.goto(OUTPUT.as_uri() + "#material/" + slug(ident) + query)
+    page.goto(explorer_url() + "#material/" + slug(ident) + query)
     page.wait_for_function(
         "id=>document.querySelector('#comparisonList')?.textContent.includes(id)",
         arg=ident,
@@ -121,7 +121,7 @@ def public_links(page):
     for c in osl.conditions():
         url = osl.explore(c.id, open_browser=False)
         require(
-            url == OUTPUT.as_uri() + "#material/" + slug(c.id),
+            url == explorer_url() + "#material/" + slug(c.id),
             f"Invalid public link {c.id}",
         )
         routes.append((url.split("#")[1], c.id))
@@ -686,7 +686,7 @@ def flow(page, shots):
         not page.locator("#graph [data-lower-limit]").count(), "Toggle lower bounds"
     )
     page.check("#showUncertainty")
-    page.goto(OUTPUT.as_uri() + "#material/cuCrZr-am".lower())
+    page.goto(explorer_url() + "#material/cuCrZr-am".lower())
     page.wait_for_selector("#shelfChange")
     require(
         "Historical" in page.inner_text("#shelfChange")
@@ -745,11 +745,11 @@ def main():
                 "request",
                 lambda r: (
                     errors.append(r.url)
-                    if r.url.split("#")[0] != OUTPUT.as_uri()
+                    if r.url.split("#")[0] != explorer_url()
                     else None
                 ),
             )
-            page.goto(OUTPUT.as_uri())
+            page.goto(explorer_url())
             page.wait_for_selector(".metal-card")
             flow(page, args.shots)
             replay(page)

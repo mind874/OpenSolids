@@ -41,7 +41,7 @@ jobs:
   verify:
     needs: build
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.os == 'macos-26-intel' && 30 || 20 }}
     strategy:
       fail-fast: false
       matrix:

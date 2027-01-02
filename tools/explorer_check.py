@@ -3,14 +3,26 @@
 from __future__ import annotations
 
 import argparse
+from filecmp import cmp
+from functools import cache
 from pathlib import Path
 
 from catalog_explorer import OUTPUT, payload, render
+
+from opensolids._explorer import verified_explorer
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+@cache
+def explorer_url():
+    """Check the installed copy against the repository, then browse that copy."""
+    path, _ = verified_explorer()
+    require(cmp(path, OUTPUT, shallow=False), "Bundled and repository explorers differ")
+    return path.as_uri()
 
 
 def exercise(page, browser_log, network_log, shots):
@@ -21,10 +33,10 @@ def exercise(page, browser_log, network_log, shots):
     )
     page.on(
         "request",
-        lambda req: network_log.append(req.url) if req.url != OUTPUT.as_uri() else None,
+        lambda req: network_log.append(req.url) if req.url != explorer_url() else None,
     )
     page.set_default_timeout(5_000)
-    page.goto(OUTPUT.as_uri())
+    page.goto(explorer_url())
     page.click("#matrixTab")
     page.wait_for_selector("#matrix button")
     data = payload()
@@ -87,7 +99,7 @@ def exercise(page, browser_log, network_log, shots):
         "family=SS316&row=97ccb8b22fe6fcb9f451eecf",
     ):
         fragment = "#data?" + saved
-        page.goto(OUTPUT.as_uri() + fragment)
+        page.goto(explorer_url() + fragment)
         page.wait_for_selector("#detail .empty")
         page.click("#matrixTab")
         page.click("#lookupTab")
@@ -97,7 +109,7 @@ def exercise(page, browser_log, network_log, shots):
             and not page.locator("#snippet,[data-series]").count(),
             f"Unavailable saved selection silently substituted {fragment}",
         )
-    page.goto(OUTPUT.as_uri() + "#data?fit=in718-nist&key=k")
+    page.goto(explorer_url() + "#data?fit=in718-nist&key=k")
     page.wait_for_selector("#snippet")
     equation = page.inner_text("#snippet")
     require(
